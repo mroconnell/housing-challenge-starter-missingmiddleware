@@ -163,3 +163,103 @@ created or lost**, so both are read from the permit text with fixed rules:
 ## Results
 
 (Appended after the run, below this line. Any change from this plan is labelled "deviation".)
+
+### Results, run 2026-12-01 (exploratory, not audited)
+
+Unit for every effect and balance number: **extra net new homes permitted per 100 lot acres a year**, inside the
+line minus outside, after minus before. Intervals are 90%, from 1,000 draws resampling station clusters (18 to 20
+station clusters per edge). Before window: 2017-01-01 to 2023-11-30 (6.91 years). After window: 2024-07-01 to
+2026-11-27, the latest issue date in the data (2.41 years). Main bandwidth 75 m. Summary file:
+`reference/tod_bc_toa_edge.csv`.
+
+**Short answer**
+
+- No edge shows a detectable gain.
+- The placebo line failed.
+- So this design is too noisy here.
+- Too early to judge the law.
+
+**Main results by edge**
+
+| Edge (what changes across it) | Effect (90% interval) | Balance: before-window gap (90% interval) | Balance pass | Lots inside / outside | Reading |
+| --- | --- | --- | --- | --- | --- |
+| 200 m (20 vs 12 storeys) | 11.7 (−35.4 to 76.0) | −27.4 (−71.4 to 8.7) | yes | 863 / 1,275 | no detectable change |
+| 400 m (12 vs 8 storeys) | 73.6 (−26.4 to 200.8) | −14.8 (−35.6 to 1.9) | yes | 2,006 / 2,332 | no detectable change |
+| 800 m (TOA vs outside) | −6.9 (−62.2 to 40.3) | −3.9 (−40.8 to 32.4) | yes | 2,486 / 2,627 | no detectable change |
+| 1,200 m placebo (no legal change) | **−69.6 (−132.4 to −21.3)** | 13.8 (−9.4 to 43.2) | yes | 2,424 / 2,245 | **negative: placebo failed** |
+
+**Permits and homes in each window (main sample, 75 m; new residential building permits; net homes)**
+
+| Edge | Permits before, inside / outside | Permits after, inside / outside | Net homes before, inside / outside | Net homes after, inside / outside | Lot acres inside / outside |
+| --- | --- | --- | --- | --- | --- |
+| 200 m | 49 / 77 | 6 / 17 | 483 / 1,077 | 283 / 426 | 247 / 280 |
+| 400 m | 147 / 174 | 29 / 68 | 231 / 595 | 1,280 / 526 | 463 / 390 |
+| 800 m | 237 / 241 | 69 / 47 | 926 / 995 | 108 / 205 | 405 / 389 |
+| 1,200 m | 199 / 202 | 58 / 56 | 798 / 448 | 72 / 532 | 353 / 343 |
+
+A few large buildings carry most homes (for example 1,280 after-window homes inside the 400 m line come from 29
+permits), so one project can swing an edge by 100 or more.
+
+**Locked readings**
+
+- **800 m, TOA versus outside:** no detectable change.
+- **Dose (200 m and 400 m):** not seen; neither edge is positive.
+- **Placebo:** failed. Per the locked rule, all three real edges are marked "placebo failed": the design finds a
+  "negative effect" of about 70 where the law changes nothing, so it cannot separate a real effect of that size from
+  noise in 2.4 years of Vancouver permits.
+- **Robustness:** 40 m and 150 m estimates inside the main interval: 800 m both yes; 200 m only 40 m (150 m gives
+  84.4); 400 m only 150 m (40 m gives 214.0, interval 45.4 to 458.2, "positive"). The 25 m donut flips the 200 m and
+  400 m signs to negative (−49.2, −27.8) and keeps 800 m negative (−13.7). The estimates are unstable.
+
+**Sensitivities (effect, 90% interval; all "no detectable change" unless noted)**
+
+| Version | 200 m | 400 m | 800 m | 1,200 m placebo |
+| --- | --- | --- | --- | --- |
+| After window from 2023-12-01 | 22.0 (−26.0 to 86.1) | 55.4 (−29.8 to 160.3) | 1.3 (−48.5 to 44.6) | −58.7 (−112.3 to −17.0) |
+| Homes created only (not net) | 11.7 (−35.8 to 75.5) | 74.4 (−25.7 to 201.5) | −7.5 (−62.5 to 39.8) | −76.5 (−146.5 to −23.2) |
+| New residential permits per 100 lot acres a year | −0.4 (−2.1 to 1.2) | −2.8 (−5.8 to 0.0), fails balance | 2.6 (−1.2 to 6.1) | 0.4 (−2.1 to 2.8) |
+| Distance to lot centre | −25.7 (−80.6 to 33.8) | −97.2 (−245.2 to 24.1) | −22.1 (−67.7 to 20.5), fails balance | −39.2 (−103.4 to 11.5) |
+| Without Cambie stations | 22.0 (−35.2 to 93.5) | 95.7 (−16.2 to 240.8) | −18.2 (−92.9 to 42.5) | −94.9 (−187.1 to −22.1) |
+| Cambie stations only | −61.4 (−167.2 to 61.5), fails balance | 35.0 (−143.3 to 361.0) | 7.0 (−73.9 to 68.5) | −27.1 (−99.4 to 40.2) |
+| Without downtown stations | −32.9 (−72.7 to 9.9) | 12.0 (−60.9 to 108.2) | −0.8 (−36.0 to 35.0) | −61.8 (−133.5 to −7.0) |
+| Owner's literal rule (planned stations, bus loops kept) | 10.3 (−34.8 to 67.4) | 69.5 (−25.9 to 182.0) | −5.6 (−58.3 to 40.1) | −67.7 (−128.9 to −15.5) |
+| Broadway Plan included | 1.2 (−38.2 to 46.1) | 89.0 (2.5 to 194.1), positive but fails balance | −1.2 (−47.6 to 38.9) | −58.8 (−109.7 to −16.0) |
+
+**Context only (not combined):** the project's US edge test found a pooled 88.2 extra homes per 100 lot acres a year
+(90% interval 50.8 to 129.1) at district lines where land was already rezoned. Vancouver's 800 m TOA line gives −6.9
+(−62.2 to 40.3) after 2.4 years. The designs differ: Vancouver's TOA is not a rezoning (owners must still apply),
+and the US windows were longer.
+
+**Data checks**
+
+- Permits read: 8,655 new residential building permits in the before window and 2,673 in the after window
+  (city-wide); 4,874 and 1,573 dwelling demolition permits.
+- Homes read from text: before window 74 by "total of", 576 by a count, 7,809 by category, **196 unread (2.3%)**;
+  after window 43, 730, 1,590, **310 unread (11.6%)**. More after-window permits use categories with no default
+  ("Apartment", "Townhouse") and no number in the text, so after-window homes are under-counted more than
+  before-window homes. This affects both sides of each line; it would bias an edge only if unread permits sit more on
+  one side.
+- Permits with no map point (not linked): 146 before, 18 after. Every permit with a point fell in or within 30 m of
+  a lot.
+- Lots: 98,958 kept (581 with centre in a park, 137 under 30 m² or over 20 ha dropped); main sample 88,624 after
+  dropping 6,749 lots in the Broadway Plan box, 7,626 within 950 m of a planned Broadway station and 1,806 within
+  550 m of a bus loop (overlapping groups).
+- Station points: the regulation's points sit 1 to 110 m from the City's open station points (Vancouver City Centre
+  110 m, Granville 76 m, Langara 75 m). Gilmore and Bridgeport are outside the City layer, as expected.
+
+**Deviations and run notes (labelled)**
+
+- **Deviation (fix after the first run):** the text reader took street addresses ("1020 … St – dwelling unit"), a
+  builder's company name ("360 … Homes Ltd") and sleeping units (shelter-type rooms) as home counts. Fixed: a match
+  is dropped if a street word sits between the number and "units", if "unit" is singular and the number is above 1,
+  if "Ltd/Inc/Corp" follows, or if the units are sleeping or housekeeping units. First-run main results (before the
+  fix): 200 m 15.4 (−31.2 to 80.0); 400 m 70.9 (−28.8 to 198.6); 800 m −5.5 (−60.4 to 42.8); 1,200 m placebo −63.2
+  (−123.9 to −15.5). No reading changed.
+- **Implementation detail:** site, excavation and below-grade permits feed the "only if larger" rule whether their
+  homes came from a number or a category.
+- **Run environment:** the project's `.venv` interpreter is missing (it points at Homebrew `python@3.14`, which is
+  no longer installed). The script uses the standard library only and was run with Homebrew Python 3.13 (`-I`).
+- The City report PDF could not be saved (the site blocks scripted downloads); its dates were read through a web
+  reader and are listed in `data/raw/tod_bc_toa/manifest.json` under "not_saved".
+- Lots near Burnaby's Patterson station (not in the regulation, so no point on disk) may have slightly wrong 1,200 m
+  placebo distances near Boundary Road.
