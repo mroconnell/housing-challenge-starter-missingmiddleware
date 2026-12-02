@@ -22,7 +22,7 @@ function style(kind: string): Partial<Series> & { color: string } {
 function spaghetti(el: HTMLElement, lines: Line[], title: string, xLabel: string, units: string): void {
   const ks = Array.from(new Set(lines.flatMap((l) => l.points.map((p) => p.k)))).sort((a, b) => a - b);
   xyChart(el, {
-    title, xTicks: ks, xFormat: (k) => String(k), yLabel: units, yFormat: (y) => y.toFixed(1),
+    title, xTicks: ks, xFormat: (k) => `Year ${k}`, yLabel: units, yFormat: (y) => y.toFixed(1),
     desc: `${lines.length} lines. ` + lines.filter((l) => l.kind !== "state" && l.kind !== "city").map((l) => `${l.name}: ${l.points.map((p) => `year ${p.k} ${dec(p.rate)}`).join(", ")}`).join(". "),
     vline: { x: 0.5, label: "law takes effect" },
     series: [...lines].sort((a, b) => (a.kind === "state" || a.kind === "city" ? -1 : 0) - (b.kind === "state" || b.kind === "city" ? -1 : 0))

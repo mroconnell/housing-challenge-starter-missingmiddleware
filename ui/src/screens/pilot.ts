@@ -111,7 +111,7 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
     }
     xyChart(main.querySelector("#pilot-chart")!, {
       title: `${p.name}: second-home permits per year, observed and forecast`,
-      desc: `Observed ${obs.filter((o) => o.units !== null).map((o) => `${o.year} ${o.units}`).join(", ")}. Forecast Years 1–5 baseline about ${dec(p.base[0], 1)} a year; with the law in Year 5: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(p.base[4] + p.add[k][4], 1)}`).join(", ")}.`,
+      desc: `Observed ${obs.filter((o) => o.units !== null).map((o) => `${o.year} ${o.units}${o.status === "provisional" ? " (provisional, partial year)" : ""}`).join(", ")}. Forecast Years 1–5 baseline about ${dec(p.base[0], 1)} a year; with the law in Year 5: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(p.base[4] + p.add[k][4], 1)}`).join(", ")}.`,
       yLabel: "Permits per year", xTicks: years, xFormat: (x) => (isForecastYear(x) ? yearLabel(x) : x % 2 === 0 ? String(x) : `’${String(x).slice(2)}`),
       vline: { x: 2026.5, label: "law (stylized)" },
       notes: [

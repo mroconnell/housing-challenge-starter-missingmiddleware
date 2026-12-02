@@ -55,6 +55,21 @@ export function yearLabel(y: number): string {
   return isForecastYear(y) ? `Year ${yearNumber(y)}` : String(y);
 }
 
+/** The no-reform bridge year before the law (2026 in this run): a current-law projection, not observed data. */
+export const BRIDGE_LABEL = "Year 0 (before the law)";
+
+/** A year in a forecast context: "Year N" for forecast years, "Year 0 (before the law)" for the bridge year (the
+ *  year before Year 1, projected under current law), else the calendar year (observed data). Use yearLabel instead
+ *  where the year before Year 1 holds observed data (a city's partial-year permit count). */
+export function forecastLabel(y: number): string {
+  return y === lawStart - 1 ? BRIDGE_LABEL : yearLabel(y);
+}
+
+/** The same for a chart's x-axis, where space is short: the bridge year reads "Year 0". */
+export function forecastTick(y: number): string {
+  return y === lawStart - 1 ? "Year 0" : yearLabel(y);
+}
+
 /** The forecast from Year 1 through the given year: "Year 1" for the first year, else "Years 1–N". */
 export function throughLabel(y: number): string {
   const n = yearNumber(y);
@@ -67,9 +82,9 @@ export function assumptionLine(): string {
 }
 
 // ---- Text baked into bundles ------------------------------------------------------------------------------------
-// Bundle text written by the reform threads still says "2027–2031" in places. rewriteForecastText converts only exact
-// forecast-period patterns, each listed below; any year before the law-start year is never touched (none of the
-// patterns can match it). Every bundle string it changes is listed by ui/tests/years.spec.ts.
+// Bundle text written by the reform threads still says "2027–2031" in places. rewriteForecastText converts the
+// forecast-period patterns listed below, in order, and then any remaining forecast year; any year before the law-start
+// year (observed data, the 2026 bridge year, dated notes) is never touched (none of the patterns can match it). Every bundle string it changes is listed by ui/tests/years.spec.ts.
 
 type Rule = { name: string; re: RegExp; to: (m: RegExpExecArray) => string | null };
 
@@ -89,8 +104,15 @@ function rules(): Rule[] {
     { name: "year-n-bracket", re: new RegExp(`\\b([Yy]ear) (\\d) \\(${Y}\\)`, "g"), to: (m) => (n(m[3]) === Number(m[2]) ? `${m[1]} ${m[2]}` : null) },
     // "full effect from 2027", "full from 2030", "full size from 2028", "full rate from 2027"
     { name: "full-from", re: new RegExp(`\\bfull((?: effect| size| rate)?) from ${Y}\\b`, "g"), to: (m) => { const a = n(m[2]); return a ? `full${m[1]} from Year ${a}` : null; } },
+    // "; Wisconsin's year 1 is 2027" (an axis label): the axis itself now reads Year 1, so the clause goes
+    { name: "year-1-is", re: new RegExp(`;? ?\\b[A-Z][\\w ]*?'s year 1 is ${Y}`, "g"), to: (m) => (n(m[1]) === 1 ? "" : null) },
+    // "1 January 2027" → "1 January of Year 1"
+    { name: "date", re: new RegExp(`\\b(\\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)) ${Y}\\b`, "g"), to: (m) => { const a = n(m[2]); return a ? `${m[1]} of Year ${a}` : null; } },
     // "2027 share", "2027 value", "2027 at about −21%": a forecast year naming that year's share or value
     { name: "year-noun", re: new RegExp(`\\b${Y} (share|value|at)\\b`, "g"), to: (m) => { const a = n(m[1]); return a ? `Year ${a} ${m[2]}` : null; } },
+    // any other forecast year standing alone ("in 2027", "for 2027", "through 2029; 2030, 2031"): the tool has no
+    // observed data from Year 1 on, so every such year is a forecast year (owner, 2026-12-02 22:39: universal)
+    { name: "year", re: new RegExp(`(?<![-\\w.,/])${Y}(?![-\\w]|[.,]\\d)`, "g"), to: (m) => { const a = n(m[1]); return a ? `Year ${a}` : null; } },
   ];
 }
 

@@ -1246,7 +1246,7 @@ def main():
         "outcome": {"short": "Extra homes in issued building permits near major transit stops, compared with current law, Wisconsin, Years 1–5. Not completed homes.",
                     "long": "Housing units authorized by building permits, counted at permit issuance, all building sizes, in station areas: within ½ mile of rail and rapid transit stations and ¼ mile of bus routes running every 15 minutes. The law's addition is the number of extra homes permitted compared with current law.",
                     "rate_units": "extra homes permitted per 1,000 existing homes in the station areas", "count_units": "homes (housing units) in issued permits"},
-        "dates": {"last_observed_year": 2025, "forecast_years": YEARS, "effective": "Stylized statewide law in effect 1 January of Year 1 (2027 in this run)"},
+        "dates": {"last_observed_year": 2025, "forecast_years": YEARS, "effective": "Stylized statewide law in effect 1 January of Year 1"},
         "vintages": [{"what": "National Transit Map (stops and routes)", "vintage": "compiled 23 September 2026"},
                      {"what": "Agency schedule files (frequencies)", "vintage": "2025–2026 service days"},
                      {"what": "Census 2020 homes by block (station areas)", "vintage": "2020"},

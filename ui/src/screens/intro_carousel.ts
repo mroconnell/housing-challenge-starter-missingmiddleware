@@ -19,6 +19,7 @@ import { esc } from "../format";
 import { createMap, type GeoKind } from "../map";
 import { againstBandHTML, drawRangeChart } from "../range";
 import { defaultCountyView } from "./where";
+import { forecastTick, rewriteBundleText } from "../years";
 
 const ADVANCE_MS = 6000;
 
@@ -53,7 +54,7 @@ export function introCarouselHTML(): string {
 async function getJSON<T>(url: string): Promise<T> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Could not load ${url} (${res.status})`);
-  return (await res.json()) as T;
+  return rewriteBundleText(await res.json()) as T;   // forecast years read "Year N" (ui/src/years.ts)
 }
 
 const NOTE = (screen: string) => `<span class="ic-note">Preview not available here. The full chart is on ${esc(screen)}.</span>`;
@@ -80,9 +81,9 @@ async function fillThumbs(root: HTMLElement): Promise<void> {
       const years = s.range90.years.map((y) => y.year);
       drawRangeChart(el.firstElementChild as HTMLElement, {
         mode: chartMode(), range: s.range90, sideLines: s.side_lines.filter((x) => x.where === "chart"), noun: "ADU permits",
-        base: { years, central: b.by_year, low: b.low_by_year, high: b.high_by_year, prior: { year: 2026, value: b.bridge_2026.central } },
-        title: "Preview: second-home permits per year, 2026 and Years 1–5", yLabel: "Permits per year",
-        xTicks: [2026, ...years], vline: { x: 2026.5, label: "law takes effect (stylized)" }, height: 300,
+        base: { years, central: b.by_year, low: b.low_by_year, high: b.high_by_year, prior: { year: years[0] - 1, value: b.bridge_2026.central } },
+        title: "Preview: second-home permits per year, Year 0 (before the law) and Years 1–5", yLabel: "Permits per year",
+        xTicks: [years[0] - 1, ...years], xFormat: forecastTick, vline: { x: years[0] - 0.5, label: "law takes effect (stylized)" }, height: 300,
       });
     }),
     fill(th("sens"), sSens, async () => {

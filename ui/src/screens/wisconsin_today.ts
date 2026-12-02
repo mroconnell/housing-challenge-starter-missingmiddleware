@@ -16,7 +16,7 @@ import type { TodBundle } from "../scenarios/tod/types";
 import type { ShellEnv } from "../scenarios/types";
 import { aduTodayHTML, allHousingHTML, drawAllHousingCharts } from "./today";
 import { baselineFromCsv, baselineYearsFromCsv } from "./intro";
-import { yearLabel } from "../years";
+import { forecastLabel, forecastTick, yearLabel } from "../years";
 
 /** Each reform's loaded bundle, or null when it could not load (that section then says "not yet available"). */
 export interface TodayData { adu: Bundle | null; tod: TodBundle | null }
@@ -62,7 +62,7 @@ export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (i
       <div class="table-wrap"><table class="data" data-testid="wt-baseline-table"><caption>Homes permitted in Wisconsin, all sizes: observed, then current law with its projected range</caption>
         <thead><tr><th scope="col">Year</th><th scope="col">Kind</th><th scope="col" class="num">Homes permitted</th><th scope="col" class="num">Low end</th><th scope="col" class="num">High end</th></tr></thead>
         <tbody>${by.observed.map((r) => `<tr><th scope="row">${r.year}</th><td>Observed</td><td class="num">${int(r.value)}</td><td class="num">—</td><td class="num">—</td></tr>`).join("")}
-        ${by.projected.map((r) => `<tr><th scope="row">${yearLabel(r.year)}</th><td>${r.bridge ? "Current law (bridge year)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
+        ${by.projected.map((r) => `<tr><th scope="row">${forecastLabel(r.year)}</th><td>${r.bridge ? "Current law (bridge year, no reform)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
         <tr><th scope="row">Years 1–5</th><td>Current law</td><td class="num">${int(b.central)}</td><td class="num">${int(b.low)}</td><td class="num">${int(b.high)}</td></tr></tbody></table></div>
       <p class="small muted">Sources: reference/housing_baseline_statewide_by_year.csv and reference/housing_baseline_band.csv (shared baseline v4). The five-year ends are the total times the range's two multipliers; yearly rows may not add exactly to them because of rounding. A dash means no range: observed years are counts.</p>
     </details>
@@ -85,7 +85,7 @@ export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (i
     title: `Homes permitted in Wisconsin each year, ${by.observed[0].year} to ${yearLabel(proj[proj.length - 1].year)}: observed, then current law`,
     desc: `Observed ${by.observed[0].year}–${lastObs.year}: from ${int(Math.min(...by.observed.map((r) => r.value)))} to ${int(Math.max(...by.observed.map((r) => r.value)))} homes a year (${int(lastObs.value)} in ${lastObs.year}). Current law: about ${int(proj[0].central)} a year (projected range ${int(proj[0].low)} to ${int(proj[0].high)}), ${int(b.central)} over Years 1–5. The table below has every value.`,
     yLabel: "Homes permitted per year", xTicks: [...by.observed.map((r) => r.year), ...proj6.map((r) => r.year)],
-    xFormat: (x: number) => (window.innerWidth < 600 && (x - by.observed[0].year) % 4 !== 0 ? "" : yearLabel(x)),
+    xFormat: (x: number) => (window.innerWidth < 600 && (x - by.observed[0].year) % 4 !== 0 ? "" : forecastTick(x)),
     series: [
       { name: "Observed", values: by.observed.map((r) => ({ x: r.year, y: r.value })), color: "#4b5450", width: 2, marker: "circle" },
       { name: "Current law", values: [{ x: lastObs.year, y: lastObs.value }, ...proj6.map((r) => ({ x: r.year, y: r.central }))], color: "#17644f", dash: "7 5" },
