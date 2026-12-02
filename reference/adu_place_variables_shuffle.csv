@@ -1,0 +1,5 @@
+candidate,real,shuffle_p10,shuffle_median,flagged
+A:h11+a12,20.70965,23.43188,24.4846,False
+A:l01+a12,20.82553,23.50435,24.45445,False
+between:a18,0.12018,0.15082,0.23218,False
+between:h14,0.16568,0.14895,0.31129,True

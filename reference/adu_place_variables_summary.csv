@@ -1,0 +1,4 @@
+family,honest,today,score,top_pick,top_pick_folds
+A,24.04307,24.0825,place deviance per CA jurisdiction-year (lower is better),A:l01+a12,5
+B,25.68383,24.0825,place deviance per CA jurisdiction-year (lower is better),B:today,9
+between,0.19046,0.13602,state RMS log error (lower is better),h14,2

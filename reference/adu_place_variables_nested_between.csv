@@ -1,0 +1,8 @@
+family,outer_state,pick,inner_score,outer_log_error
+between,WA,h14,0.12941,0.15854
+between,OR,p09,0.1529,0.12831
+between,RI,a18,0.1163,-0.12357
+between,MA,h14,0.12881,0.14419
+between,ME,a11,0.11751,-0.28376
+between,UT,a18,0.14353,0.13803
+between,VT,h11,0.14711,0.27692

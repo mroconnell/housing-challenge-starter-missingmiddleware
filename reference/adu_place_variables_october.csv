@@ -1,0 +1,8 @@
+set,state_score,place_score
+none,0.23239,54.49064
+value,0.20803,45.41882
+value_size,0.17828,44.11391
+hinge_size,0.1843,42.77309
+value_income_size,0.13602,23.96957
+value_income_size_renter,0.17404,25.06957
+value_income_size_pre (reference only),0.18262,21.82142
