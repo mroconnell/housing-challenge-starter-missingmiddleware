@@ -417,3 +417,10 @@ test("ADU Why in/out card cites Mercatus and Pew from the bundle", async ({ page
   await expect(cites.locator('[data-cite="mercatus_2025"]')).toContainText("Mercatus");
   await expect(cites.locator('[data-cite="pew_2026"]')).toContainText("Pew");
 });
+
+test("ADU Why lists every place variable looked at (kept and tested)", async ({ page }) => {
+  await page.goto("#/why?section=adu-typical-place");
+  await expect(page.getByTestId("tp-kept").locator("li")).toHaveCount(3);
+  await expect(page.getByTestId("tp-tested").locator("li")).toHaveCount(24);
+  await expect(page.getByTestId("tp-kept")).toContainText("Median home value");
+});
