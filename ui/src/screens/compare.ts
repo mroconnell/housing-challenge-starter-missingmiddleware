@@ -1,6 +1,7 @@
 import { ADU_IN_OUT_ID } from "./why";
 import { LAW_TEXT, details, type Ctx } from "../app";
 import { dec, esc, int, pct, YEARS } from "../format";
+import { yearLabel } from "../years";
 import { ALL_HOUSING_BASELINE_2027_2031, num, rangeCardHTML, rangeCaveatHTML, sideLinesHTML } from "../range";
 import { flatRange, type SummaryInput, type WiHomes } from "../summary";
 
@@ -15,10 +16,10 @@ function whyDiffer(ctx: Ctx, totalCtx: number, homesCtx: number): string {
   const ex = (g: string) => W.examples.filter((e) => e.context === g).map((e) => `${esc(e.name)} ${dec(e.additional_rate_central)} (median home value ${money(e.median_home_value)})`).join(", ");
   const rows = [...s.contexts.map((x) => ({ label: x.label, r: x as typeof W.state })), { label: "Wisconsin", r: W.state }];
   return `<div class="why-differ" data-testid="why-differ">
-    <p><strong>Why places differ.</strong> The model first sets Wisconsin's statewide rate with the law, then spreads it across places by home value alone: a place whose median home value is 10% above Wisconsin's average gets about a ${up(d.alloc_value_dev.ratio_10pct)} higher rate with the law. Income and the number of homes help set the statewide total but do not move one place against another. That is why, in the central scenario, the law adds ${dec(c.suburban.additional_rate_central)} permits per 1,000 single-family homes per year in suburban places and ${dec(c.rural.additional_rate_central)} in rural places, against ${dec(c.small_community.additional_rate_central)} in small communities and ${dec(c.urban.additional_rate_central)} in urban places (Wisconsin ${dec(W.state.additional_rate_central)}; 2027–2031 average).</p>
+    <p><strong>Why places differ.</strong> The model first sets Wisconsin's statewide rate with the law, then spreads it across places by home value alone: a place whose median home value is 10% above Wisconsin's average gets about a ${up(d.alloc_value_dev.ratio_10pct)} higher rate with the law. Income and the number of homes help set the statewide total but do not move one place against another. That is why, in the central scenario, the law adds ${dec(c.suburban.additional_rate_central)} permits per 1,000 single-family homes per year in suburban places and ${dec(c.rural.additional_rate_central)} in rural places, against ${dec(c.small_community.additional_rate_central)} in small communities and ${dec(c.urban.additional_rate_central)} in urban places (Wisconsin ${dec(W.state.additional_rate_central)}; Years 1–5 average).</p>
     <p class="muted small">Rural areas get ${pct(c.rural.additional_central / totalCtx)} of the central scenario's added permits with ${pct(c.rural.homes / homesCtx)} of single-family homes, partly because a rural home's value includes its land (acreage), which raises value compared with income. Town figures are rough shares of the statewide result, not local forecasts.</p>
     ${details("Why places differ: the numbers", `<div class="table-wrap"><table class="data" data-testid="why-differ-table"><caption>Home values, incomes and rates by type of place (rates: permits per 1,000 single-family homes per year; central scenario)</caption>
-      <thead><tr><th scope="col">Type of place</th><th scope="col" class="num">Median home value</th><th scope="col" class="num">Median household income</th><th scope="col" class="num">Current-law rate</th><th scope="col" class="num">Rate with the law, 2031</th><th scope="col" class="num">Added by the law, 2027–2031 average</th></tr></thead>
+      <thead><tr><th scope="col">Type of place</th><th scope="col" class="num">Median home value</th><th scope="col" class="num">Median household income</th><th scope="col" class="num">Current-law rate</th><th scope="col" class="num">Rate with the law, Year 5</th><th scope="col" class="num">Added by the law, Years 1–5 average</th></tr></thead>
       <tbody>${rows.map((x) => `<tr><th scope="row">${esc(x.label)}</th><td class="num">${money(x.r.median_home_value)}</td><td class="num">${money(x.r.median_income)}</td><td class="num">${dec(x.r.x_rate, 3)}</td><td class="num">${dec(x.r.y_rate_2031_central)}</td><td class="num">${dec(x.r.additional_rate_central)}</td></tr>`).join("")}</tbody></table></div>
       <ul class="plain small">
         <li><strong>Home value (spreads the total across places).</strong> 10% above Wisconsin's average: a ${up(d.alloc_value_dev.ratio_10pct)} higher rate with the law (coefficient ${dec(d.alloc_value_dev.coefficient)} on the log scale, standard error ${dec(d.alloc_value_dev.se)}). A few small villages with home values far above any California place's are capped at California's largest gap.</li>
@@ -55,26 +56,26 @@ export function aduDetailsHTML(ctx: Ctx): string {
 
   <section class="card" aria-labelledby="h-side">
     <h3 id="h-side">Comparison scenarios</h3>
-    ${sideLinesHTML(chartLines, "ADU permits over 2027–2031", "side-lines", "Drawn on the Summary chart. Scenarios can sit outside the range; they do not change it.")}
-    ${offSummary.length ? sideLinesHTML(offSummary, "ADU permits over 2027–2031", "summary-hidden-lines", "Listed here, not drawn on the Summary chart (owner, 2026-11-11). The projected range is built around typical adoption.") : ""}
-    ${sideLinesHTML(s.side_lines.filter((x) => x.where === "howsure"), "ADU permits over 2027–2031", "howsure-side-lines", "Shown here only, not on the chart. None changes the projected range.")}
+    ${sideLinesHTML(chartLines, "ADU permits over Years 1–5", "side-lines", "Drawn on the Summary chart. Scenarios can sit outside the range; they do not change it.")}
+    ${offSummary.length ? sideLinesHTML(offSummary, "ADU permits over Years 1–5", "summary-hidden-lines", "Listed here, not drawn on the Summary chart (owner, 2026-11-11). The projected range is built around typical adoption.") : ""}
+    ${sideLinesHTML(s.side_lines.filter((x) => x.where === "howsure"), "ADU permits over Years 1–5", "howsure-side-lines", "Shown here only, not on the chart. None changes the projected range.")}
     ${rangeCaveatHTML(R)}
   </section>
 
   <section class="card" aria-labelledby="h-tbl">
     <h3 id="h-tbl">Permits by year</h3>
-    <p class="summary" data-testid="compare-summary">Over 2027–2031, the law adds <strong>${num(R.low)} to ${num(R.high)}</strong> ADU permits (projected range) on top of <strong>${int(base.total)}</strong> without statewide reform (range ${int(base.low_total)} to ${int(base.high_total)}).</p>
+    <p class="summary" data-testid="compare-summary">Over Years 1–5, the law adds <strong>${num(R.low)} to ${num(R.high)}</strong> ADU permits (projected range) on top of <strong>${int(base.total)}</strong> without statewide reform (range ${int(base.low_total)} to ${int(base.high_total)}).</p>
     <div class="table-wrap">
     <table class="data" data-testid="compare-table"><caption>Second-home (ADU) permits by year: current law, and the law's extra permits as a projected range</caption>
       <thead><tr><th scope="col">Year</th><th scope="col" class="num">${esc(L.baseline)}</th><th scope="col" class="num">Current law: low</th><th scope="col" class="num">Current law: high</th><th scope="col" class="num">Extra with the law: low end</th><th scope="col" class="num">Extra with the law: high end</th></tr></thead>
-      <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${y}</th><td class="num">${int(base.by_year[i])}</td><td class="num">${int(base.low_by_year[i])}</td><td class="num">${int(base.high_by_year[i])}</td><td class="num">${int(R.years[i].low)}</td><td class="num">${int(R.years[i].high)}</td></tr>`).join("")}</tbody>
-      <tfoot><tr><th scope="row">2027–2031</th><td class="num">${int(base.total)}</td><td class="num">${int(base.low_total)}</td><td class="num">${int(base.high_total)}</td><td class="num" data-testid="table-range-low">${num(R.low)}</td><td class="num" data-testid="table-range-high">${num(R.high)}</td></tr></tfoot>
+      <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${yearLabel(y)}</th><td class="num">${int(base.by_year[i])}</td><td class="num">${int(base.low_by_year[i])}</td><td class="num">${int(base.high_by_year[i])}</td><td class="num">${int(R.years[i].low)}</td><td class="num">${int(R.years[i].high)}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><th scope="row">Years 1–5</th><td class="num">${int(base.total)}</td><td class="num">${int(base.low_total)}</td><td class="num">${int(base.high_total)}</td><td class="num" data-testid="table-range-low">${num(R.low)}</td><td class="num" data-testid="table-range-high">${num(R.high)}</td></tr></tfoot>
     </table></div>
-    <p class="small muted">Yearly ends are the five-year ends times each year's fixed share; they are not added to current law's own range. The band and the comparison scenarios are spread over the years by one fixed yearly profile, so each year's share of the five-year total is the same for all of them. 2026 is a bridge year without reform (${int(base.bridge_2026.central)} permits, ${int(base.bridge_2026.low)}–${int(base.bridge_2026.high)}). The 1 January 2027 start date is stylized. Rows may not add exactly because of rounding.</p>
+    <p class="small muted">Yearly ends are the five-year ends times each year's fixed share; they are not added to current law's own range. The band and the comparison scenarios are spread over the years by one fixed yearly profile, so each year's share of the five-year total is the same for all of them. 2026 is a bridge year without reform (${int(base.bridge_2026.central)} permits, ${int(base.bridge_2026.low)}–${int(base.bridge_2026.high)}). The 1 January start of Year 1 is stylized. Rows may not add exactly because of rounding.</p>
     ${details("Statewide rates (permits per 1,000 single-family homes per year)", `
       <div class="table-wrap"><table class="data"><caption>Permits in the year ÷ ${dec(homesK, 3)} thousand single-family homes</caption>
       <thead><tr><th scope="col">Year</th><th scope="col" class="num">${esc(L.baseline)}</th><th scope="col" class="num">Extra with the law: low end</th><th scope="col" class="num">Extra with the law: high end</th></tr></thead>
-      <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${y}</th><td class="num">${dec(base.by_year[i] / homesK)}</td><td class="num">${dec(R.years[i].low / homesK)}</td><td class="num">${dec(R.years[i].high / homesK)}</td></tr>`).join("")}</tbody></table></div>`)}
+      <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${yearLabel(y)}</th><td class="num">${dec(base.by_year[i] / homesK)}</td><td class="num">${dec(R.years[i].low / homesK)}</td><td class="num">${dec(R.years[i].high / homesK)}</td></tr>`).join("")}</tbody></table></div>`)}
     ${details("How the range and the comparison scenarios are made", `<ul class="plain small" data-testid="scenario-method">
       <li><strong>The projected range.</strong> ${esc(R.method)} ${esc(R.coverage)}</li>
       ${s.side_lines.filter((x) => x.where === "chart").map((x) => `<li><strong>${esc(x.label)}.</strong> ${esc(x.note)}</li>`).join("")}
@@ -85,7 +86,7 @@ export function aduDetailsHTML(ctx: Ctx): string {
 
   <section class="card" aria-labelledby="h-ctx">
     <h3 id="h-ctx">By type of place</h3>
-    <p class="muted">Extra ADU permits over 2027–2031 by type of place. Each type's range is the statewide projected range times its fixed share of the statewide addition.</p>
+    <p class="muted">Extra ADU permits over Years 1–5 by type of place. Each type's range is the statewide projected range times its fixed share of the statewide addition.</p>
     <div class="table-wrap"><table class="data" data-testid="context-table"><caption class="sr-only">Extra permits by type of place</caption>
       <thead><tr><th scope="col">Type of place</th><th scope="col" class="num">Single-family homes</th><th scope="col" class="num">Share of homes</th><th scope="col" class="num">${esc(L.baseline)}</th><th scope="col" class="num">Share of the extra permits</th><th scope="col" class="num">Extra permits, projected range</th></tr></thead>
       <tbody>${s.contexts.map((c) => { const sh = c.additional_central / totalCtx; return `<tr><th scope="row">${esc(c.label)}</th><td class="num">${int(c.homes)}</td><td class="num">${pct(c.homes / homesCtx)}</td><td class="num">${int(c.baseline)}</td><td class="num">${pct(sh)}</td><td class="num">${int(sh * R.low)} to ${int(sh * R.high)}</td></tr>`; }).join("")}</tbody>

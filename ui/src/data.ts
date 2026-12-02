@@ -129,7 +129,7 @@ export interface UnknownRules {
 
 export interface District {
   id: string; district: string; name: string; homes: number; base: number[]; add: Record<PathId, number[]>;
-  /** The district's own 90% range of permits added, 2027–2031. */
+  /** The district's own 90% range of permits added, Years 1–5. */
   range90?: { low: number; high: number };
   n_areas?: number; places?: { id: string; name: string; homes: number; share_of_place: number | null }[]; assembly?: number[];
 }

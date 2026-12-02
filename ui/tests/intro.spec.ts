@@ -21,13 +21,13 @@ async function bundle(page: Page, root: string, file: string) {
 // The approved copy, word for word (rev 180, as changed by the owner on 2026-11-12).
 const COPY = [
   "What would housing reforms mean for new home permits in Wisconsin?",
-  "Missing Middleware estimates how different housing reforms would change the number of homes Wisconsin permits. We study real places that already adopted each reform and compare them to places that didn’t. We use what we learn to build a model and apply it to Wisconsin. The result is a range of extra home permits over the first five years after each reform, assuming the law takes effect on January 1, 2027.",
+  "Missing Middleware estimates how different housing reforms would change the number of homes Wisconsin permits. We study real places that already adopted each reform and compare them to places that didn’t. We use what we learn to build a model and apply it to Wisconsin. The result is a range of extra home permits over the first five years after each reform (Years 1–5).",
   "What you'll see",
   "How we got there",
 ];
 const STEPS = [
   "Pick a state. Wisconsin",
-  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 124,000 homes over 2027–2031 (projected range, 90%: 56,500 to 218,865). Wisconsin Today",
+  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 124,000 homes over Years 1–5 (projected range, 90%: 56,500 to 218,865). Wisconsin Today",
   "Define the proposed policies. ADU reform: the modelled law and what it adds Middle housing reform: what the modelled law adds TOD reform: the modelled law and the homes near transit today",
   "Look at cities and states outside Wisconsin to measure the effect of each proposed policy. Compare places where the reforms passed, and places that did not reform.",
   "Carry the effect to Wisconsin. We apply each measured effect to Wisconsin, producing a range of new permits we expect to see from each policy.",

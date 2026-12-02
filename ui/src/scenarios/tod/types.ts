@@ -38,7 +38,7 @@ export interface Statewide {
 export interface Muni {
   id: string; name: string; county: string; metro: string; coded: boolean; homes_near: number; share_near: number;
   eligible_acres: number; quarter_acres: number; baseline: number; baseline_low: number; baseline_high: number; add: ByScen; add_years: Record<ScenId, number[]>;
-  /** all homes the place is expected to permit under current law, 2027–2031 (shared all-housing baseline) */
+  /** all homes the place is expected to permit under current law, Years 1–5 (shared all-housing baseline) */
   all_baseline: number;
 }
 export interface AggRow { id: string; name: string; baseline: number; all_baseline: number; add: ByScen }

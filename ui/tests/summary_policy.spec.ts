@@ -303,10 +303,10 @@ for (const id of ["adu", "middle"]) {
 
 // ---- owner, 2026-11-11 19:41: range lead-in, chart headings, side-lines toggle, ADU legend labels ------------------
 const HEADING: Record<string, string> = {
-  adu: "ADU permits each year, 2027–2031",
-  middle: "Homes in 2–4 unit buildings each year, 2027–2031",
-  tod: "Homes permitted near major transit stops each year, 2027–2031",
-  parking: "Homes permitted each year, 2027–2031",
+  adu: "ADU permits each year, Years 1–5",
+  middle: "Homes in 2–4 unit buildings each year, Years 1–5",
+  tod: "Homes permitted near major transit stops each year, Years 1–5",
+  parking: "Homes permitted each year, Years 1–5",
 };
 
 for (const id of ["adu", "middle", "tod"]) {
@@ -314,7 +314,7 @@ for (const id of ["adu", "middle", "tod"]) {
     await page.goto(`#${PRE[id]}/summary?show=totals`);
     const card = page.getByTestId("summary-range");
     await expect(card.getByRole("heading")).toHaveCount(0);
-    await expect(page.locator("main")).not.toContainText("The 90% range, 2027–2031");
+    await expect(page.locator("main")).not.toContainText("The 90% range, Years 1–5");
     await expect(card.locator(".range-lead")).toHaveText("Projected range:");
     await expect(card).toContainText("Low end");
     await expect(card).toContainText("High end");

@@ -6,6 +6,7 @@ import { esc } from "../../format";
 import type { TodBundle } from "./types";
 import { brief, howSure, pilot, todSummaryInput, where, why } from "./screens";
 import { loadWiHomes, renderSummary, type WiHomes } from "../../summary";
+import { assumptionLine } from "../../years";
 
 async function load(entry: ReformEntry): Promise<TodBundle & { homes: WiHomes }> {
   const root = `${import.meta.env.BASE_URL}${entry.bundle_root}`;
@@ -35,7 +36,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
     routes: ROUTES,
     defaultPath: "/summary",
     titleSuffix: "Wisconsin transit-oriented density law",
-    statusStrip: `<span><strong>Adopted model</strong> (27 October 2026)</span><span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span><span>Last observed year ${m.dates.last_observed_year}</span><span>Forecast 2027–2031</span><span>Law in effect 1 Jan 2027 (stylized)</span>`,
+    statusStrip: `<span><strong>Adopted model</strong> (27 October 2026)</span><span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span><span>Last observed year ${m.dates.last_observed_year}</span><span>Forecast Years 1–5</span><span data-testid="assumption-line">${esc(assumptionLine())}</span>`,
     footer: `<p><strong>Outcome:</strong> <span data-testid="outcome">${esc(m.outcome.short)}</span></p>
       <p class="pill-key"><span class="pill pill-observed">Observed</span> counted in a published source. <span class="pill pill-calculated">Calculated</span> computed from observed inputs and stated rules. <span class="pill pill-assumed">Assumed</span> a judgment where no data decide it. A dash (—) means missing, never zero.</p>
       <p class="muted">Run <code>${esc(m.run_id)}</code> · Validation: ${m.validation.passed} checks passed, ${m.validation.failed} failed · <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p>`,

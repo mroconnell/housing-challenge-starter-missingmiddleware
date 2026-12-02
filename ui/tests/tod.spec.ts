@@ -2,6 +2,7 @@
 // development; "ready" since Gate 4 (AQ-053). Every expected number is read from the TOD bundle, never hard-coded.
 import { expect, test, type Page } from "@playwright/test";
 import registry from "../src/scenarios/registry.json" with { type: "json" };
+import { rewriteForecastText } from "../src/years";
 
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 const SCREENS = ["summary", "where", "where?level=assembly&s=strong", "where?level=county&view=madison", "how-sure", "why",
@@ -65,7 +66,8 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   for (const s of sw.side_lines) await expect(page.getByTestId("side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
   // auditor 2026-11-02, spec: the record-year warning, checked at the range's high end
   for (const r of R.record_check_high.filter((x: { years_above_own_record: number[] }) => x.years_above_own_record.length))
-    await expect(page.getByTestId("record-years")).toContainText(`${r.metro} ${r.years_above_own_record.length < 2 ? r.years_above_own_record.join("") : `${r.years_above_own_record.slice(0, -1).join(", ")} and ${r.years_above_own_record[r.years_above_own_record.length - 1]}`}`);
+    // forecast years read "Year N" (owner, 2026-12-02): 2027 is Year 1
+    await expect(page.getByTestId("record-years")).toContainText(`${r.metro} ${((ys: number[]) => ys.length < 2 ? `Year ${ys[0]}` : `Years ${ys.slice(0, -1).join(", ")} and ${ys[ys.length - 1]}`)(r.years_above_own_record.map((y: number) => y - 2026))}`);
   await expect(page.getByTestId("timing-caveat")).toContainText(sw.timing_caveat);
   // AQ-054: shared unit against the statewide all-housing baseline and the ACS home count; no median line for 3 studies
   const size = page.getByTestId("compare-size");
@@ -285,9 +287,10 @@ for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/
     await expect(card.getByTestId("range-high")).toHaveText(fmt(R.high));
     await expect(card).toContainText("Low end");
     await expect(card).toContainText("High end");
-    await expect(card.getByTestId("range-unit")).toContainText(R.unit);
-    await expect(card.getByTestId("range-method")).toContainText(R.method);
-    await expect(card.getByTestId("range-coverage")).toContainText(R.coverage);
+    // bundle text is shown with its forecast period as "Years 1–5" (ui/src/years.ts)
+    await expect(card.getByTestId("range-unit")).toContainText(rewriteForecastText(R.unit));
+    await expect(card.getByTestId("range-method")).toContainText(rewriteForecastText(R.method));
+    await expect(card.getByTestId("range-coverage")).toContainText(rewriteForecastText(R.coverage));
     await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 124000 * 100).toFixed(1)}% of the 124,000`);
     await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 124000 * 100).toFixed(1)}% of the 124,000`);
     if (R.caveat) {

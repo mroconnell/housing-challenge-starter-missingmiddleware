@@ -70,7 +70,7 @@ export function scenarioPicker(ctx: Ctx, name: string, compact = false): string 
     <label class="scen-opt scen-${s.id}">
       <input type="radio" name="${esc(name)}" value="${s.id}" ${ctx.ui.scenario === s.id ? "checked" : ""} aria-labelledby="${esc(name)}-${s.id}-n"${compact ? "" : ` aria-describedby="${esc(name)}-${s.id}-num ${esc(name)}-${s.id}-t ${esc(name)}-${s.id}-i"`}>
       <span class="scen-body"><span class="scen-name" id="${esc(name)}-${s.id}-n"><span class="swatch sw-${s.id}" aria-hidden="true"></span>${esc(s.label)}</span>
-      ${compact ? "" : `<span class="scen-desc" id="${esc(name)}-${s.id}-t">${esc(s.title)}</span><span class="scen-info" id="${esc(name)}-${s.id}-i">${esc(s.text)}</span><span class="scen-num" id="${esc(name)}-${s.id}-num"><strong>${int(s.additional_total)}</strong> additional permits over 2027–2031</span>`}</span>
+      ${compact ? "" : `<span class="scen-desc" id="${esc(name)}-${s.id}-t">${esc(s.title)}</span><span class="scen-info" id="${esc(name)}-${s.id}-i">${esc(s.text)}</span><span class="scen-num" id="${esc(name)}-${s.id}-num"><strong>${int(s.additional_total)}</strong> additional permits over Years 1–5</span>`}</span>
     </label>`).join("")}</fieldset>`;
 }
 

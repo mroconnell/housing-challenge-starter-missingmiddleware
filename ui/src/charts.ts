@@ -1,6 +1,7 @@
 // Small dependency-free SVG/HTML charts. Each chart is drawn at its container's width, carries a
 // <title>/<desc> text summary, and is always paired with a data table by the caller.
 import { esc } from "./format";
+import { yearLabel } from "./years";
 
 export interface Pt { x: number; y: number | null }
 export interface Series {
@@ -75,7 +76,7 @@ export function xyChart(container: HTMLElement, spec: ChartSpec): void {
     const X = (x: number) => m.l + ((x - x0) / (x1 - x0)) * (W - m.l - m.r);
     const Y = (y: number) => H - m.b - ((y - ymin) / (ymax - ymin)) * (H - m.t - m.b);
     const yf = spec.yFormat ?? ((y: number) => y.toLocaleString("en-US"));
-    const xf = spec.xFormat ?? ((x: number) => String(x));
+    const xf = spec.xFormat ?? yearLabel;   // forecast years read "Year N"; earlier years stay calendar years
     const id = `c${++uid}`;
     const parts: string[] = [];
     // grid + y axis

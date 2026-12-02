@@ -11,6 +11,7 @@ import { leaveWhere, renderWhere } from "../../screens/where";
 import { renderWhy } from "../../screens/why";
 import { loadWiHomes, renderSummary, type WiHomes } from "../../summary";
 import type { MountedReform, ReformModule, Route, ShellEnv } from "../types";
+import { assumptionLine } from "../../years";
 
 // The same tabs, in the same order, for every reform (owner, 2026-11-11): Summary · Where · How sure · Why · Pilots · Brief.
 const ROUTES: Route[] = [
@@ -37,7 +38,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
       writeUrl();
       env.refresh();
       const sc = ctx.scen(p);
-      ctx.announce(`${sc.label} scenario: ${int(sc.additional_total)} permits added by the law over 2027 to 2031, ${int(sc.with_law_total)} in total with the law.`);
+      ctx.announce(`${sc.label} scenario: ${int(sc.additional_total)} permits added by the law over Years 1 to 5, ${int(sc.with_law_total)} in total with the law.`);
     },
     setUnknown(u: UnknownId) {
       ui.unknown = u;
@@ -48,7 +49,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
       // range's low and high multipliers), as on the How sure tiles.
       const R = b.state.range90, typ = ctx.scen("central").additional_total, lo = R.low / typ, hi = R.high / typ;
       const add = v.additional_total.central;
-      ctx.announce(`Places with uncoded rules treated ${v.label.toLowerCase()}. Over 2027 to 2031: ${int(v.baseline_total)} permits without the law; the law adds ${int(add * lo)} to ${int(add * hi)} permits (projected range); ${int(v.baseline_total + add * lo)} to ${int(v.baseline_total + add * hi)} permits in total with the law.`);
+      ctx.announce(`Places with uncoded rules treated ${v.label.toLowerCase()}. Over Years 1 to 5: ${int(v.baseline_total)} permits without the law; the law adds ${int(add * lo)} to ${int(add * hi)} permits (projected range); ${int(v.baseline_total + add * lo)} to ${int(v.baseline_total + add * hi)} permits in total with the law.`);
     },
     setSpread(s: Spread) {
       ui.spread = s;
@@ -76,8 +77,8 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
         <span><strong>Adopted model</strong> (25 October 2026)</span>
         <span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span>
         <span>Last observed year ${m.dates.last_observed_year}</span>
-        <span>Forecast ${m.dates.forecast_years[0]}–${m.dates.forecast_years[m.dates.forecast_years.length - 1]}</span>
-        <span>Law in effect 1 Jan 2027 (stylized)</span>
+        <span>Forecast Years 1–5</span>
+        <span data-testid="assumption-line">${esc(assumptionLine())}</span>
         <button type="button" class="linkish" id="vint-btn" aria-haspopup="dialog">Data vintages</button>`,
     footer: `
       <p><strong>Outcome:</strong> ${esc(m.outcome.short)}</p>
@@ -87,7 +88,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
   <dialog id="vint" aria-labelledby="vint-h">
     <h2 id="vint-h">Data vintages and run</h2>
     <table class="data"><caption class="sr-only">Data vintages</caption><tbody>${m.vintages.map((v) => `<tr><th scope="row">${esc(v.what)}</th><td>${esc(v.vintage)}</td></tr>`).join("")}</tbody></table>
-    <p><strong>Run</strong> <code>${esc(m.run_id)}</code>: a hash of the ${m.inputs.length} input files listed in <code>manifest.json</code>. ${esc(m.dates.effective)}.</p>
+    <p><strong>Run</strong> <code>${esc(m.run_id)}</code>: a hash of the ${m.inputs.length} input files listed in <code>manifest.json</code>. ${esc(assumptionLine())}</p>
     <h3>Validation of this run</h3>
     <ul class="small">${m.validation.checks.map((c) => `<li>${c.passed ? "Passed:" : "Failed:"} ${esc(c.check)}: ${esc(c.detail)}</li>`).join("")}</ul>
     <form method="dialog"><button class="button" autofocus>Close</button></form>

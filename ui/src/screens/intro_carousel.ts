@@ -81,7 +81,7 @@ async function fillThumbs(root: HTMLElement): Promise<void> {
       drawRangeChart(el.firstElementChild as HTMLElement, {
         mode: chartMode(), range: s.range90, sideLines: s.side_lines.filter((x) => x.where === "chart"), noun: "ADU permits",
         base: { years, central: b.by_year, low: b.low_by_year, high: b.high_by_year, prior: { year: 2026, value: b.bridge_2026.central } },
-        title: "Preview: second-home permits per year, 2026 to 2031", yLabel: "Permits per year",
+        title: "Preview: second-home permits per year, 2026 and Years 1–5", yLabel: "Permits per year",
         xTicks: [2026, ...years], vline: { x: 2026.5, label: "law takes effect (stylized)" }, height: 300,
       });
     }),
@@ -90,7 +90,7 @@ async function fillThumbs(root: HTMLElement): Promise<void> {
       const u = await getJSON<Uncertainty>(`${base}uncertainty.json`);
       const cases = u.sensitivity_cases.filter((c) => c.id !== "adopted" && c.group === "addition")
         .sort((a, b) => Math.abs(b.difference_central) - Math.abs(a.difference_central));
-      th("sens").innerHTML = `<span class="ic-scale">${againstBandHTML(cases.map((c) => ({ label: c.label, value: c.central })), s.range90, "Added ADU permits over 2027–2031", "intro-thumb-sens")}</span>`;
+      th("sens").innerHTML = `<span class="ic-scale">${againstBandHTML(cases.map((c) => ({ label: c.label, value: c.central })), s.range90, "Added ADU permits over Years 1–5", "intro-thumb-sens")}</span>`;
     }),
     fill(th("map"), sMap, async () => {
       const s = await statePromise;

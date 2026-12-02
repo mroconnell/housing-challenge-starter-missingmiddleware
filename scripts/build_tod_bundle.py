@@ -89,11 +89,11 @@ SCEN_TEXT = {
     # rapid stops zones a by-right multifamily district on 15% of the lot acres within 1/4 mile of them.
     "little": {
         "label": "Lower: the rezoned parcels' own gain only", "evidence": "edge test at district boundaries, 5 places",
-        "info": "Just inside a district's boundary versus just outside it, before and after the rezoning, in the 5 places whose two sides were alike beforehand: about 88 extra new homes per 100 acres of district lots a year. Applied to a district of 15% of Wisconsin's land within ¼ mile of rail and rapid stops, for five years: about 3,960 extra homes over 2027–2031 (90% range about 2,280 to 5,790). It counts only the rezoned lots' own gain, not any lift to nearby lots, so it is a floor. Fake boundaries drawn where nothing changed show about zero. The former lower line (the best lot model, 824) is on How sure.",
+        "info": "Just inside a district's boundary versus just outside it, before and after the rezoning, in the 5 places whose two sides were alike beforehand: about 88 extra new homes per 100 acres of district lots a year. Applied to a district of 15% of Wisconsin's land within ¼ mile of rail and rapid stops, for five years: about 3,960 extra homes over Years 1–5 (90% range about 2,280 to 5,790). It counts only the rezoned lots' own gain, not any lift to nearby lots, so it is a floor. Fake boundaries drawn where nothing changed show about zero. The former lower line (the best lot model, 824) is on How sure.",
     },
     "typical": {
         "label": "Central: the average district place, across about 12% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops",
-        "info": "The 11 places' districts covered on average about 12% of the land within ¼ mile (from 2% to 26%), a little less than the law's 15%; this line keeps their effect as measured, without scaling it to 15%. Their average measured effect within ¼ mile of their reform stops, compared with similar stops without reform, before and after: about 34 extra new homes per 100 acres of lots a year. Applied to Wisconsin's lots within ¼ mile of rail and rapid stops (about 4,870 acres in Milwaukee and Madison, scaled to the state by its share of that land, ×1.227) for five years: about 10,030 extra homes over 2027–2031 (range about 7,580 to 12,010, leaving out one place at a time). No model we tried beat this average on places it had not seen, so by the rule set before the results it is the central line. Caution: those cities chose their district land themselves, often land builders already wanted; a state mandate may do less. Land beyond ¼ mile counts zero. The earlier central line for the broader law (the average reform city at 71% coverage) is shown on How sure as a comparison.",
+        "info": "The 11 places' districts covered on average about 12% of the land within ¼ mile (from 2% to 26%), a little less than the law's 15%; this line keeps their effect as measured, without scaling it to 15%. Their average measured effect within ¼ mile of their reform stops, compared with similar stops without reform, before and after: about 34 extra new homes per 100 acres of lots a year. Applied to Wisconsin's lots within ¼ mile of rail and rapid stops (about 4,870 acres in Milwaukee and Madison, scaled to the state by its share of that land, ×1.227) for five years: about 10,030 extra homes over Years 1–5 (range about 7,580 to 12,010, leaving out one place at a time). No model we tried beat this average on places it had not seen, so by the rule set before the results it is the central line. Caution: those cities chose their district land themselves, often land builders already wanted; a state mandate may do less. Land beyond ¼ mile counts zero. The earlier central line for the broader law (the average reform city at 71% coverage) is shown on How sure as a comparison.",
     },
     "strong": {
         "label": "Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops, scaled to the law's 15%",
@@ -111,11 +111,16 @@ def upper_info() -> str:
             "This line scales their effect up to 15%, in step with how much land each place zoned. "
             f"That is about {whole(up.effect_per_100_acres)} extra new homes per 100 lot acres a year. "
             "Applied to Wisconsin's lots within ¼ mile of rail and rapid stops, for five years: "
-            f"about {k(up.extra_homes_2027_2031)} extra homes over 2027–2031 "
+            f"about {k(up.extra_homes_2027_2031)} extra homes over Years 1–5 "
             f"(range about {k(up.range_low)} to {k(up.range_high)}, leaving out one place at a time). "
             "Caution: among the 11 places, bigger districts gained less per acre, so scaling up leans on the smallest districts. "
             f"Two other readings are what-ifs on How sure: rezoned stops on new transit lines ({whole(x2.extra_homes_2027_2031):,}), "
             f"and the same minus growth already under way before the reforms ({whole(ta.extra_homes_2027_2031):,}).")
+
+
+def forecast_period(text: str) -> str:
+    """The forecast period as the tool shows it (owner, 2026-12-02): "Years 1–5", not the calendar years of this run."""
+    return text.replace("2027-2031", "Years 1–5").replace("2027–2031", "Years 1–5")
 
 
 # How each line's range was made (AQ-072).
@@ -131,7 +136,7 @@ def trend_adjusted_text() -> str:
     n = lambda v: f"{whole(v):,}".replace("-", "−")  # noqa: E731
     return (f"The before-reform check failed. Rezoned stops on new lines were already gaining {fk.value:.1f} extra new homes per 100 lot "
             f"acres a year before any reform (90% range {fk.lo90:.1f} to {fk.hi90:.1f}). Taking that out leaves {ta.value:.1f} a year: "
-            f"about {n(ta.wisconsin)} homes over 2027–2031 (90% range {n(ta.wisconsin_lo90)} to {n(ta.wisconsin_hi90)}; "
+            f"about {n(ta.wisconsin)} homes over Years 1–5 (90% range {n(ta.wisconsin_lo90)} to {n(ta.wisconsin_hi90)}; "
             f"leaving out one place at a time, {n(ta.wisconsin_loo_low)} to {n(ta.wisconsin_loo_high)}).")
 # The modelled law (AQ-071), for the screens.
 DISTRICT = {"share": 0.15, "radius": "¼ mile", "min_homes_per_acre": 15,
@@ -140,7 +145,7 @@ DISTRICT = {"share": 0.15, "radius": "¼ mile", "min_homes_per_acre": 15,
 # MEDIAN_MIN_CASES comparable cases; TOD's scenarios rest on one whole-city study each.
 MEDIAN_MIN_CASES = 4
 TIMING = ("The places' effects were measured over the years after each reform. The model places that effect "
-          "inside 2027–2031, the law's first five years. Much of a real law's effect may come after 2031, so the "
+          "inside Years 1–5, the law's first five years. Much of a real law's effect may come after Year 5, so the "
           "yearly path is the least certain part of these numbers.")
 
 DEF_LABELS = {
@@ -179,8 +184,8 @@ SENS_LABELS = {
     ("law_addition", "la_toc_little"): ("Earlier little line: Los Angeles's transit program", "Los Angeles's Transit Oriented Communities program (2017) added 0.04 percentage points to the city's housing growth over six years (per upzoned home). It required affordable homes, which the modelled law does not."),
     ("law_addition", "drift_central"): ("Earlier central line: upzoned-share trend in 9 cities", "From our lot data on 9 US cities: upzoned lots' share of new homes rose after each reform, more where it started low (a rule found after seeing the results). About 1,200."),
     ("law_addition", "stacy_typical"): ("Earlier typical line: the average loosening reform", "Stacy and others (2023): about +0.8% more addresses after a loosening reform in 1,136 US cities. Most of those reforms were about accessory dwellings and lot sizes, not transit."),
-    ("law_addition", "ramp_new_york"): ("Timing: New York rezonings' build-up (the former ramp)", "Each line spread over the years like the build-up measured after the New York rezonings, the timing used before 11 November 2026: most homes in 2030, few in 2031. Changes timing only; the five-year totals stay the same."),
-    ("law_addition", "ramp_year5_alt"): ("Smoother final year (New York build-up)", "The former New York build-up with 2031 set to the average of 2029–2031 instead of its measured drop. Changes timing only; the five-year totals stay the same."),
+    ("law_addition", "ramp_new_york"): ("Timing: New York rezonings' build-up (the former ramp)", "Each line spread over the years like the build-up measured after the New York rezonings, the timing used before 11 November 2026: most homes in Year 4, few in Year 5. Changes timing only; the five-year totals stay the same."),
+    ("law_addition", "ramp_year5_alt"): ("Smoother final year (New York build-up)", "The former New York build-up with Year 5 set to the average of Years 3–5 instead of its measured drop. Changes timing only; the five-year totals stay the same."),
     ("where_homes_land", "old_law_placement"): ("Homes placed as under the broader law", "Each place gets homes in proportion to the extra floor area the broader law would have allowed, not its land within ¼ mile of rail and rapid stops. Statewide totals are the same."),
     ("where_homes_land", "no_suburbs"): ("Only Milwaukee and Madison get homes", "Suburbs with rail or rapid stops (Wauwatosa, Kenosha, Shorewood Hills, Sun Prairie and others) get none of the extra homes. Statewide totals are the same."),
     ("where_homes_land", "rapid_only"): ("Only rail and rapid transit stations count as near stops", "Changes which homes count as near stops, so current law near stops changes. The law's extra homes stay the same: the district is within ¼ mile of rail and rapid stops either way."),
@@ -297,7 +302,7 @@ def build_statewide() -> dict:
         ys = yr[yr["scenario"] == sid].sort_values("year")
         row = {"id": sid, **SCEN_TEXT[sid], "share_of_stock": r(f["addition_share_of_stock"], 6),
                "additional_total": r(f["addition"], 4), "with_law_total": r(f["with_law_central"], 4),
-               "by_year": [r(v, 4) for v in ys["addition"]], "source": s(f["source"])}
+               "by_year": [r(v, 4) for v in ys["addition"]], "source": forecast_period(s(f["source"]))}
         if pd.notna(f["addition_range_low"]):
             row.update(range_low=r(f["addition_range_low"], 4), range_high=r(f["addition_range_high"], 4),
                        range_note=RANGE_NOTE[sid])
@@ -363,7 +368,7 @@ def build_statewide() -> dict:
 
 
 # ---- the uniform range display (docs/UNIFORM_DISPLAY_SPEC.md) -------------------------------------
-RANGE_UNIT = "extra homes permitted near major transit stops, Wisconsin, 2027–2031"
+RANGE_UNIT = "extra homes permitted near major transit stops, Wisconsin, Years 1–5"
 # Side lines across the range (spec, "Side lines"): label, the reference file and line, and one plain sentence.
 TOD_SIDE_LINES = [
     ("average", "Average district place, 11 places (the former central)", "tod_optiond_line.csv", "optiond_average",
@@ -668,7 +673,7 @@ def build_howsure(sw: dict, areas: dict) -> dict:
          "text": "All three lines come from our own lot-by-lot data on US places that zoned a district for denser housing near some of their rail or rapid stops (docs/tod/CAUSAL_FRAMEWORK_PLAN.md, docs/tod/OPTION_D_PLAN.md). Central: the 11 places' average effect within ¼ mile, against similar stops without reform (no model beat this average on places it had not seen). Lower: the edge test, inside versus just outside district boundaries in 5 places: the rezoned lots' own gain only. Upper: the same 11 places' effect scaled up to a district of 15% of the land. Rezoned stops on new lines (the 2×2) are a what-if. Land beyond ¼ mile counts zero. Earlier lines are shown as comparisons."},
         {"part": "That those results carry over to Wisconsin", "status": "assumed",
          "text": "No Wisconsin outcome has tested the sizing. The training cities chose their district land, often land builders already wanted; Wisconsin's district is modelled as spread at random over the ¼-mile land, and a mandate may do less than a city's own choice. A check near Milwaukee's streetcar, with no rezoning, found building rose about as much as in a typical reform place, so quarter-mile gains of that size can happen without zoning changes."},
-        {"part": "Timing over 2027–2031", "status": "calculated",
+        {"part": "Timing over Years 1–5", "status": "calculated",
          "text": "Every line follows the yearly build-up measured across the same 11 places behind the range (their average effect in each of the first five years after reform). The second year dips slightly below zero, as measured."},
         {"part": "Where homes land", "status": "assumed",
          "text": f"The district is spread at random over the land within ¼ mile of rail and rapid stops, so each place gets the statewide homes in proportion to its lot acres there. Milwaukee and Madison get {round(coded_typ / tot_typ * 100)}% of the central line's homes; suburbs with rail or rapid stops (Wauwatosa, Kenosha, Shorewood Hills, Sun Prairie and others) get the rest."},
@@ -1163,7 +1168,7 @@ def validate(sw: dict, areas: dict, pilots: list, today: dict) -> dict:
     for sc in sw["scenarios"]:
         tot = sum(m["add"][sc["id"]] for m in areas["munis"])
         check(f"{sc['id']}: places add up to the state", abs(tot - sc["additional_total"]) < 1, f"{tot:,.1f} vs {sc['additional_total']:,.1f}")
-        check(f"{sc['id']}: years add up to the five-year total", abs(sum(sc["by_year"]) - sc["additional_total"]) < 1, "2027–2031")
+        check(f"{sc['id']}: years add up to the five-year total", abs(sum(sc["by_year"]) - sc["additional_total"]) < 1, "Years 1–5")
         for lvl in ("counties", "assembly", "senate"):
             t = sum(o["add"][sc["id"]] for o in areas[lvl]["rows"])
             check(f"{sc['id']}: {lvl} add up to the state", abs(t - sc["additional_total"]) < 1, f"{t:,.1f}")
@@ -1213,7 +1218,7 @@ def validate(sw: dict, areas: dict, pilots: list, today: dict) -> dict:
     check("90% range ends equal the coverage test's widened range (spec)", abs(rg["low"] - wr["lo90"]) < 0.5 and abs(rg["high"] - wr["hi90"]) < 0.5,
           f"{rg['low']:,.1f} to {rg['high']:,.1f}")
     check("90% range: yearly bands add up to the ends (shares are fixed)", abs(sum(y["low"] for y in rg["years"]) - rg["low"]) < 1
-          and abs(sum(y["high"] for y in rg["years"]) - rg["high"]) < 1, "2027–2031")
+          and abs(sum(y["high"] for y in rg["years"]) - rg["high"]) < 1, "Years 1–5")
     byid = {x["id"]: x["additional_total"] for x in sw["scenarios"]}
     sl = {x["id"]: x["value"] for x in sw["side_lines"]}
     check("side lines equal the former scenario totals", abs(sl["average"] - byid["typical"]) < 0.1 and abs(sl["edge"] - byid["little"]) < 0.1
@@ -1238,10 +1243,10 @@ def main():
     val = validate(sw, areas, pilots, today)
     manifest = {
         "schema_version": 1, "run_id": run_id, "scenario_id": "tod", "title": "Wisconsin transit-oriented density law",
-        "outcome": {"short": "Extra homes in issued building permits near major transit stops, compared with current law, Wisconsin, 2027–2031. Not completed homes.",
+        "outcome": {"short": "Extra homes in issued building permits near major transit stops, compared with current law, Wisconsin, Years 1–5. Not completed homes.",
                     "long": "Housing units authorized by building permits, counted at permit issuance, all building sizes, in station areas: within ½ mile of rail and rapid transit stations and ¼ mile of bus routes running every 15 minutes. The law's addition is the number of extra homes permitted compared with current law.",
                     "rate_units": "extra homes permitted per 1,000 existing homes in the station areas", "count_units": "homes (housing units) in issued permits"},
-        "dates": {"last_observed_year": 2025, "forecast_years": YEARS, "effective": "Stylized statewide law in effect 1 January 2027"},
+        "dates": {"last_observed_year": 2025, "forecast_years": YEARS, "effective": "Stylized statewide law in effect 1 January of Year 1 (2027 in this run)"},
         "vintages": [{"what": "National Transit Map (stops and routes)", "vintage": "compiled 23 September 2026"},
                      {"what": "Agency schedule files (frequencies)", "vintage": "2025–2026 service days"},
                      {"what": "Census 2020 homes by block (station areas)", "vintage": "2020"},

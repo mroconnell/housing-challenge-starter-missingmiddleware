@@ -4,15 +4,16 @@
 // see" has four new bullets). Parking reform is off the tool for now (owner, 2026-11-12): step 3 lists three reforms.
 //
 // Every number comes from a source, never typed here:
-//   - Baseline: reference/housing_baseline_statewide_by_year.csv ("all" rows, 2027–2031, central) and the v4
+//   - Baseline: reference/housing_baseline_statewide_by_year.csv ("all" rows, Years 1–5, central) and the v4
 //     multipliers in reference/housing_baseline_band.csv.
 // The two baseline CSVs are bundled at build time; tests/test_intro_sources.py and ui/tests/intro.spec.ts check the numbers.
 import bandCsv from "../../../reference/housing_baseline_band.csv?raw";
 import baselineCsv from "../../../reference/housing_baseline_statewide_by_year.csv?raw";
 import { esc, int } from "../format";
 import { introCarouselHTML, mountIntroCarousel } from "./intro_carousel";
+import { assumptionLine, forecastYears } from "../years";
 
-const YEARS = [2027, 2028, 2029, 2030, 2031];
+const YEARS = forecastYears();
 
 /** Header and rows of a simple CSV (no quoted commas in the columns read here). */
 function rows(csv: string): Record<string, string>[] {
@@ -21,7 +22,7 @@ function rows(csv: string): Record<string, string>[] {
   return lines.map((l) => { const v = l.split(","); return Object.fromEntries(cols.map((c, i) => [c, v[i]])); });
 }
 
-/** The shared all-housing baseline (v4) for Wisconsin, 2027–2031: central, low and high. */
+/** The shared all-housing baseline (v4) for Wisconsin, Years 1–5: central, low and high. */
 export function baselineFromCsv(): { central: number; low: number; high: number } {
   const central = rows(baselineCsv)
     .filter((r) => r.structure_type === "all" && r.kind === "projected" && YEARS.includes(Number(r.year)))
@@ -31,7 +32,7 @@ export function baselineFromCsv(): { central: number; low: number; high: number 
 }
 
 /** The baseline year by year, for the Wisconsin today chart: observed homes permitted (all sizes, with Milwaukee's
- *  apartments estimated) and the current-law projection (2026 bridge year, then 2027–2031) with its yearly range. */
+ *  apartments estimated) and the current-law projection (2026 bridge year, then Years 1–5) with its yearly range. */
 export function baselineYearsFromCsv(): { observed: { year: number; value: number }[]; projected: { year: number; central: number; low: number; high: number; bridge: boolean }[] } {
   const all = rows(baselineCsv).filter((r) => r.structure_type === "all");
   return {
@@ -65,7 +66,8 @@ export function renderIntro(main: HTMLElement, n: IntroNumbers): void {
   main.innerHTML = `
   <article class="intro" data-testid="intro">
   <h1 id="intro-h">What would housing reforms mean for new home permits in Wisconsin?</h1>
-  <p class="lede intro-lede"><i>Missing Middleware</i> estimates how different housing reforms would change the number of homes Wisconsin permits. We study real places that already adopted each reform and compare them to places that didn’t. We use what we learn to build a model and apply it to Wisconsin. The result is a range of extra home permits over the first five years after each reform, assuming the law takes effect on January 1, 2027.</p>
+  <p class="lede intro-lede"><i>Missing Middleware</i> estimates how different housing reforms would change the number of homes Wisconsin permits. We study real places that already adopted each reform and compare them to places that didn’t. We use what we learn to build a model and apply it to Wisconsin. The result is a range of extra home permits over the first five years after each reform (Years 1–5).</p>
+  <p class="intro-assumption" data-testid="assumption-line">${esc(assumptionLine())}</p>
 
   <section class="card" aria-labelledby="intro-see-h">
     <h2 id="intro-see-h">What you'll see</h2>
@@ -82,7 +84,7 @@ export function renderIntro(main: HTMLElement, n: IntroNumbers): void {
     <h2 id="intro-how-h">How we got there</h2>
     <ol class="intro-steps">
       <li data-testid="intro-step-1"><strong>Pick a state.</strong> <span class="intro-state" data-testid="intro-state">Wisconsin</span></li>
-      <li data-testid="intro-step-2"><strong>Set a baseline in Wisconsin.</strong> We estimate what the state would permit under current law. For Wisconsin that is about <span data-testid="intro-baseline">${int(b.central)}</span> homes over 2027–2031 (projected range, 90%: <span data-testid="intro-baseline-range">${int(b.low)} to ${int(b.high)}</span>). <a href="${L.today}" data-testid="intro-link-today">Wisconsin Today</a></li>
+      <li data-testid="intro-step-2"><strong>Set a baseline in Wisconsin.</strong> We estimate what the state would permit under current law. For Wisconsin that is about <span data-testid="intro-baseline">${int(b.central)}</span> homes over Years 1–5 (projected range, 90%: <span data-testid="intro-baseline-range">${int(b.low)} to ${int(b.high)}</span>). <a href="${L.today}" data-testid="intro-link-today">Wisconsin Today</a></li>
       <li data-testid="intro-step-3"><strong>Define the proposed policies.</strong>
         <ul class="intro-reform-links" aria-label="The modelled law for each reform">
           <li><a href="${L.adu}" data-testid="intro-link-adu">ADU reform<span class="sr-only">: the modelled law and what it adds</span></a></li>

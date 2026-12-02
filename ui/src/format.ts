@@ -67,4 +67,5 @@ export function h(html: string): HTMLElement {
   return t.content.firstElementChild as HTMLElement;
 }
 
+/** The forecast years as calendar years: the bundles' keys. The reader sees them as "Year 1" … "Year 5" (ui/src/years.ts). */
 export const YEARS = [2027, 2028, 2029, 2030, 2031];
