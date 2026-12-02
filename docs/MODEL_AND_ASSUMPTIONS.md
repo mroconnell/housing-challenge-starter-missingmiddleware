@@ -188,6 +188,30 @@ where *H* is the number of one-unit detached homes, *x* the current-law rate and
 2. **Rate with the law (y).** A pooled model is fitted to California's 457 jurisdictions, the seven other statewide-law states (each labelled by the area actually measured: Washington outside Seattle, Oregon in 32 cities outside Portland, Vermont's Chittenden County, Utah's reporting cities, and Maine, Massachusetts and Rhode Island statewide) and five cities (Seattle, Portland, Austin, Denver, Minneapolis). Counts are divided by each state's reporting share, and Washington's law years start at local compliance (AQ-061). Vermont is counted by permit year, Oregon's law years start in 2020, and Seattle's 2024 counts as local rules (AQ-065). Each year's count is divided by that year's single-family homes (AQ-064). Across states, one common level fits best once the law is in force. Two fits then do two jobs:
    - **The statewide rate** comes from the fit on home value, household income and number of homes. Within a state, a place whose median home value is 10% above its state's average has about a 29% higher rate; at the same value, 10% higher household income goes with about a 25% lower rate; size barely matters. Applied to Wisconsin's 1,925 areas, this fit gives the statewide rate for each year.
    - **Each place's share** comes from the fit on home value alone (slope 1.03 on the log scale, `W_ALLOC` in `scripts/run_pooled_revision.py`). A place whose median home value is 10% above Wisconsin's average gets about a 10% higher level. The levels are then scaled so they add up to the statewide rate. Income and size do not enter this step. Each place's value gap is capped at California's largest (+1.01 in log terms) first.
+   - **Variables tested for the typical-place adjustment (kept: home value, household income, number of homes).**
+     - **Tested on 24 October and 2 December 2026:** renter share, gross rent, a home-value hinge and pre-law ADU activity.
+     - **The 20 Census variables tested on 2 December 2026** ([PLACE_VARIABLES_RESULTS.md](adu/PLACE_VARIABLES_RESULTS.md)), alone, in pairs and as state averages:
+       - owner-occupied detached share;
+       - homes with 4+ bedrooms;
+       - median rooms;
+       - homes built before 1940;
+       - homes built 1940–1959;
+       - homes per square mile;
+       - median rent;
+       - home value ÷ yearly rent;
+       - renters paying 30%+ of income;
+       - vacancy rate;
+       - households with someone 65+;
+       - people 65+ living alone;
+       - households of 4+ people;
+       - households with children;
+       - adults with a bachelor's degree;
+       - owner homes with no mortgage;
+       - owner costs with no mortgage;
+       - households earning $100,000+;
+       - homes in 2–4 unit buildings;
+       - households with 2+ vehicles.
+     - **Result.** None improved the honest test enough to replace today's three. The best pair (homes per square mile + households of 4+ people) beat today's model by 0.2%, and households of 4+ people was in every pick. They are kept as a finding, not a model change (owner, 2026-12-02).
 3. **Ramp.** The addition is phased in at 0.685 and 0.847 of its full size in 2027 and 2028, and is at full size from 2029 (central).
 4. **Scenarios.** The lower multiplies each place's central level by 0.6296 and the upper by 1.825. Each has its own ramp, recomputed the same way.
 5. **Sum and reconcile.** Areas are summed to counties and the state. Districts are shares of each municipality's result by where its single-family homes were in 2020 census blocks, with an explicit "not allocated" row (0.0 permits).

@@ -558,6 +558,21 @@ def build_state(p: dict) -> dict:
             {"name": "Bozeman", "kind": "place", "reason": "applications, not permits, and partial years"},
         ],
         "source": "docs/gate3/POOLED_MODEL.md (decisions 5, 9 and 13); docs/gate3/STATEWIDE_STATES.md §1–2",
+        "typical_place": {
+            "kept": ["Median home value", "Median household income", "Number of single-family homes"],
+            "tested_not_kept": [
+                "Renter share", "Gross rent", "A home-value hinge", "Pre-law ADU activity",
+                "Owner-occupied detached share", "Homes with 4+ bedrooms", "Median rooms", "Homes built before 1940",
+                "Homes built 1940–1959", "Homes per square mile", "Median rent", "Home value ÷ yearly rent",
+                "Renters paying 30%+ of income", "Vacancy rate", "Households with someone 65+", "People 65+ living alone",
+                "Households of 4+ people", "Households with children", "Adults with a bachelor's degree",
+                "Owner homes with no mortgage", "Owner costs with no mortgage", "Households earning $100,000+",
+                "Homes in 2–4 unit buildings", "Households with 2+ vehicles"],
+            "result": ("Each was tested alone, in pairs and as a state average, hiding places and states the model then had "
+                       "to predict. None beat today's three by enough to replace them: the best pair (homes per square mile "
+                       "+ households of 4+ people) was 0.2% better, and households of 4+ people appeared in every pick. "
+                       "Kept as a finding, not a model change (owner, 2 December 2026)."),
+            "source": "docs/adu/PLACE_VARIABLES_RESULTS.md"},
         "citations": [
             {"id": "mercatus_2025", "short": "Mercatus Center, 2025",
              "text": "Hamilton and Peterson, \"A Taxonomy of State Accessory Dwelling Unit Laws 2025\" (Mercatus Center, August 2025): 18 states with statewide ADU laws, 10 strong and 8 weaker. The model's state list.",
