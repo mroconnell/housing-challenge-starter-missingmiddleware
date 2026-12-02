@@ -25,7 +25,7 @@ Every test used a plain script request (user agent `missing-middleware-research/
 | Oregon | DLCD HB 4006 summaries, State Library PDFs, 2018–2023 | Yes (PDFs, parsed) | "Copyright not evaluated"; no reuse grant | Partial |
 | Maine | MOCA 2025 results summary PDF | Only from the official mirror hosts (mobile.maine.gov, www11.maine.gov); www.maine.gov refuses | No reuse grant; "all rights reserved" footer | Partial |
 | Rhode Island | EOH annual ADU report | No: blocked by a web challenge | ri.gov: may be distributed or copied, with credit | Partial |
-| Massachusetts | EOHLC ADU Tracker CSV | No: mass.gov refuses all scripted requests; no mirror found | Could not be read | **No source meets the rules** |
+| Massachusetts | EOHLC ADU Tracker CSV; the same data sits in EOHLC's Tableau Public workbook | No: mass.gov refuses scripted requests; Tableau Public's view and CSV export sit behind a bot challenge (only its metadata API answers) | Mass.gov terms (read in a browser 2026-12-02): public records, most usable for any purpose; Commonwealth-copyright material allows fair use, including research | **Terms fine; no scriptable route** |
 | Vermont | Chittenden County inventory (regional body); state DHCD layer is not a permit series | Yes (ArcGIS) | No licence on either item | **No source meets the rules** |
 
 The Maine state housing data portal bans automated access in its terms, so it is not used.
@@ -70,3 +70,15 @@ Units: extra ADU permits in Wisconsin over Years 1–5 (2027–2031).
    - Ask EOHLC (MA) and EOH (RI) for stable open-data links.
 2. **Drop Massachusetts and Vermont,** the two with no source that meets the rules. Range 7,839 to 15,613.
 3. **Drop all five partial or failing states.** This leaves too few test states for a usable range, so it isn't recommended.
+
+## Massachusetts, checked in a browser (2026-12-02)
+
+At Ryan's request, the tracker page was opened in his Chrome:
+- **The downloadable CSV:** `https://www.mass.gov/files/csv/2026-08/ADUSurveyResults_2026Midyear_DownloadableComposite.csv`. It covers 351 municipalities, 2025 and the first half of 2026. It loads in a browser; a script gets 403.
+- **The interactive map and table:** these come from EOHLC's Tableau Public workbook `ADUSurveyResults_2026Midyear` (sheets Map, Dashboard, Text, Table).
+  - Its metadata API answers a script.
+  - Its views and CSV export sit behind a bot challenge.
+  - Nothing was done to get around either block.
+- **Terms:** the Mass.gov Terms of Use treat publicly posted material as public record, most of it usable for any purpose. Where the Commonwealth holds copyright, fair use, including research, is allowed. Using the counts with credit fits.
+- **Best route:** a one-time download stored with its date and checksum. The build first tries the official URL and falls back to the stored copy. In parallel, ask EOHLC for an open-data link (data.mass.gov) or permission for scripted access.
+
