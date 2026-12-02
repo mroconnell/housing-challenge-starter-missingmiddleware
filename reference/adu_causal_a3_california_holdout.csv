@@ -1,0 +1,2 @@
+spec,weights,held_out,series,years,k,n_rows,obs_rate,pred_rate,ratio_obs_pred,log_error
+A_ca_in_common_level,equal_state,CA,CA_jurisdictions,2020-2025,1-6,2659,2.8789,1.3507,2.1313,-0.7567

@@ -109,3 +109,20 @@ Still locked as not feasible. A4 added no clean comparison cities, because Washi
 
 - **A3 range beside the central:** "how far off the model was for a state it never saw: 8,100 to 13,700", with the law-side-only caveat.
 - **Nothing from A2 or A4.** No new lines and no spillover multiplier.
+
+## Post hoc side check: California held out (Ryan, 2026-12-02)
+
+Not in the locked plan; run on request and labelled post hoc. Same refit as A3, with California hidden instead of one of the other 7 states (`reference/adu_causal_a3_california_holdout.csv`).
+
+| | ADU permits per 1,000 single-family homes per year, 2020–2025 (California's law years) |
+| --- | ---: |
+| Observed in California | 2.88 |
+| Predicted from the other 7 states | 1.35 |
+
+- **The miss.** The log of predicted ÷ observed is −0.757. The model predicts California about 53% too low; California actually built 2.13 times the prediction.
+- **Against the range.** A range built the same way (±1.943 × 0.136 = ±0.264 in log terms) does not hold California. Its miss is about 2.9 times that width.
+- **What it means.**
+  - California is an outlier on the high side. The other 7 states cannot predict how far it went, so it stays the high side line ("Like CA").
+  - The 90% range describes states like the 7, which is the closer comparison for Wisconsin.
+  - With California hidden, the model also loses most of its fitting data, so this is a hard test.
+- **No change** to the model or the tool.
