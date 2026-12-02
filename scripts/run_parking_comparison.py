@@ -52,21 +52,9 @@ STATE_FIPS = {
 
 
 def fetch_bps(force: bool = False) -> None:
-    BPS_DIR.mkdir(parents=True, exist_ok=True)
-    log_path = BPS_DIR / "_downloads.json"
-    log = json.loads(log_path.read_text()) if log_path.exists() else {}
-    for r, folder in REGIONS.items():
-        for y in range(cmp.FIRST_YEAR, cmp.LAST_YEAR + 1):
-            f = BPS_DIR / f"{r}{y}a.txt"
-            if f.exists() and f.stat().st_size and not force:
-                continue
-            url = f"https://www2.census.gov/econ/bps/Place/{folder}/{f.name}"
-            data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "missing-middleware-research/1.0 (public data)"}),
-                                          timeout=120).read()
-            f.write_bytes(data)
-            log[f.name] = {"accessed": dt.date.today().isoformat(), "bytes": len(data),
-                           "sha256": hashlib.sha256(data).hexdigest(), "url": url}
-    log_path.write_text(json.dumps(dict(sorted(log.items())), indent=2) + "\n")
+    """The BPS place download now lives in scripts/fetch_middle_inputs.py (shared with middle housing)."""
+    import fetch_middle_inputs as FM
+    FM.fetch(FM.bps_targets(range(cmp.FIRST_YEAR, cmp.LAST_YEAR + 1)), force)
 
 
 def read_bps_us() -> pd.DataFrame:
