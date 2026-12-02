@@ -174,3 +174,14 @@ The code goes to the audit before the counted run.
 - **Reproduction.** Today's model in this code reproduces the adopted 7-state score exactly (0.136). New terms are centred like value_dev, relative to their state's homes-weighted mean over the places in the frame.
 - **Missing values.** After the county and then state fill, none are left.
 
+2026-12-02, after the audit's code review (`audit/adu_place_variables_plan_review_2026-12-02.md`), before any count:
+- **Code fixes:**
+  - held-out California places are centred on the training places' means;
+  - no cached design is reused across shuffle draws;
+  - the collinearity check centres within state before standardising;
+  - the between shuffle permutes only the 8 stage-2 states' means (the five cities are not stage-2 states).
+- **Conventions for A and B's 10 California folds:**
+  - **Low bar.** A candidate counts if it is picked in at least 4 of the 10 folds (in place of 3 of 7).
+  - **Shuffle trigger.** The shuffle check runs on candidates picked in 2 or more folds.
+- **What a within winner means.** Families A and B learn from California's places only. A within winner means "sorts California's places better"; the Wisconsin check shows what it does there.
+

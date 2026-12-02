@@ -149,40 +149,53 @@ def place_deviance(p, sp, fold_of: pd.Series, test_folds, train_drop=None) -> fl
         if train_drop is not None:
             tr &= ~rows["group_id"].map(fold_of).isin(train_drop).to_numpy()
         fit = pr.fit_two_stage(pr.subset(p, tr), sp)
-        mf, Xf, nf = _full(p, sp)
-        sel = te[mf["ri"].to_numpy()]
+        sub = pr.subset(p, te)
+        mm = pr.member_frame(sub)
+        mtr = pr.member_frame(pr.subset(p, tr))
+        X, nf = heldout_design(mm, mtr[mtr["cluster"].eq("CA")], sp.within)
         idx = [nf.index(nm) for nm in fit.within_names]
-        rate = np.exp(fit.alpha["CA"] + Xf[sel][:, idx] @ fit.beta)
-        mm = mf[sel]
+        rate = np.exp(fit.alpha["CA"] + X[:, idx] @ fit.beta)
         ex = mm["years"].to_numpy(float) * mm["homes"].to_numpy(float) / 1000
-        mu = np.bincount(mm["ri"].to_numpy(), weights=rate * ex, minlength=len(rows))[te]
-        y = rows.loc[te, "count"].to_numpy(float)
+        mu = np.bincount(mm["ri"].to_numpy(), weights=rate * ex, minlength=len(sub.rows))
+        y = sub.rows["count"].to_numpy(float)
         d = 2 * (np.where(y > 0, y * np.log(np.where(y > 0, y, 1) / mu), 0) - (y - mu))
         tot += float(d.sum())
         n += len(y)
     return tot / n
 
 
-_FULL = {}
+RAW_TERMS = {"value_dev": lambda m: np.log(m["value"].astype(float).to_numpy()),
+             "income_dev": lambda m: np.log(m["income"].astype(float).to_numpy()),
+             "log_homes": lambda m: np.log(m["homes"].astype(float).clip(lower=1).to_numpy() / pr.CENTRES["homes"]),
+             "hinge": lambda m: np.minimum(np.log(m["value"].astype(float).to_numpy() / pr.VALUE_KNOT), 0.0),
+             "renter_share": lambda m: m["renter_share"].astype(float).to_numpy()}
 
 
-def _full(p, sp):
-    """Member frame and centred design of the full panel (cached per spec and panel)."""
-    k = (id(p), sp.within)
-    if k not in _FULL:
-        m = pr.member_frame(p)
-        X, n = pr.design(m, sp.within)
-        X = pr.center_within(X, n, m)
-        _FULL[k] = (m, X, n)
-    return _FULL[k]
+def _raw(m, t):
+    return m[f"xr_{t[2:]}"].astype(float).to_numpy() if t.startswith("x:") else RAW_TERMS[t](m)
+
+
+def heldout_design(mte, mtr, terms):
+    """Design for held-out California rows: every market term is the place's raw value minus the homes-weighted
+    mean over the TRAINING frame's distinct California places (audit fix 1); other terms as in pr.design."""
+    X, names = pr.design(mte, terms)
+    u = mtr.drop_duplicates(["cluster", "geoid"])
+    h = u["homes"].astype(float).to_numpy()
+    for j, nm in enumerate(names):
+        if nm in RAW_TERMS or nm.startswith("x:"):
+            r = _raw(u, nm)
+            ok = ~np.isnan(r)
+            X[:, j] = _raw(mte, nm) - np.average(r[ok], weights=h[ok])
+    return X, names
 
 
 def condition_ok(p, within) -> bool:
     mk = [t for t in within if t not in LAWK]
     if len(mk) < 2:
         return True
-    m = pr.member_frame(p).drop_duplicates(["cluster", "geoid"])
+    m = pr.member_frame(p).drop_duplicates(["cluster", "geoid"]).reset_index(drop=True)
     X, names = pr.design(m, spec(tuple(mk)).within)
+    X = pr.center_within(X, names, m)
     cols = [names.index(t) for t in spec(tuple(mk)).within if t in names and t not in LAWK]
     Z = X[:, cols]
     if np.linalg.matrix_rank(Z) < Z.shape[1]:
@@ -344,12 +357,11 @@ def main():
     rng = np.random.default_rng(SEED)
     sh_rows = []
     counts = pk.groupby("pick").size()
-    for c in counts[counts >= 2].index:
+    for c in counts[counts >= 2].index:   # 2+ of 10 California folds (convention)
         if c.endswith(":today"):
             continue
         w = live[c]
         new = [t for t in w if t in TWENTY]
-        _FULL.clear()
         real = plain_place[c]
         draws = []
         for _ in range(N_SHUFFLE):
@@ -369,7 +381,10 @@ def main():
         z0 = state_means(p, t).copy()
         draws = []
         for _ in range(N_SHUFFLE):
-            _SM[t] = pd.Series(rng.permutation(z0.to_numpy()), index=z0.index)
+            st2 = [c for c in z0.index if c in ("CA",) + STATES]
+            z1 = z0.copy()
+            z1.loc[st2] = rng.permutation(z0.loc[st2].to_numpy())
+            _SM[t] = z1
             draws.append(rms(between_state_errors(p, base, t)))
         _SM[t] = z0
         sh_rows.append(dict(candidate=f"between:{t}", real=real, shuffle_p10=float(np.percentile(draws, 10)),
