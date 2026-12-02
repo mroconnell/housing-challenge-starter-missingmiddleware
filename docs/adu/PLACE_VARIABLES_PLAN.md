@@ -164,3 +164,13 @@ This is a low bar on purpose. It does not adopt anything:
 - Wisconsin check defined.
 
 The code goes to the audit before the counted run.
+
+2026-12-02, while coding, before any count:
+- **Nesting for A and B.** The plan's place score can't be scored on a hidden state, because only California has place counts. So A and B are nested over California's 10 folds instead:
+  - for each outer fold, every candidate is scored by the place score on the other 9 folds, and the best is picked;
+  - the pick is then scored on the outer fold;
+  - the honest score is the mean of those outer deviances.
+  The between family stays nested over the 7 states.
+- **Reproduction.** Today's model in this code reproduces the adopted 7-state score exactly (0.136). New terms are centred like value_dev, relative to their state's homes-weighted mean over the places in the frame.
+- **Missing values.** After the county and then state fill, none are left.
+
