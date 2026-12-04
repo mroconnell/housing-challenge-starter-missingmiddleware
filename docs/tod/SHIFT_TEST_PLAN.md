@@ -70,7 +70,28 @@ So Chicago already uses outside-city comparison stops. For the rest, outside sto
 - Using the fake-reform spread from the 3 November whole-city test, compute the smallest pooled 11-place effect the
   whole-city design could detect, against the size of the measured station-area gains.
 - If the smallest detectable effect is more than twice the gains, stop and report "the whole-city data can't answer
-  this". Otherwise write a separate plan for the pooled study.
+  this". Otherwise run S4.
+
+### S4. Pooled whole-city study (Ryan, 2026-12-04: closest to the LA paper's concern)
+
+- The question the LA paper asks: did the city's total permits rise, or did building only move? S1 and S2 look near
+  stops; S4 looks at the whole city.
+- All 11 reform cities in one comparison against similar cities without a reform: whole-city new homes permitted per
+  1,000 existing homes a year, after minus before, from Census Building Permits Survey place files (fetched by
+  script). Comparison cities matched by size and pre-reform permit rate, as in the 3 November whole-city test.
+- **Reported number:** pooled whole-city net effect, and the share of the measured station-area gain it covers
+  (net ÷ gain), with a 90% range from fake reform years in non-reform cities.
+- **Reading rule (fixed now):** net ÷ gain with its 90% range above 0.5: "mostly new homes". Range below 0.5:
+  "mostly moved". Range spanning 0.5: "can't tell", stated in those words.
+- Runs only if S3 passes.
+
+### What these tests can and can't settle (stated in advance)
+
+- S1 removes losses at in-city comparison stops, but not moves from suburbs into the city.
+- S2 is a supporting check, not a clean control.
+- S4 is the only test of total city building. It may be too noisy to answer; S3 says so first.
+- A likely honest outcome: "the effect holds against outside-city stops; whole-city data can't confirm or rule out a
+  shift". That would be said on the How sure page in those words.
 
 ## 5. What we would do with the results
 
@@ -81,7 +102,7 @@ So Chicago already uses outside-city comparison stops. For the rest, outside sto
 
 ## 6. Order and time
 
-1. S3 (an hour, no new data).
+1. S3 (an hour, no new data); S4 only if S3 passes (a few hours).
 2. S2 (a few hours, no new data).
 3. S1 (a day or more; Denver needs new county parcel downloads).
 
