@@ -122,3 +122,14 @@ The audit thread reviews the code before each counted run.
   suburb homes a year; the largest plausible dip (the whole 1/4-mile effect taken out of the comparison stops' 1/4-mile
   land) is 0.65, 18 times smaller. S2 cannot see a double count; not run.
 
+- **S1 Seattle power:** Seattle has 2 comparison stops outside the city. Smallest detectable shift (per 100 lot acres a
+  year, 1/4 mile) 122 for Mount Baker (1.6 times its effect) and 153 for Othello (7.1 times). Not run.
+- **S1 Salt Lake City** (`reference/tod_shift_s1.csv`, `scripts/run_tod_shift_s1.py`; audit fixes applied before the
+  estimate): 9 suburban TRAX stops open since 1999 (Murray North and Central Pointe screened out) against the 11 in-city
+  comparison stops, both sides from the county housing unit inventory with no hand-check corrections. Smallest
+  detectable shift 46.5 new homes per 100 lot acres a year, 0.97 times the Salt Lake City effect (48.1): S1 can show a
+  shift only if almost all of the gain is a double count.
+  Result: 9.0 (90% range -22.1 to 39.7), 0.19 times the effect. Reading: **can't tell**. The largest shift the data
+  allow is 39.7, 0.83 times the effect. Checks: Midvale stops also out 8.3 (-27.3 to 44.4); all 11 stops 14.8 (-12.8 to
+  45.3); in-city side from the counted lot table with its corrections 5.7 (-24.1 to 35.0). All four read "can't tell".
+  Salt Lake City's records are identical in the city file (2026-11-01) and the county file (2026-12-04).
