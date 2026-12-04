@@ -110,3 +110,15 @@ Uncertainty for pooled results: resample places, then stops within each place (a
 4. S1 (a day or more).
 
 The audit thread reviews the code before each counted run.
+
+## 8. Results so far (2026-12-04)
+
+- **Net within 1 mile** (`reference/tod_net_one_mile.csv`): 7,141 extra homes over Years 1-5 (90% range -4,656 to
+  19,117), against 10,028 within 1/4 mile. Labels as in `scripts/run_tod_net_one_mile.py`.
+- **S3** (`reference/tod_shift_s3_power.csv`): pooled smallest detectable effect 6.1 (city vs rest of metro) and 3.9
+  (city vs similar cities) new homes per 1,000 city homes a year, against a pooled gain of 0.97: 6 and 4 times. Rule:
+  "the whole-city data can't answer this". S4 not run. Reading: can't tell, not "no shift".
+- **S2 power** (`reference/tod_shift_s2_power.csv`): measurable for Chicago only. Smallest detectable dip 11.7 per 1,000
+  suburb homes a year; the largest plausible dip (the whole 1/4-mile effect taken out of the comparison stops' 1/4-mile
+  land) is 0.65, 18 times smaller. S2 cannot see a double count; not run.
+

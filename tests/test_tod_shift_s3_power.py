@@ -9,6 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
+import run_tod_shift_s2_power as S2  # noqa: E402
 import run_tod_shift_s3_power as S  # noqa: E402
 
 
@@ -41,6 +42,15 @@ class TestS3(unittest.TestCase):
         self.assertEqual(sd, 0.0)
         with self.assertRaises(ValueError):
             S.fake_set_sd([a.loc[["p"]], a.loc[["p"]]], sets=1)
+
+    def test_s2_window_change(self):
+        d = pd.Series([0.0] * 5 + [2.0] * 6, index=range(2010, 2021))    # 2010-14 at 0, 2015-20 at 2
+        self.assertEqual(S2.window_change(d, 2015), 2.0)                 # after 2016-20 minus before 2010-14
+        hu = pd.Series({"a": 1000, "b": 1000})
+        W = pd.DataFrame({y: [1.0, np.nan if y == 2003 else 3.0] for y in S2.YEARS}, index=["a", "b"])
+        r, n = S2.group_rate(W, hu, ["a", "b"])
+        self.assertEqual(n, 1)                                            # b has a gap
+        self.assertEqual(r.iloc[0], 1.0)
 
 
 if __name__ == "__main__":
