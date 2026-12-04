@@ -34,6 +34,14 @@ class TestS3(unittest.TestCase):
         self.assertEqual(S.principal_cities(pl, {"x"}, 2010), ["c"])
         self.assertEqual(S.principal_cities(pl.assign(state="25"), set(), 2025), [])   # statewide law by then
 
+    def test_fake_set_sd(self):
+        a = pd.Series({"p": 1.0, "q": -1.0})
+        self.assertEqual(S.fake_set_sd([a.loc[["p"]], a.loc[["q"]]], sets=50), 0.0)   # forced draws, same mean
+        sd = S.fake_set_sd([a, a], sets=2000)        # no city twice: every set is {p, q}, mean 0
+        self.assertEqual(sd, 0.0)
+        with self.assertRaises(ValueError):
+            S.fake_set_sd([a.loc[["p"]], a.loc[["p"]]], sets=1)
+
 
 if __name__ == "__main__":
     unittest.main()

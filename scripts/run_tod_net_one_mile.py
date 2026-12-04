@@ -8,6 +8,10 @@ out, those rings lose homes. This line adds the measured effect in the two outer
           x 5 years x the statewide scale for the ring (reference/tod_station_areas.csv: all Wisconsin / the two cities).
 Statewide scale: 1/4 mile = rapid_quarter (1.2269, as the central line); 1/4-1/2 = rapid_half (1.3406); 1/2-1: no
 statewide figure exists, rapid_half is used (labelled).
+Labels (audit 2026-12-04): (a) the 1/2-1 mile ring borrows the 1/4-1/2 mile statewide scale; (b) the range leaves out
+the central line's coverage factor, so it is not comparable with the tool's 3,922-16,335; (c) this range includes 0
+while Test 1A's 1-mile result (per 1,000 city homes) did not, because here each ring is weighted by Wisconsin's ring
+acres, and the outer rings hold about 3.4 times the 1/4-mile acres.
 Range: the central line's place bootstrap (2,000 draws, seed 20261103, the 11 places resampled with replacement, one draw
 for all three rings), 5th to 95th percentile. Not widened by the central line's coverage factor (1.1827).
 

@@ -68,18 +68,24 @@ Uncertainty for pooled results: resample places, then stops within each place (a
   pooled: the smallest effect each can detect, from fake reform years in places without reforms.
 - If the smallest detectable effect is more than twice the measured station-area gains, report "the whole-city data
   can't answer this" and stop. The factor of 2 is a convention, chosen now.
+- Fixes from the audit's code review (2026-12-04): Z = 2.486 (the 90% detectable size); placebo cities size-matched
+  (1/2 to 2 times the place's homes; all principal cities shown as a check); pooled noise from 10,000 fake sets, one
+  placebo per place, no city twice in a set.
 
 ### S4. City against the rest of its own metro (closest to the LA paper)
 
 - Each reform city's total new homes permitted per 1,000 existing homes a year, against the other places in the same
-  metro, after minus before. Census Building Permits Survey place files. Pooled over the 11 places.
+  metro, after minus before. Census Building Permits Survey place files. Pooled over 9 places (New York and
+  Philadelphia have no single reform date). Rest of metro = permit places only; much building in the Portland, Austin
+  and Salt Lake areas is unincorporated, so it is missing there.
 - **Reported:** pooled whole-city net, and net ÷ station-area gain, with a 90% range.
 - **Reading rule:** net ÷ gain range above 0.5: mostly new homes. Below 0.5: mostly moved. Spanning 0.5: can't tell.
   0.5 is a convention, chosen now.
 - **Limit stated in advance:** building pulled from the suburbs into the city counts as a gain here, but is not a new
   home for Wisconsin's total. So S4 gives an upper bound on the net, not the net. No design here can see moves
   between metros.
-- Runs only if S3 says it can see effects of this size.
+- Runs only if S3 says it can see effects of this size. A firm answer needs a detectable size of about half the gain
+  or less.
 
 ## 5. What we would do with the results
 
