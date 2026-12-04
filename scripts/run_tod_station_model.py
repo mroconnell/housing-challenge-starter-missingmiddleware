@@ -87,9 +87,8 @@ def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT) -> pd.
     for col, (a, b) in (("homes_before_win", cfg["before"]), ("homes_after_win", cfg["after"])):
         out[col] = E[yr.between(a, b)].groupby("lot_index").homes.sum().reindex(out.index).fillna(0)
     # hand-check corrections (every lot with 100+ new homes): wrong counts take the corrected number, duplicates 0
-    h = OUT / "hand_check_big_lots.csv"
-    if h.exists() and mode == "permit_est":
-        H = pd.read_csv(h)
+    if mode == "permit_est":
+        H = B.load_hand_check()
         H = H[(H["case"] == case) & H.lot_index.isin(out.index) & H["class"].isin(["wrong count", "duplicate"])]
         for _, r in H.iterrows():
             col = "homes_after_win" if r["window"] == "after" else "homes_before_win"

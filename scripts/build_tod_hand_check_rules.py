@@ -224,6 +224,10 @@ def main(argv=None) -> None:
     H = pd.concat([H, R[H.columns]], ignore_index=True)
     H.to_csv(HAND, index=False)
     print(f"wrote {HAND} ({len(R)} rule rows; {len(H)} rows in all)")
+    # the committed copy the builds read: no evidence notes or links, lot_index is the lot table's own row number
+    snap = ROOT / "reference" / "tod_hand_check_corrections.csv"
+    H[["case", "lot_index", "window", "class", "homes_recorded", "homes_corrected"]].to_csv(snap, index=False)
+    print(f"wrote {snap}")
 
 
 if __name__ == "__main__":

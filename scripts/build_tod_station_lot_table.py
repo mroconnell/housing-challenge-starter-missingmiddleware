@@ -296,15 +296,27 @@ def events(D: pd.DataFrame, c: dict) -> pd.DataFrame:
     return E
 
 
+HAND_CHECK = REFERENCE / "tod_hand_check_corrections.csv"
+
+
+def load_hand_check() -> pd.DataFrame:
+    """The hand check of every lot with 100+ new homes, as committed in reference/tod_hand_check_corrections.csv
+    (case, lot_index, window, class, homes_recorded, homes_corrected; the evidence notes and source links stay in the
+    local working file data/processed/tod_station_area/hand_check_big_lots.csv). lot_index is this script's own row
+    number for the case's lot table, not a parcel id. Stops with an error when the file is missing, so a rebuild
+    cannot silently drop the corrections."""
+    if not HAND_CHECK.exists():
+        raise FileNotFoundError(f"{HAND_CHECK} is missing; the TOD hand-check corrections are required "
+                                "(see docs/REBUILD.md)")
+    return pd.read_csv(HAND_CHECK)
+
+
 def apply_hand_check(D: pd.DataFrame, case: str) -> None:
-    """Corrections from the hand check of every lot with 100+ new homes (data/processed/tod_station_area/
-    hand_check_big_lots.csv): 'wrong count' rows take the corrected number, 'duplicate' rows go to 0; 'unverifiable'
-    rows are flagged (column hand_check) so the rates can be shown with and without them."""
-    f = OUT / "hand_check_big_lots.csv"
+    """Corrections from the hand check of every lot with 100+ new homes (reference/tod_hand_check_corrections.csv):
+    'wrong count' rows take the corrected number, 'duplicate' rows go to 0; 'unverifiable' rows are flagged (column
+    hand_check) so the rates can be shown with and without them."""
     D["hand_check"] = ""
-    if not f.exists():
-        return
-    h = pd.read_csv(f)
+    h = load_hand_check()
     h = h[(h.case == case) & h.lot_index.isin(D.index)]
     for _, r in h.iterrows():
         col = "homes_after_win" if r["window"] == "after" else "homes_before_win"
