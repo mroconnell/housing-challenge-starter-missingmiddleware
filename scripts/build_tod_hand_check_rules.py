@@ -26,12 +26,14 @@ Philadelphia (L&I new-construction permits; whole-building types; staged permits
                    building, the later permit counts 0.
 
     .venv/bin/python scripts/build_tod_hand_check_rules.py [--dry]
+    .venv/bin/python scripts/build_tod_hand_check_rules.py --evidence-only   # rewrite the two committed copies only
 
 Prints counts and homes changed by rule and window. Parcel ids stay in data/ (local).
 """
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -204,10 +206,50 @@ def window_rows(case, cfg, E, L, bmap, city) -> list[dict]:
     return rows
 
 
+# Public evidence for every hand-check row (reference/tod_hand_check_evidence.csv). Rule rows keep their note: it names
+# the rule, the record vintage, years and counts, never an address. Hand-entered notes often name a street address or a
+# building, so they are not published; each gets the kinds of evidence it cites (fixed list below) and the web sites of
+# its sources (domain only: a page path can hold an address; OpenStreetMap left out, it is not a source for results).
+KINDS = [
+    ("county property records", r"(?i)county (year built|records|complex|assessor)|year built records|parcel class|assessor"),
+    ("permit records", r"(?i)permit|L&I|DOB job|new-building job"),
+    ("news, listing or project page", r"(?i)reportedly|news|article|apartments\.com|listing|opened|aggregator|units?, \d{4}"),
+    ("hotel, dorm or care home (not homes)", r"(?i)hotel|inn\b|suites|dorm|student|commons|elderly|nursing|senior care|assisted"),
+    ("same lot checked in another case", r"(?i)^as \w+ hand check"),
+    ("events table", r"(?i)^events"),
+    ("searched, nothing found", r"(?i)nothing found|no \d.*(project|unit).* found|not found"),
+    ("not searched", r"(?i)not searched"),
+]
+
+
+def evidence_table(H: pd.DataFrame) -> pd.DataFrame:
+    ev = H.evidence_short.fillna("").astype(str)
+    rule = ev.str.extract(r"^rule (\w+):")[0]
+    kinds = [("rule " + r) if isinstance(r, str) else "; ".join(k for k, p in KINDS if re.search(p, e)) or "other note"
+             for r, e in zip(rule, ev)]
+    sites = [("; ".join(dict.fromkeys(d for d in re.findall(r"https?://(?:www\.)?([^/\s;]+)", u) if "openstreetmap" not in d)))
+             for u in H.source_url.fillna("").astype(str)]
+    return pd.DataFrame({"case": H.case, "lot_index": H.lot_index, "window": H.window, "class": H["class"],
+                         "evidence_kind": kinds, "note": np.where(rule.notna(), ev, ""), "source_sites": sites})
+
+
+def write_snapshots(H: pd.DataFrame) -> None:
+    """The committed copies the builds and reviewers read: lot_index is the lot table's own row number, no parcel ids."""
+    snap = ROOT / "reference" / "tod_hand_check_corrections.csv"
+    H[["case", "lot_index", "window", "class", "homes_recorded", "homes_corrected"]].to_csv(snap, index=False)
+    evid = ROOT / "reference" / "tod_hand_check_evidence.csv"
+    evidence_table(H).to_csv(evid, index=False)
+    print(f"wrote {snap} and {evid}")
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--evidence-only", action="store_true", help="only rewrite the committed copies from the working file")
     a = ap.parse_args(argv)
+    if a.evidence_only:
+        write_snapshots(pd.read_csv(HAND))
+        return
     C = cfgs()
     R = pd.DataFrame(nyc_rows(C, pluto18()) + phl_rows(C))
     pd.set_option("display.width", 200)
@@ -224,10 +266,7 @@ def main(argv=None) -> None:
     H = pd.concat([H, R[H.columns]], ignore_index=True)
     H.to_csv(HAND, index=False)
     print(f"wrote {HAND} ({len(R)} rule rows; {len(H)} rows in all)")
-    # the committed copy the builds read: no evidence notes or links, lot_index is the lot table's own row number
-    snap = ROOT / "reference" / "tod_hand_check_corrections.csv"
-    H[["case", "lot_index", "window", "class", "homes_recorded", "homes_corrected"]].to_csv(snap, index=False)
-    print(f"wrote {snap}")
+    write_snapshots(H)
 
 
 if __name__ == "__main__":

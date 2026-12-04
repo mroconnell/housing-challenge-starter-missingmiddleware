@@ -124,7 +124,10 @@ def socrata_permits(d: Path, m: dict) -> None:
 
 
 SLC = {"housing_unit_inventory": ("https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/HousingUnitInventory/FeatureServer/0",
-                                   "OBJECTID,UNIT_ID,TYPE,SUBTYPE,UNIT_COUNT,APX_BLT_YR,CITY", "CITY='Salt Lake City'")}
+                                   "OBJECTID,UNIT_ID,TYPE,SUBTYPE,UNIT_COUNT,APX_BLT_YR,CITY", "CITY='Salt Lake City'"),
+       # the whole county, for the shift test's comparison stops in other cities (docs/tod/SHIFT_TEST_PLAN.md, S1)
+       "housing_unit_inventory_county": ("https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/HousingUnitInventory/FeatureServer/0",
+                                         "OBJECTID,UNIT_ID,TYPE,SUBTYPE,UNIT_COUNT,APX_BLT_YR,CITY", "COUNTY='Salt Lake'")}
 
 
 def main(argv=None) -> None:

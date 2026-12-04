@@ -3,6 +3,10 @@
 - The TOD hand-check corrections are committed (reference/tod_hand_check_corrections.csv), hold no evidence notes,
   links, addresses or parcel ids, and every build that applies them stops with an error when the file is missing.
 - scripts/fetch_middle_inputs.py lists the middle housing raw files and checks them against the logged checksums.
+Rules check of 2026-12-04 (audit/tod_contest_rules_check_2026-12-04.md):
+- the public hand-check evidence has one row per correction and publishes notes only for rule rows (no addresses);
+- the committed Wikidata snapshot is what the stop traits read; the case-document fetch rejects saved error pages;
+- the Metra and TheBus (Honolulu) GTFS feeds are not read.
 """
 import hashlib
 import json
@@ -19,7 +23,11 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_tod_station_lot_table as B  # noqa: E402
+import build_tod_hand_check_rules as HR  # noqa: E402
+import build_tod_stop_table as ST  # noqa: E402
 import fetch_middle_inputs as FM  # noqa: E402
+import fetch_tod_case_documents as CD  # noqa: E402
+import fetch_tod_wikidata as WD  # noqa: E402
 import run_tod_causal_predict as P  # noqa: E402
 
 COLS = ["case", "lot_index", "window", "class", "homes_recorded", "homes_corrected"]
@@ -83,6 +91,51 @@ class TestFetchMiddleInputs(unittest.TestCase):
             self.assertEqual(len(FM.verify(t)), 1)          # b.txt missing
             f.write_bytes(b"abd")
             self.assertEqual(len(FM.verify(t)), 2)          # and a.txt changed
+
+
+class TestRulesCheckFixes(unittest.TestCase):
+    def test_hand_check_evidence(self):
+        c = pd.read_csv(ROOT / "reference" / "tod_hand_check_corrections.csv")
+        e = pd.read_csv(ROOT / "reference" / "tod_hand_check_evidence.csv", keep_default_na=False)
+        self.assertEqual(list(e.columns), ["case", "lot_index", "window", "class", "evidence_kind", "note", "source_sites"])
+        self.assertTrue(c[["case", "lot_index", "window", "class"]].equals(e[["case", "lot_index", "window", "class"]]))
+        self.assertTrue(e.note[e.note != ""].str.startswith("rule ").all())        # hand-entered notes stay local
+        self.assertFalse(e.evidence_kind.eq("").any())
+        self.assertFalse(e.source_sites.str.contains("/|openstreetmap").any())     # domains only
+
+    def test_evidence_table_rules(self):
+        H = pd.DataFrame({"case": ["a", "b"], "lot_index": [1, 2], "window": ["after", "before"],
+                          "class": ["wrong count", "confirmed"],
+                          "evidence_short": ["rule nyc_hotel: class H3, 0 residential units", "120 units at 12 Main St; city permit 2015"],
+                          "source_url": ["https://www.nyc.gov/x", "https://urbanize.la/post/12-main-st ; https://www.openstreetmap.org/way/1"]})
+        e = HR.evidence_table(H)
+        self.assertEqual(list(e.evidence_kind), ["rule nyc_hotel", "permit records"])
+        self.assertEqual(list(e.note), ["rule nyc_hotel: class H3, 0 residential units", ""])
+        self.assertEqual(list(e.source_sites), ["nyc.gov", "urbanize.la"])
+
+    def test_wikidata_snapshot(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = {"item": {"value": "http://www.wikidata.org/entity/Q1"}, "itemLabel": {"value": "A St"},
+                 "coord": {"value": "Point(-87.6 41.8)"}, "open": {"value": "1900-01-01T00:00:00Z"}, "instLabel": {"value": "metro station"}}
+            (Path(d) / "wd_x.json").write_text(json.dumps({"results": {"bindings": [b, b, {"item": {"value": "x/Q2"}}]}}))
+            D = WD.extract(Path(d))
+        self.assertEqual(len(D), 1)                                   # duplicate dropped, no-coordinate row skipped
+        self.assertEqual((D.qid[0], D.open[0], D.lon[0]), ("Q1", "1900", "-87.6"))
+        snap = pd.read_csv(WD.SNAPSHOT, dtype=str, keep_default_na=False)
+        self.assertEqual(list(snap.columns), WD.COLS)
+        self.assertGreater(snap.qid.nunique(), 2000)
+
+    def test_case_documents(self):
+        self.assertTrue(CD.looks_right(Path("a.pdf"), b"%PDF-1.7"))
+        self.assertFalse(CD.looks_right(Path("a.pdf"), b"<!DOCTYPE html>"))  # a saved error page
+        self.assertFalse(CD.looks_right(Path("a.geojson"), b'{"features": []}'))
+        a = {"features": [{"type": "Feature", "geometry": None, "properties": {"p": 1}}]}
+        self.assertTrue(CD.same_features(a, {"type": "FeatureCollection", "crs": {}, **a}))
+
+    def test_no_metra_or_thebus_feeds(self):
+        names = [str(f[0].name) for feeds in ST.FEEDS.values() for f in feeds]
+        self.assertFalse(any("metra" in n or "thebus" in n for n in names))
+        self.assertNotIn("Honolulu", ST.FEEDS)
 
 
 if __name__ == "__main__":

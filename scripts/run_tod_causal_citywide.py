@@ -171,7 +171,7 @@ def did_place(place, case, R, panel, pl, inv, col="units"):
         ctl = cc.nearest(Rt, geoid, pool, bef, k)
         est = cc.did(Rt, geoid, ctl, bef, aft)
         fakes = cc.placebos(Rt, pool, pl, bef, aft, "matched", k=min(10, len(pool) - 1))
-        out[lab] = {"est": est, "fakes": fakes.to_numpy(), "pool": len(pool), "k": k, "size_band": f"x{flo:.2f}-x{fhi:.2f}",
+        out[lab] = {"est": est, "fakes": fakes.to_numpy(), "fake_ids": list(fakes.index), "pool": len(pool), "k": k, "size_band": f"x{flo:.2f}-x{fhi:.2f}",
                     "controls": ";".join(st.loc[ctl, "place_name"].astype(str)), "before": bef, "after": aft}
     office_hu, hu10 = float(st.loc[geoid, "office_hu10"]), float(st.loc[geoid, "hu10"])
     out["office_hu"], out["hu10"] = office_hu, hu10
