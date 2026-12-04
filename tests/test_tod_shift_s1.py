@@ -39,6 +39,8 @@ class TestS1(unittest.TestCase):
 
     def test_screened_stops_are_suburban(self):
         self.assertTrue(set(S.SCREENED_OUT) <= set(S.SUBURBAN_STOPS))
+        self.assertTrue(set(S.MAIN_OUT) < set(S.SCREENED_OUT))
+        self.assertEqual([v for v, _ in S.VERSIONS][0], "main")
         self.assertEqual(len(S.SUBURBAN_STOPS), 11)
 
 
