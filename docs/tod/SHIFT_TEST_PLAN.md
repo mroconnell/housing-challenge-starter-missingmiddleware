@@ -1,109 +1,106 @@
-# TOD: is the measured gain partly homes moved within the city? (DRAFT plan, not locked)
+# TOD: is the measured gain partly homes moved from elsewhere? (DRAFT plan v2, not locked)
 
-Status: draft for Ryan, 2026-12-04. No counts have been run for these tests. Nothing in the tool changes from them
-without Ryan's OK.
+Status: draft for Ryan, 2026-12-04. v2 folds in the audit review
+(`audit/tod_shift_and_lot_table_plans_review_2026-12-04.md`). No counts have been run. Nothing in the tool changes
+from these tests without Ryan's OK.
 
-## 1. The question
+## 1. Two questions
 
-Our effect for each place is (change at reform stops) minus (change at comparison stops), within ¼ mile of the stops,
-in extra homes per 100 lot acres a year. Most comparison stops are in the same city as the reform stops.
+Our effect for each place is (change at reform stops) minus (change at comparison stops), within ¼ mile of the
+stops, in extra homes per 100 lot acres a year. Most comparison stops are in the same city.
 
-Ryan's concern (2026-12-04): if the reform pulls building from the rest of the city to the reform stops, the comparison
-stops lose building at the same time. The difference then counts the move twice: once as a gain at the reform stops
-and once as a loss at the comparison stops. Kestelman (2025, Harvard, Los Angeles TOC) finds a broad incentive program
-raised applications but not total permits, which is the kind of result that would point this way.
+1. **Double count.** If the reform pulled building away from the comparison stops, they dip and the effect is too
+   big (Ryan, 2026-12-04). Tests S1 and S2.
+2. **Net new homes (Kestelman 2025, Los Angeles TOC).** Even with clean comparison stops, homes at reform stops may
+   have been built elsewhere in the city or metro anyway. Then the statewide addition is smaller than the local gain.
+   Only a whole-city or whole-metro test can see this. Tests S3 and S4, plus the 1-mile line now.
 
-## 2. What we already know (tests of 3 November 2026, CAUSAL_FRAMEWORK_PLAN.md and NET_EFFECT_RESULTS.md)
+**Aim: a bound, not a yes or no.** The likely honest result is "the shift is at most X homes". It becomes a
+comparison scenario beside the central line.
+
+## 2. What we already know (3 November 2026)
 
 - The ring just outside the rezoned land did not lose building in any place.
 - Counting every lot within 1 mile keeps the pooled gain positive: 9.6 extra homes per 1,000 city homes over 5 years
   (90% range 1.5 to 22.1). 6 of 11 places lose part of the ¼-mile gain farther out.
-- Whole-city permits against similar cities cannot see effects this size. District gains are 37 to 563 homes a year;
-  city-to-city swings are thousands.
-- Not yet tested: whether the comparison stops themselves dipped.
+- Whole-city permits against similar cities elsewhere cannot see effects this size.
 
-## 3. Which places have comparison stops outside the reform city (design check, no counts)
+## 3. Now, no new test: "net within 1 mile" comparison scenario
 
-Comparison stops within ¼ mile in the current lot tables:
-
-| Place | Comparison stops | In another city |
-|---|---|---|
-| Chicago 2015 | 74 | 73 (Evanston, Oak Park, Blue Island and others) |
-| Seattle Mount Baker 2014, Othello 2012 | 10 each | 2 (Tukwila, SeaTac) |
-| Austin, Charlotte, Denver, Portland, Salt Lake City, Saint Paul | 1 to 27 | 0 |
-| New York, Philadelphia | other stations in the same city | 0 |
-
-So Chicago already uses outside-city comparison stops. For the rest, outside stops must be added.
+- Turn the existing 1-mile result into Wisconsin homes, the same way as the central line. Shown as a comparison
+  scenario, labelled "net within 1 mile of stops", for Ryan to decide on. Arithmetic only, no new counts.
 
 ## 4. Tests
 
-### S1. Outside-city comparison stops
+Each test states the smallest shift it can detect before any count (power first). Every reading rule is two-sided:
+**shift shown**, **opposite of a shift shown**, or **can't tell**. "Can't tell" is never read as "no shift"; in that
+case the upper end of the range is reported as the largest shift the data allow.
 
-- Add same-type stops in other cities of the same metro, using parcel data already on disk or from the same county
-  sources:
-  - Portland: MAX stops in Gresham, Beaverton, Hillsboro (tri-county taxlots, on disk).
-  - Saint Paul: Blue and Green Line stops in Minneapolis (Hennepin parcels, on disk).
-  - Salt Lake City: TRAX stops in other cities (UGRC housing unit inventory, statewide).
-  - Seattle: more Link stops outside Seattle (King County parcels, on disk).
-  - Denver: RTD rail stops in Aurora, Lakewood, Englewood and others (needs Adams, Arapahoe and Jefferson county
-    parcels; new fetch, by script, terms checked first).
-  - Not possible: Austin and Charlotte (no rail stops in other cities of the metro), New York and Philadelphia
-    (no same-type stops outside the city).
-- Measure each place's effect twice with the same code: in-city comparison stops only; outside-city only.
-- **Reported number:** in-city effect minus outside-city effect, per place and pooled (equal weight over places with
-  at least 3 outside-city stops), extra homes per 100 lot acres a year, with a 90% range from resampling stops.
-- **Reading rule (fixed now):** pooled difference above 0 with its 90% range above 0: "shift shown". Range includes 0:
-  "not shown". Below 0: "no sign of a shift". The size is reported in every case.
+Uncertainty for pooled results: resample places, then stops within each place (as the main effect does).
 
-### S2. Did the comparison stops dip?
+### S1. Comparison stops in other cities
 
-- For all 11 places: the comparison stops' change (after minus before) against the change in the rest of the metro
-  outside the reform city, both in new homes permitted per 1,000 existing homes a year. The rest of the metro comes
-  from Census Building Permits Survey place files (on disk, fetched by script).
-- **Reported number:** comparison-stop change minus rest-of-metro change, per place and pooled, with a 90% range.
-- **Reading rule (fixed now):** pooled value below 0 with its 90% range below 0: "comparison stops dipped". Otherwise
-  "no dip shown". Size reported in every case.
-- Caveat stated in advance: stops and whole suburbs differ in many ways, so this is a check, not a clean control.
+- **What it measures:** (outside-city comparison change) minus (in-city comparison change). The reform stops cancel
+  out, so this compares two control groups directly. Positive = in-city comparison stops dipped = double count.
+- **Places:** Chicago (already 73 of 74 outside), Seattle Mount Baker and Othello, Portland, Saint Paul, Salt Lake
+  City, and Denver if its suburban data pass the terms check. Expected about 5 to 7 places, so the range will be wide.
+  Not possible: Austin, Charlotte, New York, Philadelphia.
+- **Reform screen:** outside stops must not have had their own station-area upzoning in the window (for example
+  Minneapolis for Saint Paul, Aurora for Denver). Checked against the reform lists before counting; screened-out
+  stops are listed.
+- **Limit stated in advance:** if the reform pulled building from suburban stops too, those dip as well and S1 shows
+  nothing. S1 can only see a pull from in-city stops.
+- **Reading rule (fixed now):** pooled value with its 90% range above 0: shift shown. Range below 0: opposite shown.
+  Range includes 0: can't tell; report the upper end.
 
-### S3. Power check before any pooled whole-city study
+### S2. Did the comparison stops dip, against the rest of the metro?
 
-- Using the fake-reform spread from the 3 November whole-city test, compute the smallest pooled 11-place effect the
-  whole-city design could detect, against the size of the measured station-area gains.
-- If the smallest detectable effect is more than twice the gains, stop and report "the whole-city data can't answer
-  this". Otherwise run S4.
+- **One source on both sides:** Census Building Permits Survey. Comparison stops' change is measured with the
+  permits of the places they sit in, against the rest of the metro, per 1,000 existing homes a year. Where a place
+  holds both reform and comparison stops, S2 cannot split them; those places are reported as "not measurable".
+- **Fake-years check:** the same comparison on fake reform years before the real one, to see whether the comparison
+  places already drifted from the metro.
+- **Reading rule:** same three-way rule as S1.
 
-### S4. Pooled whole-city study (Ryan, 2026-12-04: closest to the LA paper's concern)
+### S3. Power check (before S4)
 
-- The question the LA paper asks: did the city's total permits rise, or did building only move? S1 and S2 look near
-  stops; S4 looks at the whole city.
-- All 11 reform cities in one comparison against similar cities without a reform: whole-city new homes permitted per
-  1,000 existing homes a year, after minus before, from Census Building Permits Survey place files (fetched by
-  script). Comparison cities matched by size and pre-reform permit rate, as in the 3 November whole-city test.
-- **Reported number:** pooled whole-city net effect, and the share of the measured station-area gain it covers
-  (net ÷ gain), with a 90% range from fake reform years in non-reform cities.
-- **Reading rule (fixed now):** net ÷ gain with its 90% range above 0.5: "mostly new homes". Range below 0.5:
-  "mostly moved". Range spanning 0.5: "can't tell", stated in those words.
-- Runs only if S3 passes.
+- For the city-against-rest-of-metro design (S4) and the old city-against-similar-cities design, per place and
+  pooled: the smallest effect each can detect, from fake reform years in places without reforms.
+- If the smallest detectable effect is more than twice the measured station-area gains, report "the whole-city data
+  can't answer this" and stop. The factor of 2 is a convention, chosen now.
 
-### What these tests can and can't settle (stated in advance)
+### S4. City against the rest of its own metro (closest to the LA paper)
 
-- S1 removes losses at in-city comparison stops, but not moves from suburbs into the city.
-- S2 is a supporting check, not a clean control.
-- S4 is the only test of total city building. It may be too noisy to answer; S3 says so first.
-- A likely honest outcome: "the effect holds against outside-city stops; whole-city data can't confirm or rule out a
-  shift". That would be said on the How sure page in those words.
+- Each reform city's total new homes permitted per 1,000 existing homes a year, against the other places in the same
+  metro, after minus before. Census Building Permits Survey place files. Pooled over the 11 places.
+- **Reported:** pooled whole-city net, and net ÷ station-area gain, with a 90% range.
+- **Reading rule:** net ÷ gain range above 0.5: mostly new homes. Below 0.5: mostly moved. Spanning 0.5: can't tell.
+  0.5 is a convention, chosen now.
+- **Limit stated in advance:** building pulled from the suburbs into the city counts as a gain here, but is not a new
+  home for Wisconsin's total. So S4 gives an upper bound on the net, not the net. No design here can see moves
+  between metros.
+- Runs only if S3 says it can see effects of this size.
 
 ## 5. What we would do with the results
 
-- If S1 or S2 shows a shift, offer a comparison scenario "net of moves within the city": the central line with the
-  measured shift removed, place by place. Ryan decides whether it goes in the tool and how it is labelled.
-- If neither shows a shift, add one line to the How sure page saying what was tested and found.
-- Anything decided after seeing results is labelled post hoc.
+- Offer two comparison scenarios for Ryan to decide on: the central line with the measured shift removed, and with
+  the largest plausible shift removed (upper end of the range). Both are labelled post hoc.
+- In every case, the How sure page says what was tested, what it can and can't see, and the result.
 
-## 6. Order and time
+## 6. Data rules
 
-1. S3 (an hour, no new data); S4 only if S3 passes (a few hours).
-2. S2 (a few hours, no new data).
-3. S1 (a day or more; Denver needs new county parcel downloads).
+- BPS place files: public domain, fetched by script (`scripts/fetch_middle_inputs.py`).
+- Denver suburban parcels (Adams, Arapahoe, Jefferson counties): read each county's terms first. If one charges,
+  needs a login or blocks scripts, Denver drops out of S1. No workarounds.
+- Portland Metro RLIS taxlots and the Utah UGRC housing unit inventory: record their terms before use (UGRC's
+  general licence is CC BY 4.0, read 2026-12-04; the dataset's metadata is to be checked).
+- Every file used gets a manifest entry (URL, date, sha256). Only aggregates are committed.
 
-The audit thread reviews this plan and the code before the counted runs.
+## 7. Order and time
+
+1. "Net within 1 mile" line (an hour).
+2. S3 (an hour). Then S4 if S3 passes (a few hours).
+3. S2 (a few hours).
+4. S1 (a day or more).
+
+The audit thread reviews the code before each counted run.
