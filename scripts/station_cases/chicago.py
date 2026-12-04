@@ -25,6 +25,9 @@ Parcel ids stay in data/ only.
 """
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
+import json
 import sys
 import time
 import urllib.parse
@@ -74,8 +77,17 @@ EVENTS: dict[str, pd.DataFrame] = {}   # case -> one row per new-building record
 
 # --------------------------------------------------------------------------- fetch (Cook County open data; local only)
 
+def log_download(out: Path, url: str, rows: int, accessed: str, note: str = "local only") -> None:
+    """Record a Cook County file in COOK/manifest.json: query URL, access date, rows, bytes and sha256."""
+    mp = out.parent / "manifest.json"
+    m = json.loads(mp.read_text()) if mp.exists() else {}
+    m[out.name] = {"url": url, "accessed": accessed, "rows": rows, "bytes": out.stat().st_size,
+                   "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "note": note}
+    mp.write_text(json.dumps(m, indent=1) + "\n")
+
+
 def _socrata_csv(dataset: str, select: str, where: str, out: Path, order: str = "pin", page: int = 200_000) -> Path:
-    """Fetch a Socrata query to CSV in pages (no owner or taxpayer fields are ever selected)."""
+    """Fetch a Socrata query to CSV in pages (no owner or taxpayer fields are ever selected); logged in the manifest."""
     if out.exists():
         return out
     parts, off = [], 0
@@ -103,6 +115,8 @@ def _socrata_csv(dataset: str, select: str, where: str, out: Path, order: str = 
     tmp = out.with_suffix(".part")
     tmp.write_text("\n".join(parts) + "\n")
     tmp.rename(out)
+    q = urllib.parse.urlencode({"$select": select, "$where": where, "$order": order})
+    log_download(out, f"{SOCRATA}/{dataset}.csv?{q}", len(parts) - 1, dt.date.today().isoformat())
     return out
 
 
