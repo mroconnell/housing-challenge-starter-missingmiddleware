@@ -3,6 +3,7 @@ import { bindUnknownPicker, details, labelScrollers, noteBox, unknownPicker, unk
 import type { Area, County, District, StateData } from "../data";
 
 import { dec, esc, int, missing, permitsText, pill, small, YEARS } from "../format";
+import { throughLabel, yearLabel, yearNumber } from "../years";
 import { createMap, RAMP, WATER, type GeoKind, type MapHandle } from "../map";
 
 /** Areas below this many single-family homes get a "small area" flag and are left out of the "Highest" line. */
@@ -17,12 +18,12 @@ type Layer = "homes" | "baseline" | "additional";
 type Measure = "rate" | "count";
 interface WhereState { geo: Geo; layer: Layer; measure: Measure; year: number; selected: string | null; sort: string; dir: 1 | -1; q: string; county: string; showAll: boolean; labels: boolean }
 
-// Defaults (owner review 2026-10-26): counties, permits, five years 2027–2031, added by the law.
+// Defaults (owner review 2026-10-26): counties, permits, Years 1–5, added by the law.
 // Uniform display (owner 2026-11-05, docs/UNIFORM_DISPLAY_SPEC.md): every area shows a 90% range, its share of the
 // statewide range. The model spreads the law's addition by fixed place shares, so an area's range is its share of
 // typical adoption (the former central) times the statewide low and high ends. The map and the sortable column use
 // the range's low end, labelled as such.
-const ws: WhereState = { geo: "counties", layer: "additional", measure: "count", year: 2031, selected: null, sort: "value", dir: -1, q: "", county: "", showAll: false, labels: true };
+const ws: WhereState = { geo: "counties", layer: "additional", measure: "count", year: 2031 /* Year 5: calendar keys inside, "Year N" on screen (ui/src/years.ts) */, selected: null, sort: "value", dir: -1, q: "", county: "", showAll: false, labels: true };
 type GeoCache = Record<Geo, unknown> & { labels: unknown; districtLabels: GeoJSON.FeatureCollection };
 let geoCache: GeoCache | null = null;
 let mapH: MapHandle | null = null;
@@ -93,7 +94,7 @@ function stateSeries(ctx: Ctx): { base: number[]; add: number[] } {
   const v = unk(ctx);
   return { base: v.baseline_by_year, add: v.additional_by_year.central };
 }
-const nYears = () => ws.year - 2026;
+const nYears = () => yearNumber(ws.year);
 const thru = (arr: number[]) => arr.slice(0, nYears()).reduce((a, b) => a + b, 0);
 
 /** Map and sort value: homes, the baseline, or the low end of the area's 90% range. */
@@ -120,7 +121,7 @@ export function breaks(vals: number[]): number[] {
   return out;
 }
 
-/** The Where map's opening view (counties; permits added by the law, 2027–2031; low end of each county's 90% range;
+/** The Where map's opening view (counties; permits added by the law, Years 1–5; low end of each county's 90% range;
  *  adopted assumption, our model's spread), for the Introduction's preview. Same values and classes as renderWhere's. */
 export function defaultCountyView(state: StateData, counties: County[]): { values: Map<string, number | null>; breaks: number[] } {
   const typ = state.scenarios.find((s) => s.id === "central")!.additional_total, lo = state.range90.low / typ;
@@ -156,14 +157,14 @@ function stateValue(ctx: Ctx): string {
 
 /** The map key's title: what is mapped and its unit, from the current Show, Measure and year choices. */
 function legendTitle(ctx: Ctx): string {
-  const y = ws.year === 2027 ? "2027" : `2027–${ws.year}`;
+  const y = throughLabel(ws.year);
   if (ws.layer === "homes") return "Existing single-family homes (per area)";
   const what = ws.layer === "baseline" ? `ADU permits without statewide reform (baseline growth), ${y}` : `ADU permits added by the law, ${y}, low end of the projected range${forestOn(ctx) ? ", spread by the causal forest pattern" : ""}`;
   return ws.measure === "rate" ? `${what}, per 1,000 single-family homes per year` : `${what} (per area)`;
 }
 
 function layerTitle(ctx: Ctx): string {
-  const y = ws.year === 2027 ? "2027" : `2027–${ws.year}`;
+  const y = throughLabel(ws.year);
   if (ws.layer === "homes") return isDistrict(ws.geo) ? "Existing single-family homes (ACS 2020–2024, placed in districts with 2020 census blocks)" : "Existing single-family homes (ACS 2020–2024)";
   const what = ws.layer === "baseline" ? "Permits without statewide reform (baseline)" : `Permits added by statewide ADU reform: low end of the projected range${forestOn(ctx) ? ", spread by the causal forest pattern" : ""}`;
   return ws.measure === "rate" ? `${what}, ${y}: per 1,000 single-family homes per year` : `${what}, ${y}`;
@@ -175,7 +176,7 @@ export function renderWhere(ctx: Ctx, main: HTMLElement): void {
   main.innerHTML = `
   <h1>Where: counties, municipalities and legislative districts</h1>
   <p class="lede">The statewide result split across Wisconsin's 72 counties, 1,925 cities, villages and towns (census county subdivisions), 99 Assembly districts and 33 Senate districts. The map fills whole areas; it never marks a lot or a building. Smaller areas are rough shares of the statewide result, rounded.</p>
-  <p class="small" data-testid="where-range-note">Each area's projected range is the statewide projected range (${num(ctx.b.state.range90.low)} to ${num(ctx.b.state.range90.high)} ADU permits, 2027–2031) times the area's share, because the model spreads permits across places by fixed shares. The map colours, and sorts, by the range's low end; the high end is ${dec(ends(ctx).hi / ends(ctx).lo, 2)} times it in every area.</p>
+  <p class="small" data-testid="where-range-note">Each area's projected range is the statewide projected range (${num(ctx.b.state.range90.low)} to ${num(ctx.b.state.range90.high)} ADU permits, Years 1–5) times the area's share, because the model spreads permits across places by fixed shares. The map colours, and sorts, by the range's low end; the high end is ${dec(ends(ctx).hi / ends(ctx).lo, 2)} times it in every area.</p>
   <div class="controls card" role="group" aria-label="Map and table settings">
     <fieldset class="seg"><legend>Areas</legend>
       <label><input type="radio" name="geo" value="counties" ${ws.geo === "counties" ? "checked" : ""}> Counties</label>
@@ -190,9 +191,9 @@ export function renderWhere(ctx: Ctx, main: HTMLElement): void {
       <label><input type="radio" name="measure" value="count" ${ws.measure === "count" ? "checked" : ""}> Permits</label>
       <label><input type="radio" name="measure" value="rate" ${ws.measure === "rate" ? "checked" : ""}> Per 1,000 homes per year</label></fieldset>
     <div class="year-ctl">
-      <label for="year">Through year: <output id="year-out" for="year">${ws.year}</output></label>
-      <input type="range" id="year" min="2027" max="2031" step="1" value="${ws.year}" aria-valuetext="through ${ws.year}" ${ws.layer === "homes" ? "disabled" : ""}>
-      <div class="year-ticks" aria-hidden="true">${YEARS.map((y) => `<span>${y}</span>`).join("")}</div>
+      <label for="year">Through year: <output id="year-out" for="year">${yearLabel(ws.year)}</output></label>
+      <input type="range" id="year" min="${YEARS[0]}" max="${YEARS[YEARS.length - 1]}" step="1" value="${ws.year}" aria-valuetext="through ${yearLabel(ws.year)}" ${ws.layer === "homes" ? "disabled" : ""}>
+      <div class="year-ticks" aria-hidden="true">${YEARS.map((y) => `<span>${yearLabel(y)}</span>`).join("")}</div>
     </div>
     <label class="check"><input type="checkbox" id="lbl" ${ws.labels ? "checked" : ""}> ${isDistrict(ws.geo) ? "Show district numbers" : "Show county names"}</label>
     <div class="unk-inline">${unknownPicker(ctx, "unk-where", false, unknownVariant(ctx).adopted ? "" : "Map and table use this assumption; other screens show the adopted one. See How sure.")}</div>
@@ -228,7 +229,7 @@ export function renderWhere(ctx: Ctx, main: HTMLElement): void {
   main.querySelectorAll<HTMLInputElement>('input[name="layer"]').forEach((i) => i.addEventListener("change", () => { ws.layer = i.value as Layer; update(ctx, main); focusName(main, "layer", i.value); say(); }));
   main.querySelectorAll<HTMLInputElement>('input[name="measure"]').forEach((i) => i.addEventListener("change", () => { ws.measure = i.value as Measure; update(ctx, main); say(); }));
   const yr = main.querySelector<HTMLInputElement>("#year")!;
-  yr.addEventListener("input", () => { ws.year = Number(yr.value); yr.setAttribute("aria-valuetext", `through ${ws.year}`); main.querySelector("#year-out")!.textContent = String(ws.year); update(ctx, main); });
+  yr.addEventListener("input", () => { ws.year = Number(yr.value); yr.setAttribute("aria-valuetext", `through ${yearLabel(ws.year)}`); main.querySelector("#year-out")!.textContent = yearLabel(ws.year); update(ctx, main); });
   bindUnknownPicker(ctx, main, "unk-where");
   main.querySelectorAll<HTMLInputElement>('input[name="spread"]').forEach((i) => i.addEventListener("change", () => {
     if (!i.checked) return;
@@ -329,11 +330,11 @@ function detail(ctx: Ctx, main: HTMLElement): void {
   const ss = stateSeries(ctx);
   if (!r) {
     el.innerHTML = `<h2 id="detail-h">Pick ${isDistrict(ws.geo) ? "a district" : "an area"}</h2><p>Click ${isDistrict(ws.geo) ? "a district" : "an area"} on the map, or choose <strong>Details</strong> in the table, to see its numbers.</p>
-    <p class="muted">Wisconsin through ${ws.year}: ${int(thru(ss.base))} baseline permits and ${int(thru(ss.add) * ends(ctx).lo)} to ${int(thru(ss.add) * ends(ctx).hi)} additional permits (projected range).</p>`;
+    <p class="muted">Wisconsin, ${throughLabel(ws.year)}: ${int(thru(ss.base))} baseline permits and ${int(thru(ss.add) * ends(ctx).lo)} to ${int(thru(ss.add) * ends(ctx).hi)} additional permits (projected range).</p>`;
     return;
   }
   if (r.d) { districtDetail(ctx, el, r); return; }
-  const y = ws.year === 2027 ? "2027" : `2027–${ws.year}`;
+  const y = throughLabel(ws.year);
   const E = ends(ctx), typ = thru(r.add);
   const a = r.area;
   const uv = unk(ctx);
@@ -381,13 +382,13 @@ function forestRows(ctx: Ctx, r: Row): string {
       <dt>projected range, spread by the causal forest pattern</dt><dd data-testid="detail-forest-range">${small(typ * E.lo)} to ${permitsText(typ * E.hi)}</dd>`;
   }
   const lines = ctx.b.state.side_lines.filter((x) => x.where === "chart" && x.value !== undefined);
-  const fiveYr = ws.year === 2031;
+  const fiveYr = ws.year === YEARS[YEARS.length - 1];
   return fiveYr && lines.length ? `<dt>Comparison scenarios, at this area's share (context, not the result)</dt><dd data-testid="detail-side-lines">${lines.map((x) => `${esc(x.label)}: ${small(x.value! * share)}`).join("; ")}</dd>` : "";
 }
 
 function districtDetail(ctx: Ctx, el: HTMLElement, r: Row): void {
   const d = r.d!;
-  const y = ws.year === 2027 ? "2027" : `2027–${ws.year}`;
+  const y = throughLabel(ws.year);
   const E = ends(ctx), typ = thru(r.add);
   const rate = (v: number) => dec((v / r.homes / nYears()) * 1000);
   const pct = (x: number | null) => (x === null ? "" : x >= 0.995 ? "all of its single-family homes" : `${Math.round(x * 100)}% of its single-family homes`);
@@ -397,7 +398,7 @@ function districtDetail(ctx: Ctx, el: HTMLElement, r: Row): void {
       <dt>Single-family homes (placed with 2020 census blocks)</dt><dd>${int(r.homes)} ${pill("calculated")}</dd>
       <dt>Without statewide reform (baseline), ${y}</dt><dd>${permitsText(thru(r.base))} ${pill("calculated")}</dd>
       <dt>Added by statewide ADU reform, projected range, ${y}</dt><dd data-testid="detail-range"><strong>${small(typ * E.lo)} to ${permitsText(typ * E.hi)}</strong> ${pill("calculated")}</dd>
-      ${d.range90 && !forestOn(ctx) ? `<dt>The district's projected range, 2027–2031</dt><dd data-testid="detail-range90">${small(d.range90.low)} to ${permitsText(d.range90.high)}</dd>` : ""}
+      ${d.range90 && !forestOn(ctx) ? `<dt>The district's projected range, Years 1–5</dt><dd data-testid="detail-range90">${small(d.range90.low)} to ${permitsText(d.range90.high)}</dd>` : ""}
       ${forestRows(ctx, r)}
       <dt>Rate with the law</dt><dd>${rate(thru(r.base) + typ * E.lo)} to ${rate(thru(r.base) + typ * E.hi)} per 1,000 homes per year (current law ${rate(thru(r.base))})</dd>
     </dl>
@@ -433,7 +434,7 @@ function table(ctx: Ctx, main: HTMLElement): void {
   const v = unk(ctx);
   const stAdd = thru(ss.add), stBase = thru(ss.base);
   const ok = Math.abs(totAdd - stAdd) < 1 && Math.abs(totBase - stBase) < 1;
-  const y = ws.year === 2027 ? "2027" : `2027–${ws.year}`;
+  const y = throughLabel(ws.year);
   const what = un ? `${int(all.length)} ${GEO_PLURAL[ws.geo]} plus the "not allocated to a district" row (${dec(unAdd, 1)} permits)` : `${int(all.length)} ${GEO_PLURAL[ws.geo]}`;
   main.querySelector("#reconcile")!.innerHTML = `<p data-testid="reconcile" class="${ok ? "ok" : "bad"}">${ok ? "Checked:" : "Check failed:"} All ${what} add up to <strong>${int(totAdd * E.lo)} to ${int(totAdd * E.hi)}</strong> additional (projected range) and <strong>${int(totBase)}</strong> baseline permits for ${y}${v.adopted ? "" : ` (uncoded places ${esc(v.label.toLowerCase())})`}${fo ? " (spread by the causal forest pattern)" : ""}; the statewide figures are ${int(stAdd * E.lo)} to ${int(stAdd * E.hi)} and ${int(stBase)}. ${int(totHomes)} single-family homes. Each row is rounded to whole permits for display; totals add the unrounded values, so rounded rows can differ from a total by a permit or two.</p>`;
   const limit = ws.showAll || ws.geo !== "munis" ? rs.length : 50;

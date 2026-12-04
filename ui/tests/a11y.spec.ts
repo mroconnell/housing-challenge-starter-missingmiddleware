@@ -72,7 +72,7 @@ test("a11y: switch and slider names are short and describe the choice", async ({
   await page.goto("#/where");
   for (const g of ["Areas", "Show", "Measure", "Spread the law's addition by"]) await expect(page.getByRole("group", { name: g, exact: true })).toBeVisible();
   await expect(page.getByRole("group", { name: /Places whose local ADU rules we have not coded/ })).toBeVisible();
-  await expect(page.getByRole("slider", { name: /Through year/ })).toHaveAttribute("aria-valuetext", "through 2031");
+  await expect(page.getByRole("slider", { name: /Through year/ })).toHaveAttribute("aria-valuetext", "through Year 5");
   await expect(page.locator("#map canvas")).toHaveAttribute("aria-label", /Map of counties.*table below/);
   await expect(page.getByRole("searchbox", { name: "Search" })).toBeVisible();
 });

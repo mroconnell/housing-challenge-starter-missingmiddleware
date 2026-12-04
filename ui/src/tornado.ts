@@ -10,7 +10,7 @@ import { details } from "./app";
 import { esc } from "./format";
 import { num, type Range90 } from "./range";
 
-/** One setting of an input: its plain name and the reform's total over 2027–2031 at that setting. */
+/** One setting of an input: its plain name and the reform's total over Years 1–5 at that setting. */
 export interface Setting { name: string; value: number }
 /** One input row. `ids` are the original what-ifs it draws (more than one when they are settings of the same input). */
 export interface InputRow { ids: string[]; label: string; settings: Setting[]; note?: string }
@@ -58,7 +58,7 @@ export function tornadoHTML(o: {
     ${shown.length ? `<ul class="tn-rows" aria-label="${esc(o.unit)}: ${shown.length} inputs, largest swing first">${shown.map(row).join("")}</ul>
     <p class="tn-axis small muted" aria-hidden="true"><span>${num(Math.round(min))}</span><span>${num(Math.round(max))}</span></p>` : `<p class="small">No input tested here moves the five-year total.</p>`}
     ${notes.length ? `<ul class="plain small muted tn-notes">${notes.map((b) => `<li><strong>${esc(b.label)}:</strong> ${esc(b.note!)}</li>`).join("")}</ul>` : ""}
-    ${flat.length ? `<p class="small" data-testid="${esc(o.prefix)}-inputs-flat"><strong>Tested, no change to the 2027–2031 total:</strong></p><ul class="plain small tn-flat">${flat.map((b) => `<li data-whatif="${ids(b)}" data-swing="0">${esc(b.label)}${b.note ? ` <span class="muted">(${esc(b.note)})</span>` : ""}</li>`).join("")}</ul>` : ""}
+    ${flat.length ? `<p class="small" data-testid="${esc(o.prefix)}-inputs-flat"><strong>Tested, no change to the Years 1–5 total:</strong></p><ul class="plain small tn-flat">${flat.map((b) => `<li data-whatif="${ids(b)}" data-swing="0">${esc(b.label)}${b.note ? ` <span class="muted">(${esc(b.note)})</span>` : ""}</li>`).join("")}</ul>` : ""}
     ${details("Show as a table", table)}
   </div>`;
 }
@@ -80,7 +80,7 @@ export function otherWaysHTML(o: { prefix: string; rows: OtherRow[]; range: Rang
   const groups = [...new Set(o.rows.map((r) => r.group ?? ""))];
   const list = (rs: OtherRow[]) => `<ul class="vs-band ow-rows" aria-label="${esc(o.unit)}">${rs.map(row).join("")}</ul>`;
   const table = `<div class="table-wrap"><table class="data" data-testid="${esc(o.prefix)}-other-table"><caption>${esc(o.unit)}: other ways to estimate it, against the projected range ${num(R.low)} to ${num(R.high)}</caption>
-    <thead><tr><th scope="col">Other way</th><th scope="col" class="num">Total, 2027–2031</th><th scope="col">Against the projected range</th></tr></thead>
+    <thead><tr><th scope="col">Other way</th><th scope="col" class="num">Total, Years 1–5</th><th scope="col">Against the projected range</th></tr></thead>
     <tbody>${o.rows.map((r) => `<tr><th scope="row">${esc(r.label)}${r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ""}</th><td class="num">${txt(r)}</td><td>${inside(r) ? "inside" : "outside"}</td></tr>`).join("")}</tbody></table></div>`;
   return `<div class="ow" data-testid="${esc(o.prefix)}-other">
     <p class="small muted tn-legend"><span class="tn-key tn-key-band" aria-hidden="true"></span>Shaded: the projected range, ${num(R.low)} to ${num(R.high)}. A hollow dot sits outside it. The thin line is zero.</p>

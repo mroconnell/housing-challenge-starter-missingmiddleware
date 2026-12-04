@@ -1,5 +1,5 @@
 // Each reform's Brief tab carries the estimate card moved from the Introduction's ranges table (owner, 2026-11-12):
-// "The estimate, 2027–2031 (90% range)", the low and high ends with the unit (read from the reform's own bundle), and the
+// "The estimate, Years 1–5 (90% range)", the low and high ends with the unit (read from the reform's own bundle), and the
 // "How we count" line from ui/src/howwecount.ts, the same line as the reform's Summary.
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
@@ -21,7 +21,7 @@ const CASES: { id: string; pre: string; root: string; file: string; unit: string
   { id: "middle", pre: "/middle", root: "scenarios/middle/runs/", file: "statewide.json", unit: "extra homes in 2–4 unit buildings", ends: (b) => [b.core.lower, b.core.upper] },
   { id: "tod", pre: "/tod", root: "scenarios/tod/runs/", file: "statewide.json", unit: "extra homes permitted near transit", ends: (b) => [b.range90.low, b.range90.high] },
 ];
-// the owner-approved numbers the cards must show (five-year totals, 2027–2031)
+// the owner-approved numbers the cards must show (five-year totals, Years 1–5)
 const EXPECTED: Record<string, [string, string]> = {
   adu: ["8,055", "13,666"], middle: ["−482", "+4,515"], tod: ["3,922", "16,335"],
 };
@@ -38,7 +38,7 @@ for (const c of CASES) {
     const card = page.getByTestId("brief-estimate");
     await expect(card).toHaveCount(1);
     await expect(card).toHaveAttribute("data-reform", c.id);
-    await expect(card.getByRole("heading", { name: "Projected range, 2027–2031 (90%)", exact: true })).toBeVisible();
+    await expect(card.getByRole("heading", { name: "Projected range, Years 1–5 (90%)", exact: true })).toBeVisible();
     const b = await bundle(page, c.root, c.file);
     const [lo, hi] = c.ends(b);
     const f = lo < 0 ? signed : fmt;

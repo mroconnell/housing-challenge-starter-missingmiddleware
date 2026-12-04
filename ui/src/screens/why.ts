@@ -22,7 +22,7 @@ function style(kind: string): Partial<Series> & { color: string } {
 function spaghetti(el: HTMLElement, lines: Line[], title: string, xLabel: string, units: string): void {
   const ks = Array.from(new Set(lines.flatMap((l) => l.points.map((p) => p.k)))).sort((a, b) => a - b);
   xyChart(el, {
-    title, xTicks: ks, xFormat: (k) => String(k), yLabel: units, yFormat: (y) => y.toFixed(1),
+    title, xTicks: ks, xFormat: (k) => `Year ${k}`, yLabel: units, yFormat: (y) => y.toFixed(1),
     desc: `${lines.length} lines. ` + lines.filter((l) => l.kind !== "state" && l.kind !== "city").map((l) => `${l.name}: ${l.points.map((p) => `year ${p.k} ${dec(p.rate)}`).join(", ")}`).join(". "),
     vline: { x: 0.5, label: "law takes effect" },
     series: [...lines].sort((a, b) => (a.kind === "state" || a.kind === "city" ? -1 : 0) - (b.kind === "state" || b.kind === "city" ? -1 : 0))
@@ -84,7 +84,7 @@ export function renderWhy(ctx: Ctx, main: HTMLElement): void {
     <p class="muted">${esc(ev.spaghetti_states.units)}. ${esc(ev.spaghetti_states.x_label)}. Each grey line is one state's measured area; Maine and Massachusetts have one year so far.</p>
     <div class="chart-box" id="sp-states"></div>
     ${legendHTML([{ name: "One statewide-law state", color: "#7d8682", width: 1.3 }, { name: "California (2017 law)", color: COLORS.ref, width: 1.5 }, { name: "Median across states (California not included)", color: "#2f6db5", width: 4 },
-      { name: wiName("wi_central"), color: COLORS.central, width: 3 }, { name: wiName("wi_lower"), color: COLORS.lower, dash: DASH.lower }, { name: wiName("wi_upper"), color: COLORS.upper, dash: DASH.upper }, { name: "Wisconsin under current law (model baseline for 2027)", color: "#c2272d", dash: "6 3 2 3" }])}
+      { name: wiName("wi_central"), color: COLORS.central, width: 3 }, { name: wiName("wi_lower"), color: COLORS.lower, dash: DASH.lower }, { name: wiName("wi_upper"), color: COLORS.upper, dash: DASH.upper }, { name: "Wisconsin under current law (model baseline for Year 1)", color: "#c2272d", dash: "6 3 2 3" }])}
     <details><summary>Show the data</summary>${dataTable(ev.spaghetti_states.lines, "Rates by year since the statewide law, permits per 1,000 single-family homes per year")}</details>
     <p class="links">${docLink(ev.spaghetti_states.png)}</p>
   </section>

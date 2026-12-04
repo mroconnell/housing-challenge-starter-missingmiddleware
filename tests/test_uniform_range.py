@@ -41,7 +41,7 @@ class TestTodRange(unittest.TestCase):
         self.assertIn("1.1827", self.R["method"])
         self.assertIn("84.5%", self.R["coverage"])
         self.assertIn("69%", self.R["coverage"])
-        self.assertEqual(self.R["unit"], "extra homes permitted near major transit stops, Wisconsin, 2027–2031")
+        self.assertEqual(self.R["unit"], "extra homes permitted near major transit stops, Wisconsin, Years 1–5")
 
     def test_yearly_band_follows_the_central_profile(self):
         typ = next(s for s in self.sw["scenarios"] if s["id"] == "typical")

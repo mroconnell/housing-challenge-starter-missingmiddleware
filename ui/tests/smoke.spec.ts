@@ -75,7 +75,7 @@ test("map table reconciles to the state for each year and geography", async ({ p
   await slider.focus();
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
-  await expect(page.locator("#year-out")).toHaveText("2029");
+  await expect(page.locator("#year-out")).toHaveText("Year 3");
   await expect(rec).toContainText(`${fmt(sum(cen.additional_by_year.slice(0, 3)) * lo)} to ${fmt(sum(cen.additional_by_year.slice(0, 3)) * hi)}`);
   await expect(rec).toContainText("Checked:");
   await page.getByRole("radio", { name: "Cities, villages and towns" }).check();
@@ -201,8 +201,8 @@ test("map defaults and county labels", async ({ page }) => {
   await expect(page.locator('input[name="geo"][value="counties"]')).toBeChecked();
   await expect(page.locator('input[name="measure"][value="count"]')).toBeChecked();
   await expect(page.locator('input[name="layer"][value="additional"]')).toBeChecked();
-  await expect(page.locator("#year-out")).toHaveText("2031");
-  await expect(page.locator("#map-title")).toContainText("2027–2031");
+  await expect(page.locator("#year-out")).toHaveText("Year 5");
+  await expect(page.locator("#map-title")).toContainText("Years 1–5");
   await expect(page.locator("#lbl")).toBeChecked();
   // the glyphs are self-hosted: the first label range loads from the tool's own server
   const glyph = await page.request.get("fonts/open-sans-semibold/0-255.pbf");
@@ -444,13 +444,13 @@ test("ADU How sure and Where carry the 90% range, its coverage note and the How-
 test("Where map key: its title states what is mapped and the unit, and follows Show and Measure (owner 2026-11-11)", async ({ page }) => {
   await page.goto("#/where");
   const t = page.getByTestId("map-legend-title");
-  await expect(t).toHaveText("ADU permits added by the law, 2027–2031, low end of the projected range (per area)");
+  await expect(t).toHaveText("ADU permits added by the law, Years 1–5, low end of the projected range (per area)");
   await page.getByRole("radio", { name: "Per 1,000 homes per year" }).check();
-  await expect(t).toHaveText("ADU permits added by the law, 2027–2031, low end of the projected range, per 1,000 single-family homes per year");
+  await expect(t).toHaveText("ADU permits added by the law, Years 1–5, low end of the projected range, per 1,000 single-family homes per year");
   await page.getByRole("radio", { name: "Permits", exact: true }).check();
   await expect(t).toContainText("(per area)");
   await page.getByRole("radio", { name: "Baseline growth" }).check();
-  await expect(t).toHaveText("ADU permits without statewide reform (baseline growth), 2027–2031 (per area)");
+  await expect(t).toHaveText("ADU permits without statewide reform (baseline growth), Years 1–5 (per area)");
   await page.getByRole("radio", { name: "Existing homes" }).check();
   await expect(t).toHaveText("Existing single-family homes (per area)");
   // classes below 1 permit keep one decimal; the title carries the unit

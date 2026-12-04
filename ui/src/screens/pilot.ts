@@ -2,6 +2,7 @@ import { COLORS, DASH, details, pilotBanner, scenKey, scenPhrase, scenShort, typ
 import { bindChartMode, chartModeToggleHTML, legendHTML, xyChart, type ChartMode } from "../charts";
 import { PATHS, sum } from "../data";
 import { dec, esc, int, missing, pill, YEARS } from "../format";
+import { isForecastYear, yearLabel } from "../years";
 
 const PROV: Record<string, string> = {
   detached_allowed: "Detached ADU", attached_allowed: "Attached or internal ADU", owner_occupancy: "Owner must live on site",
@@ -48,13 +49,13 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
   <h2 class="pilot-name" data-testid="pilot-name">${esc(p.name)}, ${esc(p.county)}</h2>
   <p class="lede" data-testid="pilot-takeaway">${esc(p.description)}</p>
   ${p.like ? `<div class="note-box" role="note" data-testid="madison-note"><p><strong>${esc(p.like.title)}.</strong> ${esc(p.like.text)}</p>
-    ${details("Details", `<p class="small">${esc(p.like.detail)}</p><p class="small">${esc(ctx.b.manifest.terms.never_subtracts ?? "")}</p>${nbrs.length ? `<p class="small" data-testid="madison-neighbours">With the law, 2027–2031, ${esc(scenPhrase(ctx))}: the law adds ${dec(addRate(p))} permits per 1,000 single-family homes per year in Madison, against ${dec(addRate(nbrsAdd[0]))} (${esc(nbrsAdd[0].name)}) to ${dec(addRate(nbrsAdd[nbrsAdd.length - 1]))} (${esc(nbrsAdd[nbrsAdd.length - 1].name)}) in the ${nbrs.length} other ${esc(p.county)} places with more than 2,000 single-family homes. Rate with the law: Madison ${dec(rate5(p))}; those places ${dec(rate5(nbrs[0]))} to ${dec(rate5(nbrs[nbrs.length - 1]))}.</p>` : ""}`)}</div>` : ""}
+    ${details("Details", `<p class="small">${esc(p.like.detail)}</p><p class="small">${esc(ctx.b.manifest.terms.never_subtracts ?? "")}</p>${nbrs.length ? `<p class="small" data-testid="madison-neighbours">With the law, Years 1–5, ${esc(scenPhrase(ctx))}: the law adds ${dec(addRate(p))} permits per 1,000 single-family homes per year in Madison, against ${dec(addRate(nbrsAdd[0]))} (${esc(nbrsAdd[0].name)}) to ${dec(addRate(nbrsAdd[nbrsAdd.length - 1]))} (${esc(nbrsAdd[nbrsAdd.length - 1].name)}) in the ${nbrs.length} other ${esc(p.county)} places with more than 2,000 single-family homes. Rate with the law: Madison ${dec(rate5(p))}; those places ${dec(rate5(nbrs[0]))} to ${dec(rate5(nbrs[nbrs.length - 1]))}.</p>` : ""}`)}</div>` : ""}
 
   <div class="tiles tiles-4">
     <section class="tile"><h2 class="tile-label">Single-family homes</h2><p class="tile-num">${int(p.homes)}</p><p class="tile-sub">one-unit detached homes ${pill("observed")}</p><p class="tile-note">ACS 2020–2024.</p></section>
     <section class="tile"><h2 class="tile-label">Current-law rate used by the model</h2><p class="tile-num" data-testid="pilot-x">${dec(p.x_rate)}</p><p class="tile-sub">permits per 1,000 single-family homes per year ${pill(p.x_status)}</p><p class="tile-note">Basis: ${esc(p.basis_text)}. Range ${dec(p.x_low)}–${dec(p.x_high)}.${prov && p.note ? ` <strong>2026 so far</strong> (provisional, ${esc(provWhen)}): ${int(prov.units)} second homes, more than any full year.` : ""}</p></section>
-    <section class="tile"><h2 class="tile-label">${esc(L.baseline)}, 2027–2031</h2><p class="tile-num" data-testid="pilot-baseline">${int(base5)}</p><p class="tile-sub">permits without statewide reform ${pill("calculated")}</p><p class="tile-note">Range ${int(p.base_low_5yr)}–${int(p.base_high_5yr)}.</p></section>
-    <section class="tile tile-accent"><h2 class="tile-label">Added by statewide ADU reform (${esc(scenShort(ctx))})</h2><p class="tile-num" data-testid="pilot-additional">+${int(add5(sel))}</p><p class="tile-sub">additional permits over 2027–2031 ${pill("calculated")}</p><p class="tile-note">Lower / central / strong adoption: ${PATHS.map((k) => int(add5(k))).join(" / ")}.</p></section>
+    <section class="tile"><h2 class="tile-label">${esc(L.baseline)}, Years 1–5</h2><p class="tile-num" data-testid="pilot-baseline">${int(base5)}</p><p class="tile-sub">permits without statewide reform ${pill("calculated")}</p><p class="tile-note">Range ${int(p.base_low_5yr)}–${int(p.base_high_5yr)}.</p></section>
+    <section class="tile tile-accent"><h2 class="tile-label">Added by statewide ADU reform (${esc(scenShort(ctx))})</h2><p class="tile-num" data-testid="pilot-additional">+${int(add5(sel))}</p><p class="tile-sub">additional permits over Years 1–5 ${pill("calculated")}</p><p class="tile-note">Lower / central / strong adoption: ${PATHS.map((k) => int(add5(k))).join(" / ")}.</p></section>
   </div>
 
   <section class="card" aria-labelledby="h-rules">
@@ -68,12 +69,12 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
 
   <section class="card" aria-labelledby="h-hist">
     <h2 id="h-hist">Observed permits, then the forecast</h2>
-    <p class="muted">${esc(p.permits.label)}, from the city's ${esc(stage)}. Bars are observed counts; the hatched bar is a provisional, partial-year count. Lines are the model for 2027–2031.</p>
+    <p class="muted">${esc(p.permits.label)}, from the city's ${esc(stage)}. Bars are observed counts; the hatched bar is a provisional, partial-year count. Lines are the model for Years 1–5.</p>
     ${p.measured ? `<p class="small" data-testid="pilot-window"><strong>${p.measured.used_by_model ? `Window the model uses, ${esc(p.measured.window)}` : `Recent window, ${esc(p.measured.window)} (not used by the model, which uses ${esc(p.basis_text)})`}:</strong> ${int(p.measured.permits)} ${p.permits.stage === "application" ? (p.measured.permits === 1 ? "application" : "applications") : "second homes"} over ${dec(p.measured.thousand_home_years, 1)} thousand home-years = ${dec(p.measured.rate)} per 1,000 single-family homes per year.</p>` : ""}
     ${prov && p.programme ? `<div class="note-box" role="note" data-testid="madison-2026"><p><strong>${esc(p.programme.title)}.</strong> ${esc(p.programme.text)}</p>
-      <p class="small">2026 is provisional and partial (${esc(provWhen)}). The drop from the 2026 bar to the 2027 line is not the law cutting permits: the forecast starts from Madison's complete years 2022–2025, and Madison's 2026 count so far (${int(prov.units)} second homes on ${int(prov.permits ?? null)} permits) already exceeds the forecast for 2027 with the law (${int(with2027)}).</p>
-      ${details("Details", `<p class="small">${esc(p.programme.detail)}</p>${bo2026 ? `<p class="small">If Madison's 2026 pace held as its current-law rate, the statewide baseline would be ${int(bo2026.baseline)} permits over 2027–2031 (${bo2026.d_baseline > 0 ? "+" : "−"}${int(Math.abs(bo2026.d_baseline))}), the law's addition ${bo2026.d_additional > 0 ? "+" : "−"}${int(Math.abs(bo2026.d_additional))} and the total with the law ${bo2026.d_with_law > 0 ? "+" : "−"}${int(Math.abs(bo2026.d_with_law))} (central scenario); see How sure.</p>` : ""}`)}</div>` : ""}
-    <p class="summary">Without statewide reform the model expects about ${int(base5)} permits over 2027–2031. With the law, ${esc(scenPhrase(ctx))} adds ${int(add5(sel))}${p.like ? " (Madison follows the path of similar cities in Washington and Oregon, so all three scenarios are the same)" : `, with ${int(add5("lower"))} to ${int(add5("upper"))} from the lower to the strong adoption scenario`}.</p>
+      <p class="small">2026 is provisional and partial (${esc(provWhen)}). The drop from the 2026 bar to the Year 1 line is not the law cutting permits: the forecast starts from Madison's complete years 2022–2025, and Madison's 2026 count so far (${int(prov.units)} second homes on ${int(prov.permits ?? null)} permits) already exceeds the forecast for Year 1 with the law (${int(with2027)}).</p>
+      ${details("Details", `<p class="small">${esc(p.programme.detail)}</p>${bo2026 ? `<p class="small">If Madison's 2026 pace held as its current-law rate, the statewide baseline would be ${int(bo2026.baseline)} permits over Years 1–5 (${bo2026.d_baseline > 0 ? "+" : "−"}${int(Math.abs(bo2026.d_baseline))}), the law's addition ${bo2026.d_additional > 0 ? "+" : "−"}${int(Math.abs(bo2026.d_additional))} and the total with the law ${bo2026.d_with_law > 0 ? "+" : "−"}${int(Math.abs(bo2026.d_with_law))} (central scenario); see How sure.</p>` : ""}`)}</div>` : ""}
+    <p class="summary">Without statewide reform the model expects about ${int(base5)} permits over Years 1–5. With the law, ${esc(scenPhrase(ctx))} adds ${int(add5(sel))}${p.like ? " (Madison follows the path of similar cities in Washington and Oregon, so all three scenarios are the same)" : `, with ${int(add5("lower"))} to ${int(add5("upper"))} from the lower to the strong adoption scenario`}.</p>
     ${chartModeToggleHTML("adu-pilot-chart-mode")}
     <div class="chart-box" id="pilot-chart"></div>
     <div id="pilot-legend"></div>
@@ -83,8 +84,8 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
       <tbody>${obs.map((o) => `<tr><th scope="row">${o.year}</th><td class="num">${o.units === null ? missing(o.reason ?? "no record") : int(o.units)}</td><td class="num">${o.permits === null || o.permits === undefined ? "—" : int(o.permits)}</td><td>${o.units === null ? "" : o.status === "provisional" ? `${pill("observed")} provisional, partial year` : pill("observed")}</td></tr>`).join("")}</tbody></table></div>
     <div class="table-wrap"><table class="data" data-testid="pilot-table"><caption>Forecast permits by year (model)</caption>
       <thead><tr><th scope="col">Year</th><th scope="col" class="num">${esc(L.baseline)}</th>${PATHS.map((k) => `<th scope="col" class="num">${esc(scenKey(ctx, k))}: ${esc(L.added)}</th>`).join("")}</tr></thead>
-      <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${y}</th><td class="num">${dec(p.base[i], 1)}</td>${PATHS.map((k) => `<td class="num">${dec(p.add[k][i], 1)}</td>`).join("")}</tr>`).join("")}</tbody>
-      <tfoot><tr><th scope="row">2027–2031</th><td class="num">${dec(base5, 1)}</td>${PATHS.map((k) => `<td class="num" data-testid="pilot-total-${k}">${dec(add5(k), 1)}</td>`).join("")}</tr></tfoot></table></div>
+      <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${yearLabel(y)}</th><td class="num">${dec(p.base[i], 1)}</td>${PATHS.map((k) => `<td class="num">${dec(p.add[k][i], 1)}</td>`).join("")}</tr>`).join("")}</tbody>
+      <tfoot><tr><th scope="row">Years 1–5</th><td class="num">${dec(base5, 1)}</td>${PATHS.map((k) => `<td class="num" data-testid="pilot-total-${k}">${dec(add5(k), 1)}</td>`).join("")}</tr></tfoot></table></div>
     </div>
     <p class="muted small">Forecast values keep one decimal here so the pilot can be checked by hand against the Gate 3 packet; they are expected values for the whole ${esc(p.name.split(" ").pop() ?? "place")}, not counts for any lot. Source: ${esc(p.permits.source)} and the adopted model run.</p>
   </section>`;
@@ -98,8 +99,8 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
     main.querySelector("#pilot-legend")!.innerHTML = legend(mode);
     if (mode === "extra") {
       xyChart(main.querySelector("#pilot-chart")!, {
-        title: `${p.name}: extra second-home permits from the law, 2027 to 2031`,
-        desc: `Extra permits above ${L.baseline.toLowerCase()}, which is the zero line. In 2031: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(p.add[k][4], 1)}`).join(", ")}. Over 2027–2031: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(add5(k), 1)}`).join(", ")}. The forecast table below has the same values.`,
+        title: `${p.name}: extra second-home permits from the law, Years 1 to 5`,
+        desc: `Extra permits above ${L.baseline.toLowerCase()}, which is the zero line. In Year 5: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(p.add[k][4], 1)}`).join(", ")}. Over Years 1–5: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(add5(k), 1)}`).join(", ")}. The forecast table below has the same values.`,
         yLabel: "Extra permits per year", xTicks: YEARS,
         series: [
           { name: "baseline", color: COLORS.baseline, dash: DASH.baseline, values: YEARS.map((y) => ({ x: y, y: 0 })) },
@@ -110,12 +111,12 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
     }
     xyChart(main.querySelector("#pilot-chart")!, {
       title: `${p.name}: second-home permits per year, observed and forecast`,
-      desc: `Observed ${obs.filter((o) => o.units !== null).map((o) => `${o.year} ${o.units}`).join(", ")}. Forecast 2027–2031 baseline about ${dec(p.base[0], 1)} a year; with the law in 2031: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(p.base[4] + p.add[k][4], 1)}`).join(", ")}.`,
-      yLabel: "Permits per year", xTicks: years, xFormat: (x) => (x % 2 === 0 || x === 2027 ? String(x) : `’${String(x).slice(2)}`),
+      desc: `Observed ${obs.filter((o) => o.units !== null).map((o) => `${o.year} ${o.units}${o.status === "provisional" ? " (provisional, partial year)" : ""}`).join(", ")}. Forecast Years 1–5 baseline about ${dec(p.base[0], 1)} a year; with the law in Year 5: ${PATHS.map((k) => `${ctx.scen(k).label} ${dec(p.base[4] + p.add[k][4], 1)}`).join(", ")}.`,
+      yLabel: "Permits per year", xTicks: years, xFormat: (x) => (isForecastYear(x) ? yearLabel(x) : x % 2 === 0 ? String(x) : `’${String(x).slice(2)}`),
       vline: { x: 2026.5, label: "law (stylized)" },
       notes: [
         ...(prov ? [{ x: prov.year, y: prov.units ?? 0, text: p.note ? "2026: provisional,\npartial year" : "provisional", anchor: "end" as const }] : []),
-        ...(p.note ? [{ x: 2027, y: with2027, text: `2027 with the law: ${int(with2027)}\n(path of cities like Madison)`, anchor: "start" as const, dy: 32 }] : []),
+        ...(p.note ? [{ x: YEARS[0], y: with2027, text: `Year 1 with the law: ${int(with2027)}\n(path of cities like Madison)`, anchor: "start" as const, dy: 32 }] : []),
       ],
       bars: { name: "observed", color: COLORS.observed, values: obs.map((o) => ({ x: o.year, y: o.units, hatch: o.status === "provisional" })) },
       series: [

@@ -65,7 +65,7 @@ for (const id of ["adu", "middle", "tod"]) {
     await expect(card.getByTestId("range-high")).toHaveText(num(r.R.high));
     await expect(card).toContainText("Low end");
     await expect(card).toContainText("High end");
-    await expect(card.getByTestId("range-unit")).toContainText("2027–2031 (projected range, 90%)");
+    await expect(card.getByTestId("range-unit")).toContainText("Years 1–5 (projected range, 90%)");
     await expect(page.getByTestId("summary-how")).toContainText("How we count.");
     // only one row of links under the chart
     const links = page.getByTestId("summary-links").locator("a");
@@ -87,7 +87,7 @@ for (const id of ["adu", "middle", "tod"]) {
       await expect(pop).toBeVisible();
       await expect(pop).toContainText(s.label);
       await expect(pop.getByTestId("pop-side-value")).toHaveText(num(s.value!));
-      await expect(pop).toContainText("2027–2031");
+      await expect(pop).toContainText("Years 1–5");
       await expect(pop.getByTestId("pop-side-note")).toHaveText(s.note);
     }
     await svg.dispatchEvent("pointerleave");

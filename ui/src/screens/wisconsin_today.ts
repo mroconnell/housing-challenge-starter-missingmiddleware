@@ -16,6 +16,7 @@ import type { TodBundle } from "../scenarios/tod/types";
 import type { ShellEnv } from "../scenarios/types";
 import { aduTodayHTML, allHousingHTML, drawAllHousingCharts } from "./today";
 import { baselineFromCsv, baselineYearsFromCsv } from "./intro";
+import { forecastLabel, forecastTick, yearLabel } from "../years";
 
 /** Each reform's loaded bundle, or null when it could not load (that section then says "not yet available"). */
 export interface TodayData { adu: Bundle | null; tod: TodBundle | null }
@@ -51,9 +52,9 @@ export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (i
   <p class="lede">Where Wisconsin's housing stands now, and how many homes it would permit under current law, before any reform. Then, for each reform, what Wisconsin looks like today on the thing that reform changes.</p>
 
   <section class="card range-card" aria-labelledby="wt-base-h" data-testid="wt-baseline">
-    <h2 id="wt-base-h">Homes permitted under current law, 2027–2031</h2>
+    <h2 id="wt-base-h">Homes permitted under current law, Years 1–5</h2>
     <p class="range-ends"><span class="range-end"><span class="range-end-label">About</span><span class="range-end-num" data-testid="wt-baseline-total">${int(b.central)}</span></span></p>
-    <p class="range-unit">homes of all kinds permitted in Wisconsin over 2027–2031 under current law (projected range, 90%: <span data-testid="wt-baseline-range">${int(b.low)} to ${int(b.high)}</span>)</p>
+    <p class="range-unit">homes of all kinds permitted in Wisconsin over Years 1–5 under current law (projected range, 90%: <span data-testid="wt-baseline-range">${int(b.low)} to ${int(b.high)}</span>)</p>
     <p class="small">This is the shared baseline every reform is compared with. It holds each place at its 2023–2025 average. Its projected range comes from how far five-year totals strayed from such forecasts in the other 50 states, 1992–2020. ${pill("calculated")}</p>
     <div class="chart-box" id="wt-base-chart"></div>
     ${legendHTML([{ name: "Observed homes permitted (Milwaukee's apartments estimated)", color: "#4b5450", width: 2 }, { name: "Current law (projected range shaded)", color: "#17644f", dash: "7 5" }])}
@@ -61,8 +62,8 @@ export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (i
       <div class="table-wrap"><table class="data" data-testid="wt-baseline-table"><caption>Homes permitted in Wisconsin, all sizes: observed, then current law with its projected range</caption>
         <thead><tr><th scope="col">Year</th><th scope="col">Kind</th><th scope="col" class="num">Homes permitted</th><th scope="col" class="num">Low end</th><th scope="col" class="num">High end</th></tr></thead>
         <tbody>${by.observed.map((r) => `<tr><th scope="row">${r.year}</th><td>Observed</td><td class="num">${int(r.value)}</td><td class="num">—</td><td class="num">—</td></tr>`).join("")}
-        ${by.projected.map((r) => `<tr><th scope="row">${r.year}</th><td>${r.bridge ? "Current law (bridge year)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
-        <tr><th scope="row">2027–2031</th><td>Current law</td><td class="num">${int(b.central)}</td><td class="num">${int(b.low)}</td><td class="num">${int(b.high)}</td></tr></tbody></table></div>
+        ${by.projected.map((r) => `<tr><th scope="row">${forecastLabel(r.year)}</th><td>${r.bridge ? "Current law (bridge year, no reform)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
+        <tr><th scope="row">Years 1–5</th><td>Current law</td><td class="num">${int(b.central)}</td><td class="num">${int(b.low)}</td><td class="num">${int(b.high)}</td></tr></tbody></table></div>
       <p class="small muted">Sources: reference/housing_baseline_statewide_by_year.csv and reference/housing_baseline_band.csv (shared baseline v4). The five-year ends are the total times the range's two multipliers; yearly rows may not add exactly to them because of rounding. A dash means no range: observed years are counts.</p>
     </details>
   </section>
@@ -81,16 +82,16 @@ export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (i
   // Section 1 chart: observed, then current law with its range
   const proj6 = by.projected;
   xyChart(main.querySelector<HTMLElement>("#wt-base-chart")!, {
-    title: `Homes permitted in Wisconsin each year, ${by.observed[0].year} to ${proj[proj.length - 1].year}: observed, then current law`,
-    desc: `Observed ${by.observed[0].year}–${lastObs.year}: from ${int(Math.min(...by.observed.map((r) => r.value)))} to ${int(Math.max(...by.observed.map((r) => r.value)))} homes a year (${int(lastObs.value)} in ${lastObs.year}). Current law: about ${int(proj[0].central)} a year (projected range ${int(proj[0].low)} to ${int(proj[0].high)}), ${int(b.central)} over 2027–2031. The table below has every value.`,
+    title: `Homes permitted in Wisconsin each year, ${by.observed[0].year} to ${yearLabel(proj[proj.length - 1].year)}: observed, then current law`,
+    desc: `Observed ${by.observed[0].year}–${lastObs.year}: from ${int(Math.min(...by.observed.map((r) => r.value)))} to ${int(Math.max(...by.observed.map((r) => r.value)))} homes a year (${int(lastObs.value)} in ${lastObs.year}). Current law: about ${int(proj[0].central)} a year (projected range ${int(proj[0].low)} to ${int(proj[0].high)}), ${int(b.central)} over Years 1–5. The table below has every value.`,
     yLabel: "Homes permitted per year", xTicks: [...by.observed.map((r) => r.year), ...proj6.map((r) => r.year)],
-    xFormat: (x: number) => (window.innerWidth < 600 && (x - by.observed[0].year) % 4 !== 0 ? "" : String(x)),
+    xFormat: (x: number) => (window.innerWidth < 600 && (x - by.observed[0].year) % 4 !== 0 ? "" : forecastTick(x)),
     series: [
       { name: "Observed", values: by.observed.map((r) => ({ x: r.year, y: r.value })), color: "#4b5450", width: 2, marker: "circle" },
       { name: "Current law", values: [{ x: lastObs.year, y: lastObs.value }, ...proj6.map((r) => ({ x: r.year, y: r.central }))], color: "#17644f", dash: "7 5" },
     ],
     band: { name: "Current-law range", lo: proj6.map((r) => ({ x: r.year, y: r.low })), hi: proj6.map((r) => ({ x: r.year, y: r.high })), color: "#17644f" },
-    vline: { x: 2026.5, label: "2027–2031" },
+    vline: { x: 2026.5, label: "Years 1–5" },
   });
   if (d.adu) drawAllHousingCharts(main.querySelector<HTMLElement>("#wt-all")!, d.adu.state);
 

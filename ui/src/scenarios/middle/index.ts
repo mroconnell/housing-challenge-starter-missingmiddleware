@@ -7,11 +7,12 @@ import { loadWiHomes, renderSummary, type SummaryInput, type WiHomes } from "../
 import { inOutCardHTML } from "../../inout";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
 import type { MountedReform, ReformEntry, ReformModule, Route, ShellEnv } from "../types";
+import { assumptionLine, yearLabel } from "../../years";
 
 /** The modeled law, shown on Why and in the Summary's policy box. */
 /** "The policy" on the middle housing Summary: the owner's text, word for word (2026-11-11 20:23). */
 export const MIDDLE_POLICY_TEXT = "Allowing 2–6 homes, up to three stories, on parcels now limited to one single-family home. Setbacks and lot coverage are assumed not to block them.";
-export const MIDDLE_LAW_TEXT = "From 1 January 2027 (illustrative), any lot now limited to one home could have 2–6 homes, up to 3 stories, without special approval. Setbacks and lot coverage are assumed not to block them.";
+export const MIDDLE_LAW_TEXT = "From 1 January of Year 1 (illustrative), any lot now limited to one home could have 2–6 homes, up to 3 stories, without special approval. Setbacks and lot coverage are assumed not to block them.";
 
 // ---- bundle types --------------------------------------------------------------------------
 interface Range { lower: number; central: number; upper: number }
@@ -109,17 +110,17 @@ function details(b: MiddleBundle): string {
   return `
   <h2 class="section-h" id="h-details" data-testid="details">Details</h2>
   <p data-testid="mid-headline">${esc(s.headline)}</p>
-  ${rangeCardHTML({ title: "Homes in 2–4 unit buildings, 2027–2031", range: R, baselineTotal: ALL_HOUSING_BASELINE_2027_2031, testid: "range-card", headingLevel: 3 })}
+  ${rangeCardHTML({ title: "Homes in 2–4 unit buildings, Years 1–5", range: R, baselineTotal: ALL_HOUSING_BASELINE_2027_2031, testid: "range-card", headingLevel: 3 })}
   <section class="card" aria-labelledby="h-mid-timing"><h3 id="h-mid-timing">Timing</h3>
-    <p>${esc(s.timing.label)}: ${num(R.low)} to ${num(R.high)}. ${esc(s.timing.toggle_off_label)}: <span data-testid="flat-range">${num(F.low)} to ${num(F.high)}</span> extra homes in 2–4 unit buildings over 2027–2031 (projected range).</p>
+    <p>${esc(s.timing.label)}: ${num(R.low)} to ${num(R.high)}. ${esc(s.timing.toggle_off_label)}: <span data-testid="flat-range">${num(F.low)} to ${num(F.high)}</span> extra homes in 2–4 unit buildings over Years 1–5 (projected range).</p>
     <p class="small muted">${esc(s.timing.note)}</p></section>
   <section class="card" aria-labelledby="h-mid-years"><h3 id="h-mid-years">Extra 2–4 unit homes each year</h3>
     <div class="table-wrap"><table class="data" data-testid="compare-table"><caption>Extra homes in 2–4 unit buildings by year, projected range, with each timing</caption>
       <thead><tr><th scope="col">Year</th><th scope="col" class="num">${esc(s.timing.label)}: low end</th><th scope="col" class="num">${esc(s.timing.label)}: high end</th><th scope="col" class="num">${esc(s.timing.toggle_off_label)}: low end</th><th scope="col" class="num">${esc(s.timing.toggle_off_label)}: high end</th></tr></thead>
-      <tbody>${R.years.map((y, i) => `<tr><th scope="row">${y.year}</th>${row(y)}${row(F.years[i])}</tr>`).join("")}
-      <tr><th scope="row">2027–2031</th><td class="num" data-testid="table-range-low">${num(R.low)}</td><td class="num" data-testid="table-range-high">${num(R.high)}</td><td class="num">${num(F.low)}</td><td class="num">${num(F.high)}</td></tr></tbody></table></div>
+      <tbody>${R.years.map((y, i) => `<tr><th scope="row">${yearLabel(y.year)}</th>${row(y)}${row(F.years[i])}</tr>`).join("")}
+      <tr><th scope="row">Years 1–5</th><td class="num" data-testid="table-range-low">${num(R.low)}</td><td class="num" data-testid="table-range-high">${num(R.high)}</td><td class="num">${num(F.low)}</td><td class="num">${num(F.high)}</td></tr></tbody></table></div>
     <p class="small muted">${esc(R.years_method ?? "")} Yearly rows may not add exactly to the totals because of rounding.</p></section>
-  <section class="card" aria-labelledby="h-mid-side"><h3 id="h-mid-side">Comparison scenarios</h3>${sideLinesHTML(chartLines, "extra homes, 2027–2031", "side-lines", "All but the last are drawn on the Summary chart; the all-building-sizes scenario is far above its scale. None changes the projected range.")}</section>`;
+  <section class="card" aria-labelledby="h-mid-side"><h3 id="h-mid-side">Comparison scenarios</h3>${sideLinesHTML(chartLines, "extra homes, Years 1–5", "side-lines", "All but the last are drawn on the Summary chart; the all-building-sizes scenario is far above its scale. None changes the projected range.")}</section>`;
 }
 
 function where(b: MiddleBundle, main: HTMLElement): void {
@@ -128,7 +129,7 @@ function where(b: MiddleBundle, main: HTMLElement): void {
   <h1>Where the extra homes would be</h1>
   <p class="lede">Every place gets the same measured rate per single-family home, so each place's range is the statewide projected range times its share of Wisconsin's single-family homes. Nothing here is measured place by place.</p>
   <section class="card"><h2>25 places with the most single-family homes</h2><div class="table-wrap"><table class="data">
-    <caption class="sr-only">Extra 2–4 unit homes, 2027–2031, projected range, by place</caption>
+    <caption class="sr-only">Extra 2–4 unit homes, Years 1–5, projected range, by place</caption>
     <thead><tr><th scope="col">Place</th><th scope="col" class="num">Single-family homes</th><th scope="col" class="num">Low end</th><th scope="col" class="num">High end</th></tr></thead>
     <tbody>${top.map((a) => `<tr><th scope="row">${esc(a.name)}</th><td class="num">${int(a.sf_homes)}</td><td class="num">${num(a.lower)}</td><td class="num">${num(a.upper)}</td></tr>`).join("")}</tbody></table></div>
     <p class="small muted">${b.areas.length.toLocaleString("en-US")} places in all. Single-family homes from ACS 2020–2024 (detached and attached).</p></section>`;
@@ -165,11 +166,11 @@ function howSure(b: MiddleBundle, main: HTMLElement): void {
   const w = middleWhatIfs(b);
   main.innerHTML = `
   <h1>How sure we are</h1>
-  <p class="lede">Projected range (90%) for 2–4 unit homes: ${num(R.low)} to ${num(R.high)} extra homes over 2027–2031. ${esc(R.coverage)}</p>
-  ${howSureChartsHTML({ prefix: "mid", unit: "Extra homes in 2–4 unit buildings, 2027–2031", range: R,
+  <p class="lede">Projected range (90%) for 2–4 unit homes: ${num(R.low)} to ${num(R.high)} extra homes over Years 1–5. ${esc(R.coverage)}</p>
+  ${howSureChartsHTML({ prefix: "mid", unit: "Extra homes in 2–4 unit buildings, Years 1–5", range: R,
     pivot: w.pivot, pivotName: "as used (measured slow start)", pivotLabel: `The number the projected range is built on: ${num(w.pivot)} (the four-state result)`,
     inputs: w.inputs, others: w.others })}
-  <section class="card"><h2>Possibilities beyond what was measured</h2>${sideLinesHTML(hs, "extra homes, 2027–2031", "howsure-lines")}</section>
+  <section class="card"><h2>Possibilities beyond what was measured</h2>${sideLinesHTML(hs, "extra homes, Years 1–5", "howsure-lines")}</section>
   <section class="card"><h2>Notes</h2><ul class="plain"><li data-testid="building-count-note">${esc(BUILDING_COUNT_NOTE)}</li>${b.howsure.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>
   ${details(b)}`;
 }
@@ -203,7 +204,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
     routes: ROUTES,
     defaultPath: "/summary",
     titleSuffix: "Wisconsin middle housing law",
-    statusStrip: `<span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span><span>Last observed year ${m.dates.last_observed_year}</span><span>Forecast 2027–2031</span><span>Law in effect 1 Jan 2027 (illustrative)</span>`,
+    statusStrip: `<span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span><span>Last observed year ${m.dates.last_observed_year}</span><span>Forecast Years 1–5</span><span data-testid="assumption-line">${esc(assumptionLine())}</span>`,
     footer: `<p><strong>Outcome:</strong> ${esc(m.outcome.short)}</p>
       <p class="pill-key"><span class="pill pill-observed">Observed</span> counted in a published source. <span class="pill pill-calculated">Calculated</span> computed from observed inputs and stated rules. <span class="pill pill-assumed">Assumed</span> a judgment where no data decide it.</p>
       <p class="muted">Run <code>${esc(m.run_id)}</code> · <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p>`,

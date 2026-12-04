@@ -11,7 +11,7 @@ export interface Range90 {
 }
 export interface SideLine { id: string; label: string; value?: number; low?: number; high?: number; note: string; where: "chart" | "howsure"; source?: string }
 
-/** The shared all-housing baseline (v4) central total for Wisconsin, 2027–2031: every reform's range ends are given
+/** The shared all-housing baseline (v4) central total for Wisconsin, Years 1–5: every reform's range ends are given
  *  as shares of it (spec rule 7). The ADU bundle does not carry it, so it is kept here and tested against
  *  reference/housing_baseline_statewide_by_year.csv (tests/test_uniform_range.py) and the TOD bundle. */
 export const ALL_HOUSING_BASELINE_2027_2031 = 124000;
@@ -52,7 +52,7 @@ export function rangeCaveatHTML(R: Range90): string {
  *  lines, and an optional caveat and scope note. */
 export function rangeCardHTML(o: { title: string; range: Range90; baselineTotal: number; scopeNote?: string; testid?: string; headingLevel?: 2 | 3; caveatInCard?: boolean }): string {
   const R = o.range, h = o.headingLevel ?? 2, id = `${o.testid ?? "range"}-h`;
-  const shareOf = (v: number) => `${share1(v / o.baselineTotal)} of the ${int(o.baselineTotal)} homes of all kinds Wisconsin is expected to permit under current law, 2027–2031`;
+  const shareOf = (v: number) => `${share1(v / o.baselineTotal)} of the ${int(o.baselineTotal)} homes of all kinds Wisconsin is expected to permit under current law, Years 1–5`;
   return `<section class="card range-card" aria-labelledby="${id}" data-testid="${esc(o.testid ?? "range-card")}">
     <h${h} id="${id}">${esc(o.title)}</h${h}>
     <p class="range-ends"><span class="range-end"><span class="range-end-label">Low end</span><span class="range-end-num" data-testid="range-low">${num(R.low)}</span></span>
@@ -90,7 +90,7 @@ export function drawRangeChart(container: HTMLElement, o: {
   mode: ChartMode; range: Range90; sideLines: SideLine[];
   base: { years: number[]; central: number[]; low: number[]; high: number[]; prior?: { year: number; value: number } };
   title: string; yLabel: string; noun: string; f?: (v: number) => number; yFormat?: (y: number) => string;
-  vline?: { x: number; label: string }; xTicks?: number[]; height?: number; onDraw?: ChartSpec["onDraw"];
+  vline?: { x: number; label: string }; xTicks?: number[]; xFormat?: ChartSpec["xFormat"]; height?: number; onDraw?: ChartSpec["onDraw"];
 }): string {
   const f = o.f ?? ((v: number) => v);
   const R = o.range, sh = yearShares(R), yrs = R.years.map((y) => y.year);
@@ -114,18 +114,18 @@ export function drawRangeChart(container: HTMLElement, o: {
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
   xyChart(container, {
     title: o.title,
-    desc: `${extra ? `Current law is the zero line. ` : `Current law: ${int(sum(o.base.central))} ${o.noun} over 2027–2031 (range ${int(sum(o.base.low))} to ${int(sum(o.base.high))}), shaded grey. `}`
-      + `The law's projected range, shaded green: ${num(R.low)} to ${num(R.high)} extra ${o.noun} over 2027–2031${extra ? "" : ", on top of current law"}. `
-      + `Comparison scenarios over 2027–2031: ${o.sideLines.filter((s) => s.value !== undefined).map((s) => `${s.label} ${num(s.value!)}`).join("; ")}. No centre line is drawn. The table below has the yearly values.`,
-    yLabel: o.yLabel, xTicks: o.xTicks ?? yrs, xPad: 0.4, yFormat: o.yFormat, vline: o.vline, height: o.height, onDraw: o.onDraw,
+    desc: `${extra ? `Current law is the zero line. ` : `Current law: ${int(sum(o.base.central))} ${o.noun} over Years 1–5 (range ${int(sum(o.base.low))} to ${int(sum(o.base.high))}), shaded grey. `}`
+      + `The law's projected range, shaded green: ${num(R.low)} to ${num(R.high)} extra ${o.noun} over Years 1–5${extra ? "" : ", on top of current law"}. `
+      + `Comparison scenarios over Years 1–5: ${o.sideLines.filter((s) => s.value !== undefined).map((s) => `${s.label} ${num(s.value!)}`).join("; ")}. No centre line is drawn. The table below has the yearly values.`,
+    yLabel: o.yLabel, xTicks: o.xTicks ?? yrs, xFormat: o.xFormat, xPad: 0.4, yFormat: o.yFormat, vline: o.vline, height: o.height, onDraw: o.onDraw,
     bands, series,
   });
   return legendHTML([
     ...(extra ? [{ name: "Current law: the zero line", color: CURRENT_LAW_COLOR, dash: "7 5" }] : [
       { name: "Current law (range shaded grey)", color: CURRENT_LAW_COLOR, dash: "7 5" },
     ]),
-    { name: `With the law: projected range, ${num(R.low)} to ${num(R.high)} extra ${o.noun}, 2027–2031${extra ? "" : " (on top of current law)"}`, color: BAND_COLOR, kind: "band" as const },
-    ...o.sideLines.filter((s) => s.value !== undefined).map((s, i) => ({ name: `${s.label}: ${num(s.value!)} over 2027–2031`, color: sideStyle(i).color, dash: sideStyle(i).dash, width: 1.5 })),
+    { name: `With the law: projected range, ${num(R.low)} to ${num(R.high)} extra ${o.noun}, Years 1–5${extra ? "" : " (on top of current law)"}`, color: BAND_COLOR, kind: "band" as const },
+    ...o.sideLines.filter((s) => s.value !== undefined).map((s, i) => ({ name: `${s.label}: ${num(s.value!)} over Years 1–5`, color: sideStyle(i).color, dash: sideStyle(i).dash, width: 1.5 })),
   ]);
 }
 
