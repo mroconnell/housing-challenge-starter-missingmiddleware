@@ -111,3 +111,24 @@ the TOD range (permitted homes per 100 lot acres a year), so it cannot be turned
 2. Ryan's OK to run.
 3. Code, audit code review, then the counted run.
 4. Results to Ryan. The tool changes only with his OK.
+
+## 10. Results (counted run, 2026-12-07, commit 9cae56d, seed 20261207, 10,000 fake sets per version)
+
+Files: `reference/tod_fake_stops.csv`, `reference/tod_fake_stops_by_place.csv`, `reference/tod_fake_stops_draw_counts.csv`.
+No set had an empty slot. Redraws were few (most: Portland in the spillover version, 1,261 redraws over 10,000 sets).
+
+| Version | Smallest detectable (per 100 lot acres a year) | Fake median | Fake 5th to 95th | Range, Wisconsin homes Years 1-5 | Point | Fake sets at or above real |
+|---|---|---|---|---|---|---|
+| Main, 11 slots | 30.4 (0.91 x real 33.5) | 0.3 | −20.9 to 19.5 | 4,184 to 16,288 | 9,948 | 11 of 10,000 |
+| Check: 10 places, no Austin (real 34.5) | 32.0 | 0.4 | −21.9 to 20.5 | 4,198 to 16,857 | 10,211 | 7 of 10,000 |
+| Check: Seattle merged (real 32.0) | 26.9 | 0.9 | −19.2 to 16.1 | 4,757 to 15,324 | 9,299 | 2 of 10,000 |
+| Check: matched land | 31.1 | 0.8 | −21.5 to 19.8 | 4,112 to 16,463 | 9,775 | 7 of 10,000 |
+| Check: spillover | 30.2 | 0.0 | −20.8 to 19.1 | 4,303 to 16,246 | 10,039 | 12 of 10,000 |
+
+- **Reading (section 7 rule):** in every version the real average is above the fake 95th percentile: the effect stands
+  out from chance.
+- **But only just detectable:** the smallest detectable effect is 0.84 to 0.93 times the real effect.
+- **Beside it:** tool range 3,922 to 16,335; fake-years check 4,338 (−1,147 to 11,603).
+- **Per place:** Denver's fakes are lopsided (median 21.7, 5th to 95th −155.0 to 108.1); the other places' fake medians
+  sit near 0. Saint Paul takes only 6 values.
+- **Not changed:** nothing in the tool. Showing the fake range on How sure needs Ryan's OK.
