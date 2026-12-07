@@ -1,7 +1,7 @@
-# TOD fake-law test: fake reform stops (plan v2, ready to lock)
+# TOD fake-law test: fake reform stops (plan v2, LOCKED 2026-12-07)
 
-Status: v2 folds in the audit review (`audit/tod_fake_stops_plan_review_2026-12-07.md`, 6 fixes); ready to lock on
-Ryan's OK. No counts have been run. The code goes to the audit before the counted run. Nothing in the tool changes from this
+Status: locked on Ryan's "go" (2026-12-07 20:39 UTC). v2 folds in the audit review (`audit/tod_fake_stops_plan_review_2026-12-07.md`, 6 fixes).
+No counts have been run. The code goes to the audit before the counted run. Nothing in the tool changes from this
 test without Ryan's OK.
 
 ## 1. Question
