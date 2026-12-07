@@ -30,7 +30,8 @@ DROPS = {"none (adopted)": (),
          "hand-copied or blocked: Maine, Massachusetts, Rhode Island": ("ME", "MA", "RI"),
          "all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont": ("ME", "MA", "RI", "VT"),
          "all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah": ("ME", "MA", "RI", "UT"),
-         "all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont": ("ME", "MA", "RI", "UT", "VT")}
+         "all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont": ("ME", "MA", "RI", "UT", "VT"),
+         "weaker laws (Mercatus): Rhode Island, Utah, Vermont": ("RI", "UT", "VT")}
 _bsf = ram.bottom_states_factor
 _refl = ram.reference_lines
 

@@ -55,6 +55,7 @@ Same model, refitted without the states. The Wisconsin engine is rerun, and the 
 | ME, MA, RI, VT | CA, WA, OR, UT | 10,630 | 5,859 to 19,287 | 3 |
 | ME, MA, RI, UT | CA, WA, OR, VT | 9,757 | 5,960 to 15,972 | 3 |
 | All five partial or failing | CA, WA, OR | 10,347 | 1,603 to 66,797 | 2 |
+| RI, UT, VT (weaker laws, Mercatus; added 2026-12-07) | CA, WA, OR, MA, ME | 10,341 | 6,404 to 16,700 | 4 |
 
 Units: extra ADU permits in Wisconsin over Years 1–5 (2027–2031).
 
