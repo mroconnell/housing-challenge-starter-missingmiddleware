@@ -1,6 +1,7 @@
-# TOD fake-law test: fake reform stops (DRAFT plan v1, not locked)
+# TOD fake-law test: fake reform stops (plan v2, ready to lock)
 
-Status: draft for Ryan and the audit, 2026-12-07. No counts have been run. Nothing in the tool changes from this
+Status: v2 folds in the audit review (`audit/tod_fake_stops_plan_review_2026-12-07.md`, 6 fixes); ready to lock on
+Ryan's OK. No counts have been run. The code goes to the audit before the counted run. Nothing in the tool changes from this
 test without Ryan's OK.
 
 ## 1. Question
@@ -30,8 +31,13 @@ the TOD range (permitted homes per 100 lot acres a year), so it cannot be turned
   Compute the effect exactly as the central line does: change in new homes per 100 lot acres a year, after window
   minus before window, fake reform minus fake comparison, within 1/4 mile. Same windows, same lots, same hand-check
   corrections (permit-year estimate), land counted once.
-- **Fake group size:** k = the place's real number of reform stops, capped at half its comparison stops (rounded
-  down, at least 1). New York and Philadelphia: per rezoning, then averaged within the city, as the central does.
+- **Fake group size (main):** k = the place's real number of reform stops, capped at half its comparison stops
+  (rounded down, at least 1). The half cap is a convention. Real and fake lot acres are reported per place.
+- **Check, matched land:** fake stops are added until the fake group holds the real reform group's share of the
+  place's 1/4-mile lot acres, capped at half the comparison acres. (In Chicago, Portland, Charlotte and Saint Paul the
+  main fake groups are much smaller than the real ones.)
+- **New York and Philadelphia:** each rezoning draws from its own comparison stops; fakes are averaged within the
+  city, as the central does.
 - **One fake set:** one fake reform in every usable place; the plain average over places (as the central).
 - **Draws:** 10,000 fake sets, seed fixed before the run (20261207).
 - **Wisconsin homes:** fake average × 298.97 (the central line's factor: 4,874 lot acres × 5 years × statewide
@@ -53,20 +59,31 @@ the TOD range (permitted homes per 100 lot acres a year), so it cannot be turned
 | Saint Paul | 10 | 4 | 2 | Weak (6 possible splits) |
 | Austin | 5 | 1 | none | No |
 
-- **Austin:** one comparison stop, so no fake split. Main: average over the 10 usable places. Check: Austin's slot
-  takes the fake effect of a randomly chosen other place in each set (11 slots, as the central).
-- **Seattle:** both cases share one set of 10 comparison stops, so their fakes are not independent. Reported as is.
+- **Austin:** one comparison stop, so no fake split. Main: 11 slots, as the central; in each set Austin's slot is an
+  independent draw from another place's fakes (a separate random place and a separate random split). Check: the
+  plain average over the 10 usable places.
+- **Seattle:** both cases share one set of 10 comparison stops. In each set both fake groups are drawn together
+  without overlap (2 + 2 stops); the other 6 are the shared comparison. Check: the two Seattle cases merged into one.
+- **Saint Paul:** 4 comparison stops give only 6 possible splits, so its fakes take 6 values, not a smooth spread.
+- **Spillover check:** comparison stops within 1/2 mile of a real reform stop are left out of the fake draws (they
+  may have gained or lost from the real reform next door).
 
 ## 6. What we report
 
 | Item | Unit |
 |---|---|
+| First, the smallest effect this test can detect: 2.486 x the SD of the fake averages | extra homes per 100 lot acres a year |
 | Fake average: median, 5th and 95th percentiles | extra homes per 100 lot acres a year |
 | Same, in Wisconsin homes | extra homes permitted, Years 1-5 |
 | **Range, middle-housing style:** 10,028 minus the fake 95th percentile, to 10,028 minus the fake 5th | extra homes permitted, Years 1-5 |
+| Point beside it: (33.5 minus the fake median) x 298.97, shown next to 10,028 | extra homes permitted, Years 1-5 |
 | Rank: share of fake sets at or above the real average (33.5) | share of 10,000 |
 | Per place: fake median and 5th to 95th | extra homes per 100 lot acres a year |
 | Beside it: the fake-years result (section 3) and the tool's range, 3,922 to 16,335 | extra homes permitted, Years 1-5 |
+| Checks: matched land, 10 places without Austin, Seattle merged, spillover | as above |
+
+- **How it would be shown (if Ryan agrees):** the fake range alone, beside the tool's range on How sure. It is not
+  combined with the place bootstrap.
 
 ## 7. Reading rule (fixed now)
 
