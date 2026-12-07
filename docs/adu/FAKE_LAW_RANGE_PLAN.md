@@ -1,4 +1,4 @@
-# ADU fake-law range test: plan (draft for the audit; not locked)
+# ADU fake-set range (level spread): plan, with a feasibility finding (no count run)
 
 Written 2026-12-07 at Ryan's request, relayed by the coordinator: test an ADU range built from fake law states, as the middle housing range is. No count has been run. **No expected result.** No tool change without Ryan's OK.
 
@@ -60,3 +60,33 @@ For a set of 8 law units:
 
 - Code: `scripts/run_adu_fake_law_range.py`, written after the audit clears this plan.
 - Results: `docs/adu/FAKE_LAW_RANGE_RESULTS.md`.
+
+## Changes after the audit's review (2026-12-07, `audit/adu_fake_law_range_plan_review_2026-12-07.md`), before any count
+
+The audit's six fixes are taken:
+1. **Name.** Middle housing's fakes measure change against comparison places. This design uses a level with no comparison side. So its fake median is the pool's own level, and its spread is a spread of levels. It is renamed "fake-set range (level spread)", not a fake-law test. The line reading the gap between real and fake median as "the part attributed to the laws" is dropped. Older state rules are acceptable as "no new law" for the spread only, labelled, not for the median.
+2. **Cap.** The main design takes at most 2 units per state per set (a convention). The uncapped version and the counts by state are reported beside it.
+3. **Zero rates.** A unit needs at least 30 ADU permits over its window (a convention, fixed now). Smaller units are left out; there is no ad hoc floor.
+4. **Era.** Run both: with a common trend removed first, and with each unit's latest window.
+5. **Washington window.** Washington's window ends in 2020, because SB 6617 bound in 2021.
+6. **Arithmetic.** If one engine run matches the scale-only arithmetic, the arithmetic is used with 10,000 sets. The real check must give 10,492.
+
+The minimum stays at 24 units (convention), now also with at least 4 states after the cap. The California 2012–2016 compilation is labelled decision D4.
+
+## Feasibility, checked before any count: not feasible on data in hand
+
+The pool was counted from availability only (each unit's years and total ADU permits); no fake set was built.
+
+| Pool member | Qualifying units | Why others drop |
+| --- | ---: | --- |
+| Washington counties, 2011–2020 | 14 with at least 30 ADU permits (10 with no zero year). King County includes Seattle, whose 2019 change would have to be cut out | 25 counties have fewer than 30 |
+| California counties, 2012–2016 | 0 | 5 years can't give 2 before, the law year and 3 after |
+| Austin (2016–2023), Denver (2016–2022), Honolulu (2016–2024), Montgomery County (2020–2025) | 4 | Minneapolis, Bozeman and Portland have no window long enough between their own rule changes |
+| **Total** | **18 units in 5 states** | |
+
+- **Below the minimum:** 18 is less than the minimum of 24.
+- **The cap makes a full set impossible.** At most 2 units per state allows only 6 units per set: 2 Washington counties plus the 4 cities, fewer than 8. So the main design can't be run.
+- **The uncapped version would be mostly Washington counties.** Its spread would mostly show how Washington's counties differ, not how states differ.
+
+**Recommendation:** report "not feasible" for the fake-set range and keep today's range, which comes from how far the model missed 7 real states it had not seen. The uncapped run would be labelled descriptive only and run only if Ryan or the audit asks.
+
