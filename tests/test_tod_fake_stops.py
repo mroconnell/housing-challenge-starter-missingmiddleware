@@ -65,6 +65,26 @@ class TestFakeStops(unittest.TestCase):
             seen.add(round(va, 6))
         self.assertGreater(len(seen), 5)
 
+    def test_seattle_matches_stations_by_key_not_id(self):
+        rng = np.random.default_rng(3)
+        d = list(np.arange(10.0))
+        ka = {i: f"k{i}" for i in range(10)}
+        kb = {i + 50: f"k{i}" for i in range(10)}          # same stations, different ids
+        a = F.Case(F.SEATTLE[0], F.SEATTLE[0], stops([20, 21], [1, 1], [1, 1]), stops(list(ka), d, [1.0] * 10), set(), ka)
+        b = F.Case(F.SEATTLE[1], F.SEATTLE[1], stops([22, 23], [1, 1], [1, 1]), stops(list(kb), d, [1.0] * 10), set(), kb)
+        va, vb = F.seattle_joint(rng, {a.name: a, b.name: b}, "main", False)
+        self.assertTrue(np.isfinite(va) and np.isfinite(vb))
+        b.keys = {i + 50: f"z{i}" for i in range(10)}      # no shared stations: must fail loudly
+        with self.assertRaises(AssertionError):
+            F.seattle_joint(rng, {a.name: a, b.name: b}, "main", False)
+
+    def test_failed_draws_are_counted(self):
+        F.STATS.clear()
+        c = F.Case("x", "p", stops([100], [1.0], [1.0]), stops(list(range(4)), [1.0] * 4, [1.0] * 4, [0.0] * 4), set())
+        self.assertTrue(np.isnan(F.fake_once(np.random.default_rng(0), c, "main", False)))
+        self.assertEqual(F.STATS[("x", "failed")], 1)
+        self.assertEqual(F.STATS[("x", "redraws")], F.MAX_TRIES)
+
     def test_summary_range_is_real_minus_fake_spread(self):
         Fk = pd.DataFrame({"avg_11": np.linspace(-10, 10, 101)})
         r = F.summarise(Fk, "avg_11", 33.5373, "t")
