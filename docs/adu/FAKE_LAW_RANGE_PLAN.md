@@ -90,3 +90,10 @@ The pool was counted from availability only (each unit's years and total ADU per
 
 **Recommendation:** report "not feasible" for the fake-set range and keep today's range, which comes from how far the model missed 7 real states it had not seen. The uncapped run would be labelled descriptive only and run only if Ryan or the audit asks.
 
+
+## Audit addendum (2026-12-07)
+
+- **Not feasible, confirmed.** The rule was fixed before any count.
+- **The uncapped run is not recommended:** about 14 of the 18 units are Washington counties. If it is ever run, it is labelled descriptive and post hoc, never a range.
+- **The 30-permit unit rule selects on the outcome.** That is fine for this feasibility check, but a real run would need it labelled.
+- **Proposed How-sure line (needs Ryan's OK):** "A fake-set range like middle housing's was planned. Too few ADU series exist for places with no new law (18 units in 5 states; the rule needed 24), so it was not run."
