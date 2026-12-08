@@ -465,7 +465,9 @@ def build_state(p: dict) -> dict:
         "low": r(a3_lo, 0), "high": r(a3_hi, 0), "unit": "ADU permits, Wisconsin, 2027–2031",
         "method": ("Held-out prediction error: each of the 7 non-California statewide-law states was hidden in turn and "
                    f"predicted from the others; root mean square log miss {float(a3.rms):.3f} × t at 6 degrees of "
-                   "freedom (1.943), around typical adoption."),
+                   "freedom (1.943), around typical adoption. A fake-law range, as the other reforms use, was planned "
+                   "but can't be run: too few places without a new state law count ADUs (18 series in 5 states; the "
+                   "plan needed 24, and no weak-law or no-law state publishes a statewide ADU count)."),
         "coverage": "Checked on 7 states: 7 of 7 inside ranges built from the other 6; too few to measure a factor, so not widened.",
         "caveat": ("Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed "
                    "(74% of the addition is in such places; the codings tested move the result from 9,319 to 10,734), "
