@@ -36,7 +36,7 @@ Extra homes permitted over 2027–2031, compared with current law. Each reform s
 | --- | --- | ---: | ---: | --- | --- |
 | **ADUs** (ADU permits: second homes on single-family lots) | 8,055 to 13,666 | 6.5% to 11.0% of the 124,000 all-housing baseline (not of the 786 ADU baseline) | 2.9 to 4.9 | Held-out prediction error: how far the model missed each of 7 statewide-law states it had not seen (root mean square log error 0.136 × t at 6 degrees of freedom, 1.943) | Checked on 7 states: 7 of 7 inside; too few to measure a factor, so not widened |
 | **Middle housing** (extra homes in 2–4 unit buildings) | −482 to 4,515 | −0.4% to 3.6% | −0.2 to 1.6 | The real four-state result (Oregon, California, Maine, Vermont against similar places) placed against 10,000 sets of 4 fake law states from 34 comparison states, times Wisconsin's 1,839,569 single-family homes | Built from fake-law estimates; not widened |
-| **TOD** | 3,922 to 16,335 | 3.2% to 13.2% | 1.4 to 5.9 | Bootstrap of the 11 district places (4,866 to 15,361), widened ×1.1827 | 84.5% before widening |
+| **TOD** | 4,184 to 16,288 | 3.4% to 13.1% | 1.5 to 5.9 | The real 11-place result placed against 10,000 sets of fake reform stops (stops that got no reform, treated as if rezoned) | Built from fake-law estimates, so not widened; 11 of 10,000 fake sets as big as the real result |
 | **Parking** | −46,268 to +19,649 | −37.3% to +15.8% | −16.7 to +7.1 | Measured average of 74 repeal places (−1.15 per 1,000 existing homes a year) plus the spread of 20,000 placebo sets, times Wisconsin's eligible homes | Not checked against real outcomes |
 
 - **ADUs: law-side error only.** The range leaves out Wisconsin-side inputs:
@@ -82,7 +82,7 @@ What the side lines mean:
 
 **Against each reform's own baseline:**
 - ADUs: 8,055 to 13,666 second homes on a baseline of 786. That is 10.2 to 17.4 times what current law would produce.
-- TOD: 3,922 to 16,335 homes on a baseline of 14,654 near stops. That is 26.8% to 111.5% more.
+- TOD: 4,184 to 16,288 homes on a baseline of 14,654 near stops. That is 28.6% to 111.1% more.
 - Middle housing: −482 to 4,515 homes on the 124,000-home all-housing baseline. That is −0.4% to +3.6%.
 - Parking: −46,268 to +19,649 homes on a baseline of 124,000. That is −37.3% to +15.8%.
 
@@ -95,7 +95,7 @@ What the side lines mean:
 | TOD | Low | The central averages 11 US places that chose their own district land, often land builders wanted; none is in Wisconsin, and a state mandate may do less. No model beat that average on places it had not seen. |
 | Parking | Medium that the effect is small within five years; low on the high end | 74 real repeals show no measurable rise on average within three years. |
 
-The reforms are not ranked (rule 8 of the display spec). The ADU and TOD 90% ranges overlap: ADUs 8,055 to 13,666, TOD 3,922 to 16,335.
+The reforms are not ranked (rule 8 of the display spec). The ADU and TOD 90% ranges overlap: ADUs 8,055 to 13,666, TOD 4,184 to 16,288.
 
 # What Drives the Differences
 
@@ -132,7 +132,7 @@ The reforms are not ranked (rule 8 of the display spec). The ADU and TOD 90% ran
 - The upper case uses a ceiling from a control-city (placebo) test: 9,185 cities that never repealed, at least 20 stand-ins for each real place, were given the real places' repeal years and run through the same calculation 20,000 times. Their spread, centred on the real average, tops out at +1.47 permits per year per 1,000 existing homes, which agrees with resampling the 74 places (+1.45). Applied to the 2,668,677 Wisconsin homes outside the 18 places left out (9 that already have no minimums and 9 near-benchmark places), that gives 19,649 homes over five years.
 
 **Why the ranges differ in width.**
-- **TOD:** 11 places is a small sample, and the range is widened to pass its coverage test.
+- **TOD:** 11 places is a small sample. The fake-law test can only just detect an effect of the measured size (smallest detectable 0.91 times it).
 - **ADUs:** the model missed hidden states by a typical 14%. The range covers that error only.
 
 # Which Assumptions Matter Most
@@ -181,7 +181,7 @@ Owner ask (2026-10-31): permits after each reform minus permits with no reform, 
 | --- | --- | --- | --- |
 | ADUs (ADU permits) | 8,055 to 13,666 | 6,321; 10,492; 19,784 | [NET_STATEWIDE_R1.md](adu/NET_STATEWIDE_R1.md); [CAUSAL_FRAMEWORK_RESULTS.md](adu/CAUSAL_FRAMEWORK_RESULTS.md) |
 | Middle housing (2–4 unit buildings) | −482 to 4,515 | — | [WISCONSIN_PLAN_LOCKED.md](middle/WISCONSIN_PLAN_LOCKED.md) |
-| TOD (all homes) | 3,922 to 16,335 | 3,958; 10,028; 12,521 | [OPTION_D_PLAN.md](tod/OPTION_D_PLAN.md); [CAUSAL_FRAMEWORK_PLAN.md](tod/CAUSAL_FRAMEWORK_PLAN.md); AQ-071, AQ-072, AQ-075 |
+| TOD (all homes) | 4,184 to 16,288 | 3,958; 10,028; 12,521 | [OPTION_D_PLAN.md](tod/OPTION_D_PLAN.md); [CAUSAL_FRAMEWORK_PLAN.md](tod/CAUSAL_FRAMEWORK_PLAN.md); AQ-071, AQ-072, AQ-075 |
 | Parking, route A (the tool) | −46,268 to +19,649 | −15,380; 0; 19,649 | [NET_WI_RESULTS.md](parking/NET_WI_RESULTS.md) |
 | Parking, route B (trees) | not computed | −4,171; 0; 0 | [NET_WI_RESULTS.md](parking/NET_WI_RESULTS.md) |
 

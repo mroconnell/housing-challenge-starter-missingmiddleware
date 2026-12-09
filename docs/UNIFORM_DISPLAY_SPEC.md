@@ -11,10 +11,14 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
 ## Shared rules
 
 1. **Each reform shows one 90% range, with its low and high ends labelled. There is no centre line.**
-2. **One method for the range.** The range is a place bootstrap of the reform effect only: places resampled with
-   replacement, and the effect recomputed on each draw. Where the effect comes from a model fitted across states, it
-   is that model's held-out prediction error instead (ADU's A3). Where fake-reform estimates were run, it may instead
-   be their spread around the measured effect (parking). Each is 90%, the 5th to 95th percentile.
+2. **One method for the range: fake laws whenever possible (Ryan, 2026-12-08).** The range is the measured result
+   placed against many sets of fake reforms (places, states or stops that got no reform, treated as if they had): the
+   measured result minus the fake 95th, to minus the fake 5th, percentile. Middle housing, parking and TOD use it.
+   Where fake laws can't be run, the reform says why and uses the next best range:
+   - ADUs: no fake-law range. There are too few ADU counts in places and years with no new state ADU law
+     (`docs/adu/FAKE_LAW_RANGE_PLAN.md`; the audit agreed). It uses the model's held-out prediction error (A3).
+   - Otherwise: a place bootstrap of the reform effect (places resampled with replacement).
+   Each is 90%, the 5th to 95th percentile.
 3. **The current-law range stays separate.** It is shown as its own grey band: for all housing, 56,500 to 218,865 homes over 2027–2031 (aims at 90%; shared baseline v4). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested. The two are combined only if a total
    ("current law plus the reform") is shown, and then once, by simulation: a paired draw of each, never a sum of ends.
 4. **Two-sided, with no zero floors.** A range may cross 0, and the low end is shown as measured.
@@ -23,7 +27,7 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
    already carries the true spread and is not widened.
    - Parking: no widening (placebo spread, matched test 40).
    - ADU: factor 1 (7 of 7 states inside).
-   - TOD: test below, locked before it runs.
+   - TOD: no widening since 2026-12-08 (fake-stops range). The coverage test below set the earlier bootstrap range.
    - One method line per reform goes under its range. Reforms are not compared by range width, because the methods
      differ.
 6. **Side lines are the reasons to believe.** Each is a thin labelled line across the range: what it is (the method
@@ -44,8 +48,8 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
 | Reform | 90% range | Source of the range | Coverage |
 | --- | --- | --- | --- |
 | ADUs (ADU permits: second homes on single-family lots, not all homes) | 8,055 to 13,666 (exact; owner 2026-11-04: "Exact numbers everywhere with the same CI"). Label beside it: "Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed (74% of the addition is in such places; the codings tested move the result from 9,319 to 10,734), and how the with-law level is spread across places." | A3 held-out prediction error (model fitted across states) | 7 of 7 states inside; too few to measure a factor, so factor 1 |
-| TOD | 3,922 to 16,335 (the bootstrap 4,866 to 15,361 widened ×1.1827, because the coverage test found 84.5%; not 7,580 to 12,010, which is the lowest and highest with one place left out) | place bootstrap of the 11 district places, 2,000 draws (`reference/tod_line_draws.csv`), widened per the coverage test | 84.5% before widening (`reference/tod_coverage_test.csv`) |
-| Parking | −45,853 to +19,818 (exact: the measured average −1.1417 plus the placebo 5th and 95th percentiles minus their median, −3.4364 to +1.4852 permits per 1,000 homes a year, × 2,668,677 eligible homes × 5 ÷ 1,000; `reference/parking_placebo_full_summary.csv`). Shares of the 124,000 baseline: −37.0% to +16.0% | placebo spread around the measured average of the 76 repeal places, unwidened | not widened, and why: test 40's 84% was for a bootstrap range, which parking does not use. This range comes from fake-reform estimates, whose spread already matched test 40 (audit, 2026-11-03), so it is already a 90% range (rule 5). TOD is widened because its range is a bootstrap. |
+| TOD | 4,184 to 16,288 (exact: 4,184.47 to 16,287.59; the real 11-place average 33.5373 minus the fake 95th percentile 19.5425, and minus the fake 5th percentile −20.9359, extra homes per 100 lot acres a year, × 299.00). Until 2026-12-08: 3,922 to 16,335, the place bootstrap widened ×1.1827 | fake reform stops: 10,000 sets, in each place drawn from stops that got no reform (`reference/tod_fake_stops.csv`, `docs/tod/FAKE_STOPS_PLAN.md`) | not widened (rule 5). 11 of 10,000 fake sets were at or above the real result |
+| Parking | −45,853 to +19,818 (exact: the measured average −1.1417 plus the placebo 5th and 95th percentiles minus their median, −3.4364 to +1.4852 permits per 1,000 homes a year, × 2,668,677 eligible homes × 5 ÷ 1,000; `reference/parking_placebo_full_summary.csv`). Shares of the 124,000 baseline: −37.0% to +16.0% | placebo spread around the measured average of the 76 repeal places, unwidened | not widened, and why: test 40's 84% was for a bootstrap range, which parking does not use. This range comes from fake-reform estimates, whose spread already matched test 40 (audit, 2026-11-03), so it is already a 90% range (rule 5). |
 
 ## Side lines (reasons to believe)
 
@@ -65,8 +69,7 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
   permits (second homes on single-family lots), not all homes.
 - **Where the bands come from:** the chart and Where bands are drawn from each reform's draws, so the draws must match
   the card.
-  - TOD: its draws (`reference/tod_line_draws.csv`) are widened ×1.1827 about 10,028, so the band shows 3,922 to
-    16,335, not 4,866 to 15,361.
+  - TOD: its band uses the two ends of the fake-stops range (4,184 to 16,288), spread by the yearly shares.
   - Parking: its draws are the placebo-set averages shifted by (the real average minus the placebo median).
   - ADU: it has no draws, so its band uses the two ends. A total across reforms (paired simulation) needs ADU draws
     first.
@@ -85,6 +88,9 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
   draws.
 
 ## TOD coverage test (proposed, locked before it runs; revised after the audit)
+
+Superseded 2026-12-08: TOD's range now comes from fake reform stops (rule 2), which is not widened. Kept as the record
+of the earlier range.
 
 - **Question:** how often does TOD's place-bootstrap 90% range contain the true average effect, given 11 places?
 - **Fake effects:** the C-PT fake-years effects (`reference/tod_causal_central_pretrend.csv`), for all 10 places that
