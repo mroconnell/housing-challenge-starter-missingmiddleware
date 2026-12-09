@@ -148,13 +148,18 @@ class TestCommittedOutputs(unittest.TestCase):
             pub = r[r["structure_type"] == t].set_index("year")["state_adjusted"]
             self.assertTrue(np.allclose(s.loc[pub.index], pub, atol=0.01), t)
 
-    def test_milwaukee_adjusted_and_2025_null(self):
+    def test_milwaukee_census_gaps_null_and_screened(self):
+        # v5 (owner 2026-12-09): no city property-file fix; Census gaps stay null and the ACS screen fills Milwaukee
         h = pd.read_csv(REF / "housing_baseline_history.csv", dtype={"area_id": str})
         m = h[h["area_id"] == "muni:5507953000"].set_index("year")
-        self.assertTrue(np.isnan(m.loc[2025, "units_5plus"]))     # needs 2026 completions: missing, not zero
-        self.assertGreater(m.loc[2023, "units_5plus"], 500)       # MPROP-based, not the BPS zero
-        self.assertIn("adjusted_milwaukee_mprop", m.loc[2023, "allocation"])
+        self.assertTrue(np.isnan(m.loc[2023, "units_5plus"]))     # BPS zero is missing, not zero
+        self.assertNotIn("adjusted_milwaukee_mprop", ";".join(m["allocation"].astype(str)))
         self.assertTrue(m["units_1unit"].notna().all())
+        a = pd.read_csv(REF / "housing_baseline_by_area.csv", dtype={"area_id": str})
+        mk = a[a["area_id"] == "muni:5507953000"]
+        self.assertTrue(mk["method"].str.contains("under-reported").all())
+        r = pd.read_csv(REF / "housing_baseline_reconciliation.csv")
+        self.assertTrue(np.allclose(r["milwaukee_adjustment"], 0.0))
 
     def test_statewide_projection_is_sum_of_areas(self):
         a = pd.read_csv(REF / "housing_baseline_by_area.csv")
