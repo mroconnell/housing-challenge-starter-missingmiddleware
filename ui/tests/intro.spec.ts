@@ -27,7 +27,7 @@ const COPY = [
 ];
 const STEPS = [
   "Pick a state. Wisconsin",
-  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 125,081 homes over Years 1–5 (projected range, 90%: 56,993 to 220,773). Wisconsin Today",
+  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 125,081 homes over Years 1–5 (projected range, 90%: 56,993 to 220,774). Wisconsin Today",
   "Define the proposed policies. ADU reform: the modelled law and what it adds Middle housing reform: what the modelled law adds TOD reform: the modelled law and the homes near transit today",
   "Look at cities and states outside Wisconsin to measure the effect of each proposed policy. Compare places where the reforms passed, and places that did not reform.",
   "Carry the effect to Wisconsin. We apply each measured effect to Wisconsin, producing a range of new permits we expect to see from each policy.",
@@ -75,13 +75,14 @@ test("the root address opens the Introduction with the approved copy", async ({ 
 test("the baseline equals its sources (no reform ranges on the Introduction)", async ({ page }) => {
   await page.goto("#/");
   const tod = await bundle(page, "scenarios/tod/runs/", "statewide.json");
-  const central = csv("housing_baseline_statewide_by_year.csv")
-    .filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031)
-    .reduce((a, r) => a + Number(r.central), 0);
-  const band = csv("housing_baseline_band.csv").find((r) => r.structure_type === "1unit")!;
+  // each figure is the sum of the stored yearly rows, as docs/shared/HOUSING_BASELINE.md publishes it
+  const proj = csv("housing_baseline_statewide_by_year.csv")
+    .filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031);
+  const sum = (k: string) => Math.round(proj.reduce((a, r) => a + Number(r[k]), 0) * 10) / 10;
+  const central = sum("central"), lowSum = sum("low"), highSum = sum("high");
   await expect(page.getByTestId("intro-baseline")).toHaveText(fmt(central));
-  await expect(page.getByTestId("intro-baseline-range")).toHaveText(`${fmt(central * Number(band.low))} to ${fmt(central * Number(band.high))}`);
-  expect([Math.round(central), Math.round(central * Number(band.low)), Math.round(central * Number(band.high))]).toEqual([125081, 56993, 220773]);
+  await expect(page.getByTestId("intro-baseline-range")).toHaveText(`${fmt(lowSum)} to ${fmt(highSum)}`);
+  expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([125081, 56993, 220774]);
   expect(Math.round(central)).toBe(Math.round(tod.state_baseline_total));
   for (const id of ["adu", "middle", "tod", "parking"]) await expect(page.getByTestId(`intro-${id}-low`)).toHaveCount(0);
 });

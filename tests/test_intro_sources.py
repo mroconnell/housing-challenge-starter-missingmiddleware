@@ -79,11 +79,9 @@ class TestIntroSources(unittest.TestCase):
         y = pd.read_csv(REF / "housing_baseline_statewide_by_year.csv")
         y = y[(y.structure_type == "all") & (y.kind == "projected") & y.year.between(2027, 2031)]
         self.assertEqual(len(y), 5)
-        central = float(y.central.sum())
-        band = pd.read_csv(REF / "housing_baseline_band.csv")
-        self.assertEqual(band[["low", "high"]].drop_duplicates().shape[0], 1)   # one multiplier pair for every size
-        b = band[band.structure_type == "1unit"].iloc[0]
-        self.assertEqual((round(central), round(central * b.low), round(central * b.high)), (125081, 56993, 220773))
+        # the Introduction shows the sums of the stored yearly rows (docs/shared/HOUSING_BASELINE.md: 125,081, 56,993 to 220,774)
+        tot = [round(float(y[k].sum()), 1) for k in ("central", "low", "high")]
+        self.assertEqual([int(v + 0.5) for v in tot], [125081, 56993, 220774])
 
     def test_intro_has_no_parking(self):
         src = INTRO.read_text()
@@ -93,9 +91,9 @@ class TestIntroSources(unittest.TestCase):
         src = INTRO.read_text()
         for f in ("housing_baseline_band.csv", "housing_baseline_statewide_by_year.csv"):
             self.assertIn(f"reference/{f}?raw", src)
-        for n in ("8,055", "13,666", "4,184", "16,288", "46,268", "19,649", "125,081", "56,993", "220,773", "4,515"):
+        for n in ("8,055", "13,666", "4,184", "16,288", "46,268", "19,649", "125,081", "56,993", "220,774", "4,515"):
             self.assertFalse(n in src, f"{n} is typed into intro.ts")   # numbers are never typed into the page
-        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|46268|19649|125081|56993|220773|482|4515)\b", src))
+        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|46268|19649|125081|56993|220774|482|4515)\b", src))
 
 
 if __name__ == "__main__":
