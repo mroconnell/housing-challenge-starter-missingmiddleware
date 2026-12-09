@@ -6,7 +6,6 @@ import re
 import unittest
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,21 +25,20 @@ class TestTodRange(unittest.TestCase):
         cls.sw = json.loads((latest(TOD) / "statewide.json").read_text())
         cls.R = cls.sw["range90"]
 
-    def test_ends_are_the_widened_draws(self):
-        cov = pd.read_csv(REF / "tod_coverage_test.csv").set_index("measure")
-        wr = cov.loc["widened Wisconsin 90% range"]
-        f = float(cov.loc["widening factor f", "value"])
-        self.assertEqual(round(self.R["low"]), 3922)
-        self.assertEqual(round(self.R["high"]), 16335)
-        self.assertAlmostEqual(self.R["low"], wr["lo90"], delta=0.1)
-        self.assertAlmostEqual(self.R["high"], wr["hi90"], delta=0.1)
-        d = pd.read_csv(REF / "tod_line_draws.csv")["central_homes"]
-        w = wr["value"] + f * (d - wr["value"])          # the CSV's rounded factor gives the same ends within 1 home
-        self.assertAlmostEqual(float(np.percentile(w, 5)), self.R["low"], delta=1)
-        self.assertAlmostEqual(float(np.percentile(w, 95)), self.R["high"], delta=1)
-        self.assertIn("1.1827", self.R["method"])
-        self.assertIn("84.5%", self.R["coverage"])
-        self.assertIn("69%", self.R["coverage"])
+    def test_ends_are_the_fake_stops_range(self):
+        fk = pd.read_csv(REF / "tod_fake_stops.csv")
+        m = fk[fk["version"].str.startswith("main")].iloc[0]
+        self.assertEqual(round(self.R["low"]), 4184)
+        self.assertEqual(round(self.R["high"]), 16288)
+        self.assertAlmostEqual(self.R["low"], m["range_low_wi"], delta=0.1)
+        self.assertAlmostEqual(self.R["high"], m["range_high_wi"], delta=0.1)
+        # middle-housing style: real minus the fake 95th / 5th percentile, times the central's factor
+        f = m["range_low_wi"] / (m["real_average"] - m["fake_p95"])
+        self.assertAlmostEqual(f, 4874.1 / 100 * 5 * 1.2269, places=6)
+        self.assertAlmostEqual(m["range_high_wi"], (m["real_average"] - m["fake_p5"]) * f, places=6)
+        self.assertIn("10,000 sets of fake reforms", self.R["method"])
+        self.assertIn("not widened", self.R["coverage"])
+        self.assertIn("3,922 to 16,335", self.R["coverage"])
         self.assertEqual(self.R["unit"], "extra homes permitted near major transit stops, Wisconsin, Years 1–5")
 
     def test_yearly_band_follows_the_central_profile(self):

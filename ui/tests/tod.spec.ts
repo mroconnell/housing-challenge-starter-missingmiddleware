@@ -260,7 +260,7 @@ test("TOD How sure: the district-share tornado and the other ways against the 90
   await expect(page.getByTestId("stop-types")).toContainText("No measured bus rapid transit case can check that yet.");
   await expect(page.getByTestId("range-card").getByTestId("range-low")).toHaveText(fmt(R.low));
   await expect(page.getByTestId("range-card").getByTestId("range-high")).toHaveText(fmt(R.high));
-  await expect(page.getByTestId("range-card").getByTestId("range-coverage")).toContainText("84.5%");
+  await expect(page.getByTestId("range-card").getByTestId("range-coverage")).toContainText("not widened");
   // How sure's two charts: the district share is the one input that moves the total; every other row of the
   // bundle's tornado is an other way, each its own total against the band (outside ones marked)
   const inputs = page.getByTestId("tod-inputs"), other = page.getByTestId("tod-other");

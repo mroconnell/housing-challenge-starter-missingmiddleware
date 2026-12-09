@@ -28,7 +28,7 @@ class TestIntroSources(unittest.TestCase):
 
     def test_tod_range(self):
         r = json.loads((latest(PUB / "scenarios" / "tod" / "runs") / "statewide.json").read_text())["range90"]
-        self.assertEqual((round(r["low"]), round(r["high"])), (3922, 16335))
+        self.assertEqual((round(r["low"]), round(r["high"])), (4184, 16288))
 
     def test_parking_range(self):
         base = latest(PUB / "scenarios" / "parking" / "runs")
@@ -70,9 +70,9 @@ class TestIntroSources(unittest.TestCase):
         for k, (f, call) in calls.items():
             src = f.read_text()
             self.assertIn(call, src, k)
-            for n in ("8,055", "13,666", "3,922", "16,335", "46,268", "19,649", "4,515"):
+            for n in ("8,055", "13,666", "4,184", "16,288", "46,268", "19,649", "4,515"):
                 self.assertNotIn(f"estimateCardHTML(\"{k}\", {{ low: {n}", src)
-        self.assertIsNone(re.search(r"\b(8055|13666|3922|16335|46268|19649|482|4515)\b", est))
+        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|46268|19649|482|4515)\b", est))
         self.assertIn('{ path: "/brief", label: "Brief"', (S / "scenarios" / "middle" / "index.ts").read_text())
 
     def test_baseline(self):
@@ -93,9 +93,9 @@ class TestIntroSources(unittest.TestCase):
         src = INTRO.read_text()
         for f in ("housing_baseline_band.csv", "housing_baseline_statewide_by_year.csv"):
             self.assertIn(f"reference/{f}?raw", src)
-        for n in ("8,055", "13,666", "3,922", "16,335", "46,268", "19,649", "124,000", "56,500", "218,865", "4,515"):
+        for n in ("8,055", "13,666", "4,184", "16,288", "46,268", "19,649", "124,000", "56,500", "218,865", "4,515"):
             self.assertFalse(n in src, f"{n} is typed into intro.ts")   # numbers are never typed into the page
-        self.assertIsNone(re.search(r"\b(8055|13666|3922|16335|46268|19649|124000|56500|218865|482|4515)\b", src))
+        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|46268|19649|124000|56500|218865|482|4515)\b", src))
 
 
 if __name__ == "__main__":
