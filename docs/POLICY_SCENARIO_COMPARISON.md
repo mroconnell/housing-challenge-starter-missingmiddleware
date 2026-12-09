@@ -52,9 +52,9 @@ Extra homes permitted over 2027–2031, compared with current law. Each reform s
 | ADUs | Like OR & RI (lowest statewide adoption) | 6,321 |
 | ADUs | Like CA (highest statewide adoption; outside the range) | 19,790 |
 | Middle housing | Four-state measured result | 1,570 |
-| Middle housing | All 1–4 unit buildings | 3,905 |
-| Middle housing | Adding 5 and 6 unit buildings | 4,226 |
-| Middle housing | All building sizes | 7,888 |
+| Middle housing | All 1–4 unit buildings | 3,943 |
+| Middle housing | Adding 5 and 6 unit buildings | 4,264 |
+| Middle housing | All building sizes | 7,957 |
 | TOD | Average district place, 11 places (the former central) | 10,028 |
 | TOD | Edge test, the rezoned lots' own gain (5 places) | 3,958 |
 | TOD | Average scaled to a 15% district (11 places) | 12,521 |

@@ -1,7 +1,7 @@
 """Middle housing: Wisconsin lines for the tool, by the locked plan (docs/middle/WISCONSIN_PLAN_LOCKED.md,
 including its logged post-lock changes). Reads only committed reference files.
 
-Unit: extra homes permitted, 2027-2031, on top of the shared all-housing baseline (v4).
+Unit: extra homes permitted, 2027-2031, on top of the shared all-housing baseline (v5).
 
 Core (M2, homes in 2-4 unit buildings): Test 1 four-state rate difference per 1,000 single-family homes per year
 (reference/middle_test1_summary.csv, reported-only data): lower / central / upper = 90% range low / estimate / high.

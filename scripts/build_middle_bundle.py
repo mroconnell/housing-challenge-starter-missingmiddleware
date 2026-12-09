@@ -3,7 +3,7 @@
 The browser runs no model: every number comes from this bundle, built only from committed reference files:
 - reference/middle_model_statewide_by_year.csv, middle_model_lines_2027_2031.csv, middle_model_stronger_band.csv,
   middle_model_by_area.csv (scripts/run_middle_wisconsin.py)
-- reference/middle_test1_summary.csv (Test 1), reference/housing_baseline_statewide_by_year.csv (shared baseline v4)
+- reference/middle_test1_summary.csv (Test 1), reference/housing_baseline_statewide_by_year.csv (shared baseline v5)
 
 Output: ui/public/scenarios/middle/runs/<run_id>/*.json and latest.json. The run id hashes the inputs.
 Run: uv run python scripts/build_middle_bundle.py
@@ -24,7 +24,7 @@ OUT_ROOT = ROOT / "ui" / "public" / "scenarios" / "middle" / "runs"
 REPO_URL = "https://github.com/mroconnell/housing-challenge-starter-missingmiddleware"
 DOC = REPO_URL + "/blob/main/"
 YEARS = [2027, 2028, 2029, 2030, 2031]
-BASELINE_VERSION = "all-housing baseline v4"
+BASELINE_VERSION = "all-housing baseline v5"
 INPUTS = [
     "scripts/build_middle_bundle.py", "scripts/run_middle_wisconsin.py",
     "reference/middle_model_statewide_by_year.csv", "reference/middle_model_lines_2027_2031.csv",
@@ -164,7 +164,7 @@ def build() -> Path:
         "baseline_by_year": base_years,
         "evidence_scope": scope,
         "baseline_2_4_by_year": {k: [round(float(b24.loc[y, k]), 1) for y in YEARS] for k in ("central", "low", "high")},
-        "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v4.",
+        "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v5.",
     }
     area_rows = [{"area_id": a.area_id, "name": a.name, "sf_homes": int(a.homes),
                   "lower": round(a.add_lower_five_year, 2), "central": round(a.add_central_five_year, 2),
