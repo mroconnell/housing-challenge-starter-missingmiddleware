@@ -1,0 +1,283 @@
+version,case,count,n
+main,charlotte_2019,redraws,0
+main,chicago_2015,redraws,0
+main,denver_2018,redraws,0
+main,nyc_030194azmk,redraws,0
+main,nyc_040171zmk,redraws,0
+main,nyc_040273zmq,redraws,0
+main,nyc_040331zmm,redraws,0
+main,nyc_040499azmm,redraws,0
+main,nyc_050111azmk,redraws,0
+main,nyc_050120zmx,redraws,0
+main,nyc_050153zmq,redraws,0
+main,nyc_050162azmm,redraws,0
+main,nyc_060335zmx,redraws,0
+main,nyc_060471zmr,redraws,0
+main,nyc_070314azmq,redraws,0
+main,nyc_080099azmm,redraws,0
+main,nyc_090104zmq,redraws,0
+main,nyc_090272zmk,redraws,0
+main,nyc_090303zmx,redraws,0
+main,nyc_090310zmk,redraws,0
+main,nyc_090365zmx,redraws,63
+main,nyc_100369zmm,redraws,0
+main,nyc_100407zmx,redraws,0
+main,nyc_110177zmm,redraws,0
+main,phl_130349,redraws,0
+main,phl_130727,redraws,0
+main,phl_140149,redraws,0
+main,phl_140410,redraws,0
+main,phl_140436,redraws,0
+main,phl_140444-A,redraws,0
+main,phl_140447,redraws,0
+main,phl_140647,redraws,0
+main,phl_140799,redraws,0
+main,phl_140888,redraws,0
+main,phl_140889,redraws,0
+main,phl_140901,redraws,0
+main,phl_140936,redraws,0
+main,phl_141031,redraws,0
+main,phl_150215,redraws,0
+main,phl_150289,redraws,0
+main,phl_150666,redraws,0
+main,phl_150843,redraws,0
+main,phl_150863,redraws,0
+main,phl_160299,redraws,0
+main,phl_160328,redraws,0
+main,phl_160336,redraws,0
+main,phl_160465,redraws,0
+main,phl_160466,redraws,0
+main,phl_160521,redraws,0
+main,phl_160680,redraws,0
+main,phl_160776,redraws,0
+main,phl_160917,redraws,0
+main,phl_160969,redraws,0
+main,phl_170005,redraws,0
+main,phl_170007,redraws,0
+main,phl_170019,redraws,0
+main,phl_170140-A,redraws,0
+main,phl_170265-A,redraws,0
+main,phl_170310,redraws,0
+main,phl_170430,redraws,0
+main,phl_170463,redraws,0
+main,phl_170465,redraws,0
+main,phl_170496,redraws,0
+main,phl_170503,redraws,0
+main,phl_170516,redraws,0
+main,phl_170793,redraws,0
+main,phl_170803,redraws,0
+main,phl_170819,redraws,0
+main,phl_170924,redraws,0
+main,phl_170995,redraws,0
+main,phl_180003,redraws,0
+main,phl_180137,redraws,0
+main,phl_180172,redraws,0
+main,phl_180286-A,redraws,0
+main,phl_180505,redraws,0
+main,phl_180698,redraws,0
+main,phl_180872,redraws,0
+main,phl_190016,redraws,0
+main,phl_190256,redraws,0
+main,phl_190312,redraws,0
+main,phl_190409,redraws,0
+main,phl_190551,redraws,0
+main,phl_190638-A,redraws,0
+main,phl_190711,redraws,0
+main,phl_190718,redraws,0
+main,phl_190897,redraws,0
+main,phl_190898,redraws,0
+main,phl_190917,redraws,0
+main,portland_2020,redraws,0
+main,seattle_joint,redraws,425
+main,seattle_mount_baker_2014,redraws,32
+main,seattle_othello_2012,redraws,22
+main,slc_2010,redraws,0
+main,stpaul_2011,redraws,0
+matched land,charlotte_2019,redraws,0
+matched land,chicago_2015,redraws,0
+matched land,denver_2018,redraws,0
+matched land,nyc_030194azmk,redraws,0
+matched land,nyc_040171zmk,redraws,0
+matched land,nyc_040273zmq,redraws,0
+matched land,nyc_040331zmm,redraws,0
+matched land,nyc_040499azmm,redraws,0
+matched land,nyc_050111azmk,redraws,0
+matched land,nyc_050120zmx,redraws,0
+matched land,nyc_050153zmq,redraws,0
+matched land,nyc_050162azmm,redraws,0
+matched land,nyc_060335zmx,redraws,0
+matched land,nyc_060471zmr,redraws,0
+matched land,nyc_070314azmq,redraws,0
+matched land,nyc_080099azmm,redraws,0
+matched land,nyc_090104zmq,redraws,0
+matched land,nyc_090272zmk,redraws,0
+matched land,nyc_090303zmx,redraws,0
+matched land,nyc_090310zmk,redraws,0
+matched land,nyc_090365zmx,redraws,26
+matched land,nyc_100369zmm,redraws,0
+matched land,nyc_100407zmx,redraws,0
+matched land,nyc_110177zmm,redraws,0
+matched land,phl_130349,redraws,0
+matched land,phl_130727,redraws,0
+matched land,phl_140149,redraws,0
+matched land,phl_140410,redraws,0
+matched land,phl_140436,redraws,0
+matched land,phl_140444-A,redraws,0
+matched land,phl_140447,redraws,0
+matched land,phl_140647,redraws,0
+matched land,phl_140799,redraws,0
+matched land,phl_140888,redraws,0
+matched land,phl_140889,redraws,0
+matched land,phl_140901,redraws,0
+matched land,phl_140936,redraws,0
+matched land,phl_141031,redraws,0
+matched land,phl_150215,redraws,0
+matched land,phl_150289,redraws,0
+matched land,phl_150666,redraws,0
+matched land,phl_150843,redraws,0
+matched land,phl_150863,redraws,0
+matched land,phl_160299,redraws,0
+matched land,phl_160328,redraws,0
+matched land,phl_160336,redraws,0
+matched land,phl_160465,redraws,0
+matched land,phl_160466,redraws,0
+matched land,phl_160521,redraws,0
+matched land,phl_160680,redraws,0
+matched land,phl_160776,redraws,0
+matched land,phl_160917,redraws,0
+matched land,phl_160969,redraws,0
+matched land,phl_170005,redraws,0
+matched land,phl_170007,redraws,0
+matched land,phl_170019,redraws,0
+matched land,phl_170140-A,redraws,0
+matched land,phl_170265-A,redraws,0
+matched land,phl_170310,redraws,0
+matched land,phl_170430,redraws,0
+matched land,phl_170463,redraws,0
+matched land,phl_170465,redraws,0
+matched land,phl_170496,redraws,0
+matched land,phl_170503,redraws,0
+matched land,phl_170516,redraws,0
+matched land,phl_170793,redraws,0
+matched land,phl_170803,redraws,0
+matched land,phl_170819,redraws,0
+matched land,phl_170924,redraws,0
+matched land,phl_170995,redraws,0
+matched land,phl_180003,redraws,0
+matched land,phl_180137,redraws,0
+matched land,phl_180172,redraws,0
+matched land,phl_180286-A,redraws,0
+matched land,phl_180505,redraws,0
+matched land,phl_180698,redraws,0
+matched land,phl_180872,redraws,0
+matched land,phl_190016,redraws,0
+matched land,phl_190256,redraws,0
+matched land,phl_190312,redraws,0
+matched land,phl_190409,redraws,0
+matched land,phl_190551,redraws,0
+matched land,phl_190638-A,redraws,0
+matched land,phl_190711,redraws,0
+matched land,phl_190718,redraws,0
+matched land,phl_190897,redraws,0
+matched land,phl_190898,redraws,0
+matched land,phl_190917,redraws,0
+matched land,portland_2020,redraws,37
+matched land,seattle_joint,redraws,236
+matched land,seattle_mount_baker_2014,redraws,0
+matched land,seattle_othello_2012,redraws,0
+matched land,slc_2010,redraws,75
+matched land,stpaul_2011,redraws,0
+spillover,charlotte_2019,redraws,0
+spillover,chicago_2015,redraws,0
+spillover,denver_2018,redraws,0
+spillover,nyc_030194azmk,redraws,0
+spillover,nyc_040171zmk,redraws,0
+spillover,nyc_040273zmq,redraws,0
+spillover,nyc_040331zmm,redraws,0
+spillover,nyc_040499azmm,redraws,0
+spillover,nyc_050111azmk,redraws,0
+spillover,nyc_050120zmx,redraws,0
+spillover,nyc_050153zmq,redraws,0
+spillover,nyc_050162azmm,redraws,0
+spillover,nyc_060335zmx,redraws,0
+spillover,nyc_060471zmr,redraws,0
+spillover,nyc_070314azmq,redraws,0
+spillover,nyc_080099azmm,redraws,0
+spillover,nyc_090104zmq,redraws,0
+spillover,nyc_090272zmk,redraws,0
+spillover,nyc_090303zmx,redraws,0
+spillover,nyc_090310zmk,redraws,0
+spillover,nyc_090365zmx,redraws,36
+spillover,nyc_100369zmm,redraws,0
+spillover,nyc_100407zmx,redraws,0
+spillover,nyc_110177zmm,redraws,0
+spillover,phl_130349,redraws,0
+spillover,phl_130727,redraws,0
+spillover,phl_140149,redraws,0
+spillover,phl_140410,redraws,0
+spillover,phl_140436,redraws,0
+spillover,phl_140444-A,redraws,0
+spillover,phl_140447,redraws,0
+spillover,phl_140647,redraws,0
+spillover,phl_140799,redraws,0
+spillover,phl_140888,redraws,0
+spillover,phl_140889,redraws,0
+spillover,phl_140901,redraws,0
+spillover,phl_140936,redraws,0
+spillover,phl_141031,redraws,0
+spillover,phl_150215,redraws,0
+spillover,phl_150289,redraws,0
+spillover,phl_150666,redraws,0
+spillover,phl_150843,redraws,0
+spillover,phl_150863,redraws,0
+spillover,phl_160299,redraws,0
+spillover,phl_160328,redraws,0
+spillover,phl_160336,redraws,0
+spillover,phl_160465,redraws,0
+spillover,phl_160466,redraws,0
+spillover,phl_160521,redraws,0
+spillover,phl_160680,redraws,0
+spillover,phl_160776,redraws,0
+spillover,phl_160917,redraws,0
+spillover,phl_160969,redraws,0
+spillover,phl_170005,redraws,0
+spillover,phl_170007,redraws,0
+spillover,phl_170019,redraws,0
+spillover,phl_170140-A,redraws,0
+spillover,phl_170265-A,redraws,0
+spillover,phl_170310,redraws,0
+spillover,phl_170430,redraws,0
+spillover,phl_170463,redraws,0
+spillover,phl_170465,redraws,0
+spillover,phl_170496,redraws,0
+spillover,phl_170503,redraws,0
+spillover,phl_170516,redraws,0
+spillover,phl_170793,redraws,0
+spillover,phl_170803,redraws,0
+spillover,phl_170819,redraws,0
+spillover,phl_170924,redraws,0
+spillover,phl_170995,redraws,0
+spillover,phl_180003,redraws,0
+spillover,phl_180137,redraws,0
+spillover,phl_180172,redraws,0
+spillover,phl_180286-A,redraws,0
+spillover,phl_180505,redraws,0
+spillover,phl_180698,redraws,0
+spillover,phl_180872,redraws,0
+spillover,phl_190016,redraws,0
+spillover,phl_190256,redraws,0
+spillover,phl_190312,redraws,0
+spillover,phl_190409,redraws,0
+spillover,phl_190551,redraws,0
+spillover,phl_190638-A,redraws,0
+spillover,phl_190711,redraws,0
+spillover,phl_190718,redraws,0
+spillover,phl_190897,redraws,0
+spillover,phl_190898,redraws,0
+spillover,phl_190917,redraws,0
+spillover,portland_2020,redraws,1261
+spillover,seattle_joint,redraws,458
+spillover,seattle_mount_baker_2014,redraws,25
+spillover,seattle_othello_2012,redraws,22
+spillover,slc_2010,redraws,110
+spillover,stpaul_2011,redraws,0

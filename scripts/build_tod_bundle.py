@@ -70,7 +70,7 @@ INPUTS = [
     "reference/housing_baseline_history.csv",
     "reference/gate5_housing_health.csv", "reference/adu_model_district_crosswalk.csv",
     "reference/tod_today_density.csv",
-    "reference/tod_line_draws.csv", "reference/tod_coverage_test.csv",
+    "reference/tod_fake_stops.csv",
     "reference/tod_causal_central_pretrend.csv", "reference/tod_optiond_candidates.csv",
     "reference/tod_causal_edge_test.csv", "reference/tod_optiond_broad_check.csv",
     GEO_MUNIS,
@@ -385,37 +385,31 @@ TOD_SIDE_LINES = [
 
 
 def build_range90(sw: dict) -> tuple[dict, list]:
-    """TOD's 90% range: the place bootstrap of the 11 district places (reference/tod_line_draws.csv, central_homes),
-    widened about the bootstrap point by the coverage test's factor (reference/tod_coverage_test.csv). The yearly band
-    applies each widened draw to the central line's yearly profile and takes each year's 5th to 95th percentiles."""
-    cov = pd.read_csv(REF / "tod_coverage_test.csv")
-    wid = cov[cov["check"] == "widening"].set_index("measure")
-    f_csv = float(wid.loc["widening factor f", "value"])
-    wr = wid.loc["widened Wisconsin 90% range"]
-    point, w_lo, w_hi = float(wr["value"]), float(wr["lo90"]), float(wr["hi90"])
-    cv = cov[(cov["check"] == "coverage") & cov["pool"].str.startswith("real")].iloc[0]
-    fake = cov[(cov["check"] == "coverage") & cov["pool"].str.startswith("fake")].iloc[0]
-    draws = pd.read_csv(REF / "tod_line_draws.csv")["central_homes"].astype(float)
-    p5, p95 = float(draws.quantile(0.05)), float(draws.quantile(0.95))
-    # The CSV prints f to 4 decimals; the factor that reproduces its widened ends exactly is read back from them.
-    f = (point - w_lo) / (point - p5)
-    assert abs(f - f_csv) < 5e-5 and abs((w_hi - point) / (p95 - point) - f) < 5e-5, (f, f_csv)
-    widened = point + f * (draws - point)
+    """TOD's 90% range: fake reform stops (docs/tod/FAKE_STOPS_PLAN.md, reference/tod_fake_stops.csv, main row), built as
+    middle housing's: the real 11-place result minus the 95th, and minus the 5th, percentile of 10,000 fake sets. Not
+    widened (shared rule 5: a fake-law range already carries the spread). Each end is spread over the years by the
+    central line's yearly shares."""
+    fk = pd.read_csv(REF / "tod_fake_stops.csv")
+    m = fk[fk["version"].str.startswith("main")].iloc[0]
+    lo_tot, hi_tot = float(m["range_low_wi"]), float(m["range_high_wi"])
     typ = next(x for x in sw["scenarios"] if x["id"] == "typical")
     shares = [v / sum(typ["by_year"]) for v in typ["by_year"]]
-    lo_tot, hi_tot = float(widened.quantile(0.05)), float(widened.quantile(0.95))
     # Each end of the range follows the yearly shares (the 11 places' build-up, owner 2026-11-11), so each year's low and
     # high add up to the five-year ends. Year 2's share is negative as measured, so there its low end is above its high end.
     years = [{"year": y, "low": r(lo_tot * sh, 2), "high": r(hi_tot * sh, 2)} for y, sh in zip(YEARS, shares)]
     k = lambda v: f"{whole(v):,}"  # noqa: E731
+    n_at = round(float(m["rank_share_at_or_above_real"]) * int(m["fake_sets"]))
     range90 = {
-        "low": r(float(widened.quantile(0.05)), 1), "high": r(float(widened.quantile(0.95)), 1), "unit": RANGE_UNIT,
-        "method": (f"Place bootstrap of the 11 district places ({len(draws):,} draws), widened ×{f_csv:.4f} about {k(point)} "
-                   f"after a coverage test: the unwidened range was {k(p5)} to {k(p95)}."),
-        "coverage": (f"The unwidened range held the true average in {cv['value'] * 100:.1f}% of test runs, below 90%, so it was widened. "
-                     f"A check on fake effects held only {round(fake['value'] * 100):.0f}%, so the range may still be narrow."),
+        "low": r(lo_tot, 2), "high": r(hi_tot, 2), "unit": RANGE_UNIT,
+        "method": (f"The real result of the 11 district places placed against {int(m['fake_sets']):,} sets of fake reforms: "
+                   "in each place, stops that got no reform were picked at random and treated as if rezoned. The range is the "
+                   f"real result ({k(typ['additional_total'])}) minus the 5th to 95th "
+                   "percentile of the fake results, as for middle housing."),
+        "coverage": (f"Built from fake-law estimates, so it already carries their spread and is not widened (shared rule 5). "
+                     f"{n_at} of {int(m['fake_sets']):,} fake sets were as big as the real result. The earlier range, from "
+                     "resampling the 11 places and widened after a coverage test, was 3,922 to 16,335."),
         "years_method": "Each end of the range is spread over the years by the same yearly shares as the lines, so each year's ends add up to the five-year ends.",
-        "source": "reference/tod_line_draws.csv (central_homes), widened by reference/tod_coverage_test.csv; docs/UNIFORM_DISPLAY_SPEC.md",
+        "source": "reference/tod_fake_stops.csv (main: 11 slots); docs/tod/FAKE_STOPS_PLAN.md; docs/UNIFORM_DISPLAY_SPEC.md",
         "years": years,
     }
     # The record-year warning, checked at the range's high end (spec): the tool spreads homes by fixed shares, so each
@@ -1214,8 +1208,9 @@ def validate(sw: dict, areas: dict, pilots: list, today: dict) -> dict:
     check("Eau Claire has no homes near main-case stops", pilots[2]["city_homes_near"] == 0, "no 15-minute routes")
     validate_today(today, check)
     rg = sw["range90"]
-    wr = pd.read_csv(REF / "tod_coverage_test.csv").set_index("measure").loc["widened Wisconsin 90% range"]
-    check("90% range ends equal the coverage test's widened range (spec)", abs(rg["low"] - wr["lo90"]) < 0.5 and abs(rg["high"] - wr["hi90"]) < 0.5,
+    fk = pd.read_csv(REF / "tod_fake_stops.csv")
+    fm = fk[fk["version"].str.startswith("main")].iloc[0]
+    check("90% range ends equal the fake-stops range (spec)", abs(rg["low"] - fm["range_low_wi"]) < 0.5 and abs(rg["high"] - fm["range_high_wi"]) < 0.5,
           f"{rg['low']:,.1f} to {rg['high']:,.1f}")
     check("90% range: yearly bands add up to the ends (shares are fixed)", abs(sum(y["low"] for y in rg["years"]) - rg["low"]) < 1
           and abs(sum(y["high"] for y in rg["years"]) - rg["high"]) < 1, "Years 1–5")
