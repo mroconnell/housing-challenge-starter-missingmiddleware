@@ -19,7 +19,7 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
      (`docs/adu/FAKE_LAW_RANGE_PLAN.md`; the audit agreed). It uses the model's held-out prediction error (A3).
    - Otherwise: a place bootstrap of the reform effect (places resampled with replacement).
    Each is 90%, the 5th to 95th percentile.
-3. **The current-law range stays separate.** It is shown as its own grey band: for all housing, 56,500 to 218,865 homes over 2027–2031 (aims at 90%; shared baseline v4). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested. The two are combined only if a total
+3. **The current-law range stays separate.** It is shown as its own grey band: for all housing, 56,993 to 220,774 homes over 2027–2031 around a central 125,081 (aims at 90%; shared baseline v5, 2026-12-09; v4 was 56,500 to 218,865 around 124,000). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested. The two are combined only if a total
    ("current law plus the reform") is shown, and then once, by simulation: a paired draw of each, never a sum of ends.
 4. **Two-sided, with no zero floors.** A range may cross 0, and the low end is shown as measured.
 5. **Coverage check.** Where a scenario's own test shows its 90% range covers the truth less than 90% of the time,
@@ -34,7 +34,7 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
    and the places), its number and its unit. Several side lines may sit inside one range. None is singled out as
    "the" estimate, and none changes the range.
 7. **Exact numbers, one confidence level.** Every range is 90% and quoted at its exact ends, not rounded (owner,
-   2026-11-04). **Every number states its unit.** Shares of the 124,000-home all-housing baseline are given for the low and high
+   2026-11-04). **Every number states its unit.** Shares of the 125,081-home all-housing baseline (v5) are given for the low and high
    ends.
 8. **Where a doc or table would quote one number, quote the range instead:** "X to Y extra homes, 2027–2031 (90%
    range)".

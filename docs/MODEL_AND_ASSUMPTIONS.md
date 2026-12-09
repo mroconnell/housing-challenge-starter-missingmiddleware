@@ -494,11 +494,11 @@ The tool estimates how many more homes would be permitted in Wisconsin over 2027
 
 **Shared reporting units (AQ-054).** For comparison across reforms, the TOD scenarios are restated against the statewide all-housing baseline and on Wisconsin's ACS 2020–2024 home count. These figures are not stacked or added to the other reforms.
 
-| Scenario | Extra homes permitted a year, statewide | As a share of the statewide all-housing baseline (124,000 homes over 2027–2031) | As a share of Wisconsin's 2,778,572 homes (ACS 2020–2024) |
+| Scenario | Extra homes permitted a year, statewide | As a share of the statewide all-housing baseline (125,081 homes over 2027–2031; shared baseline v5) | As a share of Wisconsin's 2,778,572 homes (ACS 2020–2024) |
 | --- | --- | --- | --- |
 | Lower: the rezoned parcels' own gain only (3,958 over five years) | about 792 | 3.2% | 0.14% |
-| Central: the average district place, across about 12% of lots within ¼ mile of transit (10,028) | about 2,006 | 8.1% | 0.36% |
-| Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit (12,521) | about 2,504 | 10.1% | 0.45% |
+| Central: the average district place, across about 12% of lots within ¼ mile of transit (10,028) | about 2,006 | 8.0% | 0.36% |
+| Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit (12,521) | about 2,504 | 10.0% | 0.45% |
 
 The station-area shares (1.3%, 3.2% and 4.0% of the 313,564 homes near stops) stay on the 2020 census count, because the station areas are built from census blocks.
 
@@ -589,7 +589,7 @@ All data are fetched by script, with the source, date, size and checksum recorde
 - **No model beat the average.** Lot, stop-level, place, tract and affordability-rule models were all tried (OPTION_D_PLAN.md log); none beat the plain average on hidden places, so the lines carry no Wisconsin-specific trait adjustment.
 - **Districts, not citywide upzoning.** For the 5 broad upzonings left out of training (BelRed, Honolulu, Los Angeles TOC, San Diego, Chicago 2022; measured −13.3 to +29.4 extra homes per 100 lot acres a year within ¼ mile), the average rule predicts +33.5 for each (median miss 42.9), the scaled rule 139 to 279 (median miss 240), and zero misses by a median 10.6 (`reference/tod_optiond_broad_check.csv`). The lines describe districts, not citywide upzoning.
 - **Record years.** The lower line takes the Madison metro's apartment permitting above its own record year in 2030; the central and the upper in 2029–2030 (Madison) and 2030 (Milwaukee). No line passes the highest peer-metro year. The compare screen says so beside the lines.
-- **Baseline and new-line growth.** The near-stop baseline (14,654) spreads each place's 2023–2025 permits by its share of homes near stops; it includes years after The Hop and most of CONNECT 1's first year but not Rapid Route A, and does not concentrate growth near the new stops. Its ¼-mile part is about 4,250 over five years, against about 5,315 for transit-alone growth; in Milwaukee recent building within ¼ mile (about 200 homes a year in new 5+ unit buildings, 2018–2025) is about twice the baseline's ¼-mile share (about 94 a year). So current law near stops may be understated; the law's lines exclude transit-alone growth (AQ-072).
+- **Baseline and new-line growth.** The near-stop baseline (15,343 on shared baseline v5; 14,654 on v4) spreads each place's 2023–2025 permits by its share of homes near stops; it includes years after The Hop and most of CONNECT 1's first year but not Rapid Route A, and does not concentrate growth near the new stops. Its ¼-mile part was about 4,250 over five years on v4, against about 5,315 for transit-alone growth; in Milwaukee recent building within ¼ mile (about 200 homes a year in new 5+ unit buildings, 2018–2025) is about twice the baseline's ¼-mile share (about 94 a year). So current law near stops may be understated; the law's lines exclude transit-alone growth (AQ-072).
 - **Madison's 2023 overlay** already allows more along much of Rapid Route A; the model does not credit it, so Madison's share may be overstated.
 - **Former typical line (Stacy et al. 2023, now a what-if).** Only 28 of Stacy et al.'s 96 loosening reforms changed floor area, density or height; a 2025–2026 AEI Housing Center review found most of its 180 reforms minor, misplaced or misclassified ([research/STACY_AEI_REVIEW.md](tod/research/STACY_AEI_REVIEW.md), AQ-059).
 - **Why places differ.** A pre-registered effect-heterogeneity analysis tested 12 local traits (such as home values, incomes, rents, lot sizes, existing density and distance to downtown) on rezonings and station areas in six cities, using leave-one-city-out cross-validation. Eight methods were tried: weighted regression, LASSO, a regression tree, a random forest, gradient boosting, a causal forest, nearest neighbours and a multilevel model. All 66 pairs of traits were also tested. None predicted where upzoning added more homes better than a plain average, so the scenarios stay wide ([TRAITS_RESULTS.md](tod/TRAITS_RESULTS.md)). A second test entered 91 census variables (housing, incomes, commuting, car ownership and more) for 8 cities; again nothing beat the plain average ([ALLVARS_RESULTS.md](tod/ALLVARS_RESULTS.md)).
@@ -616,7 +616,7 @@ All data are fetched by script, with the source, date, size and checksum recorde
 - **Where homes land (totals unchanged):**
   - Placed by the broader law's added floor area (AQ-051): Milwaukee metro 6,542 and Madison metro 3,305 (main: 3,417 and 6,195).
   - Only Milwaukee and Madison cities get homes: Milwaukee metro 3,010 and Madison metro 7,018.
-  - Stop definitions change only current law near stops: rail and rapid only 6,206; 20-minute buses 15,984; all 15-minute stops within ½ mile 18,676 (main 14,654). The law's addition is the same.
+  - Stop definitions change only current law near stops: rail and rapid only 6,343; 20-minute buses 16,760; all 15-minute stops within ½ mile 19,528 (main 15,343; shared baseline v5). The law's addition is the same.
 - **Baseline only:** 6,677 to 25,865 (v4 statewide pair applied to this area; aims at 90% for the state total, not tested for this area; the pair is built from all states' past five-year outcomes), or 11,503 with Milwaukee's apartments as the Census published them. The addition is unchanged.
 
 #### 7. Intended users and appropriate use cases

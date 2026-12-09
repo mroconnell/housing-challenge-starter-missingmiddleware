@@ -223,13 +223,13 @@ test("Wisconsin today shows the baseline, then all housing and the three reforms
   await page.goto("#/wisconsin-today");
   await expect(page.locator("h1")).toHaveText("Wisconsin today");
   await expect(page).toHaveTitle("Wisconsin today · Missing Middleware");
-  // the baseline from the shared reference files (the same as the Introduction): about 124,000, 56,500 to 218,865
+  // the baseline from the shared reference files (the same as the Introduction): about 125,081, 56,993 to 220,773
   const proj = csv("housing_baseline_statewide_by_year.csv").filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031);
   const central = proj.reduce((a, r) => a + Number(r.central), 0);
   const band = csv("housing_baseline_band.csv").find((r) => r.structure_type === "1unit")!;
   await expect(page.getByTestId("wt-baseline-total")).toHaveText(fmt(central));
   await expect(page.getByTestId("wt-baseline-range")).toHaveText(`${fmt(central * Number(band.low))} to ${fmt(central * Number(band.high))}`);
-  expect([Math.round(central), Math.round(central * Number(band.low)), Math.round(central * Number(band.high))]).toEqual([124000, 56500, 218865]);
+  expect([Math.round(central), Math.round(central * Number(band.low)), Math.round(central * Number(band.high))]).toEqual([125081, 56993, 220773]);
   await expect(page.locator("#wt-base-chart svg")).toBeVisible();
   await expect(page.getByTestId("wt-baseline-table").locator("tbody tr").last()).toContainText(fmt(central));
   // sections in the fixed order, each with its reform's own content

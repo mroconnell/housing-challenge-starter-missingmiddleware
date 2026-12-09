@@ -4,7 +4,7 @@
 // see" has four new bullets). Parking reform is off the tool for now (owner, 2026-11-12): step 3 lists three reforms.
 //
 // Every number comes from a source, never typed here:
-//   - Baseline: reference/housing_baseline_statewide_by_year.csv ("all" rows, Years 1–5, central) and the v4
+//   - Baseline: reference/housing_baseline_statewide_by_year.csv ("all" rows, Years 1–5, central) and the v5
 //     multipliers in reference/housing_baseline_band.csv.
 // The two baseline CSVs are bundled at build time; tests/test_intro_sources.py and ui/tests/intro.spec.ts check the numbers.
 import bandCsv from "../../../reference/housing_baseline_band.csv?raw";
@@ -22,7 +22,7 @@ function rows(csv: string): Record<string, string>[] {
   return lines.map((l) => { const v = l.split(","); return Object.fromEntries(cols.map((c, i) => [c, v[i]])); });
 }
 
-/** The shared all-housing baseline (v4) for Wisconsin, Years 1–5: central, low and high. */
+/** The shared all-housing baseline (v5) for Wisconsin, Years 1–5: central, low and high. */
 export function baselineFromCsv(): { central: number; low: number; high: number } {
   const central = rows(baselineCsv)
     .filter((r) => r.structure_type === "all" && r.kind === "projected" && YEARS.includes(Number(r.year)))
