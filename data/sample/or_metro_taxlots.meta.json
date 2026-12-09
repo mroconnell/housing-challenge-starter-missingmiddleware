@@ -1,6 +1,6 @@
 {
   "source_id": "or_metro_taxlots",
-  "fetched_at": "2026-10-24T05:28:42+00:00",
+  "fetched_at": "2026-12-09T23:46:44+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -11,9 +11,9 @@
     "wkid": 2913,
     "latestWkid": 2913
   },
-  "record_count": 647192,
+  "record_count": 648079,
   "max_record_count": 2000,
-  "last_edit_date": "2026-08-26",
+  "last_edit_date": "2026-11-05",
   "description": "The taxlots from Clackamas, Multnomah and Washington Counties with selected attributes that are standardized across the region, excluding ownership information. The layer includes the rights-of-way. http://rlisdiscovery.oregonmetro.gov",
   "copyright": "",
   "fields": [
@@ -248,7 +248,7 @@
     "type": "Feature Service",
     "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer",
     "owner": "OregonMetro.RLIS",
-    "modified": "2026-08-26"
+    "modified": "2026-11-05"
   },
   "lookup_log": {
     "item": "item 9d3c396ffad44649bc7451465aa300f0 has no service url (type=Shapefile)"
@@ -260,7 +260,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "9d3c396ffad44649bc7451465aa300f0",
@@ -268,7 +268,7 @@
       "type": "Shapefile",
       "url": null,
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "2dc063e691d0457db7fae304f2a59b6d",
@@ -276,7 +276,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_Change_Geometry/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "a16aafabb9e840418d97e47fcd1a5128",
@@ -284,7 +284,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_with_Right_of_Way_Public/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "ea62fccb6f6745d0bdad9345ed4145dc",
@@ -292,7 +292,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlot_additional_records_public/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "b3a37d64cb81443d825c650d04c3101e",
@@ -308,7 +308,7 @@
       "type": "Shapefile",
       "url": null,
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "9ebd18bf38784eae93c30ecf1f48cb0b",
@@ -324,7 +324,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/ZIP_Codes/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     },
     {
       "id": "872fc015766344e9b7f407d967888a4d",
@@ -332,7 +332,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Master_Address_File_MAF/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-08-26"
+      "modified": "2026-11-05"
     }
   ],
   "geometry_sample": {
@@ -344,23 +344,23 @@
     },
     "supports_pagination": true,
     "max_record_count": 2000,
+    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
+    "coarsened": "bounding box on a 0.01-degree grid",
+    "source_vertices_per_feature": [
+      24,
+      60,
+      58
+    ],
     "simplified": null,
     "file": "data/sample/geo/or_metro_taxlots.geojson",
     "features": 3,
-    "bytes": 2368,
+    "bytes": 2130,
     "vertices_per_feature": [
       5,
       5,
       5
     ],
-    "output_crs": "EPSG:4326 (GeoJSON)",
-    "source_vertices_per_feature": [
-      5,
-      5,
-      26
-    ],
-    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
-    "coarsened": "bounding box on a 0.01-degree grid"
+    "output_crs": "EPSG:4326 (GeoJSON)"
   },
   "location_redaction": {
     "street_only": [

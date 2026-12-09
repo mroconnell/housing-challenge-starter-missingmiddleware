@@ -1,6 +1,6 @@
 {
   "source_id": "ct_cama_parcels",
-  "fetched_at": "2026-10-24T05:28:41+00:00",
+  "fetched_at": "2026-12-09T23:46:43+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -13,7 +13,7 @@
   },
   "record_count": 1320686,
   "max_record_count": 2000,
-  "last_edit_date": "2026-10-06",
+  "last_edit_date": "2026-11-12",
   "description": "",
   "copyright": "",
   "fields": [
@@ -470,6 +470,13 @@
     },
     "supports_pagination": true,
     "max_record_count": 2000,
+    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
+    "coarsened": "bounding box on a 0.01-degree grid",
+    "source_vertices_per_feature": [
+      7,
+      8,
+      10
+    ],
     "simplified": null,
     "file": "data/sample/geo/ct_cama_parcels.geojson",
     "features": 3,
@@ -479,14 +486,7 @@
       5,
       5
     ],
-    "output_crs": "EPSG:4326 (GeoJSON)",
-    "source_vertices_per_feature": [
-      7,
-      8,
-      10
-    ],
-    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
-    "coarsened": "bounding box on a 0.01-degree grid"
+    "output_crs": "EPSG:4326 (GeoJSON)"
   },
   "location_redaction": {
     "street_only": [

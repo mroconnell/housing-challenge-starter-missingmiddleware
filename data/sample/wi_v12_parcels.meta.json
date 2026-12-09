@@ -1,6 +1,6 @@
 {
   "source_id": "wi_v12_parcels",
-  "fetched_at": "2026-10-24T06:48:11+00:00",
+  "fetched_at": "2026-12-09T23:52:00+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -13,7 +13,7 @@
   },
   "record_count": 9835,
   "max_record_count": 2000,
-  "last_edit_date": "2026-06-30",
+  "last_edit_date": "2026-11-11",
   "description": "This is the final deliverable for the Version 12 Statewide Parcel Map Database Project (V12). This feature class represents a comprehensive, spatially referenced collection of parcel geometries as recognized by local-level governments within the State of Wisconsin (the feature class is aggregated from county level and municipal-level data). See the V12 Project Homepage for more detail on the parameters for how data was prepared and submitted to this project: https://www.sco.wisc.edu/parcels/submission/.Schema documentation can be found within this feature class metadata and here: https://www.sco.wisc.edu/parcels/data/assets/V12/V12_Wisconsin_Statewide_Parcels_Schema_Documentation.pdf.Change log and known issues can be found here: https://www.sco.wisc.edu/parcels/data/assets/Wisconsin_Statewide_Parcels_Change_Log.pdf.",
   "copyright": "Product of the Version 12 Statewide Parcel Map Database Project (V12). Created by: The Wisconsin State Cartographer's Office, Administrated by: The Wisconsin Land Information Program (WLIP) at the Department of Administration (DOA)",
   "fields": [
@@ -358,6 +358,12 @@
     "supports_pagination": true,
     "max_record_count": 2000,
     "redaction": "properties limited to PROPCLASS, PREFIX, STREETNAME, STREETTYPE, SUFFIX, PLACENAME, ZIPCODE, CONAME; properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
+    "coarsened": "bounding box on a 0.01-degree grid",
+    "source_vertices_per_feature": [
+      8,
+      10,
+      40
+    ],
     "simplified": null,
     "file": "data/sample/geo/wi_v12_parcels.geojson",
     "features": 3,
@@ -367,13 +373,7 @@
       5,
       5
     ],
-    "output_crs": "EPSG:4326 (GeoJSON)",
-    "source_vertices_per_feature": [
-      8,
-      10,
-      40
-    ],
-    "coarsened": "bounding box on a 0.01-degree grid"
+    "output_crs": "EPSG:4326 (GeoJSON)"
   },
   "location_redaction": {
     "street_only": [
