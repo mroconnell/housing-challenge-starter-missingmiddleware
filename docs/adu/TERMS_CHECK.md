@@ -41,6 +41,10 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
 
 Oregon has a cited reuse statute (above), so it stays. It anchors the slow side line.
 
+**Oregon fetch path.** The six HB 4006 PDFs come from the State Library's digital collections, at `https://digitalcollections.library.oregon.gov/assets/displaypdf/<id>` (ids 167053, 167059, 167065, 167071, 167078, 274745).
+- That site's robots.txt (read 2026-12-10) disallows `/assets/zoom/` and `/assets/downloadwiz/`, but not `/assets/displaypdf/`. So the path is allowed.
+- **Gap:** no script in the repo fetches these PDFs yet; they are on disk only. Under Ryan's "everything scripted" rule, a fetch script for this path is needed (tool change; needs Ryan's OK).
+
 ## City series in the pooled model
 
 - **Seattle:** seattle.gov's terms page has no reuse grant. The Open Data Program page states a policy of open data, but the OPCD ADU report is a PDF, not an open-data-portal dataset. **Unknown.**
