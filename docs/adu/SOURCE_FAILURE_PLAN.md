@@ -152,8 +152,8 @@ The ruling counts come from the adapter files. The two permit columns come from 
    - *Lower:* count only what the rules settle. Madison loses its 14 ruled permits and Kaukauna and Watertown lose theirs.
    - *Upper:* count every candidate (the "upper" column).
 
-   Both ends are scripted, so the 786 becomes a scripted range. The effect on the headline is small: at most +771 if the 786 fell to 0, and much less in practice. It is not computed yet.
-3. **Keep the rulings as a dev-only check behind a switch,** and use option 2's scripted ends in the tool.
+   Both ends are scripted, so the 786 becomes a scripted range. The effect on the headline goes both ways and is not computed yet. The lower end shrinks the 786 and raises typical adoption, by at most +771. The upper end raises the 786 and lowers typical adoption. Both ends will be reported.
+3. **Keep the rulings as a dev-only check behind a switch, off by default and labelled as a development check,** and use option 2's scripted ends in the tool.
 
 **Proposed:** decide together with the framing choice. Under "all ADUs" this is option 1. Under "extra ADUs" it is option 2 (the run will compute the change in the 786 and the headline). This is a tool change, so it needs Ryan's OK.
 

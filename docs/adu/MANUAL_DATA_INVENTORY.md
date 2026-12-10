@@ -36,7 +36,7 @@ Sources: `docs/DATA_COMPLIANCE.md` (fixes F2, F3; owner decisions D1, D3, D6), `
 
 Ryan may want the organisers to confirm that coding public law counts as analysis. I'd ask only if he wants certainty.
 
-**Open under Ryan's "everything scripted" rule (2026-12-10).** The law tables in items 11–12 were coded by AI helpers reading the law, not by a script. This is inferred from how the project works and is not checked row by row. They need the same decision as the judgment tables in section E: script them, or document them as a fixed, reviewed input.
+**Open under Ryan's "everything scripted" rule (2026-12-10).** The law tables in items 11–12 were coded by AI helpers reading the law, not by a script. The project's session records confirm it: `wi_adu_rules.csv` was added in commit d060ad48 (2026-10-24) by this ADU session's helpers, and the California ordinance tables likewise. **Ryan's ruling (2026-12-10):** keep law timing, publish the law tables in the repo, and cite where each date came from, preferably published research. Matching each date to a published source is under way.
 
 ## C. Development only: not needed for the main numbers
 
