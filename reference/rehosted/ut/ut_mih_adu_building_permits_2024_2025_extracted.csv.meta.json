@@ -1,0 +1,8 @@
+{
+  "title": "ADU building-permit answers extracted from the 2024 and 2025 Utah MIH reports (team-derived)",
+  "source_url": "derived from ut/mih_2024_combined.pdf and ut/mih_2025_combined.pdf",
+  "accessed": "",
+  "sha256": "dcb9747fdf774244f6baa8e6c66e4d36fc048b6888a902bf051fc57705f487fe",
+  "bytes": 7803,
+  "rehost_basis": "Owner decision 2026-12-10: rehost as a stop gap in case the source URL changes; cite the original report first. See docs/adu/TERMS_CHECK.md"
+}

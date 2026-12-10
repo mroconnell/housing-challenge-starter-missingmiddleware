@@ -17,6 +17,17 @@ class RehostedSourcesTest(unittest.TestCase):
         meta = json.loads(path.with_suffix(".meta.json").read_text())
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), meta["sha256"])
 
+    def test_every_rehosted_file_matches_its_meta(self):
+        metas = sorted(REHOSTED.glob("*/*.meta.json"))
+        self.assertGreaterEqual(len(metas), 7)
+        for meta_path in metas:
+            data = meta_path.with_name(meta_path.name[: -len(".meta.json")])
+            with self.subTest(file=data.name):
+                self.assertTrue(data.exists(), f"rehosted file missing: {data}")
+                meta = json.loads(meta_path.read_text())
+                self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(), meta["sha256"])
+                self.assertTrue(meta.get("source_url"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,588 @@
+[
+ {
+  "juris": "Fruit Heights City",
+  "bp_num": null
+ },
+ {
+  "juris": "Hyde Park City",
+  "bp_num": null
+ },
+ {
+  "juris": "Plain City",
+  "bp_num": null
+ },
+ {
+  "juris": "Salt Lake City",
+  "bp_num": null
+ },
+ {
+  "juris": "Alpine",
+  "known": "156",
+  "bp": "11",
+  "bp_num": 11
+ },
+ {
+  "juris": "American Fork",
+  "known": "",
+  "bp": "2022: 4",
+  "bp_num": 4
+ },
+ {
+  "juris": "Bluffdale",
+  "known": "",
+  "bp": "2022 \u2013 none, 2023 \u2013 4 building permits to construct an ADU",
+  "bp_num": 4
+ },
+ {
+  "juris": "Bountiful",
+  "known": "",
+  "bp": "2 (detached)",
+  "bp_num": 2
+ },
+ {
+  "juris": "Box Elder County",
+  "known": "",
+  "bp": "2022: 2 - both for detached ADU's",
+  "bp_num": 2
+ },
+ {
+  "juris": "Brigham City",
+  "known": "",
+  "bp": "4",
+  "bp_num": 4
+ },
+ {
+  "juris": "Cache County",
+  "known": "",
+  "bp": "11",
+  "bp_num": 11
+ },
+ {
+  "juris": "Cedar City",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Cedar Hills",
+  "known": "",
+  "bp": "6",
+  "bp_num": 6
+ },
+ {
+  "juris": "Centerville",
+  "known": "",
+  "bp": "3 ADUs - Building Permits Issued",
+  "bp_num": 3
+ },
+ {
+  "juris": "Clearfield",
+  "known": "",
+  "bp": "4 (internal)",
+  "bp_num": 4
+ },
+ {
+  "juris": "Clinton",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Cottonwood Heights",
+  "known": "",
+  "bp": "5",
+  "bp_num": 5
+ },
+ {
+  "juris": "Draper",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Eagle Mountain",
+  "known": "",
+  "bp": "82",
+  "bp_num": 82
+ },
+ {
+  "juris": "Enoch",
+  "known": "",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "Farmington",
+  "known": "",
+  "bp": "6",
+  "bp_num": 6
+ },
+ {
+  "juris": "Farr West",
+  "known": "",
+  "bp": "0",
+  "bp_num": 0
+ },
+ {
+  "juris": "Grantsville",
+  "known": "",
+  "bp": "8 since the ordinance has been adopted",
+  "bp_num": 8
+ },
+ {
+  "juris": "Harrisville",
+  "known": "",
+  "bp": "the previous year: 1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Heber City",
+  "known": "",
+  "bp": "11",
+  "bp_num": 11
+ },
+ {
+  "juris": "Herriman",
+  "known": "",
+  "bp": "18",
+  "bp_num": 18
+ },
+ {
+  "juris": "Highland",
+  "known": "",
+  "bp": "15",
+  "bp_num": 15
+ },
+ {
+  "juris": "Holladay",
+  "known": "",
+  "bp": "1 new ADU permit approved and 7 ADU conversion permits were approved and issued.",
+  "bp_num": 1
+ },
+ {
+  "juris": "Hooper",
+  "known": "",
+  "bp": "5 in 2022 and 6 in 2023",
+  "bp_num": 5
+ },
+ {
+  "juris": "Hurricane",
+  "known": "",
+  "bp": "38",
+  "bp_num": 38
+ },
+ {
+  "juris": "Hyrum",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Iron County",
+  "known": "",
+  "bp": "15",
+  "bp_num": 15
+ },
+ {
+  "juris": "Ivins",
+  "known": "",
+  "bp": "7",
+  "bp_num": 7
+ },
+ {
+  "juris": "Kaysville",
+  "known": "",
+  "bp": "0",
+  "bp_num": 0
+ },
+ {
+  "juris": "Kearns",
+  "known": "any illegal ADUs. However, it is possible that such units exist and are rented to family members or via word-of-mouth.",
+  "bp": "3 ADU permits have been issued since August 2022.",
+  "bp_num": 3
+ },
+ {
+  "juris": "Layton",
+  "known": "",
+  "bp": "5",
+  "bp_num": 5
+ },
+ {
+  "juris": "Lehi",
+  "known": "",
+  "bp": "Do not track ADUs just finished basements",
+  "bp_num": null
+ },
+ {
+  "juris": "Lindon",
+  "known": "",
+  "bp": "20, since August 1, 2022",
+  "bp_num": 20
+ },
+ {
+  "juris": "Logan",
+  "known": "",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "Magna",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Mapleton",
+  "known": "",
+  "bp": "23",
+  "bp_num": 23
+ },
+ {
+  "juris": "Midvale",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Millcreek",
+  "known": "",
+  "bp": "6",
+  "bp_num": 6
+ },
+ {
+  "juris": "Murray",
+  "known": "",
+  "bp": "7",
+  "bp_num": 7
+ },
+ {
+  "juris": "Nibley",
+  "known": "",
+  "bp": "6",
+  "bp_num": 6
+ },
+ {
+  "juris": "North Logan",
+  "known": "",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "North Ogden",
+  "known": "",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "North Salt Lake",
+  "known": "",
+  "bp": "8",
+  "bp_num": 8
+ },
+ {
+  "juris": "Ogden",
+  "known": "",
+  "bp": "5 (Aug. 1, 2022 - Aug. 1, 2023)",
+  "bp_num": 5
+ },
+ {
+  "juris": "Orem",
+  "known": "",
+  "bp": "2022-2023: 33; 2021-2022: 34",
+  "bp_num": 33
+ },
+ {
+  "juris": "Park City",
+  "known": "establishing the following: increasing the zoning where Accessory Apartments are allowed; reducing the minimum size to 280 square feet to allow for tiny Accessory Apartments, removing the requirement that the property owner live on site, removing proximity caps to allow adjacent Accessory Apartments, establishing staff-level approval, and reducing application fees.",
+  "bp": "One pending land use application",
+  "bp_num": null
+ },
+ {
+  "juris": "Payson",
+  "known": "",
+  "bp": "7",
+  "bp_num": 7
+ },
+ {
+  "juris": "Perry",
+  "known": "",
+  "bp": "0",
+  "bp_num": 0
+ },
+ {
+  "juris": "Pleasant Grove",
+  "known": "",
+  "bp": "25",
+  "bp_num": 25
+ },
+ {
+  "juris": "Pleasant View",
+  "known": "",
+  "bp": "No known",
+  "bp_num": null
+ },
+ {
+  "juris": "Providence",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Provo",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Riverdale",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Riverton",
+  "known": "",
+  "bp": "23",
+  "bp_num": 23
+ },
+ {
+  "juris": "Roy",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Salem",
+  "known": "",
+  "bp": "8",
+  "bp_num": 8
+ },
+ {
+  "juris": "Salt Lake City",
+  "known": "53",
+  "bp": "62",
+  "bp_num": 62
+ },
+ {
+  "juris": "Amendment to Salt Lake City Submission",
+  "known": "",
+  "bp": "Answer is not applicable to updates made",
+  "bp_num": null
+ },
+ {
+  "juris": "Salt Lake County",
+  "known": "recently received land use approval. It is possible that illegal ADUs are present in the Unincorporated Areas, but these are not measurable.",
+  "bp": "the previous year: 0 building permits have been issued for ADUs since August 2022.",
+  "bp_num": 0
+ },
+ {
+  "juris": "Sandy",
+  "known": "",
+  "bp": "4",
+  "bp_num": 4
+ },
+ {
+  "juris": "Santa Clara",
+  "known": "",
+  "bp": "the previous year: 6",
+  "bp_num": 6
+ },
+ {
+  "juris": "Santaquin",
+  "known": "",
+  "bp": "0",
+  "bp_num": 0
+ },
+ {
+  "juris": "Saratoga Springs",
+  "known": "",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "Smithfield",
+  "known": "",
+  "bp": "(1) detached ADU and (3) internal ADU\u2019s were approved. All units, internal or detached, required a building permit to alter the space.",
+  "bp_num": 4
+ },
+ {
+  "juris": "South Jordan",
+  "known": "",
+  "bp": "15",
+  "bp_num": 15
+ },
+ {
+  "juris": "South Ogden",
+  "known": "Officially, since tracking of ADUs began in 2023, there are only 2 approved, 2 in permitting process and 1 on hold based on parking challenges.",
+  "bp": "Since tracking of ADUs began in 2023, there are only 2 approved, 2 in permitting process and 1 on hold based on parking challenges.",
+  "bp_num": null
+ },
+ {
+  "juris": "South Salt Lake",
+  "known": "",
+  "bp": "50",
+  "bp_num": 50
+ },
+ {
+  "juris": "South Weber",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Spanish Fork",
+  "known": "",
+  "bp": "n/a",
+  "bp_num": null
+ },
+ {
+  "juris": "Springville",
+  "known": "",
+  "bp": "13",
+  "bp_num": 13
+ },
+ {
+  "juris": "St. George",
+  "known": "",
+  "bp": "25",
+  "bp_num": 25
+ },
+ {
+  "juris": "Summit County",
+  "known": "affordable housing project. The County also does not track ADUs separately for",
+  "bp": "Summit County has a total of 88 total deed restricted ADUs in the Silver Creek Village project, 14 ADUs were recorded from August 2022 to July 2023.",
+  "bp_num": null
+ },
+ {
+  "juris": "Summit County",
+  "known": "affordable housing project. The County also does not track ADUs separately for each planning district. The numbers in this report represent both the Snyderville Basin Planning District and the Eastern Summit County Planning District",
+  "bp": "The County has a total of 88 total deed restricted ADUs in the Silver Creek Village project, 14 ADUs were recorded from August 2022 to July 2023.",
+  "bp_num": null
+ },
+ {
+  "juris": "Sunset",
+  "known": "",
+  "bp": "0",
+  "bp_num": 0
+ },
+ {
+  "juris": "Syracuse",
+  "known": "permitting process. We have 19 CUP permits for accessory dwelling on file but I know that is not all that we have in the city.",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "Taylorsville",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "Tooele County",
+  "known": "",
+  "bp": "19",
+  "bp_num": 19
+ },
+ {
+  "juris": "Tooele",
+  "known": "",
+  "bp": "11",
+  "bp_num": 11
+ },
+ {
+  "juris": "Tremonton",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Utah County",
+  "known": "",
+  "bp": "3",
+  "bp_num": 3
+ },
+ {
+  "juris": "Vernal",
+  "known": "",
+  "bp": "1",
+  "bp_num": 1
+ },
+ {
+  "juris": "Vineyard",
+  "known": "",
+  "bp": "77 Basement Finish Permits (not all are for an ADU)",
+  "bp_num": 77
+ },
+ {
+  "juris": "Washington County",
+  "known": "",
+  "bp": "(14) Report range 7/21/2022 thru 7/17/2023",
+  "bp_num": 14
+ },
+ {
+  "juris": "Washington Terrace",
+  "known": "",
+  "bp": "No Building permits needed. The ADU's were accommodated with existing structures.",
+  "bp_num": null
+ },
+ {
+  "juris": "Washington",
+  "known": "",
+  "bp": "36",
+  "bp_num": 36
+ },
+ {
+  "juris": "Weber County",
+  "known": "",
+  "bp": "10",
+  "bp_num": 10
+ },
+ {
+  "juris": "Weber County",
+  "known": "",
+  "bp": "10",
+  "bp_num": 10
+ },
+ {
+  "juris": "West Bountiful",
+  "known": "expected to be much higher).",
+  "bp": "4 granted, 1 pending.",
+  "bp_num": 4
+ },
+ {
+  "juris": "West Haven",
+  "known": "",
+  "bp": "6",
+  "bp_num": 6
+ },
+ {
+  "juris": "West Jordan",
+  "known": "",
+  "bp": "40",
+  "bp_num": 40
+ },
+ {
+  "juris": "West Point",
+  "known": "",
+  "bp": "2",
+  "bp_num": 2
+ },
+ {
+  "juris": "West Valley City",
+  "known": "",
+  "bp": "6",
+  "bp_num": 6
+ },
+ {
+  "juris": "White City",
+  "known": "",
+  "bp": "One building permit was applied for and issued.",
+  "bp_num": 1
+ },
+ {
+  "juris": "Woods Cross",
+  "known": "",
+  "bp": "4",
+  "bp_num": 4
+ }
+]

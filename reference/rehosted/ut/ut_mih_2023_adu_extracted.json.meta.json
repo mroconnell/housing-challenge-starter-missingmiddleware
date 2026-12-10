@@ -1,0 +1,8 @@
+{
+  "title": "ADU answers extracted from the 2023 Utah MIH reports (team-derived)",
+  "source_url": "derived from ut/mih_2023_combined.pdf",
+  "accessed": "",
+  "sha256": "05299f252bf629c7ecb9e4919df99eee51d3d4886ea3eeb843b241dd7eeb8b28",
+  "bytes": 10011,
+  "rehost_basis": "Owner decision 2026-12-10: rehost as a stop gap in case the source URL changes; cite the original report first. See docs/adu/TERMS_CHECK.md"
+}
