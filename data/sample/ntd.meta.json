@@ -1,6 +1,6 @@
 {
   "source_id": "ntd",
-  "fetched_at": "2026-10-24T05:28:32+00:00",
+  "fetched_at": "2026-12-09T23:46:23+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -9,8 +9,8 @@
   "description": "The Monthly module includes a limited set of key indicators reported by transit properties. Data is reported on a monthly basis, by mode and type of service, for a fiscal year. The four data items included are: 1. Unlinked Passenger Trips 2. Vehicle Revenue Miles 3. Vehicle Revenue Hours 4. Vehicles Operated in Maximum Service (Peak Vehicles) This dataset presents these values in their own column in a long format (each row of the file is an individual Agency/Mode/TOS/Date). The data source is shared with the static Excel file hosted on the FTA website here: https://www.transit.dot.gov/ntd/data-product/monthly-module-adjusted-data-release. This dataset differs from the static Excel file in its formatting as well as being updated weekly, to capture data as it is reported and validated for a given publication month. Mode Codes: Alaska Railroad (AR) Cable Car (CC) Commuter Rail (CR) Heavy Rail (HR) Hybrid Rail (YR) Inclined Plane (IP) Light Rail (LR) Monorail/Automated Guideway (MG) Street",
   "attribution": "Federal Transit Administration",
   "license": "Public Domain U.S. Government",
-  "rows_updated_at": "2026-10-01",
-  "record_count": 372801,
+  "rows_updated_at": "2026-12-01",
+  "record_count": 375390,
   "page_url": "https://data.transportation.gov/d/8bui-9xvu",
   "api_url": "https://data.transportation.gov/resource/8bui-9xvu.json",
   "fields": [
@@ -371,25 +371,25 @@
       "id": "97hu-xnmw",
       "name": "Monthly Ridership - 2023 to Present",
       "type": "chart",
-      "updated_at": "2026-10-01T14:57:53.000Z"
+      "updated_at": "2026-12-01T13:23:50.000Z"
     },
     {
       "id": "8bui-9xvu",
       "name": "Complete Monthly Ridership (with Adjustments and Estimates)",
       "type": "dataset",
-      "updated_at": "2026-10-01T14:57:53.000Z"
+      "updated_at": "2026-12-01T13:23:50.000Z"
     },
     {
       "id": "pib7-nrdn",
       "name": "CA Ridership",
       "type": "chart",
-      "updated_at": "2026-10-01T14:57:53.000Z"
+      "updated_at": "2026-12-01T13:23:50.000Z"
     },
     {
       "id": "c6r8-u6x7",
       "name": "CA Ridership Timeline",
       "type": "chart",
-      "updated_at": "2026-10-01T14:57:53.000Z"
+      "updated_at": "2026-12-01T13:23:50.000Z"
     },
     {
       "id": "tnfy-euyi",
@@ -401,7 +401,7 @@
       "id": "5ti2-5uiv",
       "name": "Monthly Modal Time Series",
       "type": "dataset",
-      "updated_at": "2026-10-06T18:51:31.000Z"
+      "updated_at": "2026-12-04T19:18:10.000Z"
     },
     {
       "id": "bri7-bfph",
@@ -413,19 +413,19 @@
       "id": "pgwk-wjqa",
       "name": "Safety and Security Agency Profiles",
       "type": "dataset",
-      "updated_at": "2026-10-06T20:22:07.000Z"
-    },
-    {
-      "id": "k22y-bc83",
-      "name": "Security Event Rates, Top 25 UZAs",
-      "type": "dataset",
-      "updated_at": "2026-10-06T20:22:58.000Z"
+      "updated_at": "2026-12-08T12:59:55.000Z"
     },
     {
       "id": "bdfq-b7s4",
       "name": "National Fatality Summary",
       "type": "filter",
-      "updated_at": "2026-10-06T20:22:58.000Z"
+      "updated_at": "2026-12-08T13:02:31.000Z"
+    },
+    {
+      "id": "k22y-bc83",
+      "name": "Security Event Rates, Top 25 UZAs",
+      "type": "dataset",
+      "updated_at": "2026-12-08T13:02:31.000Z"
     },
     {
       "id": "pwxe-equ8",
@@ -437,13 +437,19 @@
       "id": "m3xs-ria8",
       "name": "Top 25 UZA Data for Bottom Tables",
       "type": "filter",
-      "updated_at": "2026-10-06T20:22:58.000Z"
+      "updated_at": "2026-12-08T13:02:31.000Z"
     },
     {
       "id": "byxi-22mk",
       "name": "2022 NTD Annual Data Summary - Facilities and Stations",
       "type": "story",
       "updated_at": "2024-09-10T18:39:23.448Z"
+    },
+    {
+      "id": "taqd-5ed6",
+      "name": "2025 NTD Annual Data Summary - Facilities and Stations",
+      "type": "story",
+      "updated_at": "2026-10-16T16:10:59.097Z"
     },
     {
       "id": "gd62-jzra",
@@ -497,13 +503,7 @@
       "id": "k9se-yvyg",
       "name": "2025 NTD Annual Data - Transit Stations",
       "type": "dataset",
-      "updated_at": "2026-10-05T17:37:48.000Z"
-    },
-    {
-      "id": "taqd-5ed6",
-      "name": "2025 NTD Annual Data Summary - Facilities and Stations",
-      "type": "story",
-      "updated_at": "2026-10-16T16:10:59.097Z"
+      "updated_at": "2026-12-04T17:43:43.000Z"
     },
     {
       "id": "8rr7-fd8y",
@@ -515,7 +515,7 @@
       "id": "4ucy-dac3",
       "name": "2025 NTD Annual Data - Operating Expenses",
       "type": "dataset",
-      "updated_at": "2026-10-05T17:54:57.000Z"
+      "updated_at": "2026-11-19T19:26:23.000Z"
     },
     {
       "id": "hz9m-rc6y",

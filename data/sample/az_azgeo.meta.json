@@ -1,6 +1,6 @@
 {
   "source_id": "az_azgeo",
-  "fetched_at": "2026-10-24T05:28:39+00:00",
+  "fetched_at": "2026-12-09T23:46:42+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -11,7 +11,7 @@
     "wkid": 2868,
     "latestWkid": 2868
   },
-  "record_count": 142108,
+  "record_count": 142110,
   "max_record_count": 30000,
   "last_edit_date": null,
   "description": "",
@@ -59,7 +59,7 @@
     "type": "Feature Service",
     "url": "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/3",
     "owner": "City_Of_Scottsdale",
-    "modified": "2026-10-18"
+    "modified": "2026-12-06"
   },
   "hub_search_hits": [
     {
@@ -68,7 +68,7 @@
       "type": "Feature Service",
       "url": "https://maps.scottsdaleaz.gov/arcgis/rest/services/OpenData/MapServer/3",
       "owner": "City_Of_Scottsdale",
-      "modified": "2026-10-18"
+      "modified": "2026-12-06"
     },
     {
       "id": "eea9c80f2ca24d67a1280f9a9e48ffea",
@@ -92,7 +92,7 @@
       "type": "Feature Service",
       "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Parcels_in_Yavapai_County/FeatureServer",
       "owner": "yavgis_developers",
-      "modified": "2026-10-23"
+      "modified": "2026-12-08"
     },
     {
       "id": "7d50bcc1d75242cc829014311fe2fed6",
@@ -152,6 +152,13 @@
     },
     "supports_pagination": true,
     "max_record_count": 30000,
+    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
+    "coarsened": "bounding box on a 0.01-degree grid",
+    "source_vertices_per_feature": [
+      5,
+      19,
+      5
+    ],
     "simplified": null,
     "file": "data/sample/geo/az_azgeo.geojson",
     "features": 3,
@@ -161,14 +168,7 @@
       5,
       5
     ],
-    "output_crs": "EPSG:4326 (GeoJSON)",
-    "source_vertices_per_feature": [
-      5,
-      19,
-      5
-    ],
-    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
-    "coarsened": "bounding box on a 0.01-degree grid"
+    "output_crs": "EPSG:4326 (GeoJSON)"
   },
   "location_redaction": {
     "street_only": [

@@ -1,6 +1,6 @@
 {
   "source_id": "ms_buildings",
-  "fetched_at": "2026-10-25T06:02:09+00:00",
+  "fetched_at": "2026-12-09T23:46:22+00:00",
   "sample_rows": 0,
   "status": "sample_dropped",
   "note": "Sample not kept (owner decision D5): footprints locate individual buildings and the ODbL is share-alike. The model does not use this source."
