@@ -1,4 +1,6 @@
-# Scripted big-lot check for TOD: plan v1 (2026-12-10, for audit review; not run)
+# Scripted big-lot check for TOD: plan v2 (2026-12-10, for audit review; not run)
+
+**v2 (Ryan, 2026-12-10): "Why use AI helper labels at all? Just re-run the TOD numbers in a way that the contest allows - all scripted".** The AI-helper labels are not used at all, not even as a check: no comparison file, no recall test. The rules below are fixed from the kinds of error the data can show, and the run uses only scripted steps.
 
 ## Why
 
@@ -8,7 +10,7 @@
   - Every lot with 100 or more new homes is checked for wrong counts and duplicates.
   - In New York and Philadelphia, written rules do this, and a script applies them (`scripts/build_tod_hand_check_rules.py`).
   - In the other places, AI helpers did it in November 2026. They looked up each lot in property records, permit details and web pages. That step is not scripted, and a rerun could give different labels.
-- **This plan:** replace the AI-helper part with scripted rules. The AI-helper labels become a development check only, never a model input.
+- **This plan:** replace the AI-helper part with scripted rules. The AI-helper labels are dropped (v2).
 
 ## What the AI-helper labels changed in the 11 places
 
@@ -44,29 +46,17 @@ The 34 rows fall into four kinds of error. Each kind becomes one rule, applied t
 ## Outputs
 
 - **`reference/tod_scripted_check_summary.csv`:** by place, rule and window, the lots changed and homes removed. No lot rows.
-- **`reference/tod_scripted_check_vs_ai.csv`:** a development check, comparing the rule result with the AI-helper label on each place's 100+ lots, aggregated by place:
-  - agreement on change versus no change;
-  - lots where the AI helpers found an error the rules miss, by error kind;
-  - lots the rules change that the AI helpers called confirmed.
 - **The committed lot-level file goes:** `reference/tod_hand_check_corrections.csv` and `tod_hand_check_evidence.csv` are removed from the repository. The model reads the rule result at build time. The New York and Philadelphia rule rows are rebuilt by their script at build time too.
 
-## Pass checks (set before the run)
+## Pass check (set before the run)
 
-1. **Recall:** the rules catch at least 80% of the 34 AI-helper corrections in the 11 places, counted in homes removed.
-2. **False changes:** the rules change at most 5% of the lots the AI helpers called "confirmed".
-3. **Reproducible:** two runs give identical output.
-
-**If check 1 fails:**
-- I report which kinds are missed, and Ryan chooses one of two options:
-  - add a rule (a new plan version, audited again);
-  - accept the lower recall.
-- The AI-helper labels never fill the gap.
+- Two runs give identical output. Every rule reports, by place, whether it could run (the field exists) and how many lots it changed.
 
 ## Then
 
 - **Rerun the TOD model chain** on the scripted check: the 11-place effect, the fake-stops range and the side lines. Report the new central line and range beside today's 10,028 and 4,184–16,288 (extra homes near stops, Wisconsin, Years 1–5).
 - **No tool change before Ryan's OK.**
-- **Model and Assumptions:** describe the scripted check, and the AI-helper labels as a development check.
+- **Model and Assumptions:** describe the scripted check.
 
 ## Open question for the audit
 
