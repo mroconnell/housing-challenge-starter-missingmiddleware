@@ -1,4 +1,6 @@
-# Scripted big-lot check for TOD: plan v2 (2026-12-10, for audit review; not run)
+# Scripted big-lot check for TOD: plan v3 (2026-12-10, for audit review; not run)
+
+**v3 (audit review of v1, 2026-12-10, six fixes):** see "Audit fixes (v3)" at the end; they change R2, R3 and R4, widen the scope to every 100+ lot, fix all thresholds as conventions, and set the outputs.
 
 **v2 (Ryan, 2026-12-10): "Why use AI helper labels at all? Just re-run the TOD numbers in a way that the contest allows - all scripted".** The AI-helper labels are not used at all, not even as a check: no comparison file, no recall test. The rules below are fixed from the kinds of error the data can show, and the run uses only scripted steps.
 
@@ -61,3 +63,29 @@ The 34 rows fall into four kinds of error. Each kind becomes one rule, applied t
 ## Open question for the audit
 
 - The 30-random-permit spot checks run when each place was set up (`STATION_AREA_PLAN.md`) were AI-helper lookups too. I believe they only screened data quality before counting and change no number; the audit should confirm, or add them to this plan.
+
+## Audit fixes (v3)
+
+These override the sections above where they differ (audit/tod_scripted_big_lot_check_plan_review_2026-12-10.md).
+
+1. **No gate on the AI-helper labels.** They were seen before the rules were written, so they could not test them fairly; v2 already dropped them. The only pass check is two identical runs. The model is also shown with no big-lot check at all (about 10,728 central, every rule off), beside the scripted one.
+2. **R2 and R3 must not remove real twin buildings in phased projects.**
+   - R2 pairs one permit with one completion only (one-to-one, nearest first). A second same-size record on another lot stays.
+   - R3 needs the same parcel, not just a nearby point.
+   - The output gives homes removed by rule and place.
+3. **R4 caps only where the property file postdates the window.** Its vintage must be later than the window's end plus the place's completion lag. Elsewhere R4 does not run, and the output says so.
+4. **Scope: every lot with 100+ new homes in a window, in every place and every role.** That covers reform stops, comparison stops and the lots the fake-stops test draws from, so fake and real are cleaned the same way.
+5. **Thresholds are conventions, fixed now and not tuned:**
+   - lots: 100+ homes in a window;
+   - R2: units equal within 1%, years within 2, 150 m;
+   - R3: 20+ units, 1 to 4 years later, same parcel;
+   - R4: 1.5 times the property-file count.
+
+   R1's code lists are written into the script with a citation to each place's published code dictionary, one line per code. The audit checks the lists in the code review before the counted run.
+6. **Outputs, in the tool's units:**
+   - the central line and the 90% range, in extra homes near stops, Wisconsin, Years 1–5, beside today's 10,028 and 4,184–16,288 and the no-check version;
+   - the fake-stops smallest detectable effect, recomputed (today 0.91 times the real effect).
+
+**Also, from the audit:**
+- **The 30-random-permit spot checks at place set-up** (`STATION_AREA_PLAN.md`) changed no number directly. They led to code fixes that are now scripted. Model and Assumptions describes them as a development step.
+- **New York and Philadelphia:** their rule inputs (MapPLUTO 18v1, L&I permits) must be fetched by script. The code review confirms this, and adds a fetch step where one is missing.
