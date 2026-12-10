@@ -21,7 +21,7 @@ Sources: `docs/DATA_COMPLIANCE.md` (fixes F2, F3; owner decisions D1, D3, D6), `
 | 3 | Utah ADU counts (`SERIES`) | DWS Moderate Income Housing report PDFs; utah.gov allows personal or informational use, no open licence | Parsed by a regex script kept in a scratchpad, then typed | **2, scripted:** move the parser into the repo and fetch the PDFs | Nothing expected |
 | 4 | Maine ADU count (`SERIES`) | MOCA 2025 summary PDF; "all rights reserved" footer | Typed; www.maine.gov refuses scripts, the official mirror hosts answer | **2, scripted:** fetch from the official mirror host (mobile.maine.gov) and parse | Nothing expected. If the mirrors close, the fallback is option 3 (see C) |
 | 5 | Vermont, Chittenden County ADU inventory (`SERIES`) | CCRPC ArcGIS layer; no licence stated | One aggregate query, typed | **2, scripted:** put the query in the build | Nothing expected |
-| 6 | Massachusetts ADU counts (`SERIES`) | EOHLC ADU Tracker CSV; Mass.gov terms: public record, fair use allowed for research | Typed; mass.gov and Tableau both refuse scripts | **1, rehost:** Ryan downloads the CSV once; we publish it with its date and checksum, crediting EOHLC; the build reads the copy | Nothing if rehosted. If not: see C |
+| 6 | Massachusetts ADU counts (`SERIES`) | EOHLC ADU Tracker CSV; Mass.gov terms: public record, fair use allowed for research | Typed; mass.gov and Tableau both refuse scripts | **1, rehost, if the organisers agree** (terms are weaker: see Recommendation); otherwise **3, development only** | Nothing if rehosted. Development only: 8,019 to 14,263 |
 | 7 | Rhode Island ADU counts (`SERIES`) | EOH annual ADU report; ri.gov allows copying with credit | Typed; ri.gov refuses scripts | **1, rehost**, as for Massachusetts | Nothing if rehosted. If not: see C |
 | 8 | Seattle ADU series (one of the five cities in the model) | OPCD 2024 ADU Annual Report, Exhibit 10 (the PDF is fetched by script) | Table values typed into `other_cities.py` | **2, scripted:** parse Exhibit 10 from the fetched PDF. Fallback: the city's open permit data (already fetched as a cross-check) | Nothing if parsed. Switching to permit data would move Seattle's counts a little |
 | 9 | Census 2020 place-code files | Census Bureau; public domain | Downloaded by hand into `data/raw/` | **2, scripted:** add a fetch step from census.gov | Nothing |
@@ -52,19 +52,22 @@ Ryan may want the organisers to confirm that coding public law by hand counts as
 
 These set the current-law rates where a place has its own records. Each is fetched by code from the city's own site, with no manual step.
 
-| Place | Fetch | Source and licence |
+| Place | Fetch | Source and site terms (read 2026-12-10) |
 | --- | --- | --- |
 | Milwaukee (permit candidates, `reference/adu_ask_why_findings.csv` row 17) | `scripts/build_wi_baseline.py --fetch` downloads `buildingpermits.csv` and `mprop.csv` | data.milwaukee.gov; CC-BY (`DATA_COMPLIANCE.md`: all checks pass) |
-| Madison | `scripts/build_madison_permits.py --fetch` (SSRS report export) | City of Madison; site terms not checked (owner D1, D3) |
-| Pleasant Prairie | SmartGov report export by script (`missing_middleware/permits/pleasant_prairie.py`) | Village of Pleasant Prairie; terms not checked (D1, D3) |
-| Sun Prairie | Power BI querydata API by script | City of Sun Prairie; terms not checked (D1, D3) |
-| Fitchburg | `scripts/build_wi_baseline.py --fetch` (city Excel reports) | City of Fitchburg; no licence stated (D1) |
+| Madison | `scripts/build_madison_permits.py --fetch` (SSRS report export) | [Conditions](https://www.cityofmadison.com/policy/conditions): site data is public information and may generally be copied or distributed. [Data policy](https://www.cityofmadison.com/policy/data): no licence, no accuracy guarantee. No bot ban |
+| Pleasant Prairie | SmartGov report export by script, host `vlg-pleasantprairie-wi.smartgovcommunity.com` (still answers) | No terms page found. The village's own site now sits behind a Cloudflare challenge; its mirror footer reads "All Rights Reserved" |
+| Sun Prairie | Power BI querydata API by script | [Copyright page](https://www.cityofsunprairie.com/site/copyright): "all rights reserved", no reuse grant. No bot ban (robots.txt asks for a 10-second crawl delay). Power BI public reports fall under Microsoft's terms |
+| Fitchburg | `scripts/build_wi_baseline.py --fetch` (city Excel reports) | [Copyright page](https://www.fitchburgwi.gov/site/copyright): "all rights reserved", no reuse grant. No bot ban (10-second crawl delay) |
 
-They meet the automatic-fetch rule. The remaining gap is that the Madison, Pleasant Prairie, Sun Prairie and Fitchburg terms are unrecorded, which is already owner item D1.
+- **All five are fetched by script, which meets the automatic-fetch rule.**
+- **None is rehosted.** Raw files stay in git-ignored `data/raw/`, and only team-made counts are published.
+- **Madison's terms allow copying.** Sun Prairie, Fitchburg and Pleasant Prairie reserve their rights. Publishing derived counts with credit is the same practice as for every other source.
+- **The Madison floor, 0.2345.** The value is typed into `reference/adu_model_params.json`. Its inputs come from scripts: 40 second-home units over 2022–2025 (`reference/madison_adu_permits_by_year.csv`, category `second_home_sf_lot`, rechecked today: 40) ÷ 213.168 thousand home-years (ACS) ÷ 0.8. A test that recomputes it from those files would close the gap. That is a code change, so it needs Ryan's OK.
 
-**Utah and Maine (audit note).** Their terms don't allow rehosting, so the plan scripts both from the official source (items 3 and 4) and never rehosts them. If Maine's official mirror hosts stop answering scripts, Maine moves to development only. It is not rehosted.
+**Utah and Maine (audit note).** Their terms don't allow rehosting, so the plan scripts both from the official source (items 3 and 4) and never rehosts them. If Maine's official mirror hosts stop answering scripts, Maine moves to development only. It is not rehosted. **Maine check (2026-12-10):** robots.txt on mobile.maine.gov and www11.maine.gov bars only development, stats and search paths, not the MOCA files. The [maine.gov policies](https://www11.maine.gov/portal/policies/) say nothing on automated access; content is "all rights reserved", with no reuse grant. So a script may fetch the file, but it can't be rehosted.
 
-## If rehosting Massachusetts and Rhode Island is not allowed
+## If rehosting Massachusetts or Rhode Island is not allowed
 
 They would move to development only (cited on How sure, not in the model). Same model, refitted without them:
 
@@ -72,12 +75,35 @@ They would move to development only (cited on How sure, not in the model). Same 
 | --- | ---: | --- | ---: |
 | All 8 states (today) | 10,492 | 8,055 to 13,666 | 7 |
 | Without MA and RI | 10,453 | 7,391 to 14,782 | 5 |
+| Without MA only (RI rehosted) | 10,695 | 8,019 to 14,263 | 6 |
 
 Units: extra ADU permits in Wisconsin over Years 1–5. The low side line, "Like OR & RI", would become Oregon alone: 5,581. Source: `scripts/run_adu_drop_states.py` → `reference/adu_drop_states.csv`.
 
 ## Recommendation (Ryan's call)
 
 - **Items 1–5 and 8–10:** script them. These are code changes with no change expected in the numbers. Each goes to the audit before it lands.
-- **Items 6–7:** rehost. Mass.gov and ri.gov terms allow it with credit. Ryan downloads each file once in a browser, and we record the source, date, checksum and terms.
+- **Item 7 (Rhode Island):** rehost. ri.gov allows copying with credit.
+- **Item 6 (Massachusetts):** the audit notes that "public record; fair use for research" is not a licence to republish. Either ask the organisers at office hours, or keep it development only (range 8,019 to 14,263). For each, Ryan downloads the file once in a browser, and we record the source, date, checksum and terms.
 - **Items 11–12:** keep as documented analysis.
 - **Items 13–19:** label them "development only" in the Model & Assumptions Overview.
+
+## How each change lands (audit conditions)
+
+- **Scripted replacements (items 1–5, 8–10).** Each new fetch is checked row by row against today's typed values. Any difference goes to the audit and Ryan before merge.
+- **Seattle.** The fallback to the city's permit data would change the counts, so it needs Ryan's OK.
+- **Hand-coded law.** The Model & Assumptions Overview names it as a documented manual step.
+
+## Download plan (one-time browser downloads)
+
+Only two files need a person, because both sites refuse scripts. Everything else is fetched by code.
+
+| # | File | Where | Use |
+| ---: | --- | --- | --- |
+| D1 | Rhode Island EOH, 4th annual ADU report (2026), with Attachment 3 (counts 2021–2025) | housing.ri.gov, ADU report page | Rehost (item 7) |
+| D2 | Massachusetts EOHLC ADU Tracker CSV, `ADUSurvey2026Midyear_DownloadableComposite.csv` | https://www.mass.gov/files/csv/2026-08/ADUSurvey2026Midyear_DownloadableComposite.csv | Development-only copy now; rehost only if the organisers agree (item 6) |
+
+For each file:
+- record the URL, download date, byte size and SHA-256;
+- store a copy in the repository's published-data folder (D1), or in git-ignored `data/raw/` (D2 while it is development only);
+- the build tries the official URL first and falls back to the stored copy.
+
