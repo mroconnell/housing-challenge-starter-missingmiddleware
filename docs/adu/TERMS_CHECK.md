@@ -17,7 +17,7 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
     - request the stable download URL directly, with no API call;
     - move the datastore cross-check to development only, or drop it.
   - This doesn't change any number. It is a fetch-code change, so it needs Ryan's OK.
-- **BuildinganADU sheet (California 2012–2019):** no licence, a third party's sheet. It fails the rule. Check (b) shows dropping it changes the result by −8.5 permits ([SOURCE_FAILURE_PLAN.md](SOURCE_FAILURE_PLAN.md)). Proposed: drop it.
+- **BuildinganADU sheet (California 2012–2019): passes, keep it.** Ryan, 2026-12-10: "we have permission from BuildinganADU and also it came from HCD". The underlying counts are HCD data, which HCD's Conditions of Use put in the public domain; BuildinganADU has given permission to use its compilation. The model uses only its 2017 rows. To record: the date and form of the permission.
 
 ## State counts (test states)
 
@@ -77,7 +77,7 @@ Oregon has a cited reuse statute (above), so it stays. It anchors the slow side 
 
 1. Confirm the reading: a written grant is needed, and "public record" or "no terms page" is not enough.
 2. California fetch fix: download directly, with no API call. It doesn't change numbers.
-3. Drop the BuildinganADU sheet (−8.5).
+3. BuildinganADU sheet: kept (permission plus HCD origin).
 4. Maine and Utah: drop them (9,971; 7,474 to 13,301, 5 test states) or look for another basis.
 5. Browser reads needed for:
    - Massachusetts, Rhode Island, Vermont (CCRPC);
