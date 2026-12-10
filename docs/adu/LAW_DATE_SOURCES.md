@@ -20,7 +20,7 @@ The model uses the date a law binds (`treatment_date`, or the effective date whe
 | Rhode Island | 2024-06-25 (effective) | P.L. 2024 ch. 284, 285 | HB 7062 (2024) | Yes |
 | Massachusetts | 2025-02-02 (ADU section effective) | Acts 2024 c. 150 | H 4726 (2024), plus 760 CMR 71.00 | Yes: H 4726 is the bill that became c. 150 |
 | Maine | 2024-01-01 and 2024-07-01 (local compliance) | LD 2003 (2022); 30-A M.R.S. §4364-B | LD 2003 (2022); LD 1829 (2025) | Yes. LD 1829 comes after the model's data years |
-| Utah | 2021-10-01 (ADU sections effective) | HB 82 (2021), Laws of Utah 2021 ch. 102: the enrolled bill enacts §10-9a-530 (Section 4). The bill took effect 2021-05-05; the ADU sections took effect 2021-10-01 (from the bill's special effective-date clause, read from a summary, not verbatim) | "§ 530: Internal ADUs (2023)" | **Year differs.** §530 was created by HB 82 in 2021 (confirmed from the enrolled bill). Mercatus's "2023" is likely a later version of the section. What changed in 2023 is not confirmed yet: the code site shows no version history to scripts. If it was a real change, the plan is to rerun Utah's held-out miss with that date as a sensitivity |
+| Utah | 2021-10-01 (ADU sections effective) | HB 82 (2021), Laws of Utah 2021 ch. 102: the enrolled bill enacts §10-9a-530 (Section 4). Section 16 of the enrolled bill: "(1) Except as provided in Subsection (2), this bill takes effect on May 5, 2021. (2) The actions affecting the following sections take effect on October 1, 2021: ... (b) Section 10-9a-530". Read 2026-12-10 from le.utah.gov/~2021/bills/hbillenr/HB0082.htm (SHA-256 ad45976a…de14) | "§ 530: Internal ADUs (2023)" | **Year differs.** §530 was created by HB 82 in 2021 (confirmed from the enrolled bill). Mercatus's "2023" is likely a later version of the section. What changed in 2023 is not confirmed yet: the code site shows no version history to scripts. If it was a real change, the plan is to rerun Utah's held-out miss with that date as a sensitivity |
 | Vermont | 2020-10-12 (Act 179, "shall take effect on passage"; signed 2020-10-12) | Act 179 (S.237), Sec. 1, amending 24 V.S.A. §4412(1)(E). Statute history note: "2019, No. 179 (Adj. Sess.), § 1, eff. Oct. 12, 2020" | 24 V.S.A. § 4412 (2024) | **Differs.** See the Vermont note below |
 
 ### Vermont: what changed in 2020, in the same terms as other states
@@ -31,6 +31,25 @@ Read from the Act 179 text (2020):
   - the ADU had to be "an efficiency or one-bedroom apartment".
 - **Act 179 removed both limits.** It also kept the size cap at the greater of 30% of the home's floor area or 900 square feet.
 - **Act 47 (2023)** amended §4412 again, effective 2023-07-01; what it changed for ADUs is not read yet.
+
+**Utah, under the same terms.** HB 82 makes internal ADUs "a permitted use". It defines the "primary dwelling" as one "occupied as the primary residence of the owner of record". It also lets a town "prohibit the rental of an internal accessory dwelling unit if the internal accessory dwelling unit is located in a dwelling that is not occupied as the owner's primary residence" (§10-9a-530(4)(j), enrolled bill). So Utah's 2021 law is by right, with owner occupancy allowed: the same kind of law as Vermont's pre-2020 law.
+
+**The model codes the two states under different definitions.**
+- Utah's 2021 law (by right, owner occupancy allowed) counts as the event.
+- Vermont's 2004 law of the same kind does not; its 2020 removal of owner occupancy does.
+
+One definition has to fit both. This is Ryan's call:
+1. **"Event = ADUs become a permitted use statewide."**
+   - Utah stays at 2021.
+   - Vermont's event is 2004, before its data, so it has no before-and-after years and leaves the fit.
+   - Result: typical 10,772, 90% range 7,882 to 14,721 (the "Vermont lost" case in `reference/adu_drop_states.csv`).
+2. **"Event = permitted use and no owner occupancy."**
+   - Vermont stays at 2020.
+   - Utah has no event in its data and leaves the fit.
+   - Result: typical 10,192, range 7,578 to 13,709 (the "Utah lost" case).
+3. **Today's coding (a different definition for each state):** typical 10,492, range 8,055 to 13,666.
+
+Under option 1 Vermont has no held-out miss: it is out of the fit, so the miss can't be computed.
 
 **How this fits the other states.** In Mercatus's terms, a "strong" law allows ADUs by right and bans owner-occupancy rules, among other things. Vermont's pre-2020 law was by right but required owner occupancy. So 2020 is the year Vermont removed owner occupancy, not the year it first allowed ADUs, and the model's other states mark the year their law first did both. Whether Vermont fits a 2020 event is Ryan's call. The audit asks for Vermont's held-out miss under the other reading (no 2020 event); not run yet.
 
