@@ -26,7 +26,7 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
 | Washington (OFM) | "This is a public domain website. Most of the information on this site is not copyrighted. You may use, share or copy such information" (ofm.wa.gov, Copyright section) | **Passes** |
 | Massachusetts (EOHLC CSV on mass.gov) | mass.gov policy pages return HTTP 403 to scripts | **Unknown.** Needs a browser read; the rehost needs a cited basis |
 | Rhode Island (EOH report) | No terms page found on housing.ri.gov | **Unknown.** Needs a browser read or a cited statute |
-| Oregon (DLCD reports, State Library PDFs) | oregon.gov terms cover public records access (ORS 192), not reuse; State Library: "Copyright not evaluated" | **Fails as written** unless a reuse basis is cited |
+| Oregon (DLCD reports, State Library PDFs) | **ORS 276A.368(3):** "All publishable data is in the public domain for purposes of applicable copyright laws." ORS 276A.350(4)(a) defines publishable data as "all data and datasets collected by a state agency", and 276A.350(1) defines data as statistical or factual information in a "list, table, graph, chart or other nonnarrative form" that the agency regularly maintains. The housing production counts are that kind of data. Read 2026-12-10 from oregonlegislature.gov/bills_laws/ors/ors276A.html (SHA-256 c3206928…bd9b). One caveat: scanned copies of documents are excluded from "data" (276A.350(1)(b)), so the counts must come from a text table, not a scanned image | **Passes (reuse statute cited by section)**, if the parsed tables are text, not scans |
 | Vermont (CCRPC layer) | ccrpcvt.org returns HTTP 403; the ArcGIS layer states no licence | **Unknown.** Needs a browser read |
 | Utah (DWS reports) | utah.gov: "Anyone may view, copy, or distribute information found within these web pages … for personal or informational" purposes | **Likely fails.** The allowed purposes are narrow |
 | Maine (MOCA) | "All rights reserved" footer; maine.gov policy pages return 403 | **Fails** |
@@ -39,7 +39,7 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
 | Maine and Utah drop | 5 | 9,971 | 7,474 to 13,301 |
 | Maine, Utah and Massachusetts drop | 4 | 10,176 | 7,002 to 14,789 |
 
-If Oregon also failed, too few states would be left for a usable range (see DATA_RULES_CHECK.md section 3).
+Oregon has a cited reuse statute (above), so it stays. It anchors the slow side line.
 
 ## City series in the pooled model
 
