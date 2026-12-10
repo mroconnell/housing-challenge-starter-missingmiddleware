@@ -7,7 +7,7 @@ Draft for the Audit thread, 2026-12-10. Nothing has been run beyond the feasibil
 Ryan wants the range test and Wisconsin to use one method. Can the 50-state range test use the ACS gate, and what does it do to the range?
 
 - **ACS gate:** flag a place when its Census permits are below the ACS low estimate of homes built in the same years.
-- **One rule for a flagged place (Ryan, 2026-12-10, to be confirmed):** its yearly pace becomes the ACS low estimate ÷ the calendar years the ACS count covers. It is raised only if that pace is above its own 3-year average.
+- **One rule for a flagged place (confirmed by Ryan, 2026-12-10 15:25 UTC):** its yearly pace becomes the ACS low estimate (estimate minus 90% margin) of homes built in the same years ÷ the calendar years that count covers. It only ever raises a place: if its own 3-year average is higher, it keeps that (Milwaukee and Dorchester in Wisconsin now).
 - **Not reported places** (no Census row at all): nothing is added. The state total already counts their permits if they were reported in a county row.
 
 ## What the data allow (checked)
@@ -76,7 +76,7 @@ Statewide homes permitted 2027–2031, with the not-reported fill unchanged:
 
 ## Steps
 
-1. Ryan confirms the one rule.
+1. Ryan confirms the one rule. Done, 2026-12-10 15:25 UTC ("it's always upwards. Just keep it simple").
 2. Audit thread checks this plan; fixes are made before the lock.
 3. Fetch ACS B25034 place data for releases 2015–2019 (needed for start years 2016–2020) from the Census API.
 4. Counted run, once. Results in `BASELINE_ACS_GATE_RESULTS.md`.
