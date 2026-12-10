@@ -48,3 +48,14 @@ and checksum. What remains is a few **numbers typed into scripts** (derived from
   option 2), and keep the legal coding as documented assumptions with citations.
 - **Portland 3%:** move to development only (option 3).
 - **Other typed numbers:** read from their scripts' outputs. No number changes.
+
+## If a scripted source fails (for the shared check-and-flag, 2026-12-10)
+
+| Source | If it is dropped | Range effect |
+| --- | --- | --- |
+| Census permits (BPS place files) | No middle housing estimate at all: every test uses them | Range cannot be built; show the flag and no range. A single missing year breaks the windows of the states that use it. |
+| ACS B25024 single-family homes | No denominator for rates and no Wisconsin homes to apply them to | Range cannot be built. |
+| Census county adjacency | Places next to Oregon and California re-enter the comparison pool | Range would change somewhat (not computed); flag it. |
+| Shared baseline | Current-law line and the three side lines (1–4, 1–6, all sizes) go | 90% range unchanged (it does not use the baseline). |
+| California progress reports | 26.6% end of the 5–6 share band goes | Range unchanged; How sure stronger-reform band would rest on the other sources only. |
+| Austin, Minneapolis permits | Townhouse factor (×1.5–×3) cannot be rebuilt | Range unchanged; "with add-ons" How sure line goes. |
