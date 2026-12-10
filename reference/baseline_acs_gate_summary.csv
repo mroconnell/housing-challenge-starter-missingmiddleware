@@ -1,0 +1,3 @@
+version,checks_50,coverage_50,median_width_high_over_low,wi_checks_held,wi_checks,wi_width,wi_2027_2031_central,wi_2027_2031_low,wi_2027_2031_high,wi_places_flagged_2024
+ungated,250,0.9,1.722045063229822,5,5,1.722045063229822,118148,53834,208537,0
+gated,250,0.904,1.7220092629161978,5,5,1.7220092629161978,118696,54083,209503,13
