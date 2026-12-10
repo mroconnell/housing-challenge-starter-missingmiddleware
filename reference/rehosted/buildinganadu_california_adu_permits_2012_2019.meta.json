@@ -4,9 +4,9 @@
   "upstream_source": "California Department of Housing and Community Development (HCD)",
   "source_url": "https://docs.google.com/spreadsheets/d/10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY/edit",
   "source_page": "https://www.buildinganadu.com/california-adu-charts",
-  "rehost_basis": "Owner (Ryan) reports permission from BuildinganADU to use and rehost (2026-12-10); counts are HCD data, public domain under HCD Conditions of Use (https://www.hcd.ca.gov/condition-of-use)",
+  "rehost_basis": "The counts are HCD data, supplied by HCD staff (Peterson email, 2026-10-25), and HCD's Conditions of Use put HCD information in the public domain (https://www.hcd.ca.gov/condition-of-use, read 2026-12-10). Owner decision to rehost: 2026-12-10.",
   "copied_from": "the model's own fetched copy (data/raw/buildinganadu_ca_2012_2019/)",
   "sha256": "216b70a21c4853a9b5970cf888a04d518427da081a42c7b8916f675d0c45f473",
   "used_by_model": "2017 rows only (California pre-law rate); 2018 onward comes from HCD APR Table A2",
-  "permission": "Email from Kol Peterson (BuildinganADU) to the owner, about October 2026 (date from the owner's memory, 2026-12-10)"
+  "permission": "Kol Peterson (BuildinganADU), email to the owner of 2026-10-25, on where the data came from: \"A staff who used to work in HCD provided it. Any normalization or preprocessing was done by them.\" The email confirms HCD origin; it does not itself contain a reuse grant."
 }
