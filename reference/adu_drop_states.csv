@@ -7,3 +7,4 @@ none (adopted),"CA, WA, OR, RI, MA, ME, UT, VT",7,0.136,1.943,10491.965,8055.12,
 "all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont","CA, WA, OR",2,0.295,6.314,10346.721,1602.696,66796.591,5562.535,OR
 "weaker laws (Mercatus): Rhode Island, Utah, Vermont","CA, WA, OR, MA, ME",4,0.204,2.353,10341.204,6403.774,16699.607,5562.535,OR
 "blocked to scripts (rehost needed): Massachusetts, Rhode Island","CA, WA, OR, ME, UT, VT",5,0.163,2.132,10452.585,7391.285,14781.805,5581.081,OR
+Massachusetts only (rehost terms weak; RI kept),"CA, WA, OR, RI, ME, UT, VT",6,0.143,2.015,10695.077,8019.438,14263.426,6320.467,RI+OR
