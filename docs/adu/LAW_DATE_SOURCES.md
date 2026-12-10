@@ -167,6 +167,6 @@ Ryan: keep all 8 states in the model, and group them by law strength. "Benchmark
 | Weaker than benchmark | Rhode Island | Towns can still require the owner to live there | −0.088 |
 | Weaker than benchmark | Maine | Towns can still require the owner to live there | −0.129 |
 | Weaker than benchmark | Utah | Towns can still require the owner to live there | −0.073 |
-| Unsettled | Vermont | The 2020 law dropped the owner-occupancy limit from its protection; it may not ban the rule outright | +0.174 |
+| Benchmark | Vermont | Act 179 (2020) removed the owner-occupancy limit; Ryan verified it as benchmark (2026-12-10). Mercatus 2025 rates it weak | +0.174 |
 
-The model under-predicted all three weaker states and over-predicted every benchmark state. That is the opposite of what weaker laws would suggest. With 3 states in each group, it could easily be chance. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).
+The model under-predicted all three weaker states and over-predicted all four benchmark states. That is the opposite of what weaker laws would suggest. With 3 states in each group, it could easily be chance. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).

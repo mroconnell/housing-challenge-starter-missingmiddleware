@@ -56,9 +56,8 @@ The forecast years are 2027, 2028, 2029, 2030 and 2031. Totals are summed over t
 - **Law dates and rules are stated, cited assumptions.** Each reform's law tables were coded by AI coding sessions from the law text, not by a script, and every row links its source. Published research is cited beside them where it exists. For ADUs, see [LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md); [DISCLOSURES.md](DISCLOSURES.md) gives the details.
 - **ADU law strength (owner decision, 2026-12-10).** All 8 states stay in the ADU model, labelled by how strong their law is. "Benchmark" means ADUs allowed by right and towns can't require the owner to live on site.
   - Stronger: California (multiple ADUs per lot, ADUs with multifamily homes, a funded state enforcement agency).
-  - Benchmark: Washington, Oregon, Massachusetts.
+  - Benchmark: Washington, Oregon, Massachusetts, Vermont (owner verified; Mercatus 2025 rates Vermont weak).
   - Weaker: Rhode Island, Maine and Utah, where towns can still require owner occupancy.
-  - Unsettled: Vermont.
   - The model under-predicted all three weaker states, the opposite of what weaker laws suggest; with 3 states this may be chance. See [LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md).
 - **Sensitivities are grouped by what they move.** Each sensitivity case changes one assumption and is labelled by whether it moves the statewide addition, only where the homes land, or only the current-law baseline.
 - **Observed, calculated or assumed.** Each reform has a trace that says which numbers come from Wisconsin's own records, which are calculated from them, and which are assumed or transferred from elsewhere.
