@@ -61,10 +61,40 @@ These set only the current-law baseline (786), not the law's level.
   - the 8 places;
   - Madison and Pleasant Prairie (`SECOND_HOME_JUDGMENTS`).
 
+## California 2012–2019 sheet (BuildinganADU.com)
+
+A third party's Google Sheet, with no licence stated and editable by its owner. It supplies California ADU permits by city for 2012–2019 and feeds stage 1, so it is essential.
+
+- **Pin it.** Record the accepted export's SHA-256. A changed export is treated as a revision: take the new values and flag them.
+- **If it can't be read, the California rule applies.** The build stops, the screen keeps the last published bundle, and its date is shown.
+- **Check (a), done 2026-12-10: the sheet matches HCD's own reports in the overlap years,** except Los Angeles in 2019. The comparison uses places outside the California holdout and HCD APR Table A2 ADU permits (`bp_units_primary`).
+
+  | Year | Places in both | Sheet total | HCD total | Places exactly equal |
+  | --- | ---: | ---: | ---: | ---: |
+  | 2018 | 268 | 8,049 | 7,967 | 223 |
+  | 2019 | 294 | 13,483 | 11,595 | 221 |
+
+  - The correlation across places is 0.999 in 2018 and 0.998 in 2019.
+  - Most of the 2019 gap is Los Angeles: 6,747 in the sheet against 4,792 in HCD's report.
+  - 278 more place-years in the sheet show 0 ADUs and have no HCD ADU row, which is consistent.
+- **Check (b), not run yet: stage 1 using only HCD years (2018 on).** This drops the sheet entirely. It is a counted model run, so its plan goes to the audit first.
+
+## Kaukauna OCR
+
+The OCR step rotates images with `sips`, which exists only on a Mac. Two options:
+- **(i) Proposed:** switch the rotation to Pillow, which works everywhere. This is a code change and needs Ryan's OK. Pillow isn't a direct dependency yet, so the licence check would run.
+- **(ii)** Keep `sips` and document the cached OCR output (`.ocr.json`) with its SHA-256, so other machines reuse it.
+
+## Hand judgments: no street addresses
+
+All 11 Wisconsin adapters were checked on 2026-12-10: no house number appears with a street name. The judgment notes mask house numbers as "xxx", so a note reads like "xxx Fern St". The one match was a made-up docstring example in `pleasant_prairie.py`.
+
 ## Open for Ryan and the audit
 
 1. The California exception (stop, keep the last bundle, flag) instead of omitting.
 2. The 5-test-state floor.
 3. Revisions: take the new value and flag it (proposed), or omit the source until reviewed.
 4. Seattle: fit without it if it breaks (proposed), or switch to city permit data.
-5. Kaukauna: someone reads the Municode terms in a browser.
+5. Kaukauna: someone reads the Municode terms in a browser (Ryan).
+6. Kaukauna OCR: switch to Pillow (proposed) or keep the documented Mac-only cache.
+7. California sheet: keep it (it matches HCD in 2018–2019, apart from Los Angeles 2019), or drop it if check (b) shows little change.
