@@ -4,6 +4,7 @@ Drafted 2026-11-03 at the owner's request (18:56: "a range with 90% CI that show
 we plot additional lines across them for context as reasons to believe"). Revised 2026-11-04 for the owner's rule (16:49):
 "We no longer need 'Center' lines. We're showing a range with a confidence interval. And then we're plotting side lines
 against each one". It builds on the tutor's shared rules, the audit, and the parking and ADU threads' inputs.
+Revised 2026-12-10 (owner): Vermont out of the ADU model. The ADU range moves from 8,055 to 13,666 to 7,882 to 14,721 ([VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)).
 **Nothing in the tool changes until the owner approves this spec.**
 
 All figures are extra homes permitted in Wisconsin, 2027–2031, compared with current law, unless a unit is stated.
@@ -26,7 +27,7 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
    the range is widened by the measured factor; otherwise it is shown as is. A range taken from fake-reform estimates
    already carries the true spread and is not widened.
    - Parking: no widening (placebo spread, matched test 40).
-   - ADU: factor 1 (7 of 7 states inside).
+   - ADU: factor 1 (6 of 6 states inside; Vermont out per the owner rule, 2026-12-10, [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)).
    - TOD: no widening since 2026-12-08 (fake-stops range). The coverage test below set the earlier bootstrap range.
    - One method line per reform goes under its range. Reforms are not compared by range width, because the methods
      differ.
@@ -41,13 +42,13 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
    - Tables list the reforms in a fixed order (ADUs, Middle housing, TOD, parking), with no ranking. A range midpoint is
      not used as a stand-in for a centre.
    - A total across reforms is a range from a paired simulation of the reforms' draws, never a sum of ends.
-   - Side lines may be quoted by name ("the 8-state median path, 10,038"), never as the reform's result.
+   - Side lines may be quoted by name ("the 7-state median path, 8,767"), never as the reform's result.
 
 ## The three ranges
 
 | Reform | 90% range | Source of the range | Coverage |
 | --- | --- | --- | --- |
-| ADUs (ADU permits: second homes on single-family lots, not all homes) | 8,055 to 13,666 (exact; owner 2026-11-04: "Exact numbers everywhere with the same CI"). Label beside it: "Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed (74% of the addition is in such places; the codings tested move the result from 9,319 to 10,734), and how the with-law level is spread across places." | A3 held-out prediction error (model fitted across states) | 7 of 7 states inside; too few to measure a factor, so factor 1 |
+| ADUs (ADU permits: second homes on single-family lots, not all homes) | 7,882 to 14,721 (exact; owner 2026-11-04: "Exact numbers everywhere with the same CI"). Label beside it: "Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed (74% of the addition is in such places; the codings tested move the result from 9,593 to 11,015), and how the with-law level is spread across places." | A3 held-out prediction error (model fitted across states; 6 test states, t at 5 degrees of freedom, 2.015) | 6 of 6 states inside; too few to measure a factor, so factor 1 |
 | TOD | 4,184 to 16,288 (exact: 4,184.47 to 16,287.59; the real 11-place average 33.5373 minus the fake 95th percentile 19.5425, and minus the fake 5th percentile −20.9359, extra homes per 100 lot acres a year, × 299.00). Until 2026-12-08: 3,922 to 16,335, the place bootstrap widened ×1.1827 | fake reform stops: 10,000 sets, in each place drawn from stops that got no reform (`reference/tod_fake_stops.csv`, `docs/tod/FAKE_STOPS_PLAN.md`) | not widened (rule 5). 11 of 10,000 fake sets were at or above the real result |
 | Parking | −45,853 to +19,818 (exact: the measured average −1.1417 plus the placebo 5th and 95th percentiles minus their median, −3.4364 to +1.4852 permits per 1,000 homes a year, × 2,668,677 eligible homes × 5 ÷ 1,000; `reference/parking_placebo_full_summary.csv`). Shares of the 124,000 baseline: −37.0% to +16.0% | placebo spread around the measured average of the 76 repeal places, unwidened | not widened, and why: test 40's 84% was for a bootstrap range, which parking does not use. This range comes from fake-reform estimates, whose spread already matched test 40 (audit, 2026-11-03), so it is already a 90% range (rule 5). |
 
@@ -55,12 +56,12 @@ All figures are extra homes permitted in Wisconsin, 2027–2031, compared with c
 
 | Reform | Side lines (label: number) |
 | --- | --- |
-| ADUs | On the chart: Median path of the 8 statewide-law states: 10,038. Like OR & RI (lowest statewide adoption): 6,321. Like CA (highest statewide adoption): 19,790 (owner, 2026-11-11). On How sure only: typical adoption (the former central), 10,492, around which the range is built; the high end of the spread between the 8 statewide-law states (a 90th-percentile state), 19,784; what-ifs 791 and 2,255; bias-corrected range 7,517 to 13,318. ADU thread to confirm the first label. |
+| ADUs | On the chart: Median path of the 7 statewide-law states: 8,767. Like OR & RI (lowest statewide adoption): 6,337. Like CA (highest statewide adoption): 21,542 (owner, 2026-11-11). On How sure only: typical adoption (the former central), 10,772, around which the range is built; the high end of the spread between the 7 statewide-law states (a 90th-percentile state), 21,540; what-ifs 784 and 2,255; bias-corrected range 7,218 to 14,073. Vermont is out per the owner rule (2026-12-10; [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)). ADU thread to confirm the first label. |
 | TOD | Average district place, 11 places (the former central): 10,028. Edge test, rezoned lots' own gain (5 places): 3,958. Average scaled to a 15% district (11 places): 12,521. Rezoning near new transit lines, 2×2 (9 places): 13,451. Same minus the growth already under way before the reforms: 5,624. |
 | Parking | Measured average, 76 repeal places: −15,234. Median repeal place: −1,557. Oregon state mandate, covered Oregon cities vs Washington cities: about +16,800 (Oregon cities on DLCD's 48-city list in covered metros, against Washington cities at 0.5–2× their population, Portland dropped; Washington's 2024–25 middle-housing parking laws may pull this line toward zero). Not shown: San Diego, Chicago, and the count models that fail the pre-trend check (including the negative binomial, all homes, +204; tests 38–39). On How sure only: the high ends from the improvement rounds, about 27,700 to 49,700. |
 
 - The parking "centre 0" question goes away, and so does its note.
-- A side line can sit outside its range (ADU 19,790). It is drawn there and labelled; the range doesn't change.
+- A side line can sit outside its range (ADU 21,542). It is drawn there and labelled; the range doesn't change.
 
 ## Screens affected (all three reforms)
 

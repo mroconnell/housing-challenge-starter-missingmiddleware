@@ -95,7 +95,7 @@ def pooled(d, city_measure="units_incl_new_house", la_event=False, ca_years=rang
 # Specification grid (owner direction: carry forward the California CV specs; LOSO is the judge)
 # ---------------------------------------------------------------------------
 K = ("law", "local", "k1", "k2", "k3")
-LAW_STATES = ("CA", "WA", "OR", "RI", "MA", "ME", "UT", "VT")
+LAW_STATES = ("CA", "WA", "OR", "RI", "MA", "ME", "UT")   # Vermont out (owner, 2026-12-10)
 WITHIN = {   # within-state forms, named after the California-only spec they carry forward
     "none": ((), "no within-state market terms"),
     "value": (("value_dev",), "group_value"),

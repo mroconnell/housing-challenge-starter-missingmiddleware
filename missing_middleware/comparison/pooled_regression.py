@@ -41,7 +41,11 @@ PRE_OFFSET = 0.1         # log(pre-law rate + 0.1): zeros allowed
 TOP_CODES = {"value": 2000001, "rent": 3501, "income": 250001}
 
 # Statewide-law states used for the adoption curve and the leave-one-state-out headline
-STATEWIDE_STATES = ("WA", "OR", "RI", "MA", "ME", "UT", "VT")
+# Test-state rule (owner, 2026-12-10): a test state needs a statewide law and a statewide ADU permit source whose
+# licence allows reuse ("we do not do one county studies"). Vermont (Chittenden County only, no licence) is out.
+# City series stay as training data only (proposal, pending owner ruling). Post hoc: decided after seeing results.
+STATEWIDE_STATES = ("WA", "OR", "RI", "MA", "ME", "UT")
+EXCLUDED_SERIES = {"VT_chittenden": "one county only; no statewide ADU source with a reuse licence (owner, 2026-12-10)"}
 LOWER_VALUE_STATES = ("ME", "OR", "VT")
 
 # ---------------------------------------------------------------------------
@@ -64,7 +68,6 @@ STATE_CODING = {
     "MA_statewide": ("MA", _span(2025, 2025, 1, 0, 1)),
     "ME_statewide": ("ME", _span(2025, 2025, 1, 0, 1)),
     "UT_mih": ("UT", _span(2023, 2025, 1, 0, 2)),
-    "VT_chittenden": ("VT", _span(2021, 2024, 1, 0, 1)),
 }
 CITY_CODING = {
     # city (other_cities_annual.csv) -> cluster, place geoid, {year: (law, local, k)}

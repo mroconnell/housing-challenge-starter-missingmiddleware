@@ -133,17 +133,17 @@ for (const id of ["adu", "middle", "tod"]) {
 
 // ADU Why: the in/out list is the bundle's state.json evidence_scope: 13 in (8 states that set the statewide level,
 // 5 cities for the law and local-rules terms only) and 15 out (10 states, then 5 places), each with its reason.
-test("ADU Why: In and out of the model lists 13 places in (8 states, 5 cities) and 15 out, from evidence_scope", async ({ page }) => {
+test("ADU Why: In and out of the model lists 12 places in (7 states, 5 cities) and 15 out, from evidence_scope", async ({ page }) => {
   await page.goto("#/why");
   const box = page.locator("#adu-in-out");
   await expect(box).toBeVisible();
   await expect(box.getByRole("heading", { level: 2 })).toHaveText("In and out of the model");
   const sc = (await json(page, "runs/", "state.json")).evidence_scope as { in: { name: string; kind: string; role: string }[]; out: { name: string; kind: string }[]; source: string };
-  expect(sc.in).toHaveLength(13);
+  expect(sc.in).toHaveLength(12);   // Vermont out 2026-12-10
   expect(sc.out).toHaveLength(15);
   const states = sc.in.filter((x) => x.kind === "state");
-  expect(states.map((x) => x.name).sort()).toEqual(["California", "Maine", "Massachusetts", "Oregon", "Rhode Island", "Utah", "Vermont", "Washington"]);
-  await expect(box.getByTestId("in-states").locator("li")).toHaveCount(8);
+  expect(states.map((x) => x.name).sort()).toEqual(["California", "Maine", "Massachusetts", "Oregon", "Rhode Island", "Utah", "Washington"]);
+  await expect(box.getByTestId("in-states").locator("li")).toHaveCount(7);
   for (const s of states) await expect(box.getByTestId("in-states")).toContainText(`${s.name}:`);
   for (const s of states) expect(s.role).toBe("sets the statewide level");
   const cities = box.getByTestId("in-cities");
@@ -363,7 +363,7 @@ test("ADU Summary legend: the owner's labels, numbers from the bundle, no Typica
     `Like OR & RI (lowest statewide adoption): ${n(v("slow2"))}`,
     `Like CA (highest statewide adoption): ${n(v("like_california"))}`,
   ]);
-  expect([n(st.range90.low), n(st.range90.high), n(v("median8")), n(v("slow2")), n(v("like_california"))]).toEqual(["8,055", "13,666", "10,038", "6,321", "19,790"]);
+  expect([n(st.range90.low), n(st.range90.high), n(v("median8")), n(v("slow2")), n(v("like_california"))]).toEqual(["7,882", "14,721", "8,767", "6,337", "21,542"]);
   await expect(page.locator('#sum-chart svg path[data-series="side-typical"]')).toHaveCount(0);
   // the popups keep the bundle's notes
   const slow = (st.side_lines as { id: string; note: string }[]).find((s) => s.id === "slow2")!;

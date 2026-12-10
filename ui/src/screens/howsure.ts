@@ -19,8 +19,8 @@ const ADU_INPUT_GROUPS: { label: string; ids: string[]; names: Record<string, st
 ];
 const ADU_INPUT_SINGLE = [
   "madison-on-the-path-of-similar-cities-in", "leave-california-out-of-the-typical-leve", "a-stricter-correction-for-california-s-a",
-  "count-washington-s-law-years-from-enactm", "comparison-state-counts-and-coding-as-at", "lower-scenario-at-the-10th-percentile-of", "leave-out-vermont-s-2024-count--changed-", "every-comparison-year-read-against-2020-",
-  "law-years-coded-as-before-aq-065--vermon", "maine-s-reporting-share-as-a-homes-share", "leave-vermont-out-of-the-comparison-stat",
+  "count-washington-s-law-years-from-enactm", "comparison-state-counts-and-coding-as-at", "lower-scenario-at-the-10th-percentile-of", "every-comparison-year-read-against-2020-",
+  "law-years-coded-as-before-aq-065--vermon", "maine-s-reporting-share-as-a-homes-share",
   "no-slow-start--full-effect-from-2027", "rural-places-and-small-communities-held-", "let-small-high-value-villages-keep-their",
   "no-ramp-for-recently-liberalized-places-", "milwaukee-rises-to-madison-s-rate-after-", "wisconsin-s-baseline-rises-like-no-law-p",
 ];
@@ -29,7 +29,7 @@ const ADU_INPUT_LABEL: Record<string, string> = { "comparison-state-counts-and-c
 const ADU_INPUT_SETTING: Record<string, string> = { "comparison-state-counts-and-coding-as-at": "as at Gate 4" };
 const ADU_INPUT_NOTE: Record<string, string> = {
   "comparison-state-counts-and-coding-as-at": "no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12",
-  "lower-scenario-at-the-10th-percentile-of": "changes only the OR & RI scenario (6,321 → 5,401)",
+  "lower-scenario-at-the-10th-percentile-of": "changes only the OR & RI scenario (6,337 → 5,202)",
 };
 /** Other ways: notes. */
 const ADU_OTHER_NOTE: Record<string, string> = {

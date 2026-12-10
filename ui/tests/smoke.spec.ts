@@ -101,7 +101,7 @@ test("pilot pages show baselines and additions from the bundle", async ({ page }
     await expect(obs).toHaveCount(p.permits.years.length);
   }
   const mad = b.pilots.find((p: { slug: string }) => p.slug === "madison");
-  expect(sum(mad.add.central).toFixed(1)).toBe("372.1");
+  expect(sum(mad.add.central).toFixed(1)).toBe("382.9");   // Vermont out 2026-12-10 (was 372.1)
 });
 
 test("keyboard: skip link, tab navigation and scenario radios", async ({ page, isMobile }) => {
@@ -436,7 +436,7 @@ test("ADU How sure and Where carry the 90% range, its coverage note and the How-
   const hs = b.state.side_lines.filter((s: { where: string }) => s.where === "howsure");
   await expect(page.getByTestId("howsure-side-lines").locator("li")).toHaveCount(hs.length);
   for (const s of hs) await expect(page.getByTestId("howsure-side-lines")).toContainText(s.label);
-  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,517 to 13,318");
+  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,218 to 14,073");
   await page.goto("#/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(R.low)} to ${fmt(R.high)}`);
 });
