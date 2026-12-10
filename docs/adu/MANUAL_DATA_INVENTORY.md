@@ -21,7 +21,7 @@ Sources: `docs/DATA_COMPLIANCE.md` (fixes F2, F3; owner decisions D1, D3, D6), `
 | 3 | Utah ADU counts (`SERIES`) | DWS Moderate Income Housing report PDFs; utah.gov allows personal or informational use, no open licence | Parsed by a regex script kept in a scratchpad, then typed | **2, scripted:** move the parser into the repo and fetch the PDFs | Nothing expected |
 | 4 | Maine ADU count (`SERIES`) | MOCA 2025 summary PDF; "all rights reserved" footer | Typed; www.maine.gov refuses scripts, the official mirror hosts answer | **2, scripted:** fetch from the official mirror host (mobile.maine.gov) and parse | Nothing expected. If the mirrors close, the fallback is option 3 (see C) |
 | 5 | Vermont, Chittenden County ADU inventory (`SERIES`) | CCRPC ArcGIS layer; no licence stated | One aggregate query, typed | **2, scripted:** put the query in the build | Nothing expected |
-| 6 | Massachusetts ADU counts (`SERIES`) | EOHLC ADU Tracker CSV; Mass.gov terms: public record, fair use allowed for research | Typed; mass.gov and Tableau both refuse scripts | **1, rehost, if the organisers agree** (terms are weaker: see Recommendation); otherwise **3, development only** | Nothing if rehosted. Development only: 8,019 to 14,263 |
+| 6 | Massachusetts ADU counts (`SERIES`) | EOHLC ADU Tracker CSV; Mass.gov terms: public record, fair use allowed for research | Typed; mass.gov and Tableau both refuse scripts | **1, rehost** (owner decision 2026-12-10: the Mass.gov terms treat posted material as public record, usable for most purposes) | Nothing |
 | 7 | Rhode Island ADU counts (`SERIES`) | EOH annual ADU report; ri.gov allows copying with credit | Typed; ri.gov refuses scripts | **1, rehost**, as for Massachusetts | Nothing if rehosted. If not: see C |
 | 8 | Seattle ADU series (one of the five cities in the model) | OPCD 2024 ADU Annual Report, Exhibit 10 (the PDF is fetched by script) | Table values typed into `other_cities.py` | **2, scripted:** parse Exhibit 10 from the fetched PDF. Fallback: the city's open permit data (already fetched as a cross-check) | Nothing if parsed. Switching to permit data would move Seattle's counts a little |
 | 9 | Census 2020 place-code files | Census Bureau; public domain | Downloaded by hand into `data/raw/` | **2, scripted:** add a fetch step from census.gov | Nothing |
@@ -83,7 +83,7 @@ Units: extra ADU permits in Wisconsin over Years 1–5. The low side line, "Like
 
 - **Items 1–5 and 8–10:** script them. These are code changes with no change expected in the numbers. Each goes to the audit before it lands.
 - **Item 7 (Rhode Island):** rehost. ri.gov allows copying with credit.
-- **Item 6 (Massachusetts):** the audit notes that "public record; fair use for research" is not a licence to republish. Either ask the organisers at office hours, or keep it development only (range 8,019 to 14,263). For each, Ryan downloads the file once in a browser, and we record the source, date, checksum and terms.
+- **Item 6 (Massachusetts):** rehost, crediting EOHLC. Ryan decided this on 2026-12-10, after the audit's note that "fair use for research" alone is not a licence to republish. His reading: the counts are posted public records, which the Mass.gov terms treat as usable for most purposes. The development-only range (8,019 to 14,263) stays as a record only.
 - **Items 11–12:** keep as documented analysis.
 - **Items 13–19:** label them "development only" in the Model & Assumptions Overview.
 
@@ -100,10 +100,10 @@ Only two files need a person, because both sites refuse scripts. Everything else
 | # | File | Where | Use |
 | ---: | --- | --- | --- |
 | D1 | Rhode Island EOH, 4th annual ADU report (2026), with Attachment 3 (counts 2021–2025) | housing.ri.gov, ADU report page | Rehost (item 7) |
-| D2 | Massachusetts EOHLC ADU Tracker CSV, `ADUSurvey2026Midyear_DownloadableComposite.csv` | https://www.mass.gov/files/csv/2026-08/ADUSurvey2026Midyear_DownloadableComposite.csv | Development-only copy now; rehost only if the organisers agree (item 6) |
+| D2 | Massachusetts EOHLC ADU Tracker CSV, `ADUSurvey2026Midyear_DownloadableComposite.csv` | https://www.mass.gov/files/csv/2026-08/ADUSurvey2026Midyear_DownloadableComposite.csv | Rehost (item 6) |
 
 For each file:
 - record the URL, download date, byte size and SHA-256;
-- store a copy in the repository's published-data folder (D1), or in git-ignored `data/raw/` (D2 while it is development only);
+- store a copy in the repository's published-data folder;
 - the build tries the official URL first and falls back to the stored copy.
 
