@@ -42,7 +42,10 @@ DROPS = {"none (adopted)": (),
          "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont": ("RI", "ME", "UT", "VT"),
          # Terms rule (audit's suggested reading, 2026-12-10): Maine MOCA "all rights reserved"; Utah DWS personal/informational use
          "terms rule: Maine, Utah": ("ME", "UT"),
-         "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)": ("ME", "UT", "MA")}
+         "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)": ("ME", "UT", "MA"),
+         # Browser reads 2026-12-10: RI passes; VT (CCRPC, "(c) Copyright", no licence) fails; MA mixed
+         "terms rule: Maine, Utah, Vermont": ("ME", "UT", "VT"),
+         "terms rule: Maine, Utah, Vermont, Massachusetts": ("ME", "UT", "VT", "MA")}
 _bsf = ram.bottom_states_factor
 _refl = ram.reference_lines
 

@@ -24,12 +24,23 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
 | State | Terms found | Verdict under the strict reading |
 | --- | --- | --- |
 | Washington (OFM) | "This is a public domain website. Most of the information on this site is not copyrighted. You may use, share or copy such information" (ofm.wa.gov, Copyright section) | **Passes** |
-| Massachusetts (EOHLC CSV on mass.gov) | mass.gov policy pages return HTTP 403 to scripts | **Unknown.** Needs a browser read; the rehost needs a cited basis |
-| Rhode Island (EOH report) | No terms page found on housing.ri.gov | **Unknown.** Needs a browser read or a cited statute |
+| Massachusetts (EOHLC CSV on mass.gov) | Mass.gov Terms of Use (https://www.mass.gov/massgov-terms-of-use, read 2026-12-10 in a browser): "Most of the public record posted on Commonwealth websites can be copied and used for any purpose", but "The Commonwealth holds a copyright interest in most of the material posted on Mass.gov" and "forbids any copying or use other than \"fair use\"". It invites permission requests by email | **Mixed; fails as written.** A written permission from Mass.gov would settle it |
+| Rhode Island (EOH report) | housing.ri.gov links to the RI.gov Copyright Policy (https://www.ri.gov/policies/copyright/, read 2026-12-10 in a browser): "The compiled information presented on this WWW site is considered public information and may be distributed or copied. However, use of appropriate byline/photo/image credits is requested." | **Passes** |
 | Oregon (DLCD reports, State Library PDFs) | **ORS 276A.368(3):** "All publishable data is in the public domain for purposes of applicable copyright laws." ORS 276A.350(4)(a) defines publishable data as "all data and datasets collected by a state agency", and 276A.350(1) defines data as statistical or factual information in a "list, table, graph, chart or other nonnarrative form" that the agency regularly maintains. The housing production counts are that kind of data. Read 2026-12-10 from oregonlegislature.gov/bills_laws/ors/ors276A.html (SHA-256 c3206928…bd9b). One caveat: scanned copies of documents are excluded from "data" (276A.350(1)(b)), so the counts must come from a text table, not a scanned image | **Passes (reuse statute cited by section).** All six HB 4006 PDFs have text layers (3–4 embedded fonts, about 6,000–8,000 characters each; checked 2026-12-10), so they are not scans |
-| Vermont (CCRPC layer) | ccrpcvt.org returns HTTP 403; the ArcGIS layer states no licence | **Unknown.** Needs a browser read |
+| Vermont (CCRPC layer) | The ArcGIS item (e959d8dac0de42df88c01905fe14abaa) has no licence or access information. The CCRPC data hub (https://data-ccrpc.opendata.arcgis.com/, read 2026-12-10 in a browser) shows only "© Copyright 2020 Chittenden County Regional Planning Commission" | **Fails as written.** A written permission from CCRPC would settle it |
 | Utah (DWS reports) | utah.gov: "Anyone may view, copy, or distribute information found within these web pages … for personal or informational" purposes | **Likely fails.** The allowed purposes are narrow |
 | Maine (MOCA) | "All rights reserved" footer; maine.gov policy pages return 403 | **Fails** |
+
+**If Maine, Utah and Vermont drop** (browser reads, 2026-12-10):
+
+| Case | Test states | Typical | 90% range |
+| --- | ---: | ---: | --- |
+| Maine, Utah, Vermont drop | 4 (WA, OR, RI, MA) | 10,408 | 6,823 to 15,878 |
+| Maine, Utah, Vermont, Massachusetts drop | 3 (WA, OR, RI) | 10,754 | 5,637 to 20,518 |
+
+Both are below the proposed floor of 5 test states.
+
+**BuildinganADU reuse invitation.** Kol Peterson's January 2024 post "The Big ADU West Coast Dataset" (https://www.buildinganadu.com/adu-blog/thebigwestcoastdataset, read 2026-12-10) says: "While I am publishing it for public use, please credit BuildinganADU.com if you do reuse it in the future." That post covers his later West Coast dataset (California 2013–2023), not the 2012–2019 sheet itself. The 2012–2019 post (https://www.buildinganadu.com/adu-blog/california-adu-charts) says only that the charts may be copied.
 
 **If Maine and Utah drop** (`reference/adu_drop_states.csv`; units: extra ADU permits in Wisconsin, Years 1–5):
 

@@ -90,3 +90,10 @@ single source fails: Rhode Island,VT_chittenden,0.1639
 "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",OR_panel32_exPortland,0.1226
 "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",RI_statewide,-0.1164
 "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",VT_chittenden,0.1849
+"terms rule: Maine, Utah, Vermont",WA_inc_exSeattle,0.2089
+"terms rule: Maine, Utah, Vermont",OR_panel32_exPortland,0.2254
+"terms rule: Maine, Utah, Vermont",RI_statewide,-0.1057
+"terms rule: Maine, Utah, Vermont",MA_statewide,0.1522
+"terms rule: Maine, Utah, Vermont, Massachusetts",WA_inc_exSeattle,0.2677
+"terms rule: Maine, Utah, Vermont, Massachusetts",OR_panel32_exPortland,0.2637
+"terms rule: Maine, Utah, Vermont, Massachusetts",RI_statewide,-0.0749
