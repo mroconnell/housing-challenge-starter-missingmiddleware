@@ -1,6 +1,6 @@
 # Plan: the ACS gate in the 50-state range test
 
-Draft for the Audit thread, 2026-12-10. Nothing has been run beyond the feasibility checks below. No baseline or tool file changes.
+Locked 2026-12-10 after the Audit thread's review (audit/baseline_acs_gate_plan_review_2026-12-10.md: clear with fixes 1–4 below, now written in). Nothing has been run beyond the feasibility checks below. No baseline or tool file changes.
 
 ## Question
 
@@ -23,6 +23,8 @@ ACS 5-year place data, table B25034, newest "year built" group by release (from 
 
 Census place permits on disk: every state, 2012–2025. Older place files are Midwest only.
 
+- **Geography (audit fix 1).** Each Census permit place is paired with its own ACS geography: a place (fips_place not zero) with the ACS place, otherwise (towns in New Jersey, New York, Pennsylvania, New England and elsewhere) with the ACS county subdivision, as in Middle housing Test 8. Permits are summed when several permit rows share one ACS geography. The count of permit places per state with no ACS match is reported.
+- **Divisor, defined once (audit fix 2).** Years covered = release end year − newest group's first year + 1. Examples: 2020–2024 release, built 2020 or later = 5; 2015–2019 release, built 2014 or later = 6. The same divisor is used in the test and in Wisconsin. The 4.5-year version is a check only.
 - The gate pairs ACS homes built from year Y0 to the release's end year V with place permits from Y0 − 1 to V − 1 (one-year lag, as in Wisconsin now).
 - A forecast made at the end of year t may use only the ACS release ending t − 1 (published in December of year t).
 - Releases 2012–2014 need permits from 2009, which only the Midwest has. Releases 2021–2024 serve forecasts from 2022 on, which have no five-year outcome yet.
@@ -37,7 +39,9 @@ For every state and start year t in 2016–2020:
 - **Outcome:** the published Census state total for t + 1 to t + 5.
 - **Ratio:** outcome ÷ forecast.
 
-Range (method A, the current method): low and high quantiles of the pooled ratios of the other 50 states, calibrated to hold 90% when each state is left out in turn. The gated and ungated ranges use the same 255 checks.
+**Wisconsin's gated range (audit fix 3)** uses today's method A multipliers (0.455648 and 1.765042, round 4) with only the central changed. The 2016–2020 test ratios below only compare gated with ungated.
+
+Test range (method A): low and high quantiles of the pooled ratios of the other 50 states, calibrated to hold 90% when each state is left out in turn. The gated and ungated ranges use the same 255 checks.
 
 - The current range uses start years 1992–2020 and never looks ahead in time. That is not possible here: there are only five gated start years. Both versions here are leave-one-state-out on the same years, so they compare fairly with each other. Neither compares directly with the current range.
 
@@ -54,6 +58,9 @@ Range (method A, the current method): low and high quantiles of the pooled ratio
 No pick rule. The numbers go to Ryan, who decides.
 
 ## Known limits (stated before the run)
+
+- **Bias of the test (audit fix 4).** The outcome is the Census state total, which leaves out the homes the gate adds. So the gated score can only look the same or worse. A worse gated score is not evidence against the gate.
+- **ACS newest years run low** (late-built homes are surveyed in fewer years), so with the low estimate the gate raises less, not more.
 
 - **Truth is Census.** The outcome is the published state total. If a place under-reports, its true homes are missing from the outcome too, so the test cannot reward a gate that is right.
 - **Only 2016–2020 start years.** All five fall in one growth period. No downturn is in the test.
