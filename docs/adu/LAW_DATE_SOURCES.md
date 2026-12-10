@@ -7,7 +7,9 @@ The model uses the date a law binds (`treatment_date`, or the effective date whe
 ## Published research checked
 
 - **Mercatus, "A Taxonomy of State ADU Laws 2025" (Hamilton and Peterson, August 2025), Table A1.** It lists each state's laws by bill and **year only**, with no month or day. So it can confirm the bill and year, but not the date the model uses.
-- **Pew, October 2026 ADU report.** Its site refuses scripted reads (HTTP 403), so it has not been checked. A browser read could add it.
+- **Pew, "Accessory Dwelling Units Can Meaningfully Boost Housing Supply" (October 2026).** Ryan supplied the PDF (in `data/raw/pew_adu_2026/`; Pew's site refuses scripted reads). Its Figure 5 groups states as strong or weak as of July 2026, building on Mercatus. "Strong" means by right where single-family homes are allowed, and no owner-occupancy or parking requirements "in most cases". It gives no law dates.
+  - Strong: California, Washington, Oregon, Massachusetts, **Maine**.
+  - Weak: Utah, Rhode Island, **Vermont**.
 - **Where research gives only a year, the exact date is cited to the session law or statute itself.** These are primary sources and public domain; they are already linked in `missing_middleware/comparison/statewide_states.py` and `other_cities.py`.
 
 ## States in the model
@@ -165,8 +167,8 @@ Ryan: keep all 8 states in the model, and group them by law strength. "Benchmark
 | Benchmark | Oregon | By right, no owner-occupancy rule | +0.119 |
 | Benchmark | Massachusetts | By right, no owner-occupancy rule | +0.143 |
 | Weaker than benchmark | Rhode Island | Towns can still require the owner to live there | −0.088 |
-| Weaker than benchmark | Maine | Towns can still require the owner to live there | −0.129 |
+| Weaker than benchmark | Maine | Towns can still require the owner to live there (our read). **Pew 2026 rates Maine strong**; to be resolved | −0.129 |
 | Weaker than benchmark | Utah | Towns can still require the owner to live there | −0.073 |
-| Benchmark | Vermont | Act 179 (2020) removed the owner-occupancy limit; Ryan verified it as benchmark (2026-12-10). Mercatus 2025 rates it weak | +0.174 |
+| Benchmark | Vermont | Act 179 (2020) removed the owner-occupancy limit; Ryan verified it as benchmark (2026-12-10). Mercatus 2025 and Pew 2026 both rate it weak | +0.174 |
 
 The model under-predicted all three weaker states and over-predicted all four benchmark states. That is the opposite of what weaker laws would suggest. With 3 states in each group, it could easily be chance. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).
