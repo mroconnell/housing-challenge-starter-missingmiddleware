@@ -172,3 +172,14 @@ Ryan: keep all 8 states in the model, group them by law strength, and follow the
 | Weaker than benchmark | Vermont | Pew 2026 and Mercatus 2025 rate it weak. The statute (24 V.S.A. §4412(1)(E), read 2026-12-10) makes one ADU a permitted use "subject to the same review, dimensional, or other controls" as a single-family home, with no explicit ban on owner-occupancy or parking rules | +0.174 |
 
 Misses by group: benchmark Washington +0.187, Oregon +0.119, Massachusetts +0.143, Maine −0.129; weaker Rhode Island −0.088, Utah −0.073, Vermont +0.174. There is no clear pattern by group, and with 3–4 states in each it could not be read reliably anyway. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).
+
+
+### Ranking (Ryan's suggested order, 2026-12-10)
+
+| Rank | States | Why, from the research |
+| ---: | --- | --- |
+| 1 | California | Stronger than benchmark: multiple ADUs per lot, ADUs with multifamily homes, a funded state enforcement agency |
+| 2 | Washington, Oregon, Massachusetts | Pew "strong" for the whole period the model learns from |
+| 3 | Maine | Pew "strong" as of 2026, but its ban on owner-occupancy rules came only in 2025, after the model's data years |
+| 4 | Vermont, Utah, Rhode Island | Pew "weak" (Vermont, Utah and Rhode Island are also weak in Mercatus 2025). Tied: the research gives no finer order |
+

@@ -58,6 +58,7 @@ The forecast years are 2027, 2028, 2029, 2030 and 2031. Totals are summed over t
   - Stronger than benchmark: California (multiple ADUs per lot, ADUs with multifamily homes, a funded state enforcement agency).
   - Benchmark (Pew "strong"): Washington, Oregon, Massachusetts, Maine. Maine's ban on owner-occupancy rules came in 2025, after the model's data years.
   - Weaker (Pew "weak"): Rhode Island, Utah, Vermont.
+  - As a ranking: 1 California; 2 Washington, Oregon, Massachusetts; 3 Maine (strong only from 2025); 4 Vermont, Utah, Rhode Island (tied).
   - Held-out misses show no clear pattern by group. See [LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md).
 - **Sensitivities are grouped by what they move.** Each sensitivity case changes one assumption and is labelled by whether it moves the statewide addition, only where the homes land, or only the current-law baseline.
 - **Observed, calculated or assumed.** Each reform has a trace that says which numbers come from Wisconsin's own records, which are calculated from them, and which are assumed or transferred from elsewhere.
