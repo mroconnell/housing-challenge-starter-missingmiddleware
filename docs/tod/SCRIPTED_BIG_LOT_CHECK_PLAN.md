@@ -68,7 +68,7 @@ The 34 rows fall into four kinds of error. Each kind becomes one rule, applied t
 
 These override the sections above where they differ (audit/tod_scripted_big_lot_check_plan_review_2026-12-10.md).
 
-1. **No gate on the AI-helper labels.** They were seen before the rules were written, so they could not test them fairly; v2 already dropped them. The only pass check is two identical runs. The model is also shown with no big-lot check at all (about 10,728 central, every rule off), beside the scripted one.
+1. **No gate on the AI-helper labels.** They were seen before the rules were written, so they could not test them fairly; v2 already dropped them. The only pass check is two identical runs. The model is also shown with no big-lot check at all (10,717 central, every correction off; measured 2026-12-10), beside the scripted one.
 2. **R2 and R3 must not remove real twin buildings in phased projects.**
    - R2 pairs one permit with one completion only (one-to-one, nearest first). A second same-size record on another lot stays.
    - R3 needs the same parcel, not just a nearby point.
