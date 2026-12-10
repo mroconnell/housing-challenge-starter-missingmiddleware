@@ -1,6 +1,6 @@
 # ADU without Wisconsin local permit data: plan (written before any count)
 
-Written 2026-12-10 at Ryan's suggestion: "we probably don't need the WI places in the model. We can just list the existing small number of ADU permits/yr as a sensitivity". This is a model change, so the audit reviews this plan before any counted run. **No expected result.** No tool change without Ryan's OK.
+Written 2026-12-10 at Ryan's suggestion: "we probably don't need the WI places in the model. We can just list the existing small number of ADU permits/yr as a sensitivity". This is a model comparison, not a test: Ryan picks. The audit reviewed this plan before any counted run (`audit/adu_no_wi_permit_plan_review_2026-12-10.md`). **No expected result.** No tool change without Ryan's OK.
 
 ## What Wisconsin permit data does today
 
@@ -25,21 +25,26 @@ Everything else comes from other states and from scripted Census data: the state
 **Version N (no Wisconsin permit data in the model):**
 1. Set x = 0 in every area. The engine then gives A = H × y × ramp ÷ 1,000, the ADU permits the law produces, with nothing subtracted.
 2. Remove the Madison floor. y = the statewide model's level alone.
-3. Keep everything else as adopted: the levels, home-value allocation, top-code, ramp, lower and upper rules, and the A3 range factors (×0.768 and ×1.302 around typical adoption).
-4. Report, beside the result, today's measured Wisconsin ADU activity as a sensitivity: permits a year in each place with its own records (2022–2025), with the source and fetch script. It is not added to or subtracted from anything.
+3. Keep everything else as adopted: the 8 states (Massachusetts kept, Ryan 2026-12-10), the levels, home-value allocation, top-code, and the A3 range factors (×0.768 and ×1.302 around typical adoption; the audit agrees they carry over).
+   - **The ramp** keeps its adopted rule, (ȳ_t − x̄) ÷ (ȳ_5 − x̄), recomputed with x̄ = 0, because the rule uses today's rates.
+4. **The sensitivity:** today's current-law baseline, 786 ADU permits statewide over Years 1–5 (from Wisconsin permit data), shown beside the result with version N minus it. Places with their own records are listed under a fixed rule: every one whose 2022–2025 rate is above its version N rate, with both rates shown.
 
 **Reported side by side:**
 - typical adoption and the 90% range, today and in version N;
-- how much of the change comes from dropping x, and how much from dropping the floor (two one-at-a-time runs);
+- how much of the change comes from dropping x, and how much from dropping the floor: one-at-a-time runs in both orders, both shown if the order matters;
 - the 10 areas whose result moves most.
 
 Units throughout: ADU permits in Wisconsin over Years 1–5 (2027–2031).
 
 ## What changes in meaning
 
-- **The headline stops being "extra" ADUs.** Today it is the law's ADUs minus what current law would produce. In version N it is all the ADUs the law produces. The challenge asks for change against a baseline. So the screen would have to say that the baseline is left out, and why: it is small next to the law's effect, and it is shown as a sensitivity.
+- **The headline stops being "extra" ADUs.** Today it is the law's ADUs minus what current law would produce. In version N it is all the ADUs the law produces, while TOD and middle housing report extra homes. If Ryan adopts N, every place that adds or compares reforms must say so, or subtract the sensitivity:
+  - `docs/POLICY_SCENARIO_COMPARISON.md` and the README headlines;
+  - the Compare screen (`page_intro.compare` in the bundle);
+  - the Model & Assumptions Overview reform table;
+  - the slide deck's comparison slide.
 - **Places already building above the statewide level lose the "never below today" rule.** Madison and any place at benchmark would be forecast at the statewide level even where they build more today. The run reports these places.
-- **The hand-coded Wisconsin rules (37 places) would leave the main numbers too.** Their only role in the model is through x. The "rules not known" split by area would also go, or become a sensitivity.
+- **The hand-coded Wisconsin rules (37 places) would leave the main numbers too.** Their only role in the model is through x. Under N, they and the "rules not known" split by area move to the How sure page as context on today's rules. They would not be used in any number.
 
 ## Why consider it
 
@@ -49,9 +54,9 @@ Units throughout: ADU permits in Wisconsin over Years 1–5 (2027–2031).
 
 ## Open for the audit
 
-1. Is x = 0 the right reading of Ryan's idea? The alternative keeps a baseline from a non-Wisconsin no-law rate (other states' no-law places). That rate gives about 4,390 ADU permits statewide, about 5.6 times today's 786, so it is not proposed.
-2. Should the floor go too, or stay as a constant labelled "development calibration" (the organisers' option 3)?
-3. Do the A3 range factors carry over unchanged? They measure how far the model missed other states' with-law levels, which version N still uses.
+1. Is x = 0 the right reading of Ryan's idea? The alternative keeps a baseline from a non-Wisconsin no-law rate (other states' no-law places). That rate gives about 4,390 ADU permits statewide. That is about 5.6 times today's 786, a comparison that itself rests on Wisconsin permit data, so it is not proposed. *Audit: x = 0 is fair.*
+2. Should the floor go too, or stay as a constant labelled "development calibration" (the organisers' option 3)? *Audit: dropping it is a model choice, not a data-rule need. It must not stay as a typed constant: either drop it, or compute it in script. Version N drops it.*
+3. Do the A3 range factors carry over unchanged? They measure how far the model missed other states' with-law levels, which version N still uses. *Audit: yes.*
 
 ## Outputs
 
