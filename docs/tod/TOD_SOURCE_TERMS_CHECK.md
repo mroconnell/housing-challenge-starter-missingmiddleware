@@ -75,3 +75,26 @@
 - Record each citation in `reference/fetch_sources.csv` (to be built under the fetch-fallback plan).
 - Drop the places that fail, then rerun the counted model with the audit's review.
 - Find replacement Wisconsin parcel sources.
+
+## Audit review (2026-12-10, 20:24 UTC)
+
+- **Agrees** with the passes and fails above.
+- **Charlotte fails for the tool:**
+  - the non-commercial term is unclear, given the contest's cash prizes;
+  - the share-alike term clashes with the tool's Apache-2.0 licence.
+  - Options: rebuild the reform area from the adopted ordinances as cited law facts, or drop Charlotte.
+- **New York MapPLUTO archive years:** pass only if the exact versions are on the NYC Open Data portal (§23-502(d)). Versions found only on BYTES ("All rights reserved") fail as written.
+- **Fail until a clear grant is read:** Mecklenburg, Austin (the appraisal district's ban covers the city's copy) and Madison map layers.
+
+## Count against the 8-of-11 stop rule
+
+| Status | Places | Places left |
+|---|---|---:|
+| Certain drops | Philadelphia, Saint Paul, Charlotte, Austin | 7 |
+| Open | New York (archive years) | 6 if dropped |
+
+- **Below the stop rule (8 of 11) even before New York.** Running again needs replacement sources for these places, or a change to the rule, which is Ryan's call.
+- **The rough centrals above (about 11,900 to 13,500)** are not for use. They need counted reruns with the fake-stops range rebuilt.
+- **Wisconsin side:**
+  - Milwaukee lots move to MPROP (CC BY).
+  - Madison needs a plan before any rerun.
