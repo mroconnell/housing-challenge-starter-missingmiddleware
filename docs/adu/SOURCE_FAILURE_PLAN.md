@@ -57,7 +57,7 @@ These set only the current-law baseline (786), not the law's level.
   - **Robots files allow our fetch.** meetings.municode.com allows all bots, with the signal "search=yes, ai-train=no, use=reference". The kaukauna-wi.municodemeetings.com robots file bars only a list of named AI crawlers and some system folders. Our plain user agent isn't on that list. It asks for a 15-second crawl delay.
   - **The Municode terms page can't be read by script.** It returns a Cloudflare bot check (HTTP 403), which we don't get around. If the terms bar automated access, Kaukauna becomes development only. Someone needs to read the terms in a browser.
   - **The OCR is scripted but runs only on a Mac.** Image rotation uses `sips`, a macOS tool, and the results are cached in `.ocr.json`.
-- **Every Wisconsin place has hand judgments in code.** Each adapter has a `JUDGMENTS` table: an analyst's yes/no on each candidate permit. These are hand-coded inputs, like the coded laws (inventory section B):
+- **Every Wisconsin place has judgment tables in code, written by AI helpers.** Each adapter has a `JUDGMENTS` table: a yes/no on each candidate permit. They are not scripted (see "Judgment tables" below):
   - the 8 places;
   - Madison and Pleasant Prairie (`SECOND_HOME_JUDGMENTS`).
 
@@ -120,9 +120,41 @@ The OCR step rotates images with `sips`, which exists only on a Mac. Two options
 - **(i) Proposed:** switch the rotation to Pillow, which works everywhere. This is a code change and needs Ryan's OK. Pillow isn't a direct dependency yet, so the licence check would run.
 - **(ii)** Keep `sips` and document the cached OCR output (`.ocr.json`) with its SHA-256, so other machines reuse it.
 
-## Hand judgments: no street addresses
+## Judgment tables: no street addresses
 
 All 11 Wisconsin adapters were checked on 2026-12-10: no house number appears with a street name. The judgment notes mask house numbers as "xxx", so a note reads like "xxx Fern St". The one match was a made-up docstring example in `pleasant_prairie.py`.
+
+## Judgment tables: not scripted (Ryan's rule, 2026-12-10)
+
+**Who wrote them.** AI helpers (Claude sessions in this project) wrote every `JUDGMENTS` and `SECOND_HOME_JUDGMENTS` table in Gate 2. This was checked in the project's session records. The comments in the adapters say "judged by hand", "hand-reviewed" or "manual review"; that wording is wrong and should be fixed with the change below.
+
+**What they decide.** Each table rules on the candidate permits that the scripted text and parcel rules flag but can't settle. Counts of yes and no rulings, by place:
+
+| Place | Rulings "counts" | Rulings "doesn't count" | Permits used (2022–2025) | Upper (every candidate counted) |
+| --- | ---: | ---: | ---: | ---: |
+| Madison | 14 | 1 | 40 | 40 |
+| Kaukauna | 7 | 11 | 7 | 8 |
+| Watertown | 2 | 14 | 2 | 5 |
+| Green Bay | 0 | 13 | 0 | 6 |
+| De Pere | 0 | 18 | 0 | 5 |
+| Verona | 0 | 10 | 0 | 3 |
+| Howard | 0 | 21 | 0 | 1 |
+| Pleasant Prairie | 0 | 3 | 0 | 1 |
+| Neenah | 0 | 6 | 0 | 0 |
+| Waunakee | 0 | 2 | 0 | 0 |
+
+The ruling counts come from the adapter files. The two permit columns come from `reference/wi_measured_permits_2022_2025.csv`. Milwaukee, Sun Prairie and Fitchburg use no judgment tables.
+
+**Options:**
+1. **Use version N (all ADUs), if Ryan picks it.** No Wisconsin permit data enters the main numbers, so the tables become development only. Nothing else is needed.
+2. **Replace the rulings with fixed scripted rules,** and show both ends:
+   - *Lower:* count only what the rules settle. Madison loses its 14 ruled permits and Kaukauna and Watertown lose theirs.
+   - *Upper:* count every candidate (the "upper" column).
+
+   Both ends are scripted, so the 786 becomes a scripted range. The effect on the headline is small: at most +771 if the 786 fell to 0, and much less in practice. It is not computed yet.
+3. **Keep the rulings as a dev-only check behind a switch,** and use option 2's scripted ends in the tool.
+
+**Proposed:** decide together with the framing choice. Under "all ADUs" this is option 1. Under "extra ADUs" it is option 2 (the run will compute the change in the 786 and the headline). This is a tool change, so it needs Ryan's OK.
 
 ## Open for Ryan and the audit
 
@@ -133,3 +165,4 @@ All 11 Wisconsin adapters were checked on 2026-12-10: no house number appears wi
 5. Kaukauna: someone reads the Municode terms in a browser (Ryan).
 6. Kaukauna OCR: switch to Pillow (proposed) or keep the documented Mac-only cache.
 7. California sheet: drop it (check (b): −8 permits) or keep it.
+8. Judgment tables: option 1 if Ryan picks "all ADUs", option 2 if he picks "extra ADUs".

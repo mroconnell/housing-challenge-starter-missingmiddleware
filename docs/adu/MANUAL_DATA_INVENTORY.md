@@ -27,14 +27,16 @@ Sources: `docs/DATA_COMPLIANCE.md` (fixes F2, F3; owner decisions D1, D3, D6), `
 | 9 | Census 2020 place-code files | Census Bureau; public domain | Downloaded by hand into `data/raw/` | **2, scripted:** add a fetch step from census.gov | Nothing |
 | 10 | Portland, Denver and Minneapolis demolition permits (median-path side line) | City open data | Downloaded once, with no fetch step | **2, scripted:** add fetch steps (the permits are already fetched) | Nothing expected |
 
-## B. Hand-coded law: an analysis step, not data collection
+## B. Coded law: an analysis step, not data collection
 
 | # | Item | Source | Role | Suggested handling |
 | ---: | --- | --- | --- | --- |
 | 11 | Wisconsin ADU rules, 37 places (`wi_adu_rules.csv`) | Official ordinance text, URL on every row | Sets the current-law rate groups behind the 786 baseline, and the "rules not known" split | Keep. Reading the law is the team's own analysis; the coded table is team-made (Apache-2.0) and already published. Owner decision D6 already accepted it as a documented manual step. |
 | 12 | Archived California ordinances (73 places) and state law dates and provisions | Statutes, session laws, Wayback copies | California rule groups; law years for every state | Same as 11 |
 
-Ryan may want the organisers to confirm that coding public law by hand counts as analysis. I'd ask only if he wants certainty.
+Ryan may want the organisers to confirm that coding public law counts as analysis. I'd ask only if he wants certainty.
+
+**Open under Ryan's "everything scripted" rule (2026-12-10).** The law tables in items 11–12 were coded by AI helpers reading the law, not by a script. This is inferred from how the project works and is not checked row by row. They need the same decision as the judgment tables in section E: script them, or document them as a fixed, reviewed input.
 
 ## C. Development only: not needed for the main numbers
 
@@ -93,7 +95,7 @@ Units: extra ADU permits in Wisconsin over Years 1–5. The low side line, "Like
 
 - **Scripted replacements (items 1–5, 8–10).** Each new fetch is checked row by row against today's typed values. Any difference goes to the audit and Ryan before merge.
 - **Seattle.** The fallback to the city's permit data would change the counts, so it needs Ryan's OK.
-- **Hand-coded law.** The Model & Assumptions Overview names it as a documented manual step.
+- **Coded law.** The Model & Assumptions Overview names it as a documented step. Under the 2026-12-10 rule it is an open item (section B).
 
 ## Download plan (one-time browser downloads)
 
@@ -118,11 +120,12 @@ Found by searching every ADU fetch script and loader for URLs (`missing_middlewa
 | --- | --- | --- | --- |
 | docs.google.com (BuildinganADU.com sheet) | California ADU permits by city, 2012–2019, compiled from HCD | Model (stage 1) | A third party's copy of state data. Needs a check against HCD's own files, or a rehost decision |
 | app.powerbigov.us and its usgovcloudapi.net back end | Sun Prairie permit report | Model (786 baseline) | Scripted, but through a Power BI query, not a file download |
-| efiles.portlandoregon.gov, minneapolis2040.com | City law dates for Portland and Minneapolis | Hand-coded law (section B) | Read to code dates |
-| statecourtreport.org, urbandisplacement.org, ternercenter.berkeley.edu, state legislature sites | Law and ordinance coding | Hand-coded law (section B) | Read only |
+| efiles.portlandoregon.gov, minneapolis2040.com | City law dates for Portland and Minneapolis | Coded law (section B) | Read to code dates |
+| statecourtreport.org, urbandisplacement.org, ternercenter.berkeley.edu, state legislature sites | Law and ordinance coding | Coded law (section B) | Read only |
 
-**Every Wisconsin permit adapter also has hand judgments in code.** Each `JUDGMENTS` table is an analyst's yes/no on each candidate permit:
+**Ten Wisconsin permit adapters also have judgment tables in code, written by AI helpers, not by a script.** Each `JUDGMENTS` table is a yes/no on each candidate permit:
 - the 8 places;
 - Madison and Pleasant Prairie (`SECOND_HOME_JUDGMENTS`).
 
-They are hand-coded inputs like section B, and they set the 786 baseline.
+- **Who wrote them.** AI helpers (Claude sessions in this project) wrote these tables in Gate 2. Checked in this project's session records on 2026-12-10.
+- **Why it matters.** Under Ryan's rule (2026-12-10), everything in the tool must be scripted, so these need a scripted rule or a dev-only switch. See [SOURCE_FAILURE_PLAN.md](SOURCE_FAILURE_PLAN.md), "Judgment tables".
