@@ -34,22 +34,47 @@ Read from the Act 179 text (2020):
 
 **Utah, under the same terms.** HB 82 makes internal ADUs "a permitted use". It defines the "primary dwelling" as one "occupied as the primary residence of the owner of record". It also lets a town "prohibit the rental of an internal accessory dwelling unit if the internal accessory dwelling unit is located in a dwelling that is not occupied as the owner's primary residence" (§10-9a-530(4)(j), enrolled bill). So Utah's 2021 law is by right, with owner occupancy allowed: the same kind of law as Vermont's pre-2020 law.
 
-**The model codes the two states under different definitions.**
-- Utah's 2021 law (by right, owner occupancy allowed) counts as the event.
-- Vermont's 2004 law of the same kind does not; its 2020 removal of owner occupancy does.
+**The model codes the two states under different definitions.** The audit asked for each option to be applied to every state, not just Utah and Vermont (2026-12-10).
 
-One definition has to fit both. This is Ryan's call:
-1. **"Event = ADUs become a permitted use statewide."**
-   - Utah stays at 2021.
-   - Vermont's event is 2004, before its data, so it has no before-and-after years and leaves the fit.
-   - Result: typical 10,772, 90% range 7,882 to 14,721 (the "Vermont lost" case in `reference/adu_drop_states.csv`).
-2. **"Event = permitted use and no owner occupancy."**
-   - Vermont stays at 2020.
-   - Utah has no event in its data and leaves the fit.
-   - Result: typical 10,192, range 7,578 to 13,709 (the "Utah lost" case).
-3. **Today's coding (a different definition for each state):** typical 10,492, range 8,055 to 13,666.
+#### Every model state, at its coded date
 
-Under option 1 Vermont has no held-out miss: it is out of the fit, so the miss can't be computed.
+Sources: `statewide_states.py` fields `by_right` and `owner_occupancy_banned` (each cited there), plus the Act 179 and HB 82 readings above.
+
+| State | Coded law and date | Permitted use (by right) at that date | Owner occupancy banned at that date | Earlier permitted-use law |
+| --- | --- | --- | --- | --- |
+| California | 2019 package, 2020-01-01 (stage-1 law year); the 2016 laws (2017) are treated as "before" | Yes (ministerial) | Yes, from 2020 | Yes: AB 1866 (2002, ministerial review from 2003) |
+| Washington | EHB 1337, 2023-07-23 (compliance 2025-06-30) | Yes | Yes | 1993 law (RCW 43.63A.215) required ADU rules; not checked as by right |
+| Oregon | SB 1051, 2018-07-01 | Partial (reasonable siting and design rules) | **No until 2020-01-01** (HB 2001) | — |
+| Rhode Island | P.L. 2024 ch. 284/285, 2024-06-25 | Partial (limited lot types) | **No** (owner occupancy not required only in two cases) | — |
+| Massachusetts | Acts 2024 c. 150, 2025-02-02 | Yes | Yes | — |
+| Maine | LD 2003, 2024-07-01 | Partial (conditional use can still apply) | **No** (ban only from LD 1829, 2026–2027) | — |
+| Utah | HB 82, 2021-10-01 | Yes, internal ADUs only | **No** (towns may bar renting unless the owner lives there) | — |
+| Vermont | Act 179, 2020-10-12 | Yes (since 2004) | Effectively yes: Act 179 removed owner occupancy from the by-right protection. Not an explicit ban; still to be confirmed | Yes: 2004 |
+
+#### What each option does
+
+- **Option 1, "permitted use":**
+  - California's event would move to 2003 (AB 1866), before its data. That breaks stage 1, which is built on California's 2017 and 2020 waves.
+  - Vermont's event moves to 2004 and it leaves the fit.
+  - So **option 1 can't be run without rebuilding the California stage.**
+- **Option 2, "permitted use and no owner-occupancy rule":**
+  - Rhode Island, Maine and Utah all allowed owner occupancy at their coded dates, so all three leave the fit.
+  - Oregon's event moves from 2018-07-01 to 2020-01-01.
+  - California (2020), Washington, Massachusetts and Vermont fit.
+  - That leaves **4 test states, below the proposed floor of 5.** The Utah-only result (7,578 to 13,709) is therefore not option 2's result, which would be wider.
+- **What the project already decided (AQ-034, Ryan, 2026-10-24):** the treatment is "when a jurisdiction reached near-benchmark rules". Read strictly against a benchmark that bans owner occupancy, that is option 2.
+
+#### Proposed next step (for the audit and Ryan; nothing run)
+
+1. Write the definition once in Model & Assumptions.
+2. Rerun only the states that move. Under option 2:
+   - Oregon's date moves to 2020;
+   - Rhode Island, Maine and Utah leave.
+3. Report the result, with the range from the 4 remaining test states.
+4. Ryan then picks between:
+   - strict option 2, with a wide range from few states;
+   - today's coding, with the definition stated as "the law that brought each state closest to the benchmark" and the inconsistency disclosed.
+5. Check the no-law places and the fake-law pools too. For ADUs there is no fake-law pool, and the 28 no-law states aren't in the fit.
 
 **How this fits the other states.** In Mercatus's terms, a "strong" law allows ADUs by right and bans owner-occupancy rules, among other things. Vermont's pre-2020 law was by right but required owner occupancy. So 2020 is the year Vermont removed owner occupancy, not the year it first allowed ADUs, and the model's other states mark the year their law first did both. Whether Vermont fits a 2020 event is Ryan's call. The audit asks for Vermont's held-out miss under the other reading (no 2020 event); not run yet.
 
