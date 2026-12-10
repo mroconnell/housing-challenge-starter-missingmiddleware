@@ -7,5 +7,6 @@
   "rehost_basis": "Owner (Ryan) reports permission from BuildinganADU to use and rehost (2026-12-10); counts are HCD data, public domain under HCD Conditions of Use (https://www.hcd.ca.gov/condition-of-use)",
   "copied_from": "the model's own fetched copy (data/raw/buildinganadu_ca_2012_2019/)",
   "sha256": "216b70a21c4853a9b5970cf888a04d518427da081a42c7b8916f675d0c45f473",
-  "used_by_model": "2017 rows only (California pre-law rate); 2018 onward comes from HCD APR Table A2"
+  "used_by_model": "2017 rows only (California pre-law rate); 2018 onward comes from HCD APR Table A2",
+  "permission": "Email from BuildinganADU to the owner, about October 2026 (date from the owner's memory, 2026-12-10)"
 }
