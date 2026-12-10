@@ -44,7 +44,7 @@ Ryan may want the organisers to confirm that coding public law by hand counts as
 | 14 | Honolulu and Montgomery County counts | Fake-set feasibility count only | Already outside the model |
 | 15 | Bozeman, Tucson, Phoenix, Colorado Springs, Portland ME (news and city figures) | Descriptive tables | Already outside the model |
 | 16 | CCI ADU Scorecard (blocked to scripts) | Cross-checks of California ordinance coding | Validation only |
-| 17 | Green Bay and Kaukauna reports (archive copies; city sites block scripts) | Wisconsin rules-versus-activity check | Validation only |
+| 17 | Green Bay and Kaukauna reports (city sites block scripts) | **Correction 2026-12-10: not validation only.** Both are fetched by script, Green Bay from Internet Archive copies and Kaukauna from Municode Meetings with OCR (`scripts/build_wi_more_cities.py --fetch`). They join the rule-group pools that set current-law rates (`reference/wi_measured_permits_2022_2025.csv`), so they feed the 786 baseline. See section D | Scripted. Open point: an archive copy of an official page may not count as the authoritative source |
 | 18 | IPEDS HD2023 (downloaded by hand) | Madison-like place screen | Side line only; scriptable from NCES if kept |
 | 19 | Pew and Mercatus reports | Cited on the Why and How sure pages | Citations, allowed |
 
@@ -59,6 +59,8 @@ These set the current-law rates where a place has its own records. Each is fetch
 | Pleasant Prairie | SmartGov report export by script, host `vlg-pleasantprairie-wi.smartgovcommunity.com` (still answers) | No terms page found. The village's own site now sits behind a Cloudflare challenge; its mirror footer reads "All Rights Reserved" |
 | Sun Prairie | Power BI querydata API by script | [Copyright page](https://www.cityofsunprairie.com/site/copyright): "all rights reserved", no reuse grant. No bot ban (robots.txt asks for a 10-second crawl delay). Power BI public reports fall under Microsoft's terms |
 | Fitchburg | `scripts/build_wi_baseline.py --fetch` (city Excel reports) | [Copyright page](https://www.fitchburgwi.gov/site/copyright): "all rights reserved", no reuse grant. No bot ban (10-second crawl delay) |
+
+**Eight more places join the rule-group pools** (`reference/wi_measured_permits_2022_2025.csv`): Howard, De Pere, Verona, Waunakee, Kaukauna, Watertown, Neenah and Green Bay. All are fetched by `scripts/build_wi_more_cities.py --fetch` (plain HTTP), and their permit counts set the group rates behind the 786 baseline. Their site terms have not been read yet (owner item D1). Green Bay and Kaukauna come from the Internet Archive and Municode Meetings, because the cities' own sites block scripts.
 
 - **All five are fetched by script, which meets the automatic-fetch rule.**
 - **None is rehosted.** Raw files stay in git-ignored `data/raw/`, and only team-made counts are published.

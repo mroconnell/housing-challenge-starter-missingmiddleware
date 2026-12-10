@@ -8,3 +8,9 @@ none (adopted),"CA, WA, OR, RI, MA, ME, UT, VT",7,0.136,1.943,10491.965,8055.12,
 "weaker laws (Mercatus): Rhode Island, Utah, Vermont","CA, WA, OR, MA, ME",4,0.204,2.353,10341.204,6403.774,16699.607,5562.535,OR
 "blocked to scripts (rehost needed): Massachusetts, Rhode Island","CA, WA, OR, ME, UT, VT",5,0.163,2.132,10452.585,7391.285,14781.805,5581.081,OR
 Massachusetts only (rehost terms weak; RI kept),"CA, WA, OR, RI, ME, UT, VT",6,0.143,2.015,10695.077,8019.438,14263.426,6320.467,RI+OR
+single source fails: Washington,"CA, OR, RI, MA, ME, UT, VT",6,0.148,2.015,11115.687,8249.654,14977.414,8719.61,RI+OR
+single source fails: Oregon,"CA, WA, RI, MA, ME, UT, VT",6,0.196,2.015,12833.584,8653.168,19033.595,8918.561,RI
+single source fails: Utah,"CA, WA, OR, RI, MA, ME, VT",6,0.147,2.015,10192.488,7577.79,13709.382,6197.708,RI+OR
+single source fails: Maine,"CA, WA, OR, RI, MA, UT, VT",6,0.129,2.015,10311.727,7951.31,13372.855,6320.467,RI+OR
+single source fails: Vermont,"CA, WA, OR, RI, MA, ME, UT",6,0.155,2.015,10771.663,7881.589,14721.487,6336.936,RI+OR
+single source fails: Rhode Island,"CA, WA, OR, MA, ME, UT, VT",6,0.147,2.015,10248.362,7621.592,13780.445,5581.081,OR
