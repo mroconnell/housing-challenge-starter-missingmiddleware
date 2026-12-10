@@ -158,7 +158,7 @@ Two effective dates there are still "source_lead": Arizona and Arkansas.
 
 ## How strong each state's law is (Ryan, 2026-12-10)
 
-Ryan: keep all 8 states in the model, and group them by law strength. "Benchmark" here means ADUs allowed by right, and towns can't require the owner to live there. The miss is from today's adopted run: log(predicted ÷ actual), so positive means the model predicted too many.
+Ryan: keep all 8 states in the model, group them by law strength, and follow the published research for the groups. The groups below follow Pew's 2026 strong/weak rating (Figure 5), which builds on Mercatus 2025. "Benchmark" here means ADUs allowed by right, and towns can't require the owner to live there. The miss is from today's adopted run: log(predicted ÷ actual), so positive means the model predicted too many.
 
 | Group | State | Why | Miss |
 | --- | --- | --- | ---: |
@@ -167,8 +167,8 @@ Ryan: keep all 8 states in the model, and group them by law strength. "Benchmark
 | Benchmark | Oregon | By right, no owner-occupancy rule | +0.119 |
 | Benchmark | Massachusetts | By right, no owner-occupancy rule | +0.143 |
 | Weaker than benchmark | Rhode Island | Towns can still require the owner to live there | −0.088 |
-| Weaker than benchmark | Maine | Towns can still require the owner to live there during the model's years. Pew 2026 rates Maine strong because PL 2025 c. 385 (LD 1829) later added 30-A M.R.S. §4364-B(4)(E): a town "shall allow" an ADU "even if the owner of the lot ... does not reside" there. That came after the model's data years. Read 2026-12-10 | −0.129 |
+| Benchmark | Maine | Pew 2026 rates it strong. Its explicit ban on owner-occupancy rules (PL 2025 c. 385, 30-A M.R.S. §4364-B(4)(E)) came after the model's data years, so during those years towns could still require it | −0.129 |
 | Weaker than benchmark | Utah | Towns can still require the owner to live there | −0.073 |
-| Benchmark | Vermont | Act 179 (2020) removed the owner-occupancy limit; Ryan verified it as benchmark (2026-12-10). Mercatus 2025 and Pew 2026 both rate it weak. The current statute (24 V.S.A. §4412(1)(E), read 2026-12-10) makes one ADU a permitted use "subject to the same review, dimensional, or other controls" as a single-family home. It has no explicit ban on owner-occupancy or parking rules, which is likely why | +0.174 |
+| Weaker than benchmark | Vermont | Pew 2026 and Mercatus 2025 rate it weak. The statute (24 V.S.A. §4412(1)(E), read 2026-12-10) makes one ADU a permitted use "subject to the same review, dimensional, or other controls" as a single-family home, with no explicit ban on owner-occupancy or parking rules | +0.174 |
 
-The model under-predicted all three weaker states and over-predicted all four benchmark states. That is the opposite of what weaker laws would suggest. With 3 states in each group, it could easily be chance. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).
+Misses by group: benchmark Washington +0.187, Oregon +0.119, Massachusetts +0.143, Maine −0.129; weaker Rhode Island −0.088, Utah −0.073, Vermont +0.174. There is no clear pattern by group, and with 3–4 states in each it could not be read reliably anyway. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).

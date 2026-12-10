@@ -54,11 +54,11 @@ The forecast years are 2027, 2028, 2029, 2030 and 2031. Totals are summed over t
   - No single number stands for a reform's result. Labelled side lines give context: the former lower, central and upper scenarios, and the median of real cases. For ADUs these are typical adoption (the former central) 10,492; the 8-state median path 10,038; Like OR & RI (lowest statewide adoption) 6,321; Like CA (highest statewide adoption) 19,790. TOD's are listed in Part C.
 - **Parking's side lines** are the former lines, named by what they mean: the measured average of 74 repeal places −15,380; the median repeal place −1,557 (−311 a year; no floor at zero, AQ-074); Oregon's state mandate about +16,848.
 - **Law dates and rules are stated, cited assumptions.** Each reform's law tables were coded by AI coding sessions from the law text, not by a script, and every row links its source. Published research is cited beside them where it exists. For ADUs, see [LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md); [DISCLOSURES.md](DISCLOSURES.md) gives the details.
-- **ADU law strength (owner decision, 2026-12-10).** All 8 states stay in the ADU model, labelled by how strong their law is. "Benchmark" means ADUs allowed by right and towns can't require the owner to live on site.
-  - Stronger: California (multiple ADUs per lot, ADUs with multifamily homes, a funded state enforcement agency).
-  - Benchmark: Washington, Oregon, Massachusetts, Vermont (owner verified; Mercatus 2025 rates Vermont weak).
-  - Weaker: Rhode Island, Maine and Utah, where towns can still require owner occupancy.
-  - The model under-predicted all three weaker states, the opposite of what weaker laws suggest; with 3 states this may be chance. See [LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md).
+- **ADU law strength (owner decision, 2026-12-10).** All 8 states stay in the ADU model, labelled by how strong their law is. The labels follow the published research: Pew's 2026 strong/weak rating, which builds on Mercatus 2025.
+  - Stronger than benchmark: California (multiple ADUs per lot, ADUs with multifamily homes, a funded state enforcement agency).
+  - Benchmark (Pew "strong"): Washington, Oregon, Massachusetts, Maine. Maine's ban on owner-occupancy rules came in 2025, after the model's data years.
+  - Weaker (Pew "weak"): Rhode Island, Utah, Vermont.
+  - Held-out misses show no clear pattern by group. See [LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md).
 - **Sensitivities are grouped by what they move.** Each sensitivity case changes one assumption and is labelled by whether it moves the statewide addition, only where the homes land, or only the current-law baseline.
 - **Observed, calculated or assumed.** Each reform has a trace that says which numbers come from Wisconsin's own records, which are calculated from them, and which are assumed or transferred from elsewhere.
 - **Everything reconciles.** Every reform's results are computed for each of Wisconsin's 1,925 municipality pieces and add up exactly to the 72 counties, the 99 Assembly districts, the 33 Senate districts and the state. Any part that cannot be placed is shown as an explicit "not allocated" row, never dropped.
@@ -143,7 +143,7 @@ The main outside source is **Pew, "Accessory Dwelling Units Can Meaningfully Boo
   - This supports using statewide-law states as the comparison for a Wisconsin statewide law.
 - **ADUs are a growing share of homes.** US ADU permits rose from 4,962 in 2016 to 61,655 in 2025 (p19, Figure 6). Outside California, ADUs were 11.2% of single-family permits in permissive cities, against 3.9% in restrictive ones (p23).
 - **Strong and weak state laws.** Pew's Figure 5 (p15, as of July 2026) rates California, Washington, Oregon, Massachusetts and Maine strong, and Utah, Rhode Island and Vermont weak.
-  - The tool's grouping agrees except for two states. Maine is "weaker" in the tool because its ban on owner-occupancy rules (2025) came after the model's data years. Vermont is "benchmark" by owner decision, though its statute has no explicit ban on owner-occupancy or parking rules ([LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md)).
+  - The tool's law-strength labels follow this rating ([LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md)).
 - **The tool's Wisconsin estimate in Pew's units.**
   - The typical result is 10,492 extra ADU permits over five years. That is about 2,100 a year, or about **36 per 100,000 residents a year** (range about 27 to 46).
   - This uses a Wisconsin population of about 5.9 million; that figure is approximate and not from the tool's data.
