@@ -1,0 +1,5 @@
+area_id,homes,x_rate,x_basis,y_version_n,name,permits_a_year_today,x_years,listed
+muni:5505963300,6332,0.0395,observed 2014-2025,1.7588,Pleasant Prairie village,0.25,2014-2025,False
+muni:5507953000,101402,0.0863,"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",0.8771,Milwaukee city,8.75,2022-2025,False
+muni:5502548000,53292,0.1876,observed 2022-2025 (G2-9),1.822,Madison city,10.0,2022-2025,False
+muni:5502578600,8118,0.0515,"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",1.7856,Sun Prairie city,0.4179,group rate,False

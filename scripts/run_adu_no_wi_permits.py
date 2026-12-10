@@ -22,7 +22,7 @@ from missing_middleware.model import engine as e  # noqa: E402
 from missing_middleware.model.params import area_levels_spec, area_paths  # noqa: E402
 from missing_middleware.paths import PROCESSED, REFERENCE  # noqa: E402
 
-A3 = pd.read_csv(REFERENCE / "adu_causal_a3_range.csv").iloc[0]
+A3 = pd.read_csv(REFERENCE / "adu_causal_a3_range.csv").set_index("version").loc["t 6 df x RMS"]
 LO_F, HI_F = float(A3.low) / float(A3.central), float(A3.high) / float(A3.central)
 BASELINE_ADOPTED = 786.0
 
@@ -58,6 +58,11 @@ def main():
     print("counted run started", dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
     areas = pd.read_parquet(PROCESSED / "model_baseline/engine_areas.parquet")
     growth = pd.read_parquet(PROCESSED / "model_baseline/engine_baseline_growth.parquet")
+    spec = area_levels_spec(m.PARAMS)
+    want = m.pooled_ramp(spec["option"], spec["config"], 1.0, areas)
+    got = m.load_scenario().paths["central"].ramp
+    if max(abs(a - b) for a, b in zip(want, got)) > 5e-5:
+        raise SystemExit(f"adopted central ramp {got} != pooled_ramp on adopted areas {want}")
     cases = {"adopted": (False, False), "x = 0 only": (True, False), "no floor only": (False, True),
              "version N (x = 0, no floor)": (True, True)}
     res, outs, ramps = {}, {}, {}
@@ -93,6 +98,8 @@ def main():
         lv = m.load_area_levels().set_index("area_id")["y_central"].rename("y_version_n")
         yN = lv
     pl = own[["area_id", "homes", "x_rate", "x_basis"]].merge(yN, on="area_id").merge(geo, on="area_id", how="left")
+    pl["permits_a_year_today"] = pl.x_rate * pl.homes / 1000
+    pl["x_years"] = pl.x_basis.str.extract(r"(\d{4}-\d{4})", expand=False).fillna("group rate")
     pl["listed"] = pl.x_rate > pl.y_version_n
     pl.round(4).to_csv(REFERENCE / "adu_no_wi_permits_places.csv", index=False)
     print(pl.round(4).to_string())
