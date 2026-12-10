@@ -90,7 +90,7 @@ What the side lines mean:
 
 | Reform | Confidence | Why |
 | --- | --- | --- |
-| ADUs | Medium | Eight states have passed similar laws. When each is left out, the model predicts five of the seven non-California states within about 15%; it is about 21% too high for Washington and 19% too high for Vermont. No Midwest state has data yet. |
+| ADUs | Medium | Eight states have passed similar laws. When each is left out, the model predicts five of the seven non-California states within about 15%; it is about 21% too high for Washington and 19% too high for Vermont. No Midwest state has data yet. National research agrees on direction: Pew (2026) finds big cities with permissive ADU rules issue more than 11 times as many ADU permits per resident as cities with restrictive rules. |
 | Middle housing | Low | The evidence can't tell yet: Test 1 (four states) is +0.23 extra homes in 2–4 unit buildings per 1,000 single-family homes a year, 90% range −0.07 to +0.65. |
 | TOD | Low | The central averages 11 US places that chose their own district land, often land builders wanted; none is in Wisconsin, and a state mandate may do less. No model beat that average on places it had not seen. |
 | Parking | Medium that the effect is small within five years; low on the high end | 74 real repeals show no measurable rise on average within three years. |

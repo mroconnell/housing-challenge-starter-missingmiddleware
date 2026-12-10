@@ -133,6 +133,23 @@ Written for this document from the final ADU packets: [Gate 3](gate3/README.md) 
 - second homes on multifamily lots or on vacant lots;
 - any effect after 2031.
 
+### How this fits national research
+
+The main outside source is **Pew, "Accessory Dwelling Units Can Meaningfully Boost Housing Supply"** (The Pew Charitable Trusts; A. Horowitz, A. Staveski, S. Rodnyansky; October 21, 2026; [report](https://www.pew.org/en/research-and-analysis/reports/2026/10/accessory-dwelling-units-can-meaningfully-boost-housing-supply)). It builds on **Mercatus, "A Taxonomy of State ADU Laws 2025"** (Hamilton and Peterson, August 2025). Pew's counts come from purchased ATTOM permit data, so the tool cites Pew's findings and never uses its data as an input. Page numbers below are from the 48-page PDF print Ryan supplied.
+
+- **Rules that let ADUs be built lead to many more ADUs.** In 2025, US cities of 100,000+ people with permissive ADU rules issued 81 ADU permits per 100,000 residents. That is "more than 11 times" the rate in cities with restrictive rules (p4; p20, Figure 7). Outside California the figure is 26 per 100,000, still "more than three times" (p23).
+  - This supports the model's core assumption: the benchmark law moves Wisconsin from restrictive-place rates to permissive-place rates.
+- **State law is what makes city rules permissive.** 131 of the 158 permissive cities (83%) are in states whose law requires it (p4).
+  - This supports using statewide-law states as the comparison for a Wisconsin statewide law.
+- **ADUs are a growing share of homes.** US ADU permits rose from 4,962 in 2016 to 61,655 in 2025 (p19, Figure 6). Outside California, ADUs were 11.2% of single-family permits in permissive cities, against 3.9% in restrictive ones (p23).
+- **Strong and weak state laws.** Pew's Figure 5 (p15, as of July 2026) rates California, Washington, Oregon, Massachusetts and Maine strong, and Utah, Rhode Island and Vermont weak.
+  - The tool's grouping agrees except for two states. Maine is "weaker" in the tool because its ban on owner-occupancy rules (2025) came after the model's data years. Vermont is "benchmark" by owner decision, though its statute has no explicit ban on owner-occupancy or parking rules ([LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md)).
+- **The tool's Wisconsin estimate in Pew's units.**
+  - The typical result is 10,492 extra ADU permits over five years. That is about 2,100 a year, or about **36 per 100,000 residents a year** (range about 27 to 46).
+  - This uses a Wisconsin population of about 5.9 million; that figure is approximate and not from the tool's data.
+  - It sits between Pew's permissive cities outside California (26) and all permissive cities (81), and well above its restrictive cities.
+  - This is indicative only. Pew measures big cities in one year (2025) with mature rules. The tool measures the whole state, including rural places, over a five-year ramp.
+
 ### Core Assumptions and Their Rationale
 
 | Assumption | Value or choice | Rationale | Source |
