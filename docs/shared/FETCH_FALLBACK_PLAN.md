@@ -61,3 +61,27 @@
 1. TOD wiring.
 2. A shared module, `missing_middleware/fetch_status.py`, that ADU and middle housing then use for their own city sources.
 3. The ADU and middle housing threads wire in their places and set their own minimums.
+
+## Audit fixes (v2, 2026-12-10)
+
+From audit/fetch_fallback_plan_review_2026-12-10.md: "clear to build with 6 fixes". These override the sections above where they differ.
+
+1. **Silent value changes.** Besides the shape check, compare the model's inputs (units by year and by window, per place) with the last good fetch.
+   - Any changed year is flagged as a revision, the same rule ADU uses.
+   - A revision does not drop the place. It is shown on How sure, with the old and new figures.
+2. **Saved copies come from the scripted fetch only.** Each copy's manifest records:
+   - the script and its commit;
+   - the fetch time (UTC);
+   - the source URL;
+   - the checksum.
+3. **Licences stay with the data.** Each release file keeps its source's licence; the repository's Apache-2.0 does not cover city data.
+   - The release manifest and the credits page state each copy's terms.
+   - Each CC BY credit line is shown with its copy.
+4. **The basis for each copy is recorded as its own value.** `fetch_sources.csv` gets a `copy_basis` column, with one of three values:
+   - `open licence`;
+   - `public domain`;
+   - `public record, no ban (owner ruling 2026-12-10)`.
+
+   The third is Ryan's ruling, not a licence, and is shown as such.
+5. **Conventions are named as conventions.** The 0.5–2 times row-count band and the 8-of-11 stop rule are conventions, not estimates. When a place is left out, the tool shows today's figure beside the new one.
+6. **Scope of Ryan's approval.** He approved lot-level copies as **GitHub release files only**. The code tree still holds no lot rows, no parcel ids, no owner names and no addresses.
