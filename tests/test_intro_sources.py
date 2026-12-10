@@ -89,7 +89,7 @@ class TestIntroSources(unittest.TestCase):
 
     def test_intro_reads_these_sources(self):
         src = INTRO.read_text()
-        for f in ("housing_baseline_band.csv", "housing_baseline_statewide_by_year.csv"):
+        for f in ("housing_baseline_statewide_by_year.csv",):   # stored yearly rows; no multipliers since v5
             self.assertIn(f"reference/{f}?raw", src)
         for n in ("8,055", "13,666", "4,184", "16,288", "46,268", "19,649", "125,081", "56,993", "220,774", "4,515"):
             self.assertFalse(n in src, f"{n} is typed into intro.ts")   # numbers are never typed into the page
