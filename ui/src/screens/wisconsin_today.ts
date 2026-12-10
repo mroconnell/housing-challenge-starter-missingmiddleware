@@ -64,7 +64,7 @@ export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (i
         <tbody>${by.observed.map((r) => `<tr><th scope="row">${r.year}</th><td>Observed</td><td class="num">${int(r.value)}</td><td class="num">—</td><td class="num">—</td></tr>`).join("")}
         ${by.projected.map((r) => `<tr><th scope="row">${forecastLabel(r.year)}</th><td>${r.bridge ? "Current law (bridge year, no reform)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
         <tr><th scope="row">Years 1–5</th><td>Current law</td><td class="num">${int(b.central)}</td><td class="num">${int(b.low)}</td><td class="num">${int(b.high)}</td></tr></tbody></table></div>
-      <p class="small muted">Sources: reference/housing_baseline_statewide_by_year.csv and reference/housing_baseline_band.csv (shared baseline v4). The five-year ends are the total times the range's two multipliers; yearly rows may not add exactly to them because of rounding. A dash means no range: observed years are counts.</p>
+      <p class="small muted">Sources: reference/housing_baseline_statewide_by_year.csv and reference/housing_baseline_band.csv (shared baseline v5). The five-year figures are the sums of the yearly rows. A dash means no range: observed years are counts.</p>
     </details>
   </section>
 

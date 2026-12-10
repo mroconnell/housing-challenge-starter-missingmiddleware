@@ -1,6 +1,6 @@
 structure_type,low,central,high,case
-1unit,28864.5,63348.2,111812.3,Census as published for Milwaukee (no MPROP adjustment)
-2units,3570.2,7835.5,13829.9,Census as published for Milwaukee (no MPROP adjustment)
-3_4units,293.8,644.9,1138.3,Census as published for Milwaukee (no MPROP adjustment)
-5plus,21666.1,47550.2,83928.0,Census as published for Milwaukee (no MPROP adjustment)
-all,54394.7,119378.7,210708.5,Census as published for Milwaukee (no MPROP adjustment)
+1unit,28864.5,63348.2,111812.3,Census as published (no under-reporting screen)
+2units,3570.2,7835.5,13829.9,Census as published (no under-reporting screen)
+3_4units,293.8,644.9,1138.3,Census as published (no under-reporting screen)
+5plus,21666.1,47550.2,83928.0,Census as published (no under-reporting screen)
+all,54394.7,119378.7,210708.5,Census as published (no under-reporting screen)

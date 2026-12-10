@@ -1,11 +1,11 @@
 {
   "source_id": "nasa_modis_lc",
-  "fetched_at": "2026-10-24T05:28:23+00:00",
+  "fetched_at": "2026-12-09T23:46:19+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 3,
   "api_url": "https://modis.ornl.gov/rst/api/v1/MCD12Q1/subset",
-  "latest_date": "A2024001",
+  "latest_date": "A2025001",
   "bands": [
     {
       "name": "LC_Prop1",

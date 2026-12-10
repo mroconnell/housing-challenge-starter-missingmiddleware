@@ -177,8 +177,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true", help="download the 1990-2014 state files if missing")
     ap.add_argument("--published", action="store_true",
-                    help="sensitivity: Census-as-published for Milwaukee (no MPROP adjustment); writes only "
+                    help="sensitivity: Census as published, no under-reporting screen; writes only "
                          "reference/housing_baseline_sensitivity_published.csv")
+    ap.add_argument("--mprop-sensitivity", action="store_true",
+                    help="sensitivity: re-apply the retired Milwaukee MPROP fix (v4); writes only "
+                         "reference/housing_baseline_sensitivity_mprop.csv")
     args = ap.parse_args()
     if args.fetch or not (RAW / "census_bps_state" / "st1990a.txt").exists():
         fetch_long_run_state()
@@ -214,13 +217,13 @@ def main() -> None:
     rec["note"] = ["state total contains Milwaukee city's unreported (zero) series" if (y in gap_years and t in hb.GAP_TYPES) else ""
                    for y, t in zip(rec["year"], rec["structure_type"])]
 
-    # Milwaukee apartment adjustment (P8, AQ-048), unless the published-series sensitivity is asked for
+    # Milwaukee apartment adjustment (P8, AQ-048): retired in v5, kept only as --mprop-sensitivity
     hist_published = hist.copy()
-    est = None if args.published else milwaukee_mprop_permits()
-    if est is None and not args.published:
-        raise SystemExit("data/raw/milwaukee_mprop/mprop.csv is missing: fetch it with "
-                         "`uv run python scripts/build_wi_baseline.py --fetch`, or pass --published for the "
-                         "Census-as-published sensitivity (owner decision P8, AQ-048)")
+    # v5 (owner 2026-12-09): no city property-file (MPROP) fix for Milwaukee. The fix needed city-only data and
+    # assumptions (lag, land-use filter) and over-counted non-homes (docs/shared/MILWAUKEE_MPROP_CHECK.md).
+    # Milwaukee is now caught by the general ACS under-reporting screen below, which works in any state.
+    # --mprop-sensitivity re-applies the old fix (AQ-048) for comparison only.
+    est = milwaukee_mprop_permits() if args.mprop_sensitivity else None
     if est is not None:
         hist = apply_milwaukee_adjustment(hist, xw, est)
     adj = (hist.groupby(["year", "structure_type"])["units"].sum() -
@@ -241,16 +244,24 @@ def main() -> None:
     proj = hb.project(hist, best, bands[bands["structure_type"] != "all"])
     imp_meta = munis.rename(columns={"context_group": "context"})[["area_id", "context", "housing_units_acs"]]
     scr0 = acs_screen(hist)  # audit 2026-11-01: under-reporting is a screen on every place, not a hand-written list
-    # the screen runs on the adjusted series (Milwaukee's MPROP fix applied), so Milwaukee is not flagged
+    # the screen runs on every place, Milwaukee included (v5: no MPROP fix, so the screen flags Milwaukee)
     under = scr0.loc[scr0["flag_under_reported"]].set_index("area_id")["acs_lower_bound"].to_dict() if scr0 is not None else {}
     if args.published:  # "Census as published": no corrections; the Milwaukee fix and the screen are both corrections,
         under = {}      # while filling places with no report is not
     proj = hb.impute_missing(proj, imp_meta, bands[bands["structure_type"] != "all"], under)
 
+    if args.mprop_sensitivity:
+        p5 = proj[proj["in_five_year_total"]].groupby("structure_type")[["low", "central", "high"]].sum()
+        p5.loc["all"] = p5.sum()
+        p5.reset_index().assign(case="Milwaukee from the city property file (retired v4 fix)").round(1).to_csv(
+            REFERENCE / "housing_baseline_sensitivity_mprop.csv", index=False)
+        print(p5.round(0))
+        return
+
     if args.published:
         p5 = proj[proj["in_five_year_total"]].groupby("structure_type")[["low", "central", "high"]].sum()
         p5.loc["all"] = p5.sum()
-        p5.reset_index().assign(case="Census as published for Milwaukee (no MPROP adjustment)").round(1).to_csv(
+        p5.reset_index().assign(case="Census as published (no under-reporting screen)").round(1).to_csv(
             REFERENCE / "housing_baseline_sensitivity_published.csv", index=False)
         print(p5.round(0))
         return

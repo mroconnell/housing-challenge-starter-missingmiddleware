@@ -4,10 +4,9 @@
 // see" has four new bullets). Parking reform is off the tool for now (owner, 2026-11-12): step 3 lists three reforms.
 //
 // Every number comes from a source, never typed here:
-//   - Baseline: reference/housing_baseline_statewide_by_year.csv ("all" rows, Years 1–5, central) and the v4
-//     multipliers in reference/housing_baseline_band.csv.
-// The two baseline CSVs are bundled at build time; tests/test_intro_sources.py and ui/tests/intro.spec.ts check the numbers.
-import bandCsv from "../../../reference/housing_baseline_band.csv?raw";
+//   - Baseline: reference/housing_baseline_statewide_by_year.csv ("all" rows, Years 1–5): the sums of the stored
+//     yearly central, low and high (shared baseline v5).
+// The baseline CSV is bundled at build time; tests/test_intro_sources.py and ui/tests/intro.spec.ts check the numbers.
 import baselineCsv from "../../../reference/housing_baseline_statewide_by_year.csv?raw";
 import { esc, int } from "../format";
 import { introCarouselHTML, mountIntroCarousel } from "./intro_carousel";
@@ -22,13 +21,14 @@ function rows(csv: string): Record<string, string>[] {
   return lines.map((l) => { const v = l.split(","); return Object.fromEntries(cols.map((c, i) => [c, v[i]])); });
 }
 
-/** The shared all-housing baseline (v4) for Wisconsin, Years 1–5: central, low and high. */
+/** The shared all-housing baseline (v5) for Wisconsin, Years 1–5: central, low and high. */
 export function baselineFromCsv(): { central: number; low: number; high: number } {
-  const central = rows(baselineCsv)
-    .filter((r) => r.structure_type === "all" && r.kind === "projected" && YEARS.includes(Number(r.year)))
-    .reduce((a, r) => a + Number(r.central), 0);
-  const band = rows(bandCsv).find((r) => r.structure_type === "1unit")!;
-  return { central, low: central * Number(band.low), high: central * Number(band.high) };
+  // Each figure is the sum of the stored yearly rows (Years 1–5), as the shared baseline publishes it
+  // (docs/shared/HOUSING_BASELINE.md), rounded to a tenth to drop float noise.
+  const proj = rows(baselineCsv)
+    .filter((r) => r.structure_type === "all" && r.kind === "projected" && YEARS.includes(Number(r.year)));
+  const sum = (k: string) => Math.round(proj.reduce((a, r) => a + Number(r[k]), 0) * 10) / 10;
+  return { central: sum("central"), low: sum("low"), high: sum("high") };
 }
 
 /** The baseline year by year, for the Wisconsin today chart: observed homes permitted (all sizes, with Milwaukee's

@@ -23,7 +23,7 @@ test("middle housing shows one 90% range with side lines, and the timing switch 
   // the all-building-sizes line is left off the Summary (owner, 2026-11-11 20:41); it stays on How sure
   await expect(page.locator('[data-testid="summary-legend"] [data-side="all"]')).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("All building sizes");
-  await expect(page.locator("main")).not.toContainText("7,888");
+  await expect(page.locator("main")).not.toContainText("7,957");
   await expect(page.getByText(/\bCentral\b/)).toHaveCount(0);
   await page.getByTestId("toggle-timing").getByLabel("Flat").check();
   await expect(page).toHaveURL(/timing=flat/);
@@ -47,10 +47,10 @@ test("middle Summary: current law is homes in 2–4 unit buildings, with the own
   const s = await statewide(page);
   const B = s.baseline_2_4_by_year as { central: number[]; low: number[]; high: number[] };
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
-  // the bundle's numbers: 1,709.3 a year central, 8,546.5 over 5 years (shown 8,547), range 3,894 to 15,085
-  expect(num(B.central[0])).toBe("1,709");
-  expect(sum(B.central)).toBeCloseTo(8546.5, 1);
-  expect([num(sum(B.low)), num(sum(B.high))]).toEqual(["3,894", "15,085"]);
+  // the bundle's numbers (baseline v5): 1,729.8 a year central, 8,649.0 over 5 years, range 3,941 to 15,266
+  expect(num(B.central[0])).toBe("1,730");
+  expect(sum(B.central)).toBeCloseTo(8649.0, 1);
+  expect([num(sum(B.low)), num(sum(B.high))]).toEqual(["3,941", "15,266"]);
   expect(sum(B.central)).not.toBe(sum(s.baseline_by_year.central));
   const side = (id: string) => (s.side_lines as { id: string; value: number }[]).find((l) => l.id === id)!.value;
   await page.goto("#/middle/summary?show=totals");
@@ -61,7 +61,7 @@ test("middle Summary: current law is homes in 2–4 unit buildings, with the own
     `All 1–4 unit buildings: ${num(side("1_4"))} (adds 1-unit homes such as split-lot homes and townhouses. Too noisy to include in projected range because Census mixes them with ordinary single-family homes.)`,
     `Adding 5 and 6 unit buildings: ${num(side("1_6"))} (the 1–4 unit figure plus our estimate for 5 and 6 unit buildings. Too noisy to include in projected range because Census mixes 5 and 6 unit projects with all 5+ unit projects.)`,
   ]);
-  expect([num(s.range90.low), num(s.range90.high), num(side("four_state")), num(side("1_4")), num(side("1_6"))]).toEqual(["−482", "4,515", "1,570", "3,905", "4,226"]);
+  expect([num(s.range90.low), num(s.range90.high), num(side("four_state")), num(side("1_4")), num(side("1_6"))]).toEqual(["−482", "4,515", "1,570", "3,943", "4,264"]);
   // the table: current law per year and in all, and the band on top of it
   await page.getByTestId("summary-table-toggle").click();
   const rows = page.getByTestId("summary-table").locator("tbody tr");

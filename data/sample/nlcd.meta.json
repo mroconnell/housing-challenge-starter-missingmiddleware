@@ -1,12 +1,13 @@
 {
   "source_id": "nlcd",
-  "fetched_at": "2026-10-24T05:28:21+00:00",
+  "fetched_at": "2026-12-09T23:46:17+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
   "wms_url": "https://www.mrlc.gov/geoserver/mrlc_display/wms",
   "layer": "NLCD_2021_Land_Cover_Science_Product_L48",
   "land_cover_layers_found": [
+    "Annual_NLCD_LndCov_2024_CU_C1V1-wmstest",
     "Annual_NLCD_Smy_LndCov_ChgCnt_1985_2023_CU_C1V0",
     "Annual_NLCD_Smy_LndCov_ChgIdx_1985_2023_CU_C1V0",
     "NLCD_2001_2021_Land_Cover_Change_Index_L48",
