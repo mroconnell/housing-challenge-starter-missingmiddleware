@@ -8,10 +8,11 @@ Written 2026-12-10 at Ryan's request in the TOD thread, relayed by the coordinat
    - HTTP success;
    - the expected file type and columns or table headings;
    - every expected year present;
-   - each year's value within a stated tolerance of the last accepted value, so a silent page change can't slip in a wrong number.
+   - each year already accepted unchanged, so a silent page change can't slip in a wrong number.
 2. **A source that fails is left out of that build.** The build doesn't stop and doesn't fall back to an old cached copy. Rehosted files (Massachusetts, Rhode Island) count as failed only if both the official URL and our hosted copy fail.
 3. **A flag goes into the bundle.** It records the source, what failed, the date, and the run's result with and without that source. The ADU screen and How sure page show a plain notice, for example: "Oregon's ADU counts could not be read on 2027-02-01, so Oregon is left out of this run. Range with Oregon: 8,055 to 13,666."
-4. **One exception: California.** California's place-level counts are the only data that teach the model how places differ (stage 1). Without them the model can't be fitted. If HCD fails, the build stops, keeps the last published bundle, and raises the flag. This needs Ryan's OK, because it departs from "omit and flag".
+4. **Revisions are not failures (Ryan's call, before code).** Official series revise past years routinely (Washington OFM does). Proposed: take the revised value, flag it, and show the run's result with the old and new values. The alternative is to omit the source until someone reviews the change.
+5. **One exception: California. This is a cached fallback, labelled as one.** California's place-level counts are the only data that teach the model how places differ (stage 1). Without them the model can't be fitted. If HCD fails, the build stops and the screen keeps the last published bundle, with that bundle's build date shown on the screen and the flag. This needs Ryan's OK, because it departs from "omit and flag".
 
 ## What a dropped source does to the range
 
@@ -29,7 +30,7 @@ Units: extra ADU permits in Wisconsin over Years 1–5. Same model, refitted wit
 | Massachusetts (official and hosted copy both fail) | 7 | 10,695 | 8,019 to 14,263 | 6 |
 
 - **One state lost moves typical adoption by −3% to +22%.** Oregon matters most: without it the slow side line rests on Rhode Island alone.
-- **Two or more lost:** see [DATA_RULES_CHECK.md](DATA_RULES_CHECK.md) section 3. With only CA, WA and OR left, the range is too wide to use (1,603 to 66,797). The plan proposes a floor: with fewer than 5 test states, the build stops like the California case.
+- **Two or more lost:** see [DATA_RULES_CHECK.md](DATA_RULES_CHECK.md) section 3. With only CA, WA and OR left, the range is too wide to use (1,603 to 66,797). The plan proposes a floor: with fewer than 5 test states, the build stops like the California case. **The 5 is a convention, not a tested threshold.** Reason: with 5 test states, t is 2.13 (4 degrees of freedom); at 4 it is 2.35 and at 3 it is 2.92. The 3-state case above is already useless. Ryan can pick another number.
 
 ## Wisconsin city sources (13 places: Madison, Milwaukee, Pleasant Prairie, Sun Prairie, Fitchburg, Howard, De Pere, Verona, Waunakee, Kaukauna, Watertown, Neenah, Green Bay)
 
@@ -37,16 +38,33 @@ These set only the current-law baseline (786), not the law's level.
 
 - **If one fails,** the place takes its coded rule group's rate, and the group rate is recomputed from the members left.
 - **If a whole group loses every measured member, it falls back to the restricted group's rate.** The build checks the pool membership and flags it. Madison is the main member of the "at benchmark" pool, and Pleasant Prairie and Sun Prairie are in the prohibited pool.
-- **Bound:** losing every Wisconsin city source can move typical adoption by at most +771 (10,492 → 11,263), the result with no current-law subtraction ([NO_WI_PERMIT_DATA_RESULTS.md](NO_WI_PERMIT_DATA_RESULTS.md)). One city alone moves it by much less. The code run reports each case.
+- **Both directions are possible.**
+  - *Up:* a fallback to a lower rate raises the result. Losing every Wisconsin source would raise typical adoption by at most +771 (10,492 → 11,263, the result with no current-law subtraction; [NO_WI_PERMIT_DATA_RESULTS.md](NO_WI_PERMIT_DATA_RESULTS.md)). Example: Madison's 0.188 falling back to the restricted 0.051.
+  - *Down:* a fallback to a higher rate lowers the result. Example: a prohibited-pool place at 0.023 falling back to the restricted 0.051. Not computed yet.
+  - The code run reports each city and each pool fallback, both directions.
 - **If Ryan picks "all ADUs" (version N), these sources leave the model,** and this section only governs the sensitivity line.
 
 ## Five cities in the pooled model (Seattle, Portland, Austin, Denver, Minneapolis)
 
 - **If one fails,** that city's rows leave the pooled fit and the build is flagged.
 - **The effect of each drop is not computed yet.** The code run reports it, in the same table form.
+- **Seattle is the likeliest to break** (its series is parsed from a PDF report). Plan: fit without Seattle and flag it. Switching to Seattle's city permit data instead would change the numbers, so it would need Ryan's OK.
+
+## Green Bay and Kaukauna (sources outside the cities' own sites)
+
+- **Green Bay (Internet Archive copies):** the audit accepts these if each copy's capture date and SHA-256 are recorded. Whether an archive copy counts as an official source is still open (organisers' question Q21, for office hours).
+- **Kaukauna (Municode Meetings):**
+  - **Robots files allow our fetch.** meetings.municode.com allows all bots, with the signal "search=yes, ai-train=no, use=reference". The kaukauna-wi.municodemeetings.com robots file bars only a list of named AI crawlers and some system folders. Our plain user agent isn't on that list. It asks for a 15-second crawl delay.
+  - **The Municode terms page can't be read by script.** It returns a Cloudflare bot check (HTTP 403), which we don't get around. If the terms bar automated access, Kaukauna becomes development only. Someone needs to read the terms in a browser.
+  - **The OCR is scripted but runs only on a Mac.** Image rotation uses `sips`, a macOS tool, and the results are cached in `.ocr.json`.
+- **Every Wisconsin place has hand judgments in code.** Each adapter has a `JUDGMENTS` table: an analyst's yes/no on each candidate permit. These are hand-coded inputs, like the coded laws (inventory section B):
+  - the 8 places;
+  - Madison and Pleasant Prairie (`SECOND_HOME_JUDGMENTS`).
 
 ## Open for Ryan and the audit
 
 1. The California exception (stop, keep the last bundle, flag) instead of omitting.
 2. The 5-test-state floor.
-3. Tolerances for the "value changed" check. Proposed: any change to a year already accepted is flagged for review, not silently taken. New years are accepted.
+3. Revisions: take the new value and flag it (proposed), or omit the source until reviewed.
+4. Seattle: fit without it if it breaks (proposed), or switch to city permit data.
+5. Kaukauna: someone reads the Municode terms in a browser.

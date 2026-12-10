@@ -109,3 +109,20 @@ For each file:
 - store a copy in the repository's published-data folder;
 - the build tries the official URL first and falls back to the stored copy.
 
+
+## E. Every host the ADU scripts fetch from (checked 2026-12-10)
+
+Found by searching every ADU fetch script and loader for URLs (`missing_middleware/permits`, `missing_middleware/comparison`, `scripts/build_*`), after the audit noted that 8 Wisconsin places had been missed. Hosts already covered above are not repeated. Four hosts were not in this inventory:
+
+| Host | What it supplies | Use | Note |
+| --- | --- | --- | --- |
+| docs.google.com (BuildinganADU.com sheet) | California ADU permits by city, 2012–2019, compiled from HCD | Model (stage 1) | A third party's copy of state data. Needs a check against HCD's own files, or a rehost decision |
+| app.powerbigov.us and its usgovcloudapi.net back end | Sun Prairie permit report | Model (786 baseline) | Scripted, but through a Power BI query, not a file download |
+| efiles.portlandoregon.gov, minneapolis2040.com | City law dates for Portland and Minneapolis | Hand-coded law (section B) | Read to code dates |
+| statecourtreport.org, urbandisplacement.org, ternercenter.berkeley.edu, state legislature sites | Law and ordinance coding | Hand-coded law (section B) | Read only |
+
+**Every Wisconsin permit adapter also has hand judgments in code.** Each `JUDGMENTS` table is an analyst's yes/no on each candidate permit:
+- the 8 places;
+- Madison and Pleasant Prairie (`SECOND_HOME_JUDGMENTS`).
+
+They are hand-coded inputs like section B, and they set the 786 baseline.
