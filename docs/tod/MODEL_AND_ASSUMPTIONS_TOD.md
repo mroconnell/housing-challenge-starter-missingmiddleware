@@ -85,6 +85,11 @@ All data are fetched by script, with the source, date, size and checksum recorde
   - Cases: Charlotte, New York (Park Slope, Downtown Brooklyn and 17 rezonings pooled), Philadelphia, Chicago, Saint Paul and Madison.
   - Cleaning: duplicate and staged permits are removed, and the per-year counts are checked against the Census survey.
   - Privacy: no parcel or permit numbers are committed.
+- **Reform dates:** `reference/tod_reform_dates.csv` gives each of the 11 places' reform year, which date it is (passage, adoption or effective), and its source.
+  - Every row cites the ordinance or council record. Four also cite published research.
+  - New York, Philadelphia and Denver dates are read by script from the cities' own zoning layers.
+  - A test checks that the years in the code match the table.
+  - Full notes: `docs/tod/TOD_LAW_DATES_SOURCES.md`.
 
 ## 4. Methodological approach
 
