@@ -35,7 +35,11 @@ DROPS = {"none (adopted)": (),
          "blocked to scripts (rehost needed): Massachusetts, Rhode Island": ("MA", "RI"),
          "Massachusetts only (rehost terms weak; RI kept)": ("MA",),
          **{f"single source fails: {n}": (ab,) for ab, n in (("WA", "Washington"), ("OR", "Oregon"), ("UT", "Utah"),
-                                                              ("ME", "Maine"), ("VT", "Vermont"), ("RI", "Rhode Island"))}}
+                                                              ("ME", "Maine"), ("VT", "Vermont"), ("RI", "Rhode Island"))},
+         # Law definition option 2 (by right and no owner-occupancy rule at the coded date; LAW_DATE_SOURCES.md):
+         # RI, ME, UT allowed owner occupancy; VT unsettled, so run with and without it. Oregon is already coded from 2020.
+         "definition option 2, Vermont kept: Rhode Island, Maine, Utah": ("RI", "ME", "UT"),
+         "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont": ("RI", "ME", "UT", "VT")}
 _bsf = ram.bottom_states_factor
 _refl = ram.reference_lines
 
