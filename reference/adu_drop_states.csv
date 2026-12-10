@@ -16,3 +16,5 @@ single source fails: Vermont,"CA, WA, OR, RI, MA, ME, UT",6,0.155,0.067,2.015,10
 single source fails: Rhode Island,"CA, WA, OR, MA, ME, UT, VT",6,0.147,0.057,2.015,10248.362,7621.592,13780.445,5581.081,OR
 "definition option 2, Vermont kept: Rhode Island, Maine, Utah","CA, WA, OR, MA, VT",4,0.123,0.113,2.353,9585.696,7177.336,12802.183,5466.385,OR
 "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont","CA, WA, OR, MA",3,0.192,0.184,2.92,10008.74,5718.937,17516.347,5562.535,OR
+"terms rule: Maine, Utah","CA, WA, OR, RI, MA, VT",5,0.135,0.08,2.132,9970.611,7473.86,13301.438,6197.708,RI+OR
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)","CA, WA, OR, RI, VT",4,0.159,0.097,2.353,10176.09,7002.191,14788.63,6197.694,RI+OR

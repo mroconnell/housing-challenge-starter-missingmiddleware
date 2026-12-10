@@ -1,0 +1,82 @@
+# ADU sources against Ryan's terms rule (2026-12-10)
+
+Ryan, 2026-12-10, ADU thread: "we need to be able to have a script fetch the data and be able to use it. all rights reserved seems like it shouldn't pass". The audit's suggested reading:
+- **Fetch allowed:** robots.txt and the site terms allow it, and there is no bot wall.
+- **Use allowed only with a written grant:** an open licence, a federal work, an open-data policy, or a reuse statute cited by section.
+
+Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here waits for Ryan to confirm this reading.** All pages were read on 2026-12-10 by plain script request (user agent `missing-middleware-research/1.0 (public data)`). Where a site refused, nothing was done to get around it.
+
+## California HCD APR Table A2 (stage 1; essential)
+
+- **Use: passes (written grant).** HCD's Conditions of Use (https://www.hcd.ca.gov/condition-of-use) say: "In general, information presented on this web site, unless otherwise indicated, is considered in the public domain. It may be distributed or copied as permitted by law." The state-wide ca.gov Use Policy (https://www.ca.gov/use/) has the same sentence. The data.ca.gov dataset page lists the licence as "not specified"; it does not mark the data otherwise.
+- **Fetch: needs a fix.**
+  - data.ca.gov's robots.txt has `Disallow: /api/` and `Disallow: /datastore/`.
+  - Today's fetch asks `data.ca.gov/api/3/action/resource_show` for the download address, then downloads the file from publish.data.ca.gov. The download path (`/dataset/…/resource/…/download/tablea2.csv`) is allowed there; publish.data.ca.gov's robots.txt also bars only `/api/`.
+  - The cross-check against the live datastore (`datastore_search_sql`) also uses `/api/`.
+  - **Proposed fix:**
+    - request the stable download URL directly, with no API call;
+    - move the datastore cross-check to development only, or drop it.
+  - This doesn't change any number. It is a fetch-code change, so it needs Ryan's OK.
+- **BuildinganADU sheet (California 2012–2019):** no licence, a third party's sheet. It fails the rule. Check (b) shows dropping it changes the result by −8.5 permits ([SOURCE_FAILURE_PLAN.md](SOURCE_FAILURE_PLAN.md)). Proposed: drop it.
+
+## State counts (test states)
+
+| State | Terms found | Verdict under the strict reading |
+| --- | --- | --- |
+| Washington (OFM) | "This is a public domain website. Most of the information on this site is not copyrighted. You may use, share or copy such information" (ofm.wa.gov, Copyright section) | **Passes** |
+| Massachusetts (EOHLC CSV on mass.gov) | mass.gov policy pages return HTTP 403 to scripts | **Unknown.** Needs a browser read; the rehost needs a cited basis |
+| Rhode Island (EOH report) | No terms page found on housing.ri.gov | **Unknown.** Needs a browser read or a cited statute |
+| Oregon (DLCD reports, State Library PDFs) | oregon.gov terms cover public records access (ORS 192), not reuse; State Library: "Copyright not evaluated" | **Fails as written** unless a reuse basis is cited |
+| Vermont (CCRPC layer) | ccrpcvt.org returns HTTP 403; the ArcGIS layer states no licence | **Unknown.** Needs a browser read |
+| Utah (DWS reports) | utah.gov: "Anyone may view, copy, or distribute information found within these web pages … for personal or informational" purposes | **Likely fails.** The allowed purposes are narrow |
+| Maine (MOCA) | "All rights reserved" footer; maine.gov policy pages return 403 | **Fails** |
+
+**If Maine and Utah drop** (`reference/adu_drop_states.csv`; units: extra ADU permits in Wisconsin, Years 1–5):
+
+| Case | Test states | Typical | 90% range |
+| --- | ---: | ---: | --- |
+| Today | 7 | 10,492 | 8,055 to 13,666 |
+| Maine and Utah drop | 5 | 9,971 | 7,474 to 13,301 |
+| Maine, Utah and Massachusetts drop | 4 | 10,176 | 7,002 to 14,789 |
+
+If Oregon also failed, too few states would be left for a usable range (see DATA_RULES_CHECK.md section 3).
+
+## City series in the pooled model
+
+- **Seattle:** seattle.gov's terms page has no reuse grant. The Open Data Program page states a policy of open data, but the OPCD ADU report is a PDF, not an open-data-portal dataset. **Unknown.**
+- **Austin, Denver:** open-data portals with stated licences (public domain; CC BY 3.0). Pass.
+- **Portland, Minneapolis:** not yet checked.
+
+## Wisconsin permit sources (the 786 baseline only)
+
+| Place | Terms | Verdict |
+| --- | --- | --- |
+| Milwaukee | CC BY (data.milwaukee.gov) | **Passes** |
+| Madison | Conditions allow copying (recorded in MANUAL_DATA_INVENTORY.md) | Passes; re-read the exact sentence |
+| Sun Prairie, Fitchburg | "All rights reserved" | **Dropped (Ryan, 2026-12-10)** |
+| Green Bay, Howard, Verona | "All content © 2006–2026 … and its representatives. All rights reserved." (CivicPlus copyright pages) | **Fails** |
+| Neenah | "All rights reserved"; a limited licence to copy without modification | **Fails** (no reuse grant for derived data) |
+| De Pere | Terms of use: "noncommercial; personal use only … You may not … distribute, modify, … reuse, repost" | **Fails** |
+| Watertown, Kaukauna | "All rights reserved" footer | **Fails** |
+| Waunakee (ArcGIS layer) | No licence stated on the layer; the village site reset the connection | Unknown |
+| Pleasant Prairie | Village site returns 403; no terms on the SmartGov host | Unknown |
+
+**What this means for the 786.**
+- Under the strict reading, only Milwaukee and Madison clearly pass.
+- The "prohibited" pool would be left with Pleasant Prairie and Waunakee, both unknown. Without them it has no members at all.
+- The "restricted" pool would keep only Madison's earlier years.
+- So the current-law baseline could no longer be built from Wisconsin's own records in the same way.
+
+**The "all ADUs" framing** (8,647 to 14,670) needs none of these Wisconsin sources.
+
+## Open for Ryan
+
+1. Confirm the reading: a written grant is needed, and "public record" or "no terms page" is not enough.
+2. California fetch fix: download directly, with no API call. It doesn't change numbers.
+3. Drop the BuildinganADU sheet (−8.5).
+4. Maine and Utah: drop them (9,971; 7,474 to 13,301, 5 test states) or look for another basis.
+5. Browser reads needed for:
+   - Massachusetts, Rhode Island, Vermont (CCRPC);
+   - Seattle's report, Pleasant Prairie and Waunakee;
+   - Municode (Kaukauna).
+6. The Wisconsin permit sources mostly fail. That points to "all ADUs".

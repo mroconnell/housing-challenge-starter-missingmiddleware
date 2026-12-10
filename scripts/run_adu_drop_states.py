@@ -39,7 +39,10 @@ DROPS = {"none (adopted)": (),
          # Law definition option 2 (by right and no owner-occupancy rule at the coded date; LAW_DATE_SOURCES.md):
          # RI, ME, UT allowed owner occupancy; VT unsettled, so run with and without it. Oregon is already coded from 2020.
          "definition option 2, Vermont kept: Rhode Island, Maine, Utah": ("RI", "ME", "UT"),
-         "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont": ("RI", "ME", "UT", "VT")}
+         "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont": ("RI", "ME", "UT", "VT"),
+         # Terms rule (audit's suggested reading, 2026-12-10): Maine MOCA "all rights reserved"; Utah DWS personal/informational use
+         "terms rule: Maine, Utah": ("ME", "UT"),
+         "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)": ("ME", "UT", "MA")}
 _bsf = ram.bottom_states_factor
 _refl = ram.reference_lines
 

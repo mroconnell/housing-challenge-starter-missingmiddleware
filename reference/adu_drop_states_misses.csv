@@ -81,3 +81,12 @@ single source fails: Rhode Island,VT_chittenden,0.1639
 "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",WA_inc_exSeattle,0.2544
 "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",OR_panel32_exPortland,0.1739
 "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",MA_statewide,0.1235
+"terms rule: Maine, Utah",WA_inc_exSeattle,0.1628
+"terms rule: Maine, Utah",OR_panel32_exPortland,0.1024
+"terms rule: Maine, Utah",RI_statewide,-0.1328
+"terms rule: Maine, Utah",MA_statewide,0.1138
+"terms rule: Maine, Utah",VT_chittenden,0.1544
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",WA_inc_exSeattle,0.1954
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",OR_panel32_exPortland,0.1226
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",RI_statewide,-0.1164
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",VT_chittenden,0.1849
