@@ -90,9 +90,9 @@ A third party's Google Sheet, with no licence stated and editable by its owner. 
   3. **Each state's held-out miss** is reported, not only the RMS.
   4. Typical figure and range, against today's 10,492 (8,055 to 13,666).
 
-### Check (b) result (run 2026-12-10, `scripts/run_adu_ca_pre_2018.py`)
+### Check (b) result (run 2026-12-10, `scripts/run_adu_ca_pre_2018.py`; run before code review, then accepted by the audit)
 
-The audit cleared the scope before the run. Outputs: `reference/adu_ca_pre_2018_{summary,state_misses}.csv`. Units: extra ADU permits in Wisconsin, Years 1–5.
+The audit cleared the scope before the run; the code was reviewed after it. Outputs: `reference/adu_ca_pre_2018_{summary,state_misses}.csv`. Units: extra ADU permits in Wisconsin, Years 1–5.
 
 | | Adopted (pre-law 2017–2019) | HCD only (pre-law 2018–2019) |
 | --- | ---: | ---: |
@@ -103,9 +103,10 @@ The audit cleared the scope before the run. Outputs: `reference/adu_ca_pre_2018_
 | Ramp, Years 1–2 | 68.50%, 84.69% | 68.60%, 84.82% |
 | Wave-3 cutoff (pre-law rate per 1,000 homes a year) | 1.038 | 1.324 |
 | Median California pre-law rate | 0.337 | 0.435 |
-| California places in the fit | 457 | 458 |
+| California places in the fit | 457 | 458 (adds Shafter) |
 
-- **Dropping the sheet changes typical adoption by −8 permits (−0.1%).**
+- **Dropping the sheet changes typical adoption by −8.5 permits (−0.1%).**
+- **The extra place is Shafter (Kern County).** The sheet has no row for it in 2017, so the adopted 3-year pre-period is incomplete and Shafter is left out. With 2018–2019 only it is complete: 14 and 16 ADUs, 4,816 homes, rate 3.11, group active.
 - **30 of 457 California places change group,** all between neighbouring groups:
   - 7 active → middle;
   - 9 middle → active;
