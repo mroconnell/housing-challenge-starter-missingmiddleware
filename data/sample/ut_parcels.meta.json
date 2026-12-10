@@ -1,16 +1,19 @@
 {
   "source_id": "ut_parcels",
-  "fetched_at": "2026-10-24T05:29:02+00:00",
+  "fetched_at": "2026-12-09T23:48:21+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
   "service_url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/Parcels_SaltLake_LIR/FeatureServer/0",
   "layer_name": "Parcels_SaltLake_LIR",
   "geometry_type": "esriGeometryPolygon",
-  "spatial_reference": null,
-  "record_count": 399432,
+  "spatial_reference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "record_count": 399032,
   "max_record_count": 2000,
-  "last_edit_date": "2026-10-14",
+  "last_edit_date": "2026-11-19",
   "description": "Update information can be found within the layer\u2019s attributes and in a table on the Utah Parcel Data webpage under LIR Parcels.In Spring of 2016, the Land Information Records work group, an informal committee organized by the Governor\u2019s Office of Management and Budget\u2019s State Planning Coordinator, produced recommendations for expanding the sharing of GIS-based parcel information. Participants in the LIR work group included representatives from county, regional, and state government, including the Utah Association of Counties (County Assessors and County Recorders), Wasatch Front Regional Council, Mountainland and Bear River AOGs, Utah League of Cities and Towns, UDOT, DNR, AGRC, the Division of Emergency Management, Blue Stakes, economic developers, and academic researchers. The LIR work group\u2019s recommendations set the stage for voluntary sharing of additional objective/quantitative parcel GIS data, primarily around tax assessment-related information. Specifically the recommendations d",
   "copyright": "",
   "fields": [
@@ -293,28 +296,28 @@
     "layer_url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/Parcels_SaltLake_LIR/FeatureServer/0",
     "geometry_type": "Polygon",
     "native_crs": {
-      "wkid": null,
-      "latestWkid": null
+      "wkid": 102100,
+      "latestWkid": 3857
     },
     "supports_pagination": true,
     "max_record_count": 2000,
+    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
+    "coarsened": "bounding box on a 0.01-degree grid",
+    "source_vertices_per_feature": [
+      6,
+      6,
+      5
+    ],
     "simplified": null,
     "file": "data/sample/geo/ut_parcels.geojson",
     "features": 3,
-    "bytes": 2923,
+    "bytes": 3126,
     "vertices_per_feature": [
       5,
       5,
       5
     ],
-    "output_crs": "EPSG:4326 (GeoJSON)",
-    "source_vertices_per_feature": [
-      7,
-      9,
-      8
-    ],
-    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
-    "coarsened": "bounding box on a 0.01-degree grid"
+    "output_crs": "EPSG:4326 (GeoJSON)"
   },
   "location_redaction": {
     "street_only": [

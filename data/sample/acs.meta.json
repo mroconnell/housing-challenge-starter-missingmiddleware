@@ -1,216 +1,88 @@
 {
   "source_id": "acs",
-  "fetched_at": "2026-10-24T05:28:19+00:00",
+  "fetched_at": "2026-12-09T23:46:14+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
-  "vintage": "ACS 5-year 2024, table B25024 (Units in Structure); other pipeline tables listed below",
-  "pipeline_tables": {
-    "B25002": {
-      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25002.dat",
-      "columns": [
-        "GEO_ID",
-        "B25002_E001",
-        "B25002_M001",
-        "B25002_E002",
-        "B25002_M002",
-        "B25002_E003",
-        "B25002_M003"
-      ],
-      "wisconsin_row": {
-        "GEO_ID": "0400000US55",
-        "B25002_E001": "2778572",
-        "B25002_M001": "1533",
-        "B25002_E002": "2479480",
-        "B25002_M002": "5787",
-        "B25002_E003": "299092",
-        "B25002_M003": "4686"
-      }
-    },
-    "B25034": {
-      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25034.dat",
-      "columns": [
-        "GEO_ID",
-        "B25034_E001",
-        "B25034_M001",
-        "B25034_E002",
-        "B25034_M002",
-        "B25034_E003",
-        "B25034_M003",
-        "B25034_E004",
-        "B25034_M004",
-        "B25034_E005",
-        "B25034_M005",
-        "B25034_E006",
-        "B25034_M006",
-        "B25034_E007",
-        "B25034_M007",
-        "B25034_E008",
-        "B25034_M008",
-        "B25034_E009",
-        "B25034_M009",
-        "B25034_E010",
-        "B25034_M010",
-        "B25034_E011",
-        "B25034_M011"
-      ],
-      "wisconsin_row": {
-        "GEO_ID": "0400000US55",
-        "B25034_E001": "2778572",
-        "B25034_M001": "1533",
-        "B25034_E002": "38983",
-        "B25034_M002": "1080",
-        "B25034_E003": "197957",
-        "B25034_M003": "3411",
-        "B25034_E004": "347953",
-        "B25034_M004": "3437",
-        "B25034_E005": "347567",
-        "B25034_M005": "3951",
-        "B25034_E006": "262669",
-        "B25034_M006": "3473",
-        "B25034_E007": "394494",
-        "B25034_M007": "4282",
-        "B25034_E008": "262558",
-        "B25034_M008": "3516",
-        "B25034_E009": "285081",
-        "B25034_M009": "3514",
-        "B25034_E010": "146155",
-        "B25034_M010": "2593",
-        "B25034_E011": "495155",
-        "B25034_M011": "3925"
-      }
-    },
-    "B01003": {
-      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
-      "columns": [
-        "GEO_ID",
-        "B01003_E001",
-        "B01003_M001"
-      ],
-      "wisconsin_row": {
-        "GEO_ID": "0400000US55",
-        "B01003_E001": "5914872",
-        "B01003_M001": "-555555555"
-      }
-    }
-  },
-  "api_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25024.dat",
-  "note": "The Census Data API now answers 'Missing Key' without a free key (https://api.census.gov/data/key_signup.html). Without a key our script reads the table-based summary file, which needs none. Set CENSUS_API_KEY to use the API.",
+  "vintage": "ACS 5-year 2024",
+  "api_url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,B01003_001E,B25001_001E,B25002_003E,B25003_002E,B25003_003E,B25024_002E,B25024_006E,B25077_001E,B25064_001E,B19013_001E&for=county:*&in=state:44",
+  "note": "Sample is Rhode Island counties. Any of ~20,000 ACS variables can be requested.",
+  "record_count": 5,
   "fields": [
     {
-      "name": "GEO_ID",
+      "name": "NAME",
       "type": "string",
-      "alias": "Census GEO_ID. 0400000US + 2-digit FIPS = state; 0500000US + 5-digit FIPS = county."
+      "alias": "Geography name"
     },
     {
-      "name": "B25024_E001",
+      "name": "B01003_001E",
       "type": "int",
-      "alias": "Units in structure: Total housing units, estimate"
+      "alias": "Estimate!!Total",
+      "concept": "Total Population"
     },
     {
-      "name": "B25024_M001",
+      "name": "B25001_001E",
       "type": "int",
-      "alias": "Units in structure: Total housing units, margin of error (90%)"
+      "alias": "Estimate!!Total",
+      "concept": "Housing Units"
     },
     {
-      "name": "B25024_E002",
+      "name": "B25002_003E",
       "type": "int",
-      "alias": "Units in structure: 1, detached, estimate"
+      "alias": "Estimate!!Total:!!Vacant",
+      "concept": "Occupancy Status"
     },
     {
-      "name": "B25024_M002",
+      "name": "B25003_002E",
       "type": "int",
-      "alias": "Units in structure: 1, detached, margin of error (90%)"
+      "alias": "Estimate!!Total:!!Owner occupied",
+      "concept": "Tenure"
     },
     {
-      "name": "B25024_E003",
+      "name": "B25003_003E",
       "type": "int",
-      "alias": "Units in structure: 1, attached, estimate"
+      "alias": "Estimate!!Total:!!Renter occupied",
+      "concept": "Tenure"
     },
     {
-      "name": "B25024_M003",
+      "name": "B25024_002E",
       "type": "int",
-      "alias": "Units in structure: 1, attached, margin of error (90%)"
+      "alias": "Estimate!!Total:!!1, detached",
+      "concept": "Units in Structure"
     },
     {
-      "name": "B25024_E004",
+      "name": "B25024_006E",
       "type": "int",
-      "alias": "Units in structure: 2 units, estimate"
+      "alias": "Estimate!!Total:!!5 to 9",
+      "concept": "Units in Structure"
     },
     {
-      "name": "B25024_M004",
+      "name": "B25077_001E",
       "type": "int",
-      "alias": "Units in structure: 2 units, margin of error (90%)"
+      "alias": "Estimate!!Median value (dollars)",
+      "concept": "Median Value (Dollars)"
     },
     {
-      "name": "B25024_E005",
+      "name": "B25064_001E",
       "type": "int",
-      "alias": "Units in structure: 3 or 4 units, estimate"
+      "alias": "Estimate!!Median gross rent",
+      "concept": "Median Gross Rent (Dollars)"
     },
     {
-      "name": "B25024_M005",
+      "name": "B19013_001E",
       "type": "int",
-      "alias": "Units in structure: 3 or 4 units, margin of error (90%)"
+      "alias": "Estimate!!Median household income in the past 12 months (in 2024 inflation-adjusted dollars)",
+      "concept": "Median Household Income in the Past 12 Months (in 2024 Inflation-Adjusted Dollars)"
     },
     {
-      "name": "B25024_E006",
-      "type": "int",
-      "alias": "Units in structure: 5 to 9 units, estimate"
+      "name": "state",
+      "type": "string",
+      "alias": "State FIPS"
     },
     {
-      "name": "B25024_M006",
-      "type": "int",
-      "alias": "Units in structure: 5 to 9 units, margin of error (90%)"
-    },
-    {
-      "name": "B25024_E007",
-      "type": "int",
-      "alias": "Units in structure: 10 to 19 units, estimate"
-    },
-    {
-      "name": "B25024_M007",
-      "type": "int",
-      "alias": "Units in structure: 10 to 19 units, margin of error (90%)"
-    },
-    {
-      "name": "B25024_E008",
-      "type": "int",
-      "alias": "Units in structure: 20 to 49 units, estimate"
-    },
-    {
-      "name": "B25024_M008",
-      "type": "int",
-      "alias": "Units in structure: 20 to 49 units, margin of error (90%)"
-    },
-    {
-      "name": "B25024_E009",
-      "type": "int",
-      "alias": "Units in structure: 50 or more units, estimate"
-    },
-    {
-      "name": "B25024_M009",
-      "type": "int",
-      "alias": "Units in structure: 50 or more units, margin of error (90%)"
-    },
-    {
-      "name": "B25024_E010",
-      "type": "int",
-      "alias": "Units in structure: Mobile home, estimate"
-    },
-    {
-      "name": "B25024_M010",
-      "type": "int",
-      "alias": "Units in structure: Mobile home, margin of error (90%)"
-    },
-    {
-      "name": "B25024_E011",
-      "type": "int",
-      "alias": "Units in structure: Boat, RV, van, etc., estimate"
-    },
-    {
-      "name": "B25024_M011",
-      "type": "int",
-      "alias": "Units in structure: Boat, RV, van, etc., margin of error (90%)"
+      "name": "county",
+      "type": "string",
+      "alias": "County FIPS"
     }
   ]
 }
