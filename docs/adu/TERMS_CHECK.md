@@ -95,3 +95,9 @@ Oregon has a cited reuse statute (above), so it stays. It anchors the slow side 
    - Seattle's report, Pleasant Prairie and Waunakee;
    - Municode (Kaukauna).
 6. The Wisconsin permit sources mostly fail. That points to "all ADUs".
+
+## Owner decisions, 2026-12-10
+
+- **Maine and Utah kept and rehosted.** Ryan, 21:07 UTC: "Be sure to cite those specific PDF reports. And we will rehost that data on our site as a stop gap should the reports not be fetchable because of changes in URLs." The finding behind it: the Maine notice is a site footer only (not on the PDF), and Utah has no explicit limit on its reports or on housing.utah.gov.
+- **Vermont out.** Ryan, 22:55 UTC: "we do not do one county studies". Vermont's only series is one county (Chittenden).
+- **Process lapse.** In the statewide search, an AI helper read the Arizona Department of Housing SB 1162 report through a search tool's page reader after the site returned HTTP 403. Nothing is cited from it and no copy is kept.

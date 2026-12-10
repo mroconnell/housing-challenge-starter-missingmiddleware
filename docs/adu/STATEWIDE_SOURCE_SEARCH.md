@@ -9,7 +9,7 @@ Census's Building Permits Survey never separates ADUs (its definitions have no A
 | State | Best source found | Statewide? | Licence seen |
 | --- | --- | --- | --- |
 | Montana | Kalispell annual report (ADU row 2014–2025); Bozeman, Missoula dashboards | No (cities) | None |
-| Arizona | ADOH SB 1162 housing report (30 cities): no ADU field. ARCHES report: Phoenix, Tucson only | No | None |
+| Arizona | ARCHES report: Phoenix, Tucson only. (The state housing report was not read within the rules; see below) | No | None |
 | Colorado | Bell Policy Center 2024 paper: rough ADU counts for 13 communities. HB24-1152 has no reporting duty | No | None |
 | Idaho | COMPASS Development Monitoring Report: ADU tables for Ada and Canyon counties, 2017 on | No (2 of 44 counties) | None |
 | Nevada | Housing Division progress reports: no ADU counts | No | None |
@@ -26,4 +26,4 @@ Census's Building Permits Survey never separates ADUs (its definitions have no A
 
 Commercial permit aggregators (Shovels, ATTOM, Physical Layer) have ADU counts in some of these states, but they are proprietary or keyword-based, so they are not used.
 
-**One process note.** The Arizona state report returned HTTP 403 to a plain request, and one helper then read it through a search tool's page reader. That may go against the rule not to get around a site block. The table relies on it only to say the report has no ADU field. That should be re-checked in a browser before being relied on.
+**One process note.** The Arizona state report returned HTTP 403 to a plain request, and one helper then read it through a search tool's page reader. That may go against the rule not to get around a site block. Nothing is cited from it and no copy is kept; it is recorded as a lapse.
