@@ -58,7 +58,7 @@ ram.reference_lines = _safe_ref
 def main():
     ctx = vto.context()
     p_all = rv.build(ctx["d"], ctx["pan"])
-    rows = []
+    rows, misses = [], []
     for name, drop in DROPS.items():
         p = pr.subset(p_all, ~p_all.rows["cluster"].isin(drop).to_numpy())
         left = [s for s in pr.STATEWIDE_STATES if s not in drop]
@@ -72,17 +72,20 @@ def main():
         with vto.temp_reference() as ref_dir:
             o = vto.engine_option(f"drop_{len(drop)}", ctx, ref_dir)
         lo = pr.loso_ts(p, sp, clusters=left)
-        e = lo[lo["series"].isin(pr.STATE_CODING)]["log_error"].to_numpy()
+        los = lo[lo["series"].isin(pr.STATE_CODING)]
+        e = los["log_error"].to_numpy()
+        misses.extend(dict(dropped=name, series=r.series, log_error=r.log_error) for r in los.itertuples())
         rv.tspec = orig
         ram.bottom_states_factor = _bsf
         r_ = float(np.sqrt(np.mean(e ** 2)))
         t = float(stats.t.ppf(0.95, len(e) - 1))
         c = float(o["totals"]["central"])
         rows.append(dict(dropped=name, states_left=", ".join(["CA"] + left), n_test_states=len(e), rms_log_miss=r_,
-                         t=t, typical=c, range_low=c * np.exp(-t * r_), range_high=c * np.exp(t * r_),
+                         mean_log_miss=float(np.mean(e)), t=t, typical=c, range_low=c * np.exp(-t * r_), range_high=c * np.exp(t * r_),
                          slow_side_line=float(o["totals"]["lower"]), slow_states="+".join(low_states)))
         print(rows[-1], flush=True)
     pd.DataFrame(rows).round(3).to_csv(REFERENCE / "adu_drop_states.csv", index=False)
+    pd.DataFrame(misses).round(4).to_csv(REFERENCE / "adu_drop_states_misses.csv", index=False)
     print(pd.DataFrame(rows).round(0).to_string(index=False))
 
 

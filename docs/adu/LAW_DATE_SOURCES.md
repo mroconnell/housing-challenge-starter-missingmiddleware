@@ -75,6 +75,22 @@ Code: `scripts/run_adu_drop_states.py` → `reference/adu_drop_states.csv`. Same
 | Option 2, Vermont out (CA, WA, OR, MA) | 3 | 2.920 | 0.192 | 10,009 | 5,719 to 17,516 |
 
 - **Both option 2 runs are below the proposed floor of 5 test states.** Ryan weighs that.
+- **Every test state left under option 2 is over-predicted.** A miss is log(predicted ÷ actual), so positive means the model predicted too many ADUs.
+
+  | Held-out state | Today | Option 2, Vermont kept | Option 2, Vermont out |
+  | --- | ---: | ---: | ---: |
+  | Washington | +0.187 | +0.185 | +0.254 |
+  | Oregon | +0.119 | +0.058 | +0.174 |
+  | Massachusetts | +0.143 | +0.082 | +0.124 |
+  | Vermont | +0.174 | +0.128 | — |
+  | Rhode Island | −0.088 | — | — |
+  | Maine | −0.129 | — | — |
+  | Utah | −0.073 | — | — |
+  | **Mean miss** | **+0.048** | **+0.113** | **+0.184** |
+  | RMS miss | 0.136 | 0.123 | 0.192 |
+
+  The states option 2 drops are exactly the ones the model under-predicted. Without them the model over-predicts every test state, by about 12% on average with Vermont kept (a mean log miss of 0.113) and 20% without it. A range centred on the typical figure and built from the RMS hides that one-sided pattern.
+- **The narrower option 2 range (Vermont kept) is not more certain.** An RMS from 4 states is very noisy. The range is narrower only because the dropped states missed in the other direction, which cancelled part of the spread.
 - **This is a correction made after the fact.** Read strictly, AQ-034's rule ("near-benchmark rules") matches option 2. Today's coding of Utah, Rhode Island and Maine departed from it.
 - **What the rerun touches:**
   - The slow ("like Oregon and Rhode Island") side line loses Rhode Island and rests on Oregon alone: 5,466 (Vermont kept) and 5,563 (Vermont out), against 6,320 today.
