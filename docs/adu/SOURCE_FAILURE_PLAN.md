@@ -77,7 +77,16 @@ A third party's Google Sheet, with no licence stated and editable by its owner. 
   - The correlation across places is 0.999 in 2018 and 0.998 in 2019.
   - Most of the 2019 gap is Los Angeles: 6,747 in the sheet against 4,792 in HCD's report.
   - 278 more place-years in the sheet show 0 ADUs and have no HCD ADU row, which is consistent.
-- **Check (b), not run yet: stage 1 using only HCD years (2018 on).** This drops the sheet entirely. It is a counted model run, so its plan goes to the audit first.
+  - **The HCD side is filtered to ADUs.** It is limited to `unit_cat == "ADU"` rows. `bp_units_primary` is the permit-date measure (`ca_inputs.py` line 99), not the ADU filter.
+  - **The 2019 gap is not small:** +1,888 permits (+16%), mostly Los Angeles. HCD's own published 2019 statewide ADU total has not been checked yet. Until it is, which source is closer is unknown.
+- **Check (b), not run yet: the model using only HCD years (2018 on).** This drops the sheet entirely. Plan, as amended by the audit on 2026-12-10:
+  1. **Range.** Rebuild it from the new held-out misses (t at 6 degrees of freedom × the new RMS), as `run_adu_drop_states.py` does. Show the A3-scaled range beside it, and label each.
+  2. **Everything that uses 2012–2017 California rows is reported, stage by stage:**
+     - the ramp (today 68.5% in Year 1 and 84.7% in Year 2);
+     - the pre-law levels;
+     - the law-timing steps at 2017-01-01 and 2020-01-01. With no rows before 2018, the 2017 step can't be estimated from California.
+  3. **Each state's held-out miss** is reported, not only the RMS.
+  4. Typical figure and range, against today's 10,492 (8,055 to 13,666).
 
 ## Kaukauna OCR
 
