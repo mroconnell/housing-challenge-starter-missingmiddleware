@@ -153,3 +153,20 @@ Two effective dates there are still "source_lead": Arizona and Arkansas.
    - cities: Seattle 2009, Minneapolis 2014 and 2021;
    - states: Arizona and Arkansas effective dates.
 4. **Publishing the tables.** All the law tables are already in the repo (`reference/wi_adu_rules.csv`, `reference/ca_ordinances_2019.csv`, `statewide_states.py`, `other_cities.py`), with a source on every row. Next step if Ryan agrees: export the state and city dates to one CSV with the columns above, so the credits and assumptions pages can link to it.
+
+## How strong each state's law is (Ryan, 2026-12-10)
+
+Ryan: keep all 8 states in the model, and group them by law strength. "Benchmark" here means ADUs allowed by right, and towns can't require the owner to live there. The miss is from today's adopted run: log(predicted ÷ actual), so positive means the model predicted too many.
+
+| Group | State | Why | Miss |
+| --- | --- | --- | ---: |
+| Stronger than benchmark | California | Allows multiple ADUs per lot, allows ADUs with multifamily homes, and funded a state agency to enforce the rules (Ryan's wording) | fitted, not held out |
+| Benchmark | Washington | By right, no owner-occupancy rule | +0.187 |
+| Benchmark | Oregon | By right, no owner-occupancy rule | +0.119 |
+| Benchmark | Massachusetts | By right, no owner-occupancy rule | +0.143 |
+| Weaker than benchmark | Rhode Island | Towns can still require the owner to live there | −0.088 |
+| Weaker than benchmark | Maine | Towns can still require the owner to live there | −0.129 |
+| Weaker than benchmark | Utah | Towns can still require the owner to live there | −0.073 |
+| Unsettled | Vermont | The 2020 law dropped the owner-occupancy limit from its protection; it may not ban the rule outright | +0.174 |
+
+The model under-predicted all three weaker states and over-predicted every benchmark state. That is the opposite of what weaker laws would suggest. With 3 states in each group, it could easily be chance. Maine and Utah may also leave the model under the terms rule ([TERMS_CHECK.md](TERMS_CHECK.md)).
