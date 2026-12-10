@@ -193,7 +193,7 @@ SENS_LABELS = {
     ("where_homes_land", "b_half"): ("All 15-minute stops count within ½ mile", "Bus stops get the same ½ mile as stations in the area counted as near stops. The law's extra homes stay the same."),
     ("baseline_only", "baseline_low"): ("Low current-law path", "The low end of a range that aims at 90%, built from all states' past five-year outcomes and set around Wisconsin's central (0.46 times the central)."),
     ("baseline_only", "baseline_high"): ("High current-law path", "The high end of a range that aims at 90%, built from all states' past five-year outcomes and set around Wisconsin's central (1.77 times the central)."),
-    ("baseline_only", "census_as_published"): ("Milwaukee's apartments as the Census published them", "The Census permit file misses most of Milwaukee's apartments; the main case uses the city's property file instead."),
+    ("baseline_only", "census_as_published"): ("Milwaukee's apartments as the Census published them", "The Census permit file misses most of Milwaukee's apartments; the main case fills them in with the ACS screen used for every under-reporting place (shared baseline v5)."),
 }
 TORNADO = {
     "current": [
