@@ -90,6 +90,30 @@ A third party's Google Sheet, with no licence stated and editable by its owner. 
   3. **Each state's held-out miss** is reported, not only the RMS.
   4. Typical figure and range, against today's 10,492 (8,055 to 13,666).
 
+### Check (b) result (run 2026-12-10, `scripts/run_adu_ca_pre_2018.py`)
+
+The audit cleared the scope before the run. Outputs: `reference/adu_ca_pre_2018_{summary,state_misses}.csv`. Units: extra ADU permits in Wisconsin, Years 1–5.
+
+| | Adopted (pre-law 2017–2019) | HCD only (pre-law 2018–2019) |
+| --- | ---: | ---: |
+| Typical | 10,492 | 10,484 |
+| 90% range from the new held-out misses (t 1.943 × RMS) | 8,055 to 13,666 | 8,042 to 13,666 |
+| 90% range, A3 factors scaled | 8,055 to 13,666 | 8,049 to 13,655 |
+| Held-out RMS (log), 7 test states | 0.1360 | 0.1364 |
+| Ramp, Years 1–2 | 68.50%, 84.69% | 68.60%, 84.82% |
+| Wave-3 cutoff (pre-law rate per 1,000 homes a year) | 1.038 | 1.324 |
+| Median California pre-law rate | 0.337 | 0.435 |
+| California places in the fit | 457 | 458 |
+
+- **Dropping the sheet changes typical adoption by −8 permits (−0.1%).**
+- **30 of 457 California places change group,** all between neighbouring groups:
+  - 7 active → middle;
+  - 9 middle → active;
+  - 14 middle → restrictive.
+- **Each state's held-out miss moves by at most 0.001 (log).** Washington +0.187, Vermont +0.175, Massachusetts +0.143, Oregon +0.120, Rhode Island −0.088, Utah −0.074, Maine −0.130 (HCD-only version).
+- The 2-year pre-law rate is noisier: the cutoff rises from 1.038 to 1.324, as 2017 was a low year. That is a known cost of the change, not a reason to reject it.
+- **So the sheet can be dropped with almost no effect on the result.** This is Ryan's call.
+
 ## Kaukauna OCR
 
 The OCR step rotates images with `sips`, which exists only on a Mac. Two options:
@@ -108,4 +132,4 @@ All 11 Wisconsin adapters were checked on 2026-12-10: no house number appears wi
 4. Seattle: fit without it if it breaks (proposed), or switch to city permit data.
 5. Kaukauna: someone reads the Municode terms in a browser (Ryan).
 6. Kaukauna OCR: switch to Pillow (proposed) or keep the documented Mac-only cache.
-7. California sheet: keep it (it matches HCD in 2018–2019, apart from Los Angeles 2019), or drop it if check (b) shows little change.
+7. California sheet: drop it (check (b): −8 permits) or keep it.
