@@ -48,6 +48,22 @@ Ryan may want the organisers to confirm that coding public law by hand counts as
 | 18 | IPEDS HD2023 (downloaded by hand) | Madison-like place screen | Side line only; scriptable from NCES if kept |
 | 19 | Pew and Mercatus reports | Cited on the Why and How sure pages | Citations, allowed |
 
+## D. Already scripted: Wisconsin permit inputs (for the audit)
+
+These set the current-law rates where a place has its own records. Each is fetched by code from the city's own site, with no manual step.
+
+| Place | Fetch | Source and licence |
+| --- | --- | --- |
+| Milwaukee (permit candidates, `reference/adu_ask_why_findings.csv` row 17) | `scripts/build_wi_baseline.py --fetch` downloads `buildingpermits.csv` and `mprop.csv` | data.milwaukee.gov; CC-BY (`DATA_COMPLIANCE.md`: all checks pass) |
+| Madison | `scripts/build_madison_permits.py --fetch` (SSRS report export) | City of Madison; site terms not checked (owner D1, D3) |
+| Pleasant Prairie | SmartGov report export by script (`missing_middleware/permits/pleasant_prairie.py`) | Village of Pleasant Prairie; terms not checked (D1, D3) |
+| Sun Prairie | Power BI querydata API by script | City of Sun Prairie; terms not checked (D1, D3) |
+| Fitchburg | `scripts/build_wi_baseline.py --fetch` (city Excel reports) | City of Fitchburg; no licence stated (D1) |
+
+They meet the automatic-fetch rule. The remaining gap is that the Madison, Pleasant Prairie, Sun Prairie and Fitchburg terms are unrecorded, which is already owner item D1.
+
+**Utah and Maine (audit note).** Their terms don't allow rehosting, so the plan scripts both from the official source (items 3 and 4) and never rehosts them. If Maine's official mirror hosts stop answering scripts, Maine moves to development only. It is not rehosted.
+
 ## If rehosting Massachusetts and Rhode Island is not allowed
 
 They would move to development only (cited on How sure, not in the model). Same model, refitted without them:
