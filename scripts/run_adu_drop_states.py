@@ -31,7 +31,8 @@ DROPS = {"none (adopted)": (),
          "all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont": ("ME", "MA", "RI", "VT"),
          "all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah": ("ME", "MA", "RI", "UT"),
          "all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont": ("ME", "MA", "RI", "UT", "VT"),
-         "weaker laws (Mercatus): Rhode Island, Utah, Vermont": ("RI", "UT", "VT")}
+         "weaker laws (Mercatus): Rhode Island, Utah, Vermont": ("RI", "UT", "VT"),
+         "blocked to scripts (rehost needed): Massachusetts, Rhode Island": ("MA", "RI")}
 _bsf = ram.bottom_states_factor
 _refl = ram.reference_lines
 
