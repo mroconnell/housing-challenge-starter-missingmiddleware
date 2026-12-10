@@ -63,7 +63,9 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await expect(page.getByTestId("range-card").getByTestId("range-low")).toHaveText(fmt(R.low));
   await expect(page.getByTestId("range-card").getByTestId("range-high")).toHaveText(fmt(R.high));
   await expect(page.getByTestId("table-range-low")).toHaveText(fmt(R.low));
-  for (const s of sw.side_lines) await expect(page.getByTestId("side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  for (const s of sw.side_lines) await expect(page.getByTestId(s.where === "chart" ? "side-lines" : "howsure-side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  // owner 2026-12-10: the two new-line checks use hand-read opening years, so they sit on How sure, not the chart
+  expect(sw.side_lines.filter((s: { where: string }) => s.where === "howsure").map((s: { id: string }) => s.id)).toEqual(["new_lines_2x2", "new_lines_trend"]);
   // auditor 2026-11-02, spec: the record-year warning, checked at the range's high end
   for (const r of R.record_check_high.filter((x: { years_above_own_record: number[] }) => x.years_above_own_record.length))
     // forecast years read "Year N" (owner, 2026-12-02): 2027 is Year 1

@@ -63,7 +63,8 @@ class TestTodRange(unittest.TestCase):
             v = pd.read_csv(REF / f).set_index("line").loc[line, "extra_homes_2027_2031"]
             self.assertAlmostEqual(got[k]["value"], v, delta=0.05)
             self.assertEqual(round(got[k]["value"]), shown)
-            self.assertEqual(got[k]["where"], "chart")
+            # owner 2026-12-10: the new-line checks use hand-read opening years, so How sure only
+            self.assertEqual(got[k]["where"], "howsure" if k.startswith("new_lines") else "chart")
             self.assertTrue(got[k]["label"] and got[k]["note"])
         self.assertEqual(got["average"]["label"], "Average district place, 11 places (the former central)")
 
