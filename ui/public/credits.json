@@ -2,8 +2,8 @@
  "source": "reference/data_credits.csv",
  "provenance": "docs/DATA_PROVENANCE.md",
  "counts": {
-  "model": 59,
-  "development": 57,
+  "model": 67,
+  "development": 49,
   "read": 10
  },
  "credit_lines": [
@@ -325,7 +325,7 @@
    "reforms": [
     "adu"
    ],
-   "licence": "No licence stated; public record",
+   "licence": "No licence stated; third-party compilation of California HCD data",
    "url": "https://docs.google.com/spreadsheets/d/10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY/edit",
    "credit": []
   },
@@ -698,19 +698,19 @@
   },
   {
    "publisher": "City of Green Bay",
-   "used_for": "Green Bay permits (rules-versus-activity check)",
-   "use": "development",
+   "used_for": "Green Bay permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
-   "licence": "No licence stated; public record",
+   "licence": "No licence stated; public record (Internet Archive copies; city site blocks scripts)",
    "url": "https://www.greenbaywi.gov/625/Building-Reports",
    "credit": []
   },
   {
    "publisher": "City of De Pere",
-   "used_for": "De Pere permits (check)",
-   "use": "development",
+   "used_for": "De Pere permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
@@ -720,8 +720,8 @@
   },
   {
    "publisher": "Village of Howard",
-   "used_for": "Howard permits (check)",
-   "use": "development",
+   "used_for": "Howard permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
@@ -731,12 +731,12 @@
   },
   {
    "publisher": "City of Kaukauna",
-   "used_for": "Kaukauna permits (check)",
-   "use": "development",
+   "used_for": "Kaukauna permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
-   "licence": "No licence stated; public record",
+   "licence": "No licence stated; public record (via Municode Meetings; host terms not yet read)",
    "url": "https://kaukauna-wi.municodemeetings.com/",
    "credit": []
   },
@@ -753,8 +753,8 @@
   },
   {
    "publisher": "City of Neenah",
-   "used_for": "Neenah permits (check)",
-   "use": "development",
+   "used_for": "Neenah permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
@@ -764,8 +764,8 @@
   },
   {
    "publisher": "City of Verona",
-   "used_for": "Verona permits (check)",
-   "use": "development",
+   "used_for": "Verona permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
@@ -775,8 +775,8 @@
   },
   {
    "publisher": "City of Watertown",
-   "used_for": "Watertown permits (check)",
-   "use": "development",
+   "used_for": "Watertown permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
@@ -786,8 +786,8 @@
   },
   {
    "publisher": "Village of Waunakee",
-   "used_for": "Waunakee permits (check)",
-   "use": "development",
+   "used_for": "Waunakee permits (sets today's ADU rate for its rule group)",
+   "use": "model",
    "reforms": [
     "adu"
    ],
