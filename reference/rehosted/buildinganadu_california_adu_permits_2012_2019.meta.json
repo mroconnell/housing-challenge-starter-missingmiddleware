@@ -1,0 +1,11 @@
+{
+  "title": "California ADU Permits by City from 2012-2019",
+  "compilation_credit": "BuildinganADU.com",
+  "upstream_source": "California Department of Housing and Community Development (HCD)",
+  "source_url": "https://docs.google.com/spreadsheets/d/10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY/edit",
+  "source_page": "https://www.buildinganadu.com/california-adu-charts",
+  "rehost_basis": "Owner (Ryan) reports permission from BuildinganADU to use and rehost (2026-12-10); counts are HCD data, public domain under HCD Conditions of Use (https://www.hcd.ca.gov/condition-of-use)",
+  "copied_from": "the model's own fetched copy (data/raw/buildinganadu_ca_2012_2019/)",
+  "sha256": "216b70a21c4853a9b5970cf888a04d518427da081a42c7b8916f675d0c45f473",
+  "used_by_model": "2017 rows only (California pre-law rate); 2018 onward comes from HCD APR Table A2"
+}

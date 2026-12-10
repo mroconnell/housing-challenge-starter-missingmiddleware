@@ -17,7 +17,7 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
     - request the stable download URL directly, with no API call;
     - move the datastore cross-check to development only, or drop it.
   - This doesn't change any number. It is a fetch-code change, so it needs Ryan's OK.
-- **BuildinganADU sheet (California 2012–2019): passes, keep it.** Ryan, 2026-12-10: "we have permission from BuildinganADU and also it came from HCD". The underlying counts are HCD data, which HCD's Conditions of Use put in the public domain; BuildinganADU has given permission to use its compilation. The model uses only its 2017 rows. To record: the date and form of the permission.
+- **BuildinganADU sheet (California 2012–2019): passes, keep it.** Ryan, 2026-12-10: "we have permission from BuildinganADU and also it came from HCD". The underlying counts are HCD data, which HCD's Conditions of Use put in the public domain; BuildinganADU has given permission to use its compilation. The model uses only its 2017 rows. To record: the date and form of the permission. **Rehosted (Ryan, 2026-12-10: "we can rehost that data")** at `reference/rehosted/buildinganadu_california_adu_permits_2012_2019.csv` (SHA-256 216b70a2…f473, the model's own fetched copy, with a meta file). The build still fetches the live sheet first and falls back to this copy, which replaces the earlier fallback path that existed only on one Mac.
 
 ## State counts (test states)
 

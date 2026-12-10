@@ -31,10 +31,8 @@ APR_A2_DICT_RESOURCE = "354a375a-821d-4d4e-97ab-4d79c2925fce"
 
 COMPILATION_SHEET_ID = "10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY"
 COMPILATION_EXPORT = f"https://docs.google.com/spreadsheets/d/{COMPILATION_SHEET_ID}/export?format=csv&gid=0"
-COMPILATION_LOCAL_FALLBACK = Path(
-    "/Users/mroconnell/Documents/Codex/2026-10-23/referenced-chatgpt-conversation-this-is-an/work/"
-    "california-adu-permits-2012-2019.csv"
-)
+COMPILATION_LOCAL_FALLBACK = (Path(__file__).resolve().parents[2] / "reference" / "rehosted"
+                              / "buildinganadu_california_adu_permits_2012_2019.csv")  # rehosted with permission (2026-12-10)
 
 TIGER_CA_PLACE = "https://www2.census.gov/geo/tiger/TIGER2024/PLACE/tl_2024_06_place.zip"
 PEP = "https://www2.census.gov/programs-surveys/popest"
@@ -154,7 +152,7 @@ def fetch(source_id: str, force: bool = False, log=print) -> dict[str, Path]:
                 if source_id == "buildinganadu_ca_2012_2019" and COMPILATION_LOCAL_FALLBACK.exists():
                     log(f"  export unreachable ({exc}); copying local copy {COMPILATION_LOCAL_FALLBACK}")
                     shutil.copyfile(COMPILATION_LOCAL_FALLBACK, dest)
-                    meta = COMPILATION_LOCAL_FALLBACK.with_name("california-adu-permits-2012-2019.meta.json")
+                    meta = COMPILATION_LOCAL_FALLBACK.with_suffix(".meta.json")
                     if meta.exists():
                         shutil.copyfile(meta, folder / meta.name)
                     entry["method"] = f"local copy of team retrieval: {COMPILATION_LOCAL_FALLBACK}"
