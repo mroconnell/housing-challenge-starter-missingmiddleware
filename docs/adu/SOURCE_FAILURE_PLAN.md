@@ -81,10 +81,12 @@ A third party's Google Sheet, with no licence stated and editable by its owner. 
   - **The 2019 gap is not small:** +1,888 permits (+16%), mostly Los Angeles. HCD's own published 2019 statewide ADU total has not been checked yet. Until it is, which source is closer is unknown.
 - **Check (b), not run yet: the model using only HCD years (2018 on).** This drops the sheet entirely. Plan, as amended by the audit on 2026-12-10:
   1. **Range.** Rebuild it from the new held-out misses (t at 6 degrees of freedom × the new RMS), as `run_adu_drop_states.py` does. Show the A3-scaled range beside it, and label each.
-  2. **Everything that uses 2012–2017 California rows is reported, stage by stage:**
-     - the ramp (today 68.5% in Year 1 and 84.7% in Year 2);
-     - the pre-law levels;
-     - the law-timing steps at 2017-01-01 and 2020-01-01. With no rows before 2018, the 2017 step can't be estimated from California.
+  2. **What the sheet actually feeds (checked in code 2026-12-10).** It is less than the audit's list.
+     - The pooled model's California rows are 2020–2025, all from HCD. The ramp (68.5% and 84.7%) is built from those rows, so the sheet doesn't touch it directly.
+     - The sheet enters only through each place's **pre-law rate**, the 2017–2019 average (`WAVE3_PRE`, `ca_regression.py` line 39). HCD covers 2018 and 2019 (`ca_study.py` line 162); the sheet supplies only 2017.
+     - The 2014–2016 grouping (`WAVE1_PRE`) is used only in the event-time variant, which is not adopted.
+     - **So check (b) is: pre-law rate from 2018–2019 (HCD only) instead of 2017–2019.**
+     - The run reports how the change flows through: the pre-law rates, the stage-1 fit, the ramp (it can move through the fit) and the Wisconsin result.
   3. **Each state's held-out miss** is reported, not only the RMS.
   4. Typical figure and range, against today's 10,492 (8,055 to 13,666).
 
