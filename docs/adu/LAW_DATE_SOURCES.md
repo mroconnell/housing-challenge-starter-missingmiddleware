@@ -20,8 +20,19 @@ The model uses the date a law binds (`treatment_date`, or the effective date whe
 | Rhode Island | 2024-06-25 (effective) | P.L. 2024 ch. 284, 285 | HB 7062 (2024) | Yes |
 | Massachusetts | 2025-02-02 (ADU section effective) | Acts 2024 c. 150 | H 4726 (2024), plus 760 CMR 71.00 | Yes: H 4726 is the bill that became c. 150 |
 | Maine | 2024-01-01 and 2024-07-01 (local compliance) | LD 2003 (2022); 30-A M.R.S. §4364-B | LD 2003 (2022); LD 1829 (2025) | Yes. LD 1829 comes after the model's data years |
-| Utah | 2021-10-01 (ADU sections effective) | HB 82 (2021) | "§ 530: Internal ADUs (2023)" | **Year differs.** Mercatus cites the code section as it stood in 2023, not the 2021 bill. The model's date is HB 82's. Mercatus gives no earlier date |
-| Vermont | 2020-10-12 (Act 179) | Act 179 (S.237, 2020); Act 47 (2023) | 24 V.S.A. § 4412 (2024) | **Differs.** Mercatus cites the statute as amended through 2024 (Act 47 and later). The model treats Act 179 as the reform, because Vermont has allowed one ADU by right since 2004 |
+| Utah | 2021-10-01 (ADU sections effective) | HB 82 (2021), Laws of Utah 2021 ch. 102: the enrolled bill enacts §10-9a-530 (Section 4). The bill took effect 2021-05-05; the ADU sections took effect 2021-10-01 (from the bill's special effective-date clause, read from a summary, not verbatim) | "§ 530: Internal ADUs (2023)" | **Year differs.** §530 was created by HB 82 in 2021 (confirmed from the enrolled bill). Mercatus's "2023" is likely a later version of the section. What changed in 2023 is not confirmed yet: the code site shows no version history to scripts. If it was a real change, the plan is to rerun Utah's held-out miss with that date as a sensitivity |
+| Vermont | 2020-10-12 (Act 179, "shall take effect on passage"; signed 2020-10-12) | Act 179 (S.237), Sec. 1, amending 24 V.S.A. §4412(1)(E). Statute history note: "2019, No. 179 (Adj. Sess.), § 1, eff. Oct. 12, 2020" | 24 V.S.A. § 4412 (2024) | **Differs.** See the Vermont note below |
+
+### Vermont: what changed in 2020, in the same terms as other states
+
+Read from the Act 179 text (2020):
+- **Before 2020, Vermont already required towns to allow one ADU as a permitted (by-right) use,** within or attached to a single-family home. It carried two limits:
+  - the home had to be owner-occupied, on an owner-occupied lot;
+  - the ADU had to be "an efficiency or one-bedroom apartment".
+- **Act 179 removed both limits.** It also kept the size cap at the greater of 30% of the home's floor area or 900 square feet.
+- **Act 47 (2023)** amended §4412 again, effective 2023-07-01; what it changed for ADUs is not read yet.
+
+**How this fits the other states.** In Mercatus's terms, a "strong" law allows ADUs by right and bans owner-occupancy rules, among other things. Vermont's pre-2020 law was by right but required owner occupancy. So 2020 is the year Vermont removed owner occupancy, not the year it first allowed ADUs, and the model's other states mark the year their law first did both. Whether Vermont fits a 2020 event is Ryan's call. The audit asks for Vermont's held-out miss under the other reading (no 2020 event); not run yet.
 
 ## Cities in the model
 
@@ -45,6 +56,13 @@ Mercatus and Pew cover states only. Every city date is cited to the city's own o
   - 20 "unknown".
 - **No published research covers these places.** The ordinances themselves are the citation.
 - **These set only the current-law rate groups (the 786).** Under "all ADUs" (version N) they leave the main numbers.
+- **The audit's rule:** use the 226 verified rows; the 20 unknown stay unknown and are never guessed; the 53 "source_lead" rows are verified against the ordinance text or treated as unknown.
+- **If all 53 became unknown (rough estimate, not a model run):**
+  - 14 places have a source_lead row on a provision that sets their group. Milwaukee and Pleasant Prairie use their own permit records, so they don't move.
+  - Five prohibited-group places (70,291 single-family homes) would move from 0.023 to the unknown-place rate of 0.051. That adds about 10 to the 786.
+  - Appleton (18,771 homes) would move from the benchmark rate of 0.188 to 0.051. That removes about 13.
+  - Net: the 786 moves by about −3, and typical adoption by about +3.
+  - This ignores changes to the group pools themselves; a model run would include them.
 
 ## California local ordinances (`reference/ca_ordinances_2019.csv`, 73 places)
 
