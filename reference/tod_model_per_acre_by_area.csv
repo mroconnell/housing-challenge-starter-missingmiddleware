@@ -84,11 +84,11 @@ muni:5507931175,Greenfield city,Milwaukee County,648.9524,0.0,45710.6972,1685.93
 muni:5507931175,Greenfield city,Milwaukee County,648.9524,0.0,45710.6972,1685.9319,0.154,3.1576,6.93,12.2318,A,strong,Strong response,2.5654,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507931175,Greenfield city,Milwaukee County,648.9524,0.0,45710.6972,1685.9319,0.154,3.1576,6.93,12.2318,A,reference_line,Reference line (median of measured per-FAR cases),0.4556,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507931175,Greenfield city,Milwaukee County,648.9524,0.0,45710.6972,1685.9319,0.154,3.1576,6.93,12.2318,B,milwaukee_take_up,Milwaukee take-up (only measured take-up),,,,,,,
-muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1546.3149,3393.6595,5989.9505,A,little,Little response,0.2399,705.0302,668.6613,1903.5409,3452.0496,476.971,7206.253
-muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1546.3149,3393.6595,5989.9505,A,typical,Typical response,0.6713,1972.8503,1871.081,5326.5819,9659.6952,1334.6839,20164.8922
-muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1546.3149,3393.6595,5989.9505,A,strong,Strong response,2.5654,7539.3268,7150.4113,20355.7473,36914.9143,5100.5481,77060.9479
-muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1546.3149,3393.6595,5989.9505,A,reference_line,Reference line (median of measured per-FAR cases),0.4556,1338.9402,1269.8711,3615.0614,6555.8724,905.8274,13685.5726
-muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1546.3149,3393.6595,5989.9505,B,milwaukee_take_up,Milwaukee take-up (only measured take-up),,,,,,,
+muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1846.7494,4053.014,7153.7401,A,little,Little response,0.2399,705.0302,668.6613,1903.5409,3452.0496,476.971,7206.253
+muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1846.7494,4053.014,7153.7401,A,typical,Typical response,0.6713,1972.8503,1871.081,5326.5819,9659.6952,1334.6839,20164.8922
+muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1846.7494,4053.014,7153.7401,A,strong,Strong response,2.5654,7539.3268,7150.4113,20355.7473,36914.9143,5100.5481,77060.9479
+muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1846.7494,4053.014,7153.7401,A,reference_line,Reference line (median of measured per-FAR cases),0.4556,1338.9402,1269.8711,3615.0614,6555.8724,905.8274,13685.5726
+muni:5507953000,Milwaukee city,Milwaukee County,14197.6057,6007.714,736177.0153,0.0,0.6818,1846.7494,4053.014,7153.7401,B,milwaukee_take_up,Milwaukee take-up (only measured take-up),,,,,,,
 muni:5507958800,Oak Creek city,Milwaukee County,259.3453,0.0,18985.8779,0.0,0.0213,7.8937,17.324,30.5776,A,little,Little response,0.2399,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507958800,Oak Creek city,Milwaukee County,259.3453,0.0,18985.8779,0.0,0.0213,7.8937,17.324,30.5776,A,typical,Typical response,0.6713,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507958800,Oak Creek city,Milwaukee County,259.3453,0.0,18985.8779,0.0,0.0213,7.8937,17.324,30.5776,A,strong,Strong response,2.5654,0.0,0.0,0.0,0.0,0.0,0.0
@@ -114,11 +114,11 @@ muni:5507975125,South Milwaukee city,Milwaukee County,680.8835,0.0,45890.8564,0.
 muni:5507975125,South Milwaukee city,Milwaukee County,680.8835,0.0,45890.8564,0.0,0.4997,3.4154,7.4955,13.2301,A,strong,Strong response,2.5654,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507975125,South Milwaukee city,Milwaukee County,680.8835,0.0,45890.8564,0.0,0.4997,3.4154,7.4955,13.2301,A,reference_line,Reference line (median of measured per-FAR cases),0.4556,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507975125,South Milwaukee city,Milwaukee County,680.8835,0.0,45890.8564,0.0,0.4997,3.4154,7.4955,13.2301,B,milwaukee_take_up,Milwaukee take-up (only measured take-up),,,,,,,
-muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,84.4129,185.2581,326.9882,A,little,Little response,0.2399,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,84.4129,185.2581,326.9882,A,typical,Typical response,0.6713,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,84.4129,185.2581,326.9882,A,strong,Strong response,2.5654,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,84.4129,185.2581,326.9882,A,reference_line,Reference line (median of measured per-FAR cases),0.4556,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,84.4129,185.2581,326.9882,B,milwaukee_take_up,Milwaukee take-up (only measured take-up),,,,,,,
+muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,97.7945,214.6269,378.8249,A,little,Little response,0.2399,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,97.7945,214.6269,378.8249,A,typical,Typical response,0.6713,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,97.7945,214.6269,378.8249,A,strong,Strong response,2.5654,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,97.7945,214.6269,378.8249,A,reference_line,Reference line (median of measured per-FAR cases),0.4556,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5507984675,Wauwatosa city,Milwaukee County,1941.0356,0.0,141202.6447,0.0,0.3976,97.7945,214.6269,378.8249,B,milwaukee_take_up,Milwaukee take-up (only measured take-up),,,,,,,
 muni:5507985300,West Allis city,Milwaukee County,1423.67,0.0,95402.734,0.0,0.331,171.1803,375.6847,663.0996,A,little,Little response,0.2399,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507985300,West Allis city,Milwaukee County,1423.67,0.0,95402.734,0.0,0.331,171.1803,375.6847,663.0996,A,typical,Typical response,0.6713,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5507985300,West Allis city,Milwaukee County,1423.67,0.0,95402.734,0.0,0.331,171.1803,375.6847,663.0996,A,strong,Strong response,2.5654,0.0,0.0,0.0,0.0,0.0,0.0
