@@ -1,12 +1,12 @@
 {
   "source_id": "madison_permits",
-  "fetched_at": "2026-10-24T06:47:18+00:00",
+  "fetched_at": "2026-12-09T23:51:43+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
   "api_url": "https://cityreports.cityofmadison.com/CityReports/ReportViewer/ReportViewer/?ReportPath=/Web%20Access/Building/Permits/Construction%20Summary",
-  "window": "2026-09-17 to 2026-09-30",
-  "records_in_window": 672,
+  "window": "2026-11-17 to 2026-11-30",
+  "records_in_window": 319,
   "dropped_columns": [
     "ContractorAddress_Line",
     "ContractorBusiness",

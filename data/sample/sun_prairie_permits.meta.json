@@ -1,13 +1,13 @@
 {
   "source_id": "sun_prairie_permits",
-  "fetched_at": "2026-10-24T06:48:00+00:00",
+  "fetched_at": "2026-12-09T23:51:57+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
   "api_url": "https://app.powerbigov.us/view?r=eyJrIjoiZmI1ZTVjMDktNDA2OS00ZWJmLWE0MGUtYjBhYTUxZjVlNzQxIiwidCI6ImJiNmMzYjZlLTllYTEtNGNkMS1iODExLTc4N2ZiNmU0MzkxNCJ9&pageName=ReportSection",
   "window": "submitted in 2025",
-  "records_in_window": 2859,
-  "model_last_refresh": "/Date(1788289693893)/",
+  "records_in_window": 2853,
+  "model_last_refresh": "/Date(1796136168850)/",
   "dropped_columns": [
     "Owner Name",
     "Contractor"
