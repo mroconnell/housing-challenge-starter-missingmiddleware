@@ -379,8 +379,8 @@ def main(argv=None) -> None:
         return summarize()
     sets, bands, seeds = a.sets.split(","), a.bands.split(","), [int(x) for x in a.seeds.split(",")]
     import build_tod_station_lot_table as B
-    hc = B.load_hand_check()
-    print(f"hand-check rows present: {len(hc):,}", flush=True)
+    hc = B.load_hand_check()   # New York / Philadelphia rule rows; other places use the scripted check R1-R4
+    print(f"hand-check file rows present: {len(hc):,} (AI-helper rows not applied in counted runs)", flush=True)
     measured = M.city_level(M.case_effects("permit_est")).set_index(["city", "band"])["effect_per_100_acres"]
     measured = measured[measured.index.get_level_values(0).isin(O.TRAIN)].to_dict()
     ST = stop_traits()

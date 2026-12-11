@@ -2,6 +2,7 @@
   "title": "Charlotte 2019 TOD station-area inputs, de-identified (events_charlotte_2019.parquet)",
   "contents": "one row per new-home permit placed on a lot, 2000 on",
   "rows": 16018,
+  "built": "2026-12-11",
   "licence": "CC BY-NC-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
   "credit": "City of Charlotte and Mecklenburg County GIS (see README.md in this folder)",

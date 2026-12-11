@@ -504,9 +504,9 @@ def main(argv=None) -> None:
             # live Charlotte sources failed: the station model reads the licensed fallback copy instead
             # (reference/rehosted/tod_charlotte/, CC BY-NC-SA 4.0) whenever the counted lot tables are missing
             from missing_middleware.tod import charlotte_fallback as CF
-            print(f"[FALLBACK] charlotte live fetch failed ({type(e).__name__}: {e}). The station model will read "
-                  f"reference/rehosted/tod_charlotte/ when data/processed/tod_station_area/lots_{CF.CASE}.parquet is missing, "
-                  f"or with --use-fallback. Licence: {CF.LICENCE}.", file=sys.stderr, flush=True)
+            CF.log_live_failed("scripts/fetch_tod_cases.py", e,
+                               f"The station model will read reference/rehosted/tod_charlotte/ when "
+                               f"data/processed/tod_station_area/lots_{CF.CASE}.parquet is missing, or with --use-fallback.")
 
 
 if __name__ == "__main__":

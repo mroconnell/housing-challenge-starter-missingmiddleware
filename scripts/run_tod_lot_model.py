@@ -5,13 +5,22 @@
 
 The lot table is local only (data/processed/tod_lot_model/lots.parquet): it holds lot geometry-derived traits but no
 lot ids. Committed outputs are aggregate: reference/tod_lot_model_results.csv.
+
+Not on the counted path. The counted TOD line and range come from the station model (run_tod_station_model.py,
+run_tod_causal_predict.py, run_tod_fake_stops.py). This model's local table is read by the station builders only for
+the northern cases' windows (scripts/station_cases/cluster_north.py). Charlotte: the live sources go through the same
+fallback check as the station builders (charlotte_fallback_check: [FALLBACK] line and a dated row in
+reference/fetch_status.csv); the licensed copy in reference/rehosted/tod_charlotte/ cannot stand in for this model's
+lot table, so a failed Charlotte build stops the collect stages.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +59,25 @@ LEVEL_SOURCE = {"New York": "printed FAR", "Chicago": "printed FAR", "Saint Paul
                 "Milwaukee placebo": "homes per acre", "Columbus placebo": "none", "Kansas City placebo": "none"}
 STATE = {"Madison placebo": "55", "Milwaukee placebo": "55", "Columbus placebo": "39", "Kansas City placebo": "29", "New York": "36", "Philadelphia": "42", "Charlotte": "37", "Saint Paul": "27", "Seattle": "53",
          "Los Angeles": "06", "Chicago": "17", "Madison": "55", "Bellevue": "53"}
+
+
+@contextlib.contextmanager
+def charlotte_fallback_check(key: str):
+    """The Charlotte fallback check, as in fetch_tod_cases.py and build_tod_station_lot_table.py: a network, HTTP or
+    missing-file failure of Charlotte's live sources prints the [FALLBACK] line and writes a dated fetch-status row.
+    The licensed copy (reference/rehosted/tod_charlotte/) holds only the station model's columns, not this model's lot
+    traits, so the lot model cannot read it: the stage stops (exit 3) instead of fitting without Charlotte."""
+    if key != "charlotte":
+        yield
+        return
+    try:
+        yield
+    except (OSError, urllib.error.URLError) as e:     # URLError covers HTTPError; OSError covers missing files, timeouts
+        from missing_middleware.tod import charlotte_fallback as CF
+        CF.log_live_failed("scripts/run_tod_lot_model.py", e,
+                           "The lot model cannot use the saved copy (it lacks the lot model's lot traits) and is not on "
+                           "the counted path; this stage stops.", status="left out")
+        raise SystemExit(3)
 
 
 # Geometry (no geopandas: the contest allows permissive licences only; docs/GEOMETRY.md): the case adapters hand over
@@ -238,7 +266,7 @@ def collect() -> None:
     print("Philadelphia", flush=True)
     for key, city in (("chicago", "Chicago"), ("stpaul", "Saint Paul"), ("charlotte", "Charlotte")):
         mod = importlib.import_module(f"missing_middleware.tod.case_{key}")
-        with capture() as cap:
+        with capture() as cap, charlotte_fallback_check(key):
             ci, _ = mod.build()
         args, area = cap["uniform"][0]
         pts, pix = cap["locate"][-1]
@@ -1031,7 +1059,7 @@ def recollect_item29() -> None:
     frames, stops = [], {}
     for key, city in (("chicago", "Chicago"), ("charlotte", "Charlotte")):
         mod = importlib.import_module(f"missing_middleware.tod.case_{key}")
-        with capture() as cap:
+        with capture() as cap, charlotte_fallback_check(key):
             ci, _ = mod.build()
         args, area = cap["uniform"][0]
         pts, pix = cap["locate"][-1]

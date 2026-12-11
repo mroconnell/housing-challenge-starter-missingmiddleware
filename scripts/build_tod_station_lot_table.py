@@ -312,12 +312,19 @@ def load_hand_check() -> pd.DataFrame:
     return pd.read_csv(HAND_CHECK)
 
 
-def apply_hand_check(D: pd.DataFrame, case: str) -> None:
-    """Corrections from the hand check of every lot with 100+ new homes (reference/tod_hand_check_corrections.csv):
-    'wrong count' rows take the corrected number, 'duplicate' rows go to 0; 'unverifiable' rows are flagged (column
-    hand_check) so the rates can be shown with and without them."""
+def apply_hand_check(D: pd.DataFrame, case: str, ai_helper_rows_not_for_counted_results: bool | None = None) -> None:
+    """Stored-window corrections from reference/tod_hand_check_corrections.csv: 'wrong count' rows take the corrected
+    number, 'duplicate' rows go to 0; other classes are only flagged (column hand_check).
+
+    Counted builds apply only the scripted rule rows (New York and Philadelphia, scripts/build_tod_hand_check_rules.py);
+    the AI-helper rows of the other places are not used (owner ruling 2026-12-11; the scripted check R1-R4 runs at model
+    time in run_tod_station_model.event_windows). ai_helper_rows_not_for_counted_results=True (or the environment
+    variable AI_HELPER_ROWS_NOT_FOR_COUNTED_RESULTS=1) restores the old behaviour: NOT FOR COUNTED RESULTS."""
+    from missing_middleware.tod import big_lot_check as BL
     D["hand_check"] = ""
     h = load_hand_check()
+    if not BL.legacy_on(ai_helper_rows_not_for_counted_results) and not case.startswith(BL.SCRIPTED_RULE_PREFIXES):
+        return
     h = h[(h.case == case) & h.lot_index.isin(D.index)]
     for _, r in h.iterrows():
         col = "homes_after_win" if r["window"] == "after" else "homes_before_win"
@@ -369,9 +376,9 @@ def main(argv=None) -> None:
             # nothing is written or removed: the station model reads the licensed fallback copy
             # (reference/rehosted/tod_charlotte/, CC BY-NC-SA 4.0) when the counted tables are missing
             from missing_middleware.tod import charlotte_fallback as CF
-            print(f"[FALLBACK] {a.case} live build failed ({type(e).__name__}: {e}). The station model will read "
-                  f"reference/rehosted/tod_charlotte/ when the counted tables are missing, or with --use-fallback. "
-                  f"Licence: {CF.LICENCE}.", file=sys.stderr, flush=True)
+            CF.log_live_failed("scripts/build_tod_station_lot_table.py", e,
+                               "The station model will read reference/rehosted/tod_charlotte/ when the counted tables "
+                               "are missing, or with --use-fallback.")
             raise SystemExit(3)
         CASES[a.case] = cfg
         D["implausible"] = D.get("implausible", False) | implausible(D)

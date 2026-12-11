@@ -1,12 +1,13 @@
 {
   "title": "Charlotte 2019 TOD station-area inputs, de-identified (lots_charlotte_2019.parquet)",
-  "contents": "one row per lot within 1 mile of a kept stop",
+  "contents": "one row per lot within 1 mile of a kept stop, with the big-lot check's R1 flag",
   "rows": 52619,
+  "built": "2026-12-11",
   "licence": "CC BY-NC-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
   "credit": "City of Charlotte and Mecklenburg County GIS (see README.md in this folder)",
   "apache_note": "Not covered by the repository's Apache-2.0 licence",
-  "derived_from": "data/processed/tod_station_area/lots_charlotte_2019.parquet",
+  "derived_from": "data/processed/tod_station_area/lots_charlotte_2019.parquet and reference/tod_r1_not_homes_codes.csv (r1_not_homes)",
   "rehost_basis": "Owner approval 2026-12-11, under the audit's conditions (audit/noncommercial_licence_check_2026-12-11.md)",
-  "sha256": "461eb14e3e6c2c77fd8c8cb5f13de7307a4ae6e088e4bdbe960aa116899987a0"
+  "sha256": "8efaf945daf74adf507b7af7ac4766dd69357ebcfa273e97c47d64ef6a1d771e"
 }
