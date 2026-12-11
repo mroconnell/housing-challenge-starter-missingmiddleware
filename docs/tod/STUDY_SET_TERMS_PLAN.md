@@ -106,3 +106,15 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
 ## Not done yet
 
 - No code or numbers are changed. The audit reviews this plan first, then Ryan.
+
+## Charlotte conditions (audit, 2026-12-11; pending Ryan's OK)
+
+- Source: `audit/noncommercial_licence_check_2026-12-11.md`.
+- **No contest rule bans non-commercial data.** Whether a cash-prize contest counts as "commercial" is unclear. Handbook line 117 leans toward allowing it.
+- **If Charlotte is used:**
+  - fetch it live only; no saved copy or rehost;
+  - commit no files that hold only Charlotte data;
+  - keep per-place Charlotte figures (per-place effects, leave-one-out rows) out of the published bundle, or label them CC BY-NC-SA;
+  - flag "CC BY-NC-SA, non-commercial" in DATA_PROVENANCE and DISCLOSURES;
+  - show results with and without Charlotte.
+- **Office hours question:** "May a submission use CC BY-NC data fetched at build time, given the cash prizes?"
