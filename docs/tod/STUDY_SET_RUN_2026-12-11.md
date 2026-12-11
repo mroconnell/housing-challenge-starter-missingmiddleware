@@ -52,7 +52,7 @@
 | 2 | −0.43 | −24.09 to 24.07 | 10,540 |
 | 3 | 1.08 | −17.28 to 15.56 | 12,599 |
 
-- **Beside it:** the tool's range is 3,922 to 16,335, and its central 10,028. Neither changes.
+- **Beside it:** today's tool shows 10,028 (4,184 to 16,288). This run gives 10,230 (3,830 to 16,745). The tool does not change until Ryan approves.
 
 ## 2. Place effects (per 100 ac)
 
@@ -227,7 +227,7 @@
 - `scripts/run_tod_fake_stops.py` now reads `SANITY_MEAN = 34.2136` and `CENTRAL = 10_230`.
 - The old values are kept as `LOCKED_2026_12_07 = (33.5373, 10_028)`.
 - The sanity check needs `--austin-lots-dir`; it passes, and the two fake-stops test files pass.
-- These changes are uncommitted, like the run outputs.
+- These changes and the run outputs are committed in ac5b2d9.
 
 ## Labels to carry into Model & Assumptions
 
@@ -237,7 +237,12 @@
 4. **Shared-station rule:** it was written after the originals' results were known.
    - Under Ryan's 20:58 UTC rulings, no primary build uses it, neither the originals nor San Francisco. So the pooled set now uses one rule.
    - It appears only as labelled sensitivities.
+   - Set 3 therefore counts San Francisco's 912 Santa Rosa reform lots in both of its cases.
 5. In New York and Philadelphia, a case's effect also picks up nearby rezonings in the same windows. The city mean is a blend, not one reform's effect.
+   - Under the shared-station rule, Philadelphia falls from 47.43 to 3.52 and New York from 19.58 to 9.81 extra homes per 100 lot acres a year. So most of Philadelphia's effect sits on lots shared by several rezonings.
+   - The total moves only −449 homes, because Mount Baker rises.
+   - That rebuild lost 69 rule rows on dropped lots.
+   - Show this on How sure, next to this label.
 6. The fake-stops draw is shared within each city (primary). The former independent draw is shown once beside it, labelled post hoc.
 7. **Value seen before the counted run (FAKE_STOPS_PLAN section 12):**
    - At about 19:05 UTC the sanity check printed 34.2765. This was not a deliberate look.
@@ -262,3 +267,17 @@
   - `sensitivities`, `charlotte_fallback_check`, `lot_vs_acre_share`.
 - No parcel ids, owners or addresses.
 - **Working files:** `data/processed/tod_station_area/run_2026-12-11/`. It holds symlink folders, the shared-station-rule rebuilds and pickles in `work/`.
+
+## Set 3 on hold: Seattle Roosevelt unit check (method written before any further look)
+
+Set 3 is held from any claim to Ryan until this check is settled. Roosevelt alone moves set 3 from 9,026 to 12,922. Its shared draw needed 2,780 Seattle redraws.
+
+**Method, fixed now:**
+
+1. Take Roosevelt's after-window new homes within ¼ mile of the reform stop from the counted lot table (R1–R4 applied).
+2. Compare them with an independent scripted count for the same area and years: City of Seattle SDCI permits (data.seattle.gov 76t5-zqzr), new units issued, deduplicated by permit number. Use the same ¼-mile area by lot polygon, and the same window years.
+3. Report both counts and their ratio, plus the 10 largest lots by homes, with homes and year only and no ids.
+4. **Pass:** the lot table's count is within ±25% of the permit count. This is a convention, set now.
+5. **If it fails:** find the cause by script (window years, case year, band edge, unit field). Fix only a cause that is a coding error, and say so.
+6. **Roosevelt's case year:** the table uses 2012. Check it against the ordinance date in the coding doc before anything else.
+7. **Earlier note:** the earlier round's figures (+79 against about 600–880 units) are recorded as the reason for the check. They do not set its result.
