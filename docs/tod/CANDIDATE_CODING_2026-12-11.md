@@ -130,3 +130,19 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
 - **Differences from the 11:**
   - no implausible-lot filter (it needs home counts);
   - no Los Angeles contamination exclusion (Transit Oriented Communities 2017 covers the whole city).
+
+## Audit follow-ups (2026-12-11, before any effect)
+
+- **Warner Center: out.**
+  - The same upzone rule as U District (homes per acre rose, lot by lot) cannot be applied by script.
+  - The pre-2013 plan (Ordinance 168,873, 1993) capped development by a trip budget, not by floor-area ratio per sub-area.
+  - Its sub-areas exist only in PDFs. The Zoning Archive snapshots show every plan lot as plain "WC", with zero floor-area ratio and height fields.
+  - Hand digitising is not allowed, so Warner Center fails test 5 (scripted data). The earlier 19.9% counted every plan lot, without an upzone check.
+  - Plan-edge sensitivity (51.7%) kept on record.
+- **Lot share vs acre share, original places:** see `reference/tod_original_lot_vs_acre_share.csv`. The code is `scripts/measure_tod_original_lot_vs_acre_share.py`, and its lot shares match OPTION_D_PLAN section 2.
+  - By acres, Salt Lake City (30.6%), Charlotte (31.1%) and Austin (43.2%) would be over 30%. Saint Paul sits at 29.5%.
+  - The rule stays lot count, as in OPTION_D_PLAN, unless Ryan changes it before any effect.
+- **Los Angeles hosts (read 2026-12-11, about 02:43 UTC):**
+  - County Assessor: no robots.txt (404); only a copyright line.
+  - City Planning ArcGIS: no robots.txt; an "as is" disclaimer.
+  - Neither bars scripts or our use. No saved copy and no committed lot-level Los Angeles file. (Moot now that Warner Center is out.)
