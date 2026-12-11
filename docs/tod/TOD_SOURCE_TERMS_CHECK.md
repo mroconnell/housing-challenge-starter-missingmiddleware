@@ -131,3 +131,19 @@
 | Basis | Philadelphia Executive Order 1-12, section 4(C): data published "without restrictions that would impede re-use" |
 | Where read | https://cityofphiladelphia.github.io/slash-data/executive-order/ (the city's own GitHub Pages copy), read 2026-12-10 |
 | Conflicting notice | Dataset licence "City of Philadelphia License": the City "reserves all rights in the database" (https://opendataphilly.org/datasets/licenses-and-inspections-building-and-zoning-permits/, read 2026-12-10) |
+
+## Saint Paul Housing Production licence check (read 2026-12-11, 18:27-18:28 UTC)
+
+- **What the code fetches:** `scripts/fetch_tod_cases.py` reads Saint Paul new homes from `services1.arcgis.com/9meaaHE3uiba0zr8/.../Housing_Production_Q3_2024/FeatureServer/73` (ArcGIS item 8c9ec90817944aa8a2b4e6c5db97a710). Plain HTTP, honest User-Agent, no browser spoofing.
+- **The dataset's own licence field (item `licenseInfo`):** data "made available pursuant to the Minnesota Government Data Practices Act"; provided "AS IS"; a copy of the disclaimer must travel with any copy passed on. No bar on scripts or use.
+- **robots.txt, by host:**
+
+| Host | Result |
+|---|---|
+| services1.arcgis.com | HTTP 403 "Invalid URL"; no robots file, no rules |
+| www.arcgis.com | `User-agent: *`, no Disallow lines |
+| information.stpaul.gov (portal) | Disallows /sites/, /admin/, /sessions/, /groups/, /people/, /workspace/; Crawl-delay 60; data queries not barred |
+| hub.arcgis.com | Same Disallow list as the portal |
+
+- **Portal terms link:** information.stpaul.gov footer "Terms of Use" goes to `https://hub.arcgis.com/pages/dec387071717423f8b75f085c0c51c40`, Esri's generic Hub terms. It offers CC BY-ND 4.0 for datasets "unless specifically labeled otherwise". This dataset is labelled with its own licence text above, so ND is not its licence.
+- **Use:** live fetch only, not rehosted. Passes the contest data standard (disclaimer only, no bar on scripts or use).
