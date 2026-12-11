@@ -1,6 +1,6 @@
 area_id,baseline_units,additional_units,homes,x_basis,add_rate,base_rate,name
-muni:5502573750,0.22,9.105,560,uncoded_like_restricted_AQ027,3.252,0.078,Shorewood Hills village
-muni:5513359300,0.118,4.878,300,uncoded_like_restricted_AQ027,3.252,0.078,Oconomowoc Lake village
-muni:5512548462,0.4,16.585,1020,uncoded_like_restricted_AQ027,3.252,0.078,Manitowish Waters town
-muni:5505540750,0.0,0.016,1,uncoded_like_restricted_AQ027,3.252,0.078,Lac La Belle village
-muni:5513340750,0.043,1.789,110,uncoded_like_restricted_AQ027,3.252,0.078,Lac La Belle village
+muni:5502548750,0.214,8.84,544,uncoded_like_restricted_AQ027,3.25,0.078,Maple Bluff village
+muni:5505540750,0.0,0.016,1,uncoded_like_restricted_AQ027,3.25,0.078,Lac La Belle village
+muni:5512548462,0.4,16.575,1020,uncoded_like_restricted_AQ027,3.25,0.078,Manitowish Waters town
+muni:5513359300,0.118,4.875,300,uncoded_like_restricted_AQ027,3.25,0.078,Oconomowoc Lake village
+muni:5502573750,0.22,9.1,560,uncoded_like_restricted_AQ027,3.25,0.078,Shorewood Hills village

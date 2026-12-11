@@ -24,7 +24,7 @@ def latest(root: Path) -> Path:
 class TestIntroSources(unittest.TestCase):
     def test_adu_range(self):
         r = json.loads((latest(PUB / "runs") / "state.json").read_text())["range90"]
-        self.assertEqual((round(r["low"]), round(r["high"])), (7877, 14712))  # De Pere and Pleasant Prairie out 2026-12-11 (was 7882, 14721)
+        self.assertEqual((round(r["low"]), round(r["high"])), (7885, 14679))  # all inputs fetched by script 2026-12-11 (was 7877, 14712; De Pere and Pleasant Prairie out: 7882, 14721)
 
     def test_tod_range(self):
         r = json.loads((latest(PUB / "scenarios" / "tod" / "runs") / "statewide.json").read_text())["range90"]

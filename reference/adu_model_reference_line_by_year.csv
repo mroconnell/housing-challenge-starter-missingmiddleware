@@ -1,5 +1,5 @@
 line,year_since_law,forecast_year,n_states,states,median_rate,basis,carried_forward,with_law_total,baseline,additional
-8_state_median,1,2027,6,"WA 0.7696, MA 0.9234, OR 0.9511, RI 1.1261, ME 1.2444, CA 1.5165",1.0386,observed median,False,1910.5764,136.0208,1774.5555
+8_state_median,1,2027,6,"WA 0.7696, MA 0.9234, OR 0.9511, RI 1.1261, ME 1.2393, CA 1.5165",1.0386,observed median,False,1910.5764,136.0208,1774.5555
 8_state_median,2,2028,3,"OR 0.8777, UT 1.2998, CA 2.3876",1.0386,"carried forward from year 1 (2027): only OR, UT, CA has a year 2",True,1910.5764,146.6353,1763.9411
 8_state_median,3,2029,3,"OR 0.8740, UT 1.1684, CA 2.9682",1.0386,"carried forward from year 1 (2027): only OR, UT, CA has a year 3",True,1910.5764,157.9062,1752.6702
 8_state_median,4,2030,2,"UT 1.3857, CA 3.2528",1.0386,"carried forward from year 1 (2027): only UT, CA has a year 4",True,1910.5764,169.784,1740.7923

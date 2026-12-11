@@ -132,7 +132,7 @@ class TestUIBundle(unittest.TestCase):
         slugs = {p["slug"]: p for p in self.pilots}
         self.assertEqual(set(slugs), {"madison", "sun-prairie"})
         mad = slugs["madison"]
-        self.assertAlmostEqual(sum(mad["add"]["central"]), 382.85, delta=0.05)   # Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
+        self.assertAlmostEqual(sum(mad["add"]["central"]), 382.58, delta=0.05)   # all inputs fetched by script 2026-12-11 (was 382.83); Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
         self.assertLess(sum(mad["add"]["lower"]), sum(mad["add"]["upper"]))      # AQ-066: Madison follows the scenarios
         self.assertAlmostEqual(sum(mad["base"]), 74.11, delta=0.05)   # AQ-065 no-reform trend (was 50.0)
         by_id = {a["id"]: a for a in self.areas["munis"]}
@@ -264,8 +264,8 @@ class TestUIBundle(unittest.TestCase):
         self.assertNotIn("like_restricted", self.unk["areas"])
         # the plain-language figures quoted on screen (docs/gate5/UI_CONTRACT.md)
         pro, ben = self.unk["variants"][1], self.unk["variants"][2]
-        self.assertEqual((round(pro["baseline_total"]), round(pro["additional_total"]["central"]), round(pro["with_law_total"]["central"])), (438, 11092, 11530))  # De Pere and Pleasant Prairie out 2026-12-11 (was 522, 11015, 11537; before Vermont out: 522, 10734, 11256)
-        self.assertEqual((round(ben["baseline_total"]), round(ben["additional_total"]["central"]), round(ben["with_law_total"]["central"])), (2058, 9599, 11657))  # De Pere and Pleasant Prairie out 2026-12-11 (was 2065, 9593, 11658; before Vermont out: 2065, 9319, 11384)
+        self.assertEqual((round(pro["baseline_total"]), round(pro["additional_total"]["central"]), round(pro["with_law_total"]["central"])), (438, 11085, 11523))  # all inputs fetched by script 2026-12-11 (was 438, 11092, 11530); De Pere and Pleasant Prairie out 2026-12-11 (was 522, 11015, 11537; before Vermont out: 522, 10734, 11256)
+        self.assertEqual((round(ben["baseline_total"]), round(ben["additional_total"]["central"]), round(ben["with_law_total"]["central"])), (2058, 9592, 11650))  # all inputs fetched by script 2026-12-11 (was 2058, 9599, 11657); De Pere and Pleasant Prairie out 2026-12-11 (was 2065, 9593, 11658; before Vermont out: 2065, 9319, 11384)
 
     def test_unknown_rules_areas_and_counties_reconcile(self):
         munis = {a["id"]: a for a in self.areas["munis"]}

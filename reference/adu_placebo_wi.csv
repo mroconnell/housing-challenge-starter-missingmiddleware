@@ -1,13 +1,13 @@
 case,trend_kind,trend_value,path,baseline_5yr,additional_5yr,with_law_5yr,d_baseline,d_additional,d_with_law
-adopted,none,,lower,792.6,6330.3,7122.9,0.0,0.0,0.0
-adopted,none,,central,792.6,10764.9,11557.5,0.0,0.0,0.0
-adopted,none,,upper,792.6,21533.4,22326.0,0.0,0.0,0.0
-"rising baseline, proportional, C median ratio",ratio,1.5235,lower,964.8,6167.5,7132.2,172.2,-162.9,9.3
-"rising baseline, proportional, C median ratio",ratio,1.5235,central,964.8,10601.8,11566.6,172.2,-163.1,9.0
-"rising baseline, proportional, C median ratio",ratio,1.5235,upper,964.8,21370.0,22334.8,172.2,-163.3,8.8
-"rising baseline, proportional, C 95th-percentile ratio",ratio,1.7159,lower,1144.4,5996.9,7141.3,351.8,-333.5,18.3
-"rising baseline, proportional, C 95th-percentile ratio",ratio,1.7159,central,1144.4,10431.0,11575.4,351.8,-334.0,17.8
-"rising baseline, proportional, C 95th-percentile ratio",ratio,1.7159,upper,1144.4,21199.0,22343.4,351.8,-334.3,17.5
-"rising baseline, additive, C median change",diff,0.2504,lower,3959.0,3416.3,7375.3,3166.4,-2914.1,252.3
-"rising baseline, additive, C median change",diff,0.2504,central,3959.0,7798.4,11757.4,3166.4,-2966.5,199.9
-"rising baseline, additive, C median change",diff,0.2504,upper,3959.0,18560.5,22519.5,3166.4,-2972.9,193.5
+adopted,none,,lower,792.6,6330.0,7122.6,0.0,0.0,0.0
+adopted,none,,central,792.6,10758.0,11550.6,0.0,0.0,0.0
+adopted,none,,upper,792.6,21515.6,22308.2,0.0,0.0,0.0
+"rising baseline, proportional, C median ratio",ratio,1.5235,lower,964.8,6167.1,7131.8,172.2,-162.9,9.3
+"rising baseline, proportional, C median ratio",ratio,1.5235,central,964.8,10594.9,11559.6,172.2,-163.1,9.0
+"rising baseline, proportional, C median ratio",ratio,1.5235,upper,964.8,21352.3,22317.0,172.2,-163.3,8.8
+"rising baseline, proportional, C 95th-percentile ratio",ratio,1.7159,lower,1144.4,5996.5,7140.9,351.8,-333.5,18.3
+"rising baseline, proportional, C 95th-percentile ratio",ratio,1.7159,central,1144.4,10424.0,11568.4,351.8,-334.0,17.8
+"rising baseline, proportional, C 95th-percentile ratio",ratio,1.7159,upper,1144.4,21181.2,22325.6,351.8,-334.3,17.5
+"rising baseline, additive, C median change",diff,0.2504,lower,3959.0,3415.9,7374.9,3166.4,-2914.1,252.3
+"rising baseline, additive, C median change",diff,0.2504,central,3959.0,7791.5,11750.5,3166.4,-2966.5,199.9
+"rising baseline, additive, C median change",diff,0.2504,upper,3959.0,18542.7,22501.7,3166.4,-2972.9,193.5

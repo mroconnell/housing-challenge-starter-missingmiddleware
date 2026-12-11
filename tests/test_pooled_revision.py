@@ -69,7 +69,7 @@ class TestOtherRows(unittest.TestCase):
         r = R.adjust_other_rows(rows)
         self.assertEqual(r["count"].iloc[0], 100.0)                                   # California unchanged
         self.assertAlmostEqual(r["count"].iloc[1], 100 * 0.951)
-        self.assertAlmostEqual(r["count"].iloc[2], 100 * 0.951 * 0.873)
+        self.assertAlmostEqual(r["count"].iloc[2], 100 * (1 - R.VACANT_LOT_SHARE) * (1 - R.MINNEAPOLIS_DUPLEX_SHARE))  # shares read from fetched data 2026-12-11
         self.assertEqual(r["count"].iloc[3], 100.0)                                   # excludes new-house ADUs
         self.assertTrue((R.adjust_other_rows(rows, False, False)["count"] == 100).all())
 

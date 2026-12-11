@@ -89,7 +89,7 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   const bars = await ids(page, "adu-inputs", ".tn-row"), flat = await ids(page, "adu-inputs", ".tn-flat [data-whatif]"), other = await ids(page, "adu-other", "[data-whatif]");
   // the lower scenario is tested and leaves the total alone; it only moves the OR & RI side line
   expect(flat).toContain("lower-scenario-at-the-10th-percentile-of");
-  await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (6,330 → 5,195)");
+  await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (6,330 → 5,193)");
   // Gate 4's three data settings are one bar at 8,265 (8,272 before De Pere and Pleasant Prairie left, 2026-12-11; 8,402 before Vermont left, 2026-12-10)
   expect(bars).toContain("comparison-state-counts-and-coding-as-at");
   const g4 = page.getByTestId("adu-inputs").locator('.tn-row[data-whatif="comparison-state-counts-and-coding-as-at"]');
@@ -103,7 +103,7 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   for (const id of ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected"]) expect(other.filter((x) => x === `side:${id}`), id).toHaveLength(1);
   expect(other).not.toContain("side:whatif_791");
   expect(other).not.toContain("side:whatif_2255");
-  const want: Record<string, string> = { drift_main: "11,586", drift_heat_only: "10,736", drift_equal_weight: "11,016", ca_high: "21,533", bias_corrected: "7,213 to 14,064" }; // De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
+  const want: Record<string, string> = { drift_main: "11,578", drift_heat_only: "10,729", drift_equal_weight: "11,009", ca_high: "21,516", bias_corrected: "7,225 to 14,021" }; // De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
   for (const [id, v] of Object.entries(want)) {
     const r = page.getByTestId("adu-other").locator(`[data-whatif="side:${id}"]`);
     await expect(r).toContainText(st.side_lines.find((s: { id: string }) => s.id === id).label);

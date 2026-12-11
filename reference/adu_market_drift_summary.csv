@@ -1,6 +1,6 @@
 line,lower,central,upper,ref_line,change_central,a3_low,a3_high
-adopted,6330.4,10765.0,21533.4,8760.3,0.0,8264.7,14021.6
-"drift-adjusted, ADUs 1-for-1 with all housing (main)",6815.2,11585.6,23133.3,8993.4,820.6,8894.7,15090.5
-"drift-adjusted, Washington elasticity 1.323",6980.4,11864.5,23681.0,9069.8,1099.6,9108.9,15453.8
-post hoc diagnostic: heat term only (intercepts set to 0),6274.7,10735.7,21486.8,8678.4,-29.2,8242.3,13983.5
-post hoc diagnostic: equal-weighted national rate,6455.6,11015.9,22030.4,8789.3,250.9,8457.4,14348.4
+adopted,6330.4,10758.0,21515.6,8760.3,0.0,8259.4,14012.5
+"drift-adjusted, ADUs 1-for-1 with all housing (main)",6815.2,11578.1,23114.5,8993.4,820.1,8889.0,15080.7
+"drift-adjusted, Washington elasticity 1.323",6980.4,11857.2,23661.8,9069.8,1099.2,9103.2,15444.2
+post hoc diagnostic: heat term only (intercepts set to 0),6274.7,10729.0,21469.3,8678.4,-29.0,8237.1,13974.8
+post hoc diagnostic: equal-weighted national rate,6455.6,11009.0,22012.5,8789.3,251.0,8452.1,14339.5

@@ -1,4 +1,4 @@
 area_id,homes,x_rate,x_basis,y_version_n,name,permits_a_year_today,x_years,listed
-muni:5507953000,101402,0.0863,"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",0.8939,Milwaukee city,8.75,2022-2025,False
-muni:5502548000,53292,0.1876,observed 2022-2025 (G2-9),1.8571,Madison city,10.0,2022-2025,False
-muni:5502578600,8118,0.053,"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",1.82,Sun Prairie city,0.4299,group rate,False
+muni:5507953000,101402,0.0863,"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",0.8934,Milwaukee city,8.75,2022-2025,False
+muni:5502548000,53292,0.1876,observed 2022-2025 (G2-9),1.8561,Madison city,10.0,2022-2025,False
+muni:5502578600,8118,0.053,"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",1.819,Sun Prairie city,0.4299,group rate,False

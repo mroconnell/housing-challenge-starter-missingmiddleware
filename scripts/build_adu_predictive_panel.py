@@ -64,8 +64,9 @@ CITY_STATE = {"seattle": "WA", "portland": "OR", "austin": "TX", "denver": "CO",
 # ---------------------------------------------------------------------------
 STRONG = {"CA", "WA", "OR", "ME", "MA", "CO"}        # Mercatus 2025 strong (STATEWIDE_STATES.md)
 WEAKER = {"RI", "UT", "VT"}
-VACANT_LOT_FACTOR = 1 - 0.049                        # AQ-039, as pooled_revision.VACANT_LOT_SHARE
-MINNEAPOLIS_FACTOR = 1 - 0.127                       # pooled_revision.MINNEAPOLIS_DUPLEX_SHARE
+from missing_middleware.comparison import pooled_revision as _prv  # noqa: E402  (scripted shares, 2026-12-11)
+VACANT_LOT_FACTOR = 1 - _prv.VACANT_LOT_SHARE        # AQ-039
+MINNEAPOLIS_FACTOR = 1 - _prv.MINNEAPOLIS_DUPLEX_SHARE
 CA_LAW_YEAR1 = 2017                                  # first statewide law, effective 2017-01-01
 
 

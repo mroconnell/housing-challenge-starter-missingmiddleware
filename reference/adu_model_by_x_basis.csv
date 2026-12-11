@@ -1,43 +1,43 @@
 x_basis,path,baseline_units,additional_units
-"benchmark group rate, ramping from prohibited since 2021-07-13",central,30.164548232925046,84.16476424900878
-"benchmark group rate, ramping from prohibited since 2021-07-13",lower,30.164548232925046,41.02353783908601
-"benchmark group rate, ramping from prohibited since 2021-07-13",upper,30.164548232925046,189.01284677360601
-benchmark_group_rate,central,17.984690537030275,82.61906583846962
-benchmark_group_rate,lower,17.984690537030275,44.37857294241289
-benchmark_group_rate,upper,17.984690537030275,175.5110430627817
-observed 2022-2025 (G2-9),central,74.11383607326148,382.83364729604745
-observed 2022-2025 (G2-9),lower,74.11383607326148,208.8969016606277
-observed 2022-2025 (G2-9),upper,74.11383607326148,805.3749296729151
-"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",central,64.8496065641038,353.42116651541653
-"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",lower,64.8496065641038,194.10935355019998
-"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",upper,64.8496065641038,740.4354437114206
-prohibited_group_rate,central,15.937245209423478,787.4343650598657
-prohibited_group_rate,lower,15.937245209423478,477.9101256897568
-prohibited_group_rate,upper,15.937245209423478,1538.8705179877268
-"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",central,2.74560664344394,64.76856985395862
-"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",lower,2.74560664344394,38.78197486819038
-"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",upper,2.74560664344394,127.86392105365532
-"restricted group rate, ramping from prohibited since 2022-05-03",central,6.049869663984431,64.2441227905759
-"restricted group rate, ramping from prohibited since 2022-05-03",lower,6.049869663984431,37.31263121162759
-"restricted group rate, ramping from prohibited since 2022-05-03",upper,6.049869663984431,129.64198278163147
-"restricted group rate, ramping from prohibited since 2023-02-28",central,6.438436613987324,58.54500098579657
-"restricted group rate, ramping from prohibited since 2023-02-28",lower,6.438436613987324,33.67564004476494
-"restricted group rate, ramping from prohibited since 2023-02-28",upper,6.438436613987324,118.93710540650449
-"restricted group rate, ramping from prohibited since 2024-02-17",central,4.471102125136152,50.16806085445834
-"restricted group rate, ramping from prohibited since 2024-02-17",lower,4.471102125136152,29.21825663441457
-"restricted group rate, ramping from prohibited since 2024-02-17",upper,4.471102125136152,101.0404993315679
-"restricted group rate, ramping from prohibited since 2025-02-26",central,4.358747575071487,41.90991291865965
-"restricted group rate, ramping from prohibited since 2025-02-26",lower,4.358747575071487,24.17173937024053
-"restricted group rate, ramping from prohibited since 2025-02-26",upper,4.358747575071487,84.98391537596052
-"restricted group rate, ramping from prohibited since 2025-06-09",central,3.2007207015282244,71.10153518039894
-"restricted group rate, ramping from prohibited since 2025-06-09",lower,3.2007207015282244,42.50958825864912
-"restricted group rate, ramping from prohibited since 2025-06-09",upper,3.2007207015282244,140.51876938300433
-"restricted group rate, ramping from prohibited since 2026-09-01",central,4.89364484941842,108.7932886792152
-"restricted group rate, ramping from prohibited since 2026-09-01",lower,4.89364484941842,65.02198848320187
-"restricted group rate, ramping from prohibited since 2026-09-01",upper,4.89364484941842,215.06196429549436
-restricted_group_rate,central,59.938218251355295,865.3517991403116
-restricted_group_rate,lower,59.938218251355295,510.20773062480384
-restricted_group_rate,upper,59.938218251355295,1727.7069405246455
-uncoded_like_restricted_AQ027,central,497.45714660910727,7749.581719548286
-uncoded_like_restricted_AQ027,lower,497.45714660910727,4583.123590368807
-uncoded_like_restricted_AQ027,upper,497.45714660910727,15438.428330540306
+"benchmark group rate, ramping from prohibited since 2021-07-13",central,30.164548232925046,84.10221643732777
+"benchmark group rate, ramping from prohibited since 2021-07-13",lower,30.164548232925046,41.022707827103034
+"benchmark group rate, ramping from prohibited since 2021-07-13",upper,30.164548232925046,188.83450163428597
+benchmark_group_rate,central,17.984690537030275,82.5582766186125
+benchmark_group_rate,lower,17.984690537030275,44.374634671223994
+benchmark_group_rate,upper,17.984690537030275,175.3633725547817
+observed 2022-2025 (G2-9),central,74.11383607326148,382.58220913746277
+observed 2022-2025 (G2-9),lower,74.11383607326148,208.89445895309512
+observed 2022-2025 (G2-9),upper,74.11383607326148,804.669021709235
+"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",central,64.8496065641038,353.1821993989299
+"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",lower,64.8496065641038,194.1018176485876
+"observed 2022-2025 candidate permits (open data, central rule, quality C); flat, no assumed post-reform rise",upper,64.8496065641038,739.7870144261406
+prohibited_group_rate,central,15.937245209423478,786.9383514745124
+prohibited_group_rate,lower,15.937245209423478,477.87702753290864
+prohibited_group_rate,upper,15.937245209423478,1537.6198524694867
+"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",central,2.74560664344394,64.7301329540576
+"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",lower,2.74560664344394,38.781156009556156
+"restricted group rate, ramping from its observed prohibited-period rate since 2026-05-08",upper,2.74560664344394,127.76009767861534
+"restricted group rate, ramping from prohibited since 2022-05-03",central,6.049869663984431,64.20054722727136
+"restricted group rate, ramping from prohibited since 2022-05-03",lower,6.049869663984431,37.309450725851605
+"restricted group rate, ramping from prohibited since 2022-05-03",upper,6.049869663984431,129.53637530203144
+"restricted group rate, ramping from prohibited since 2023-02-28",central,6.438436613987324,58.50631950043042
+"restricted group rate, ramping from prohibited since 2023-02-28",lower,6.438436613987324,33.67365201542236
+"restricted group rate, ramping from prohibited since 2023-02-28",upper,6.438436613987324,118.83970042298448
+"restricted group rate, ramping from prohibited since 2024-02-17",central,4.471102125136152,50.13517968354867
+"restricted group rate, ramping from prohibited since 2024-02-17",lower,4.471102125136152,29.216407442154082
+"restricted group rate, ramping from prohibited since 2024-02-17",upper,4.471102125136152,100.95559312868791
+"restricted group rate, ramping from prohibited since 2025-02-26",central,4.358747575071487,41.8816820312514
+"restricted group rate, ramping from prohibited since 2025-02-26",lower,4.358747575071487,24.169930601433816
+"restricted group rate, ramping from prohibited since 2025-02-26",upper,4.358747575071487,84.91279144932054
+"restricted group rate, ramping from prohibited since 2025-06-09",central,3.2007207015282244,71.05498813746797
+"restricted group rate, ramping from prohibited since 2025-06-09",lower,3.2007207015282244,42.50606885489949
+"restricted group rate, ramping from prohibited since 2025-06-09",upper,3.2007207015282244,140.40404954140433
+"restricted group rate, ramping from prohibited since 2026-09-01",central,4.89364484941842,108.7255161883291
+"restricted group rate, ramping from prohibited since 2026-09-01",lower,4.89364484941842,65.01874858424962
+"restricted group rate, ramping from prohibited since 2026-09-01",upper,4.89364484941842,214.8873248500543
+restricted_group_rate,central,59.938218251355295,864.8002878681835
+restricted_group_rate,lower,59.938218251355295,510.1801802844505
+restricted_group_rate,upper,59.938218251355295,1726.2831597690856
+uncoded_like_restricted_AQ027,central,497.45714660910727,7744.607492971858
+uncoded_like_restricted_AQ027,lower,497.45714660910727,4582.843443409765
+uncoded_like_restricted_AQ027,upper,497.45714660910727,15425.737299159546

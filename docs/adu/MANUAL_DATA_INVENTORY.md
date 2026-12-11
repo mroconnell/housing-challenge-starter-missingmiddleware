@@ -12,7 +12,13 @@ Written 2026-12-10 at Ryan's request, relayed by the coordinator. **No tool chan
 
 Sources: `docs/DATA_COMPLIANCE.md` (fixes F2, F3; owner decisions D1, D3, D6), `docs/adu/DATA_RULES_CHECK.md`, and the engine inputs in `scripts/run_pooled_regression.py`, `run_pooled_revision.py`, `run_adu_model.py` and `build_wi_baseline.py`.
 
-## A. Essential: these feed the ADU range (8,055 to 13,666 extra ADU permits, Years 1–5)
+## Done 2026-12-11: items 1–10 are scripted
+
+Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not fetched programatically". Items 1–4 and 6–10 below are now fetched and parsed by script; item 5 (Vermont) left the model on 2026-12-10. Run `uv run --all-extras python scripts/build_state_series.py --fetch`. Results and the two inputs that moved: [SCRIPTED_FETCH_RESULTS.md](SCRIPTED_FETCH_RESULTS.md). Massachusetts (item 6) is the one host that still refuses scripts; the build tries it first and falls back to the rehosted copy, checked by its SHA-256.
+
+The table below is the plan as written on 2026-12-10.
+
+## A. Essential: these feed the ADU range (8,055 to 13,666 extra ADU permits, Years 1–5, as of 2026-12-10)
 
 | # | Item | Source and terms | How it gets in today | Option that fits | What changes |
 | ---: | --- | --- | --- | --- | --- |

@@ -34,7 +34,7 @@ Extra homes permitted over 2027–2031, compared with current law. Each reform s
 
 | Reform | 90% range, extra homes, 2027–2031 | Low and high as a share of the 125,081-home all-housing baseline | Low and high per 1,000 existing homes (five-year total) | How the range is built | Coverage |
 | --- | --- | ---: | ---: | --- | --- |
-| **ADUs** (ADU permits: second homes on single-family lots) | 7,877 to 14,712 | 6.3% to 11.8% of the 125,081 all-housing baseline (not of the 793 ADU baseline) | 2.8 to 5.3 | Held-out prediction error: how far the model missed each of 6 statewide-law states it had not seen (root mean square log error 0.155 × t at 5 degrees of freedom, 2.015). Vermont is out per the owner rule (2026-12-10; [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)) | Checked on 6 states: 6 of 6 inside; too few to measure a factor, so not widened |
+| **ADUs** (ADU permits: second homes on single-family lots) | 7,885 to 14,679 | 6.3% to 11.8% of the 125,081 all-housing baseline (not of the 793 ADU baseline) | 2.8 to 5.3 | Held-out prediction error: how far the model missed each of 6 statewide-law states it had not seen (root mean square log error 0.155 × t at 5 degrees of freedom, 2.015). Vermont is out per the owner rule (2026-12-10; [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)) | Checked on 6 states: 6 of 6 inside; too few to measure a factor, so not widened |
 | **Middle housing** (extra homes in 2–4 unit buildings) | −482 to 4,515 | −0.4% to 3.6% | −0.2 to 1.6 | The real four-state result (Oregon, California, Maine, Vermont against similar places) placed against 10,000 sets of 4 fake law states from 34 comparison states, times Wisconsin's 1,839,569 single-family homes | Built from fake-law estimates; not widened |
 | **TOD** | 4,184 to 16,288 | 3.3% to 13.0% | 1.5 to 5.9 | The real 11-place result placed against 10,000 sets of fake reform stops (stops that got no reform, treated as if rezoned) | Built from fake-law estimates, so not widened; 11 of 10,000 fake sets as big as the real result |
 | **Parking** | −46,268 to +19,649 | −37.0% to +15.7% | −16.7 to +7.1 | Measured average of 74 repeal places (−1.15 per 1,000 existing homes a year) plus the spread of 20,000 placebo sets, times Wisconsin's eligible homes | Not checked against real outcomes |
@@ -47,10 +47,10 @@ Extra homes permitted over 2027–2031, compared with current law. Each reform s
 
 | Reform | Side line | Extra homes, 2027–2031 |
 | --- | --- | ---: |
-| ADUs | Typical adoption (the former central) | 10,765 |
+| ADUs | Typical adoption (the former central) | 10,758 |
 | ADUs | Median path of the 7 statewide-law states | 8,760 |
 | ADUs | Like OR & RI (lowest statewide adoption) | 6,330 |
-| ADUs | Like CA (highest statewide adoption; outside the range) | 21,535 |
+| ADUs | Like CA (highest statewide adoption; outside the range) | 21,517 |
 | Middle housing | Four-state measured result | 1,570 |
 | Middle housing | All 1–4 unit buildings | 3,943 |
 | Middle housing | Adding 5 and 6 unit buildings | 4,264 |
@@ -69,7 +69,7 @@ What the side lines mean:
   - Typical adoption is the model's level for a typical statewide-law state.
   - The 7-state median follows the path the seven statewide-law states actually took. Only Year 1 has 4 or more states, so Years 2–5 repeat Year 1.
   - Like OR & RI: every place at the average of Rhode Island's and Oregon's levels, the lowest statewide adoption.
-  - Like CA: every place at California's own level, the highest statewide adoption, built the same way (owner 2026-11-11). It replaces the earlier high end of the spread between states (21,533), which moves to How sure.
+  - Like CA: every place at California's own level, the highest statewide adoption, built the same way (owner 2026-11-11). It replaces the earlier high end of the spread between states (21,516), which moves to How sure.
   - California alone has gone above the high end.
 - **TOD** (option D since AQ-071; lines AQ-072, AQ-075). The law zones a district on 15% of the land within ¼ mile of rail and rapid stops.
   - The average district place: 11 US places zoned a district near some of their rail or rapid stops, on average on 12% of the land within ¼ mile. Their mean effect within ¼ mile was 33.54 extra homes per 100 lot acres a year. Applied to Wisconsin's ¼-mile land, that gives 10,028.
@@ -81,7 +81,7 @@ What the side lines mean:
 - **Parking.** The measured average of 74 repeal places against similar places; the median repeal place; and Oregon's state mandate (covered Oregon cities against Washington cities).
 
 **Against each reform's own baseline:**
-- ADUs: 7,877 to 14,712 second homes on a baseline of 793. That is 9.9 to 18.6 times what current law would produce.
+- ADUs: 7,885 to 14,679 second homes on a baseline of 793. That is 9.9 to 18.5 times what current law would produce.
 - TOD: 4,184 to 16,288 homes on a baseline of 15,343 near stops. That is 27.3% to 106.2% more.
 - Middle housing: −482 to 4,515 homes on the 125,081-home all-housing baseline. That is −0.4% to +3.6%.
 - Parking: −46,268 to +19,649 homes on a baseline of 125,081. That is −37.0% to +15.7%.
@@ -95,7 +95,7 @@ What the side lines mean:
 | TOD | Low | The central averages 11 US places that chose their own district land, often land builders wanted; none is in Wisconsin, and a state mandate may do less. No model beat that average on places it had not seen. |
 | Parking | Medium that the effect is small within five years; low on the high end | 74 real repeals show no measurable rise on average within three years. |
 
-The reforms are not ranked (rule 8 of the display spec). The ADU and TOD 90% ranges overlap: ADUs 7,877 to 14,712, TOD 4,184 to 16,288.
+The reforms are not ranked (rule 8 of the display spec). The ADU and TOD 90% ranges overlap: ADUs 7,885 to 14,679, TOD 4,184 to 16,288.
 
 # What Drives the Differences
 
@@ -141,13 +141,13 @@ Figures in this section are the former centrals and lines under each change. The
 
 | Reform | Assumption | What changing it does (additional homes, 2027–2031) |
 | --- | --- | --- |
-| ADUs | **How the law works**: whether it lifts every place toward one common level, as in the seven states, or only multiplies today's low rates | A multiplicative law adds 792; a model fitted on California cities alone adds 2,251; the adopted model adds 10,765. |
-| ADUs | **Whether Wisconsin responds like a typical state or like the slowest** | 6,330 (like Rhode Island and Oregon) to 21,533 (strong adoption). |
-| ADUs | Whether rural and small-town Wisconsin respond like the model says | At Madison's low minimum rate, the central falls from 10,765 to 5,780. |
+| ADUs | **How the law works**: whether it lifts every place toward one common level, as in the seven states, or only multiplies today's low rates | A multiplicative law adds 792; a model fitted on California cities alone adds 2,251; the adopted model adds 10,758. |
+| ADUs | **Whether Wisconsin responds like a typical state or like the slowest** | 6,330 (like Rhode Island and Oregon) to 21,516 (strong adoption). |
+| ADUs | Whether rural and small-town Wisconsin respond like the model says | At Madison's low minimum rate, the central falls from 10,758 to 5,777. |
 | ADUs | The phase-in | Without it, the central rises to 11,817. |
 | ADUs | How the comparison states' counts are read (AQ-061, AQ-064, AQ-065, AQ-067) | Without scaling up for towns that did not report, the central is 9,161; with Washington's law years counted from enactment, 9,610; with all three AQ-061 changes undone, 8,265. With every comparison year read against 2020–2024 homes, 11,042; with Maine's reporting share as a share of homes (0.62, not 0.73), 11,037. With the law years coded as before AQ-065 (Oregon and Seattle years not yet cut to the state law), 10,908. Massachusetts' 2025 count divided by 11/12 of a year, as before AQ-067, gave 10,615 (with Vermont still in). |
 | ADUs | Vermont | Out per the owner rule (2026-12-10; [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)). |
-| ADUs | Whether Madison follows the statewide model (AQ-066) | On the path of similar cities in Washington and Oregon (before AQ-066), Madison adds 111, not 383. The central falls from 10,765 to 10,493; the upper from 21,533 to 20,839. |
+| ADUs | Whether Madison follows the statewide model (AQ-066) | On the path of similar cities in Washington and Oregon (before AQ-066), Madison adds 111, not 383. The central falls from 10,758 to 10,493; the upper from 21,516 to 20,839. |
 | TOD | **Which law, and which line** (AQ-071, AQ-072) | Option D: lower 3,958 (90% range 2,280 to 5,791), central 10,028 (7,580 to 12,010, each place left out), upper 12,521 (9,089 to 16,771, each place left out), AQ-075. What-ifs: the 2×2 near new lines 13,451 (10,431 to 15,049); the 2×2 minus its before-reform growth 5,624 (2,340 to 9,684); former option D lower 824 (−90 to 1,006). The former lines for the broader law, recomputed on the corrected data: little −70 (shown as 43), central 13,686 (shown as 13,229), strong (Auckland) 17,148; earlier: Los Angeles 171, drift rule 1,196, Stacy et al. 2,509. |
 | TOD | District size | 10,028 unscaled (central; the places averaged 12%) or 12,521 scaled to 15% (the upper, AQ-075). Scaled to 10%: 8,347; to 25%: 20,868. A straight line through the places at 15%: 8,143. |
 | TOD | Where homes land | By ¼-mile land (adopted): Milwaukee metro 3,417, Madison metro 6,195 (central). By the broader law's added floor area: 6,408 and 3,238. Totals unchanged. |
@@ -158,7 +158,7 @@ Figures in this section are the former centrals and lines under each change. The
 | Parking | **How the comparison cities are cleaned** (improvement loop round 1) | The headline high end (19,818 then; 19,649 on the 74-place sample) is the lowest of four versions and may be understated; it is uncertain by about 2×. The other versions: undated reform entries kept as comparisons 29,843; strict cleaning, resampling 38,230; strict cleaning, placebo 49,712. The central stays about zero in every version. Round 2 kept the headline high end (then 19,937; 19,818 after Stage 2) (owner); its better-cleaned versions are sensitivities: apartment-scale reforms only 29,307; with California, Oregon and Washington state laws excluded too 27,671. |
 | Parking | Counting only buildings of 2 or more units | The high end falls to 10,373. |
 
-What does *not* move the ADU total much is how we coded local rules. If the 69% of single-family homes in places with uncoded ADU rules behaved like places that ban ADUs, the total with the law would fall by only 0.2%, from 11,558 to 11,530 homes.
+What does *not* move the ADU total much is how we coded local rules. If the 69% of single-family homes in places with uncoded ADU rules behaved like places that ban ADUs, the total with the law would fall by only 0.2%, from 11,551 to 11,530 homes.
 
 # Baselines With No Reform (in progress)
 
@@ -179,7 +179,7 @@ Owner ask (2026-10-31): permits after each reform minus permits with no reform, 
 
 | Scenario | 90% range | Former lines (lower, central, upper) | Source |
 | --- | --- | --- | --- |
-| ADUs (ADU permits) | 7,877 to 14,712 | 6,330; 10,765; 21,533 | [NET_STATEWIDE_R1.md](adu/NET_STATEWIDE_R1.md); [CAUSAL_FRAMEWORK_RESULTS.md](adu/CAUSAL_FRAMEWORK_RESULTS.md) |
+| ADUs (ADU permits) | 7,885 to 14,679 | 6,330; 10,758; 21,516 | [NET_STATEWIDE_R1.md](adu/NET_STATEWIDE_R1.md); [CAUSAL_FRAMEWORK_RESULTS.md](adu/CAUSAL_FRAMEWORK_RESULTS.md) |
 | Middle housing (2–4 unit buildings) | −482 to 4,515 | — | [WISCONSIN_PLAN_LOCKED.md](middle/WISCONSIN_PLAN_LOCKED.md) |
 | TOD (all homes) | 4,184 to 16,288 | 3,958; 10,028; 12,521 | [OPTION_D_PLAN.md](tod/OPTION_D_PLAN.md); [CAUSAL_FRAMEWORK_PLAN.md](tod/CAUSAL_FRAMEWORK_PLAN.md); AQ-071, AQ-072, AQ-075 |
 | Parking, route A (the tool) | −46,268 to +19,649 | −15,380; 0; 19,649 | [NET_WI_RESULTS.md](parking/NET_WI_RESULTS.md) |

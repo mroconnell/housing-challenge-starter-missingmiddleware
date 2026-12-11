@@ -82,7 +82,7 @@ class TestAduRangeFields(unittest.TestCase):
     def test_adu_bundle_has_the_fields_the_screens_read(self):
         s = json.loads((latest(ADU) / "state.json").read_text())
         R = s["range90"]
-        self.assertEqual((R["low"], R["high"]), (7877.0, 14712.0))  # De Pere and Pleasant Prairie out 2026-12-11 (was 7882, 14721; before Vermont out: 8055, 13666)
+        self.assertEqual((R["low"], R["high"]), (7885.0, 14679.0))  # all inputs fetched by script 2026-12-11 (was 7877, 14712; De Pere and Pleasant Prairie out: 7882, 14721; before Vermont out: 8055, 13666)
         for k in ("unit", "method", "coverage", "caveat", "source"):
             self.assertTrue(R[k], k)
         self.assertEqual(len(R["years"]), 5)

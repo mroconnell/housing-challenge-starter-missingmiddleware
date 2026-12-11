@@ -126,10 +126,21 @@ NEW_HOUSE_FACTOR = 0.8      # named sensitivity only: series that include ADUs b
 # Maine keeps its published share (no town list): 0.73 is a share of population. Reporting towns are mostly the larger
 # ones, and the largest towns holding 73% of Maine's people hold about 62% of its detached homes, so 0.73 probably
 # under-corrects (true share about 0.62-0.70). Sensitivity "cap_a2|coverage_me_homes_estimate" uses 0.62.
-COVERAGE = {"ME_statewide": {2025: 0.73},
-            "MA_statewide": {2025: 0.8090},
-            "RI_statewide": {2023: 0.8704, 2024: 0.8704, 2025: 0.8099},
-            "UT_mih": {2023: 0.7951, 2024: 0.8031, 2025: 0.8042}}
+# Since 2026-12-11 (owner rule: nothing the model uses may skip a scripted fetch) every share is read from
+# reference/statewide_series_coverage.csv, written by scripts/build_state_series.py from the fetched reports.
+# Maine's is now the report's own 73.3% (it was typed as 0.73).
+COVERAGE_CSV = Path(__file__).resolve().parents[2] / "reference" / "statewide_series_coverage.csv"
+
+
+def _load_coverage(path: Path = COVERAGE_CSV) -> dict:
+    out: dict = {}
+    if path.exists():
+        for r in pd.read_csv(path).itertuples():
+            out.setdefault(r.series, {})[int(r.year)] = float(r.reporting_share)
+    return out
+
+
+COVERAGE = _load_coverage()
 # Homes-share estimate for Maine 2025, run only as a sensitivity (see above).
 COVERAGE_ME_HOMES_ESTIMATE = {"ME_statewide": {2025: 0.62}}
 # Share of the year the statewide law was in force in a k = 1 calendar year coded as a full year (AQ-061):

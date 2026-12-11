@@ -40,10 +40,7 @@ OFM_SRC = "OFM ofm_april1_postcensal_permits_1990-present.xlsx, 'Permitted Acces
 DLCD_PDFS = ["hb4006_167053.pdf", "hb4006_167059.pdf", "hb4006_167065.pdf", "hb4006_167071.pdf",
              "hb4006_167078.pdf", "hb4006_274745.pdf"]
 DLCD_YEARS = {"hb4006_167078.pdf": 2022, "hb4006_274745.pdf": 2023}  # from PDF titles
-RI_EOH = {  # EOH annual ADU reports, municipal attachment (2026 report for 2024-2025; 2025 report for 2023)
-    "Warwick": {2023: 2, 2024: 7, 2025: 13},
-    "Cranston": {2023: 4, 2024: 4, 2025: 6},
-}
+RI_CITIES = ("Warwick", "Cranston")  # counts read from the EOH reports' Attachment 1 (2023: 2/4; 2024: 7/4; 2025: 13/6)
 RI_SRC = ("RI EOH ADU annual reports: 2026 (https://housing.ri.gov/media/3571/download, Attachment 1, 2024-2025) and "
           "2025 (housing.ri.gov ADU Report 2025.pdf, 2023); self-reported; 2024 differs between reports (Warwick 10 vs 7, Cranston 3 vs 4); later report used")
 
@@ -234,19 +231,32 @@ def main() -> None:
                            check="", status="observed"))
     # --- 2. Oregon -----------------------------------------------------------
     orc = cities[cities["STATE"] == "OR"]["name"].tolist()
+    # Read by column position (or_dlcd, 2026-12-11): the old whitespace split misread rows with blank cells.
+    from missing_middleware.comparison import or_dlcd
     for f in DLCD_PDFS:
-        txt = pdf_text(RAW / "statewide_states" / "or" / f)
-        yr = DLCD_YEARS.get(f) or ml.dlcd_year(txt)
-        for c in orc:
-            v, chk = ml.dlcd_adu_permitted(txt, c)
-            annual.append(dict(state="OR", city=c, geo_id=by_name[("OR", c)], year=yr, year_basis="calendar year",
-                               adu_permits=v, source=f"DLCD HB 4006 annual summary {yr} ({f}), ADU permitted",
-                               check=chk, status="observed" if chk == "sf_total_check_ok" else "missing"))
+        pdf = RAW / "statewide_states" / "or" / f
+        yr = or_dlcd.pdf_year(pdf)
+        for r in or_dlcd.parse_pdf(pdf, tuple(orc)):
+            ok = r["status"] in ("observed", "blank_cell_as_zero")
+            annual.append(dict(state="OR", city=r["city"], geo_id=by_name[("OR", r["city"])], year=yr,
+                               year_basis="calendar year", adu_permits=float(r["adu_permitted"]) if ok else None,
+                               source=f"DLCD HB 4006 annual summary {yr} ({f}), ADU permitted",
+                               check=r["check"], status="observed" if ok else "missing"))
     # --- 3. Rhode Island -----------------------------------------------------
-    for c, ys in RI_EOH.items():
+    # Read from the fetched EOH reports (ri_eoh, 2026-12-11): 2023 from the 2025 report, 2024-2025 from the 2026
+    # report (the later report is used where they differ).
+    from missing_middleware.comparison import ri_eoh
+    ri_counts: dict[str, dict[int, int]] = {}
+    for f in ("ri_eoh_adu_report_2025.pdf", "ri_eoh_adu_report_2026.pdf"):
+        yrs, towns, _ = ri_eoh.town_table(RAW / "statewide_states" / "ri" / f)
+        for c in RI_CITIES:
+            for j, y in enumerate(yrs):
+                if towns[c][j] is not None:
+                    ri_counts.setdefault(c, {})[y] = towns[c][j]
+    for c, ys in ri_counts.items():
         if ("RI", c) not in by_name:
             continue
-        for y, n in ys.items():
+        for y, n in sorted(ys.items()):
             annual.append(dict(state="RI", city=c, geo_id=by_name[("RI", c)], year=y, year_basis="calendar year",
                                adu_permits=float(n), source=RI_SRC, check="", status="observed"))
     # --- 4. California -------------------------------------------------------

@@ -50,6 +50,9 @@ class TestSeattle(unittest.TestCase):
         self.assertEqual(self.p["counted"].sum(), 2)
 
     def test_opcd_table(self):
+        from missing_middleware.comparison import seattle_opcd as so
+        if not so.DEFAULT_PDF.exists():
+            self.skipTest("Seattle OPCD PDF not fetched (scripts/build_other_cities.py --fetch)")
         t = oc.seattle_opcd_table().set_index("year")
         self.assertEqual(t.loc[2022, "total_units"], 924)
         self.assertEqual(t.loc[2019, "total_units"], 283)

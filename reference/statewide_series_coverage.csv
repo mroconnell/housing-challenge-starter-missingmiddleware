@@ -1,0 +1,9 @@
+series,year,reporting_share,basis
+ME_statewide,2025,0.733,"published: 182 reporting towns' share of Maine's population (no town list; a share of people, AQ-064)"
+MA_statewide,2025,0.809,computed: one-unit detached homes in the 294 responding towns (69 mid-year-only towns at half weight) / all of Massachusetts' (AQ-064)
+RI_statewide,2023,0.8704,computed: one-unit detached homes in the towns listed in RI EOH ADU reports / all of Rhode Island's (AQ-064)
+RI_statewide,2024,0.8704,computed: one-unit detached homes in the towns listed in RI EOH ADU reports / all of Rhode Island's (AQ-064)
+RI_statewide,2025,0.8099,computed: one-unit detached homes in the towns listed in RI EOH ADU reports / all of Rhode Island's (AQ-064)
+UT_mih,2023,0.7951,computed: one-unit detached homes in the jurisdictions that answered / all of Utah's
+UT_mih,2024,0.8031,computed: one-unit detached homes in the jurisdictions that answered / all of Utah's
+UT_mih,2025,0.8042,computed: one-unit detached homes in the jurisdictions that answered / all of Utah's

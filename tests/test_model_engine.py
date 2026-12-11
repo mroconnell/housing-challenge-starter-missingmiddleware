@@ -223,14 +223,14 @@ class TestAdoptedOutputs(unittest.TestCase):
         # adopted 6734.3 / 10787.6 / 20057.4, with-law 11356.4; before AQ-061: baseline 1083.3, central 8324.3
         self.assertAlmostEqual(r.baseline_5yr, 964.8, delta=0.05)  # De Pere and Pleasant Prairie out 2026-12-11 (was 949.7)
         # Vermont out (owner 2026-12-10); before: 10337.1 / 6166.2 / 19629.4, with-law 11286.8
-        self.assertAlmostEqual(r.central_additional_5yr, 10601.8, delta=0.05)  # De Pere and Pleasant Prairie out 2026-12-11 (was 10616.5)
-        self.assertAlmostEqual(r.lower_additional_5yr, 6167.5, delta=0.05)
-        self.assertAlmostEqual(r.upper_additional_5yr, 21370.0, delta=0.05)
+        self.assertAlmostEqual(r.central_additional_5yr, 10594.9, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 10601.8; before the WI drops 10616.5)
+        self.assertAlmostEqual(r.lower_additional_5yr, 6167.1, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 6167.5)
+        self.assertAlmostEqual(r.upper_additional_5yr, 21352.3, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 21370.0)
         a = s[s.moves.eq("none (adopted)")].iloc[0]
         self.assertAlmostEqual(a.baseline_5yr, 792.6, delta=0.05)   # De Pere and Pleasant Prairie out 2026-12-11 (was 785.9; before AQ-065: 530.1)
-        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (6330.3, 10764.9, 21533.4))  # De Pere and Pleasant Prairie out 2026-12-11 (was 6336.8, 10771.6, 21540.1)
+        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (6330.0, 10758.0, 21515.6))  # all inputs fetched by script 2026-12-11 (was 6330.3, 10764.9, 21533.4); De Pere and Pleasant Prairie out 2026-12-11 (was 6336.8, 10771.6, 21540.1)
         bo = pd.read_csv(self.ref / "adu_model_baseline_only_effects.csv").set_index("case")
-        self.assertAlmostEqual(bo.loc["wi-rising-like-nolaw", "with_law_central"], 11566.55, delta=0.05)  # De Pere and Pleasant Prairie out 2026-12-11 (was 11566.15)
+        self.assertAlmostEqual(bo.loc["wi-rising-like-nolaw", "with_law_central"], 11559.62, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 11566.55)  # De Pere and Pleasant Prairie out 2026-12-11 (was 11566.15)
         pw = pd.read_csv(self.ref / "adu_placebo_wi.csv")
         pw = pw[pw.case.eq("rising baseline, proportional, C median ratio") & pw.path.eq("central")].iloc[0]
         self.assertAlmostEqual(pw.additional_5yr, r.central_additional_5yr, delta=0.06)

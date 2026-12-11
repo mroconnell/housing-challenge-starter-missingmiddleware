@@ -1,6 +1,6 @@
 {
   "scenario_id": "adu_benchmark_statewide",
-  "status": "Adopted 2026-10-25 (AQ-042): pooled revision option (ii) cap+A2, configuration A (California in the common level); Madison on the observed Madison-like path. Revised 2026-10-26 (AQ-043): lower = mean of Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate; reference line = median of all 8 statewide-law states. Revised 2026-10-28 (AQ-061): reporting-share coverage applied (Maine, Massachusetts, Rhode Island 2025; Utah 2023-2025), Massachusetts 2025 as 11/12 of a year, Washington law years from local compliance, value gap top-coded at California's maximum for allocation, measured Wisconsin cities pooled into the current-law group rates. Revised 2026-11-01 (AQ-066): Madison on the statewide model (the Madison-like path is a sensitivity). Revised 2026-12-10 (owner): Vermont out of the fit and the test states (no statewide ADU source with a reuse licence); post hoc. Revised 2026-12-11 (owner): De Pere and Pleasant Prairie out of the Wisconsin rate pools (contest-rules terms check); ramps refit",
+  "status": "Adopted 2026-10-25 (AQ-042): pooled revision option (ii) cap+A2, configuration A (California in the common level); Madison on the observed Madison-like path. Revised 2026-10-26 (AQ-043): lower = mean of Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate; reference line = median of all 8 statewide-law states. Revised 2026-10-28 (AQ-061): reporting-share coverage applied (Maine, Massachusetts, Rhode Island 2025; Utah 2023-2025), Massachusetts 2025 as 11/12 of a year, Washington law years from local compliance, value gap top-coded at California's maximum for allocation, measured Wisconsin cities pooled into the current-law group rates. Revised 2026-11-01 (AQ-066): Madison on the statewide model (the Madison-like path is a sensitivity). Revised 2026-12-10 (owner): Vermont out of the fit and the test states (no statewide ADU source with a reuse licence); post hoc. Revised 2026-12-11 (owner): De Pere and Pleasant Prairie out of the Wisconsin rate pools (contest-rules terms check); ramps refit. Revised 2026-12-11 (owner rule: the model uses only data fetched by script): comparison-state counts, reporting shares (Maine 0.733 from its report, was typed 0.73) and the Minneapolis duplex share (0.151, scripted rule; was 0.127) are read from fetched files; lower factor and ramps refit",
   "units": "second-home permits on single-family lots per 1,000 one-unit detached homes per year",
   "area_levels": {
     "file": "reference/pooled_revision_wi_y_by_area.csv",
@@ -45,7 +45,7 @@
           "RI",
           "OR"
         ],
-        "factor": 0.6158,
+        "factor": 0.6161,
         "levels_file": "reference/pooled_revision_stage2_levels.csv",
         "rule": "each area's central level x (mean of the states' stage-2 levels at a typical place, law in force 4+ years / the common level of the same fit); Rhode Island 0.7504 and Oregon 0.6447, mean 0.6976, / common level 1.1328 = 0.6158 (Vermont out, owner 2026-12-10; was 0.6296)"
       },
@@ -58,7 +58,7 @@
       "spillover": 0.0,
       "ramp": [
         0.6891,
-        0.9092,
+        0.9091,
         0.96,
         1.0,
         1.0

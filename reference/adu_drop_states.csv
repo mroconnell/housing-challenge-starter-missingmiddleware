@@ -1,22 +1,22 @@
 dropped,states_left,n_test_states,rms_log_miss,mean_log_miss,t,typical,range_low,range_high,slow_side_line,slow_states
-none (adopted),"CA, WA, OR, RI, MA, ME, UT, VT",7,0.136,0.048,1.943,10491.965,8055.12,13666.008,6320.467,RI+OR
-"no scriptable source: Massachusetts, Vermont","CA, WA, OR, RI, ME, UT",5,0.162,0.073,2.132,11062.843,7838.72,15613.072,6336.936,RI+OR
-"hand-copied or blocked: Maine, Massachusetts, Rhode Island","CA, WA, OR, UT, VT",4,0.157,0.087,2.353,10195.645,7052.782,14739.031,5581.081,OR
-"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont","CA, WA, OR, UT",3,0.204,0.128,2.92,10630.307,5859.145,19286.675,5614.993,OR
-"all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah","CA, WA, OR, VT",3,0.169,0.154,2.92,9756.646,5959.925,15972.035,5466.385,OR
-"all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont","CA, WA, OR",2,0.295,0.283,6.314,10346.721,1602.696,66796.591,5562.535,OR
-"weaker laws (Mercatus): Rhode Island, Utah, Vermont","CA, WA, OR, MA, ME",4,0.204,0.122,2.353,10341.204,6403.774,16699.607,5562.535,OR
-"blocked to scripts (rehost needed): Massachusetts, Rhode Island","CA, WA, OR, ME, UT, VT",5,0.163,0.064,2.132,10452.585,7391.285,14781.805,5581.081,OR
-Massachusetts only (rehost terms weak; RI kept),"CA, WA, OR, RI, ME, UT, VT",6,0.143,0.052,2.015,10695.077,8019.438,14263.426,6320.467,RI+OR
-single source fails: Washington,"CA, OR, RI, MA, ME, UT, VT",6,0.148,0.072,2.015,11115.687,8249.654,14977.414,8719.61,RI+OR
-single source fails: Oregon,"CA, WA, RI, MA, ME, UT, VT",6,0.196,0.066,2.015,12833.584,8653.168,19033.595,8918.561,RI
-single source fails: Utah,"CA, WA, OR, RI, MA, ME, VT",6,0.147,0.062,2.015,10192.488,7577.79,13709.382,6197.708,RI+OR
-single source fails: Maine,"CA, WA, OR, RI, MA, UT, VT",6,0.129,0.058,2.015,10311.727,7951.31,13372.855,6320.467,RI+OR
-single source fails: Vermont,"CA, WA, OR, RI, MA, ME, UT",6,0.155,0.067,2.015,10771.663,7881.589,14721.487,6336.936,RI+OR
-single source fails: Rhode Island,"CA, WA, OR, MA, ME, UT, VT",6,0.147,0.057,2.015,10248.362,7621.592,13780.445,5581.081,OR
-"definition option 2, Vermont kept: Rhode Island, Maine, Utah","CA, WA, OR, MA, VT",4,0.123,0.113,2.353,9585.696,7177.336,12802.183,5466.385,OR
-"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont","CA, WA, OR, MA",3,0.192,0.184,2.92,10008.74,5718.937,17516.347,5562.535,OR
-"terms rule: Maine, Utah","CA, WA, OR, RI, MA, VT",5,0.135,0.08,2.132,9970.611,7473.86,13301.438,6197.708,RI+OR
-"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)","CA, WA, OR, RI, VT",4,0.159,0.097,2.353,10176.09,7002.191,14788.63,6197.694,RI+OR
-"terms rule: Maine, Utah, Vermont","CA, WA, OR, RI, MA",4,0.179,0.12,2.353,10408.427,6822.999,15877.969,6295.815,RI+OR
-"terms rule: Maine, Utah, Vermont, Massachusetts","CA, WA, OR, RI",3,0.221,0.152,2.92,10754.147,5636.555,20518.15,6295.815,RI+OR
+none (adopted),"CA, WA, OR, RI, MA, ME, UT",6,0.154,0.067,2.015,10757.99,7884.529,14678.663,6330.438,RI+OR
+"no scriptable source: Massachusetts, Vermont","CA, WA, OR, RI, ME, UT",5,0.161,0.073,2.132,11048.072,7841.984,15564.927,6330.438,RI+OR
+"hand-copied or blocked: Maine, Massachusetts, Rhode Island","CA, WA, OR, UT",3,0.204,0.128,2.92,10623.606,5855.451,19274.517,5608.402,OR
+"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont","CA, WA, OR, UT",3,0.204,0.128,2.92,10623.606,5855.451,19274.517,5608.402,OR
+"all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah","CA, WA, OR",2,0.295,0.283,6.314,10340.005,1601.656,66753.239,5555.794,OR
+"all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont","CA, WA, OR",2,0.295,0.283,6.314,10340.005,1601.656,66753.239,5555.794,OR
+"weaker laws (Mercatus): Rhode Island, Utah, Vermont","CA, WA, OR, MA, ME",4,0.202,0.122,2.353,10325.414,6417.575,16612.843,5555.794,OR
+"blocked to scripts (rehost needed): Massachusetts, Rhode Island","CA, WA, OR, ME, UT",4,0.192,0.092,2.353,10845.244,6905.961,17031.565,5608.402,OR
+Massachusetts only (rehost terms weak; RI kept),"CA, WA, OR, RI, ME, UT",5,0.161,0.073,2.132,11048.072,7841.984,15564.927,6330.438,RI+OR
+single source fails: Washington,"CA, OR, RI, MA, ME, UT",5,0.163,0.094,2.132,11498.278,8127.301,16267.443,8701.916,RI+OR
+single source fails: Oregon,"CA, WA, RI, MA, ME, UT",5,0.188,0.042,2.132,14296.418,9572.297,21351.986,9917.228,RI
+single source fails: Utah,"CA, WA, OR, RI, MA, ME",5,0.178,0.091,2.132,10612.491,7254.234,15525.413,6289.164,RI+OR
+single source fails: Maine,"CA, WA, OR, RI, MA, UT",5,0.153,0.081,2.132,10596.242,7650.751,14675.729,6330.438,RI+OR
+single source fails: Vermont,"CA, WA, OR, RI, MA, ME, UT",6,0.154,0.067,2.015,10757.99,7884.529,14678.663,6330.438,RI+OR
+single source fails: Rhode Island,"CA, WA, OR, MA, ME, UT",5,0.172,0.081,2.132,10532.881,7300.906,15195.591,5608.402,OR
+"definition option 2, Vermont kept: Rhode Island, Maine, Utah","CA, WA, OR, MA",3,0.192,0.184,2.92,10001.819,5714.982,17504.235,5555.794,OR
+"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont","CA, WA, OR, MA",3,0.192,0.184,2.92,10001.819,5714.982,17504.235,5555.794,OR
+"terms rule: Maine, Utah","CA, WA, OR, RI, MA",4,0.179,0.12,2.353,10401.712,6818.597,15867.725,6289.15,RI+OR
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)","CA, WA, OR, RI",3,0.221,0.152,2.92,10747.415,5633.026,20505.306,6289.15,RI+OR
+"terms rule: Maine, Utah, Vermont","CA, WA, OR, RI, MA",4,0.179,0.12,2.353,10401.712,6818.597,15867.725,6289.15,RI+OR
+"terms rule: Maine, Utah, Vermont, Massachusetts","CA, WA, OR, RI",3,0.221,0.152,2.92,10747.415,5633.026,20505.306,6289.15,RI+OR
