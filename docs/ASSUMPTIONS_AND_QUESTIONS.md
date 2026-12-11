@@ -1133,65 +1133,53 @@ The baseline near stops is unchanged at 14,464 (re-base to 18,322 proposed, not 
 
 ## Questions for office hours
 
-Kept here so the owner can take them to mentor office hours or the Administrator (housing.challenge@turnout.rocks). Answers are recorded against the related entry.
+For mentor office hours or the Administrator (housing.challenge@turnout.rocks). Sorted on 2026-12-04 by one test: does the answer decide whether the entry qualifies, or whether the tool keeps data it needs? Old numbers (Q1–Q30) are kept in brackets because other documents cite them. Record answers against the related entry.
 
-**Scenario interpretation (ADU)**
+### High priority (make-or-break)
 
-1. Does "detached and semi-detached ADUs" include conversions of garages and other accessory buildings? Are interior conversions (basements, attics) in or out? (AQ-030)
-2. Does "no additional parking is required" also bar replacement parking for a converted garage? (AQ-030)
-3. Should the modeled ADU law also remove owner-occupancy and related-occupant requirements and require by-right (ministerial) approval, given the scenario is silent? (AQ-022, AQ-025)
-4. Is "at least 600 square feet" a minimum size the law must allow (our reading) or the size teams should assume for modeled units?
-5. Where local rules already allow ADUs, should the scenario be the change from current local rules (our approach), and is a statewide market spillover effect in already-permissive cities acceptable if documented? (AQ-027)
+1. **One-off downloads** [Q18]. Our ADU model works best with ADU permit counts published by state governments. Some states block scripts (Massachusetts) or publish only PDFs and spreadsheets (Maine, Rhode Island, Oregon, Utah). Can we download each file once by hand, store it in the repo with its download date and checksum, and have the tool read the stored copy? *At stake:* without Massachusetts, Maine and Rhode Island, the ADU range for Years 1–5 widens from 8,055–13,666 to 7,053–14,739 extra ADU permits ([docs/adu/DATA_RULES_CHECK.md](adu/DATA_RULES_CHECK.md)).
+2. **No stated licence** [Q20]. Some state and city sources have no licence or terms of use on their websites (for example Oregon's and Utah's ADU reports, and Madison's permit records). Can we use them if we cite the source and say no licence was stated? *At stake:* if Oregon and Utah also go, only California, Washington and Oregon remain and the ADU range becomes 1,603–66,797, which is not usable.
+3. **City report screens** [Q22]. Some cities have no open-data file. Madison's permits are only on a report page, so our script reads that page (likewise Pleasant Prairie's SmartGov and Sun Prairie's Power BI). Does that count as fetching from the authoritative source, even though it can break when the city changes its website? *At stake:* Madison's 2022–2025 rate (0.2345 per 1,000 single-family homes a year) is the floor for every place in the ADU model.
+4. **Federal transit map and agency licences** [Q24, Q25]. We take transit stops from the federal National Transit Map (CC BY 3.0; its agency table lists Wisconsin agencies as public domain). Madison Metro's own schedule file has a stricter licence (revocable; transit-promotion use only; derived data stays the City's), so we never use that file. Does Madison Metro's licence still apply to the federal copy? *At stake:* the TOD stop list. Risk looks low.
 
-**Methods and outcome**
+### Nice to have
 
-6. Is units authorized by issued building permit an acceptable outcome, given permits, starts, completions, and stock growth are all allowed? (AQ-001)
-7. Is a stylized timing convention (law effective at the start of forecast year 1, labeled 2027–2031) acceptable, given no real bill could take effect before 2027? (AQ-021)
-8. Are evidence-informed scenario ranges (lower, central, upper paths) sufficient uncertainty treatment, or do judges expect statistical intervals? (AQ-012)
+Method and scenario reading (these affect the score, not qualifying):
 
-**Eligibility and submission** (from [OFFICIAL_MATERIALS_CHECK.md](gate1/OFFICIAL_MATERIALS_CHECK.md))
+5. **Garage conversions** [Q1]. Do "detached and semi-detached ADUs" include garage and other accessory-building conversions? Are basement and attic conversions out? (AQ-030)
+6. **Replacement parking** [Q2]. Does "no additional parking" also bar requiring replacement parking for a converted garage? (AQ-030)
+7. **Owner occupancy and by-right approval** [Q3]. Should the modelled ADU law also remove owner-occupancy rules and require by-right approval, since the scenario is silent? (AQ-022, AQ-025)
+8. **Change from current local rules** [Q5]. Where cities already allow ADUs, is modelling the change from current rules, plus a documented statewide spillover, acceptable? (AQ-027)
+9. **Timing** [Q7]. Is "law takes effect 1 January of Year 1" with Years 1–5 acceptable, given no real bill could take effect before 2027? (AQ-021)
+10. **California ADUs on multifamily lots** [Q23]. We cap at 2 ADUs per parcel and drop parcels the state data marks as multifamily (California 2023–2025: 3.57 per 1,000 single-family homes a year, against 3.84 with no adjustment). A county-assessor correction gives 2.93 and is shown as a sensitivity. Is the simpler method acceptable?
+11. **City evidence for a statewide law** [Q26]. TOD rests on cities that chose to reform (Madison's TOD overlay, Los Angeles TOC, Auckland), because no state has post-law data. Is that acceptable if we say so plainly?
+12. **Parking inside TOD** [Q27]. May the TOD scenario remove parking minimums near stations, as the benchmark allows?
 
-9. Is a deep single-state (Wisconsin) tool fully eligible? How much weight does the "states with less complete data" preference carry, and is a documented transfer method enough or must a second state be run?
-10. Is there an official provided-data package, or is the curated source list advisory?
-11. Does "memory-safe language" bind? Is a JavaScript or TypeScript front end with a Python core acceptable?
-12. Is the demo video limit "no longer than five minutes"?
-13. Will judges evaluate the repository as of the deadline, and do later commits matter?
-14. Which SBOM format (SPDX or CycloneDX) is expected, and where should it go?
-15. Is there a size threshold for "large source datasets"? Are small committed derived tables (for example our coded ADU rules) acceptable?
-16. Fee scenario: must the $50,000-per-unit assumption apply uniformly even where Wisconsin fees are lower, or may teams also show results with local fees?
-17. Can the team submit early for a pre-deadline compliance review?
-18. Some source data is published only as PDFs, spreadsheets or images (for example Oregon DLCD ADU reports and Washington OFM permit workbooks), so we entered the counts into a table in our code with the source URL, access date and file checksum. Does this count as "fetched automatically from the authoritative source with minimal manual steps", or must the pipeline download and parse each file itself?
-19. Our committed sample files once showed street addresses and parcel numbers copied from public government parcel layers (no owner names). They are now masked, but the old values remain in git history. Is that acceptable under "do not use sensitive, confidential, restricted-use, or personally identifiable data", or must history be rewritten? (Owner decision 2026-10-25: leave history.)
-20. Many government sources we use (city permit reports, state ADU reports, county zoning pages) state no license. May we treat them as public records and use them, citing the source?
-21. Where an official file is no longer online (or the site blocks scripts), may the pipeline fetch an Internet Archive (Wayback Machine) copy, with its capture date and checksum recorded, instead of the live file? This covers Green Bay permit reports, the Wisconsin DOA land-regulations inventory, an HCD 2019 ordinance list and some archived California ordinances.
-22. Some local permit data are only reachable through report screens rather than open-data APIs (Madison's report viewer, Pleasant Prairie's SmartGov, Sun Prairie's Power BI, Kaukauna's Municode Meetings). Do these satisfy "fetched automatically from the authoritative source", given they may break when the city changes its software?
-23. California's ADU counts include ADUs on multifamily lots, which the benchmark (one ADU on a parcel with an existing single-family home) does not cover. Our denominator is single-family homes, so they inflate California's rate. A one-time LA County assessor check found about 25% of 2023 ADUs on multifamily lots. Our options: (a) the 2-per-parcel cap plus a rule using only parcel numbers in the state permit data, which is simple and uses no new data but undercounts multifamily lots (California 2023–2025: 3.57 per 1,000 single-family homes per year instead of 3.84); (b) the same plus a correction calibrated to county assessor land-use codes (2.93), which is more accurate but adds a dataset and a calibration step; (c) no adjustment. We use (a) and show (b) as a sensitivity. Is that acceptable, or do judges prefer the more accurate (b)?
+Process and compliance we can fix ourselves:
 
-**Transit-oriented density (TOD)**
+13. **Single state** [Q9]. How much weight does the preference for "states with less complete data" carry? Is a documented transfer method enough?
+14. **Repo after the deadline** [Q13]. Do commits after 16 December 2026 count? (Plan: freeze the repo and the live site at the deadline.)
+15. **SBOM location** [Q14]. GitHub's export gives SPDX JSON. Where should the file go?
+16. **Committed file size** [Q15]. Is there a size limit on committed derived tables? (`reference/` is 167 MB, of which parking files are 97 MB; parking is off the tool, so those can move out.)
+17. **Early review** [Q17]. Can we ask for a compliance check before the deadline?
+18. **Old addresses in git history** [Q19]. Masked sample files once showed street addresses and parcel numbers from public parcel layers (no owner names). They remain in git history. Is that acceptable? (Owner, 2026-10-25: leave history; we can rewrite it if needed.)
+19. **Internet Archive copies** [Q21]. May the pipeline fetch an archived copy, with capture date and checksum, when the official site blocks scripts or has removed the file? Low stakes: Green Bay (0 ADU permits, 1 of 13 measured places) is the only use that feeds a number; the Wisconsin DOA zoning inventory only labels towns; the California 2019 ordinances are research only.
 
-24. **Madison Metro schedule data licence.** Madison Metro publishes its schedules as a standard GTFS feed (https://transitdata.cityofmadison.com/GTFS/mmt_gtfs.zip) under the City of Madison Transit Data Developer License (http://transitdata.cityofmadison.com/MetroTransitDataTermsOfUse.pdf, read 2026-10-26). The licence:
-    - is revocable;
-    - limits use to "assisting mass transit riders or in furtherance of promoting public transportation";
-    - says data derived from the City's data remains the City's property.
+### Resolved or no longer needed
 
-    We would use the feed to find stops served at least every 15 minutes, and to count homes within ¼ and ½ mile of them for a statewide transit-oriented density estimate. We would publish the stop list and the counts in an Apache-2.0 repository. Questions:
-    - Does this use count as "promoting public transportation"?
-    - Does the derived-data clause conflict with the challenge's open-source and data rules?
-    - Should we instead avoid the file, or ask the City for written permission?
+Kept as notes.
 
-    Until we have an answer, we do not use the file (AQ-045).
-25. **Federal National Transit Map as the stop source.** The U.S. DOT National Transit Map (BTS NTAD stops and routes, CC BY 3.0) compiles each agency's GTFS stops and route shapes. Is it acceptable to use it as the single, consistent stop source for every city, including Madison? Or do the original agency licences (such as Madison's derived-data clause) still apply to data taken from it? (AQ-045)
-
-**Parking and TOD (shared)**
-
-26. **City evidence for a statewide law.** No state has post-law permit data for a parking repeal or a transit-oriented density law: the laws are too new, or narrower than the benchmarks. Both scenarios therefore rest on cities that adopted the reform themselves (parking: about 30 US repeal cities compared with similar places; TOD: city programs such as Madison's TOD overlay, Los Angeles TOC, and Auckland). Does evidence from city reforms satisfy "grounded in evidence" for a statewide-law scenario, if we say plainly that the cities chose to reform?
-27. **Parking inside the TOD scenario.** May the TOD scenario remove parking minimums inside station areas, as the benchmark allows, with that reported separately and no subtracting of the overlap with the parking scenario?
-
-**Parking**
-
-28. ~~Is a model-based cost-per-unit estimate acceptable as the main method for parking, if before/after city data are too noisy to show an effect?~~ Withdrawn 2026-10-27: the owner chose no cost-based line (AQ-048, G2-4).
-29. Is it acceptable to correct a Census permit series (Milwaukee's apartments) from a city's property file, if the adjustment is labelled and the published series is kept as a sensitivity?
-30. **City map layers with no stated licence.** The parking dose test measures how much of each town a partial parking reform covered (share of homes inside the reform area). For 60 of 112 reforms, the reform-area map is a city GIS layer that states no licence. We publish only the computed share per town, never the map or its shapes. Is that use acceptable under the challenge rules, or must every input layer carry an explicit open licence? (Owner OK for now, 2026-11-12; DOSE_PLAN.md, DOSES_BUILT.md)
+- **Answered by the official rules** ([docs/gate5/RUBRIC_AND_COMPLIANCE.md](gate5/RUBRIC_AND_COMPLIANCE.md), section 4):
+  - Q4: "at least 600 square feet" is a size the law must allow.
+  - Q6: permits are an allowed outcome if defined and justified.
+  - Q8: ranges or sensitivity analyses are enough; no statistical intervals required.
+  - Q11: any language is fine if the gates pass.
+  - Q12: the video is no longer than 5 minutes.
+  - Q16: fees are assumed at $50,000 per unit for the benchmark. We do not model fees.
+- **Advisory, not blocking:** Q10 (official data package). The rules list suggested sources only.
+- **Withdrawn:** Q28 (cost-per-unit parking method; owner chose none, 2026-10-27).
+- **Parking off the tool (2026-11-12):** Q29 (correcting Milwaukee's Census apartment series) and Q30 (unlicensed city map layers; owner allowed derived shares only, 2026-11-12).
+- **Middle housing as a scenario** (raised 2026-12-04, not asked): the rules ask each scenario for the change against baseline, drivers, sensitivity and limits, not a proven causal effect. Middle housing has all four, so it qualifies. A range that crosses zero is a scoring point for the deck, not a qualifying question.
 
 ## Additional questions to develop
 
@@ -1294,3 +1282,4 @@ All entries below were added on 2026-10-23 and remain **Open**.
 | 2026-11-05 | AQ-079 | Parking lines on the corrected 74-place sample (owner "yes", 23:16 UTC, message cmsg_01C3Z6G8h32D4UwCcjcGMM7qDFBUh6wyE3prmVMht1fLog, answering "Should we apply it?"): Canandaigua on the Town's permit series, Seabrook and Maumee removed (owner 15:50/15:54 UTC). Low end of the evidence −15,234 → −15,380 (measured average −1.14 → −1.15 permits per 1,000 existing homes a year); high end +19,818 → +19,649 (placebo-spread upper +1.49 → +1.47); central 0 and the median line (−1,557) unchanged. Commit f93b35cd; bundle parking-cc221ae2a0. |
 | 2026-11-11 | AQ-080 | TOD timing: the yearly split of every line and of the 90% range follows the build-up measured across the same 11 district places behind the range (place-equal yearly effects 25.6 / −5.2 / 85.9 / 42.3 / 19.1 extra homes per 100 lot acres a year in years 1–5, `reference/tod_first_year_check.csv`), i.e. shares 15.3% / −3.1% / 51.2% / 25.2% / 11.4% for 2027–2031, instead of the New York rezonings' build-up (9.8% / 9.3% / 26.4% / 47.9% / 6.6%). Owner "yeah", 2026-11-11 00:07. Year 2's small negative is used as measured (no zero floor). Five-year totals unchanged (range 3,922 to 16,335; side lines 10,028 / 3,958 / 12,521 / 13,451 / 5,624). New York timing kept as a What-if; the smoothed-2031 What-if stays. Peak year moves from 2030 to 2029. |
 | 2026-11-12 | AQ-081 | Parking reform taken off the tool (owner, 21:57:25 UTC, "Let’s take parking reform off the tool"; 21:58:35 UTC, "I like the idea of A so preserve a copy somewhere. But B for now"). Option B: no parking tab, intro row or "TOD and parking together" screen. Option A, a "studied, not modelled" page, is kept as a draft at docs/parking/PARKING_STUDIED_NOT_MODELLED.md. The tool with parking is preserved at git tag parking-ui-before-removal-2026-11-12. Reason: every parking test reads "we can't tell" (74 repeals; small projects; dose pooling of 98 places; trait models). The tool keeps three benchmark reforms (ADUs, middle housing, TOD). The shell edits are made by the TOD thread. Parking results stay in the docs for the record. |
+| 2026-12-04 | Office-hours questions | Sorted at the owner's request: 4 high-priority (make-or-break) questions, 15 nice to have, and a resolved section. Old numbers Q1–Q30 kept in brackets. |
