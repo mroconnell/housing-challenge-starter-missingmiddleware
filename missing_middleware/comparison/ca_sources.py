@@ -24,10 +24,15 @@ from missing_middleware.paths import raw_dir
 
 UA = "missing-middleware-ca-comparison/0.1 (housing research; keyless public files)"
 
-CKAN = "https://data.ca.gov/api/3/action"
+CKAN = "https://data.ca.gov/api/3/action"   # documentation only: robots.txt disallows /api/, so nothing here calls it
+# Direct file links (owner 2026-12-11: "direct download is fine as long as it's scriptable"). The dataset is CC0
+# ("No restrictions on public use"). publish.data.ca.gov/robots.txt disallows /api/ but not /dataset/.../download/.
+APR_DOWNLOAD = "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource"
 APR_PACKAGE = "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year"
 APR_A2_RESOURCE = "fe505d9b-8c36-42ba-ba30-08bc4f34e022"
 APR_A2_DICT_RESOURCE = "354a375a-821d-4d4e-97ab-4d79c2925fce"
+APR_TABLE_A_RESOURCE = "c78b769d-cc02-4050-91ef-79ded665b5a8"
+APR_TABLE_D_RESOURCE = "37724925-2014-4646-ade8-3ba9f3ff9fb8"
 
 COMPILATION_SHEET_ID = "10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY"
 COMPILATION_EXPORT = f"https://docs.google.com/spreadsheets/d/{COMPILATION_SHEET_ID}/export?format=csv&gid=0"
@@ -58,13 +63,18 @@ SOURCES: dict[str, Source] = {
             "Housing Element Annual Progress Report (APR) Table A2: housing development applications "
             "entitled, permitted and completed, project level",
             "Reporting years 2018-2025 (resource last modified on data.ca.gov 2026-10-23)",
-            "data.ca.gov dataset license field: 'License not specified'; published as California open "
-            "data (data.ca.gov terms of use). Record-level file contains project addresses/APNs; kept "
+            "data.ca.gov dataset licence: Creative Commons CCZero, 'No restrictions on public use' (checked "
+            "2026-12-11). Record-level file contains project addresses/APNs; kept "
             "in data/raw only.",
             f"https://data.ca.gov/dataset/{APR_PACKAGE}",
             (
-                ("tablea2.csv", f"{CKAN}/resource_show?id={APR_A2_RESOURCE}"),
-                ("tablea2_datadictionary.docx", f"{CKAN}/resource_show?id={APR_A2_DICT_RESOURCE}"),
+                ("tablea2.csv", f"{APR_DOWNLOAD}/{APR_A2_RESOURCE}/download/tablea2.csv"),
+                ("tablea2_datadictionary.docx",
+                 f"{APR_DOWNLOAD}/{APR_A2_DICT_RESOURCE}/download/annualprogressreport_tablea2_datadictionary-2.docx"),
+                # Tables A and D give filing evidence (jurisdiction-years with any APR rows); counted locally by
+                # filing_counts(), replacing the former datastore SQL queries.
+                ("tablea.csv", f"{APR_DOWNLOAD}/{APR_TABLE_A_RESOURCE}/download/tablea.csv"),
+                ("tabled.csv", f"{APR_DOWNLOAD}/{APR_TABLE_D_RESOURCE}/download/tabled.csv"),
             ),
         ),
         Source(
@@ -215,47 +225,18 @@ def register_rows() -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# CKAN datastore SQL queries (small aggregates; saved verbatim with checksums)
+# Filing evidence from Tables A and D (counted locally; replaces CKAN datastore SQL, which robots.txt disallows)
 # ---------------------------------------------------------------------------
 
-APR_TABLE_A_RESOURCE = "c78b769d-cc02-4050-91ef-79ded665b5a8"
-APR_TABLE_D_RESOURCE = "37724925-2014-4646-ade8-3ba9f3ff9fb8"
-
-API_QUERIES = {
-    # Filing evidence: a jurisdiction-year with rows in Table A (applications) or
-    # Table D (program implementation) filed an APR even if it had no Table A2 activity.
-    "table_a_juris_years.json": f'SELECT "JURIS_NAME", "YEAR", COUNT(*) AS n FROM "{APR_TABLE_A_RESOURCE}" GROUP BY 1, 2',
-    "table_d_juris_years.json": f'SELECT "JURIS_NAME", "YEAR", COUNT(*) AS n FROM "{APR_TABLE_D_RESOURCE}" GROUP BY 1, 2',
-    # Cross-check of the downloaded A2 CSV against the live datastore.
-    "table_a2_year_unitcat.json": (f'SELECT "YEAR", "UNIT_CAT", COUNT(*) AS n, SUM("NO_BUILDING_PERMITS"::numeric) AS bp '
-                                   f'FROM "{APR_A2_RESOURCE}" GROUP BY 1, 2'),
-}
-
-
-def fetch_api_queries(force: bool = False, log=print) -> dict[str, Path]:
-    import urllib.parse
-
-    folder = raw_dir("hcd_apr_a2") / "api"
-    folder.mkdir(exist_ok=True)
-    manifest = load_manifest("hcd_apr_a2")
-    out = {}
-    for name, sql in API_QUERIES.items():
-        dest = folder / name
-        if force or not dest.exists():
-            url = f"{CKAN}/datastore_search_sql?" + urllib.parse.urlencode({"sql": sql})
-            log(f"  query {name}")
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=600) as r:
-                body = r.read()
-            if not json.loads(body).get("success"):
-                raise RuntimeError(f"CKAN query failed: {name}")
-            dest.write_bytes(body)
-            manifest[f"api/{name}"] = {"url": f"{CKAN}/datastore_search_sql", "sql": sql,
-                                       "accessed": dt.date.today().isoformat(), "bytes": dest.stat().st_size,
-                                       "sha256": sha256(dest), "method": "CKAN datastore_search_sql (keyless)"}
-        out[name] = dest
-    _manifest_path("hcd_apr_a2").write_text(json.dumps(manifest, indent=2, sort_keys=True))
-    return out
+def filing_counts(table_csv: Path) -> list[dict]:
+    """Rows per (JURIS_NAME, YEAR) in an APR table CSV, in the record shape the datastore SQL used to return."""
+    import csv
+    from collections import Counter
+    c: Counter = Counter()
+    with open(table_csv, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            c[(r["JURIS_NAME"], r["YEAR"])] += 1
+    return [{"JURIS_NAME": j, "YEAR": y, "n": n} for (j, y), n in sorted(c.items())]
 
 
 def read_api_records(path: Path) -> list[dict]:

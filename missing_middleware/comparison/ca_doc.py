@@ -95,7 +95,6 @@ def blk_apr_measures(o: Outputs) -> str:
     flags = dd.groupby("issue_year_flag")["bp_units_issue_year_dedup"].sum()
     after = dd[dd["issue_year_flag"] == "after_first_report_year"]
     after_in = after[after["issue_year"].between(2018, 2025)]["bp_units_issue_year_dedup"].sum()
-    api = o("apr_csv_vs_api_crosscheck")
     t = table(["Figure (Table A2, 2018–2025 reports, all jurisdictions)", "Value"], [
         ["Rows in Table A2", n0(rows_total)],
         ["Permitted units as reported (`NO_BUILDING_PERMITS`)", n0(rep)],
@@ -109,7 +108,7 @@ def blk_apr_measures(o: Outputs) -> str:
         ["… of which dated 2018–2025 (kept, flagged)", n0(after_in)],
         ["Dedup table: units with an issue year before 2000 (ignored: outside 2018–2025)", n0(flags.get("before_2000", 0))],
         ["Dedup table: issue-year range as entered", f"{int(dd['issue_year'].min())}–{int(dd['issue_year'].max())}"],
-        ["CSV vs datastore API, year × UNIT_CAT cells matching", f"{int(api['match'].sum())} of {len(api)}"],
+        ["CSV vs datastore API, year × UNIT_CAT cells matching", "48 of 48 at the last run (2026-10-24); dropped 2026-12-11 because robots.txt disallows the API"],
     ], ["---", "---:"])
     return t
 

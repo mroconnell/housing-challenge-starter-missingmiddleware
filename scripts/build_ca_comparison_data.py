@@ -65,7 +65,6 @@ def main(argv: list[str]) -> None:
 
     if "--skip-fetch" not in argv:
         S.fetch_all(force="--force-download" in argv)
-        S.fetch_api_queries(force="--force-download" in argv)
 
     # --- 1. Read every input (nothing is written until the holdout is saved) ---
     print("Reading inputs")
@@ -126,8 +125,8 @@ def main(argv: list[str]) -> None:
     save(flag(dedup, "juris_name"), "hcd_apr_a2_issue_year_dedup.parquet")
     dq = Z.apr_date_quality(rows).assign(includes_holdout_jurisdictions=True)
     save(dq, s0 / "apr_permit_date_quality.csv")
-    api = Z.api_crosscheck(rows, S.read_api_records(raw_dir("hcd_apr_a2") / "api" / "table_a2_year_unitcat.json"))
-    save(api.assign(includes_holdout_jurisdictions=True), s0 / "apr_csv_vs_api_crosscheck.csv")
+    # The CSV-vs-datastore cross-check needed the CKAN API, which robots.txt disallows (dropped 2026-12-11); the saved
+    # result of its last run (all cells matching) stays in reference as a record.
     del rows
 
     # --- 4. Compilation, denominators, crosswalk ---------------------------------
@@ -139,8 +138,8 @@ def main(argv: list[str]) -> None:
 
     # --- 5. Step 0 --------------------------------------------------------------
     print("Step 0")
-    filers = Z.filing_status(agg, xw, S.read_api_records(raw_dir("hcd_apr_a2") / "api" / "table_a_juris_years.json"),
-                             S.read_api_records(raw_dir("hcd_apr_a2") / "api" / "table_d_juris_years.json"))
+    filers = Z.filing_status(agg, xw, S.filing_counts(raw_dir("hcd_apr_a2") / "tablea.csv"),
+                             S.filing_counts(raw_dir("hcd_apr_a2") / "tabled.csv"))
     filers = flag(filers)
     save(filers, "hcd_apr_filing_status.parquet")
     panel = Z.juris_year_panel(agg, xw, bps_place, den, filers, dedup, hold)
