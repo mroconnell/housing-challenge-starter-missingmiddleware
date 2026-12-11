@@ -9,6 +9,7 @@ Ryan has confirmed dropping Sun Prairie and Fitchburg. **Everything else here wa
 ## California HCD APR Table A2 (stage 1; essential)
 
 - **Use: passes (written grant).** HCD's Conditions of Use (https://www.hcd.ca.gov/condition-of-use) say: "In general, information presented on this web site, unless otherwise indicated, is considered in the public domain. It may be distributed or copied as permitted by law." The state-wide ca.gov Use Policy (https://www.ca.gov/use/) has the same sentence. The data.ca.gov dataset page lists the licence as "not specified"; it does not mark the data otherwise.
+  - **Dataset licence (owner, 2026-12-11):** the data.ca.gov dataset page lists "License: Creative Commons CCZero" and "Rights: No restrictions on public use" (https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year). The page also documents the CKAN API for programmatic access; robots.txt still lists `/api/`.
 - **Fetch: needs a fix.**
   - data.ca.gov's robots.txt has `Disallow: /api/` and `Disallow: /datastore/`.
   - Today's fetch asks `data.ca.gov/api/3/action/resource_show` for the download address, then downloads the file from publish.data.ca.gov. The download path (`/dataset/…/resource/…/download/tablea2.csv`) is allowed there; publish.data.ca.gov's robots.txt also bars only `/api/`.
