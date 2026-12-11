@@ -164,3 +164,16 @@ No set had an empty slot. Redraws were few (most: Portland in the spillover vers
 - **Before the counted run:** the sanity mean no longer matches. Current data give 34.2765, not 33.5373 (11-place
   plain average, per 100 lot acres a year). The data changed since 2026-12-07; the constants need the audit's OK.
 - Test: `tests/test_tod_fake_stops_shared_draw.py` (made-up city, no data).
+
+## 12. Value seen before the counted run (disclosure, 2026-12-11)
+
+- **What was seen.** At about 19:05 UTC the script's sanity check stopped on the updated data and printed the 11-place average: 34.2765 extra homes per 100 lot acres a year. The locked value was 33.5373, so this is +2.2%, roughly 10,249 against 10,028 extra homes. The stop was not a deliberate look.
+- **Choices made after it was seen:**
+  - Seattle's fake draw now uses each case's full pool in the city order. Before, it was a joint draw over 10 shared stations.
+  - Ryan's decision on the shared-station rule for the original places is still pending.
+  - Neither may depend on which way the numbers move.
+- **When the run reports:**
+  - list each change since the lock, with its own effect (R1–R4, the Austin swap, the others);
+  - show the old Seattle draw beside the new one once (the new one probably runs a little wide);
+  - report the redraw counts.
+- **Re-lock:** the constant is re-locked to the counted run's value, in the same commit as the run outputs.
