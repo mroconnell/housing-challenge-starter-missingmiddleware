@@ -176,3 +176,24 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
   - Report each place's own effect and its leave-one-out change.
   - Add no special weighting after the fact.
 - **Before the run:** the audit reviews the lot tables.
+
+## San Francisco lot tables (2026-12-11, built before any effect)
+
+- **Code:** `scripts/station_cases/cluster_sf.py`. It is modelled on `cluster_west.py`, and its runner prints no home totals.
+- **Output:** `data/processed/tod_station_area/candidates/`, kept out of the counted model folder. It is not committed.
+- **Comparison-station screen** (set before counting homes):
+  - Drop a comparison station if any lot within its ¼ mile changed zone or height between the snapshots that bracket the case window.
+  - Snapshots used: zoning 2002 to 2014 (Balboa) and 2005 to January 2015 (Glen Park); height 2009 to 2014, since no earlier height snapshot exists.
+  - Glen Park's 2015–2017 years are not screened.
+  - The screen catches Market & Octavia, Eastern Neighborhoods, Western SoMa and Bayview.
+  - Stations near the other San Francisco case are dropped too.
+
+| Case | Reform lots in reform area | Comparison stations kept | ¼-mile lots, reform / comparison |
+|---|---:|---:|---|
+| Balboa Park 2009 | 14 | 10 of 70 | 489 / 5,023 |
+| Glen Park 2012 | 55 | 8 of 70 | 1,039 / 3,403 |
+
+- **Permit placement:** 99.7% of permits (98.2% of units) are placed on lots. 532 re-issues were dropped.
+- **Gaps for the audit:**
+  - 69 Balboa lots and 2,596 Glen Park lots have no Assessor roll record (the 2011 roll is short).
+  - Existing homes from 2010 census blocks, minus permits, went below zero in 23 and 16 blocks, which were clipped at 0. This is a data repair on inputs, not a floor on results.
