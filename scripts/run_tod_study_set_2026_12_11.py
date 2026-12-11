@@ -654,6 +654,23 @@ def report() -> None:
                    "central_per_100_acres_year": (lambda x: x.mean())(r3.assign(**({}))) if isinstance(S.get("sf_shared_station_rule_on"), str)
                    else pd.concat([r3.drop("San Francisco"), pd.Series({"San Francisco": np.mean([S["sf_shared_station_rule_on"][c] for c in SF])})]).mean(),
                    "note": "Seattle = mean of Mount Baker and Othello (rule on) and Roosevelt"})
+    # Roosevelt after-window scaling (audit, after the unit check of 2026-12-11 21:25 UTC): after-window homes on every
+    # Roosevelt lot (reform and comparison, 1/4 mile) divided by k; no new fake draws
+    import copy
+    for k, why in ((1.208, "to the SDCI permit count (unit check ratio 1.21)"),
+                   (1.32, "to the SDCI count without expired permits (ratio 1.32)")):
+        c = copy.deepcopy(P["set3"][ROOS])
+        yb, ya = M.windows(ROOS)
+        for g in (c.reform, c.comp):
+            g["a"] = g["a"] / k
+            g["d"] = g.a / ya - g.b / yb
+        r3 = rp3.copy()
+        r3["Seattle"] = np.mean([P["set3"][SEA2[0]].real, P["set3"][SEA2[1]].real, c.real])
+        SR.append({"sensitivity": f"Roosevelt after-window homes / {k} (scaling only)", "set": "set3",
+                   "central_per_100_acres_year": r3.mean(),
+                   "note": (f"{why}; Roosevelt {c.real:.2f} (primary {P['set3'][ROOS].real:.2f}); Seattle place {r3['Seattle']:.2f}; "
+                            "no new fake draws. Passes the unit check near its edge (1.21). Roosevelt alone moves set 3 "
+                            "from 9,026 to 12,922. Effect already seen before coding. Post hoc; never the headline")})
     SE = pd.DataFrame(SR)
     SE["central_wi_homes"] = wi(SE.central_per_100_acres_year)
     SE.to_csv(REFERENCE / f"{PFX}sensitivities.csv", index=False)

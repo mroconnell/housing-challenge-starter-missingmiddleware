@@ -340,3 +340,28 @@ Set 3 is held from any claim to Ryan until this check is settled. Roosevelt alon
 - No new permit fetch was needed. The on-disk copy (read 2026-10-27) covers 2013–2017.
 
 **What this does not settle:** set 3 stays post hoc, with its labels. Whether to lift the hold is the audit's call.
+
+### Roosevelt scaling sensitivity (audit, after the hold was lifted)
+
+- **Method:** Roosevelt's after-window homes are divided by k on every one of its ¼-mile lots, reform and comparison. Nothing else changes.
+- **No new fake draws** were run. This is a scaling of the central only.
+- **Code:** the `report` step of `scripts/run_tod_study_set_2026_12_11.py`.
+- **Rows:** in `reference/tod_run_2026-12-11_sensitivities.csv`.
+- **WI homes:** extra homes near stops, Wisconsin, Years 1–5.
+
+| Version | Roosevelt effect, per 100 lot acres a year | Roosevelt effect, WI homes | Set 3 central, per 100 lot acres a year | Set 3 central, WI homes |
+|---|---:|---:|---:|---:|
+| Primary (no scaling) | 478.51 | 143,074 | 43.22 | 12,922 |
+| ÷ 1.208 (to the SDCI permit count) | 399.88 | 119,565 | 40.83 | 12,209 |
+| ÷ 1.32 (SDCI count without expired permits) | 367.80 | 109,972 | 39.86 | 11,919 |
+
+**Labels:**
+- "Passes the unit check near its edge (1.21)."
+- "Roosevelt alone moves set 3 from 9,026 to 12,922."
+- "Effect already seen before coding."
+- **The check is only partly independent.** Homes come from the King County Assessor, but 96% of their years come from SDCI permits within 40 m.
+- **The gap sits mostly in 2015–2017.** In 2015 the lot table counts 79 homes against 1 permitted; in 2016, 691 against 507.
+
+**Set 3 status:**
+- Set 3 is post hoc and is never the headline.
+- Whether to show it is Ryan's call.
