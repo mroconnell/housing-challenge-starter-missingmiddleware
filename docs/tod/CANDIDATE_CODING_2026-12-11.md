@@ -286,3 +286,10 @@ Counts only. No effect, rate or homes by group was computed.
   5. In New York and Philadelphia, a case's effect also picks up nearby rezonings in the same windows, so the city mean is a blend, not one reform's effect.
   6. The fake-stops draw is shared within each city (primary); the former independent draw is shown once beside it, labelled post hoc.
 - **Still open:** the dated fallback strip in the tool.
+
+## Owner decision: shared stations in the original places (2026-12-11 20:58 UTC, before the counted run)
+
+- **Ruling:** "Keep the original places as they are."
+- **The original places:** keep their primary build. The shared-station rule runs for them only as a labelled sensitivity, which drops 2 New York and 39 Philadelphia rezonings entirely.
+- **Leave-one-out and ranges:** Seattle (Mount Baker, Othello, and Roosevelt in the post hoc set) counts as one place, as does San Francisco. The old leave-one-out is shown beside it once.
+- **Timing:** decided before the counted run. The only value seen early is in FAKE_STOPS_PLAN section 12.
