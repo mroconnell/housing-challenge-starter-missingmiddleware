@@ -31,7 +31,7 @@ Sources: `docs/DATA_COMPLIANCE.md` (fixes F2, F3; owner decisions D1, D3, D6), `
 
 | # | Item | Source | Role | Suggested handling |
 | ---: | --- | --- | --- | --- |
-| 11 | Wisconsin ADU rules, 37 places (`wi_adu_rules.csv`) | Official ordinance text, URL on every row | Sets the current-law rate groups behind the 786 baseline, and the "rules not known" split | Keep. Reading the law is the team's own analysis; the coded table is team-made (Apache-2.0) and already published. Owner decision D6 already accepted it as a documented manual step. |
+| 11 | Wisconsin ADU rules, 37 places (`wi_adu_rules.csv`) | Official ordinance text, URL on every row | Sets the current-law rate groups behind the baseline (793 permits since 2026-12-11), and the "rules not known" split | Keep. The rows were coded by AI helpers from the cited ordinance text and are recorded as cited assumptions, each with its URL (owner decision D6). The coded table is team-made (Apache-2.0) and already published. |
 | 12 | Archived California ordinances (73 places) and state law dates and provisions | Statutes, session laws, Wayback copies | California rule groups; law years for every state | Same as 11 |
 
 Ryan may want the organisers to confirm that coding public law counts as analysis. I'd ask only if he wants certainty.
@@ -46,7 +46,7 @@ Ryan may want the organisers to confirm that coding public law counts as analysi
 | 14 | Honolulu and Montgomery County counts | Fake-set feasibility count only | Already outside the model |
 | 15 | Bozeman, Tucson, Phoenix, Colorado Springs, Portland ME (news and city figures) | Descriptive tables | Already outside the model |
 | 16 | CCI ADU Scorecard (blocked to scripts) | Cross-checks of California ordinance coding | Validation only |
-| 17 | Green Bay and Kaukauna reports (city sites block scripts) | **Correction 2026-12-10: not validation only.** Both are fetched by script, Green Bay from Internet Archive copies and Kaukauna from Municode Meetings with OCR (`scripts/build_wi_more_cities.py --fetch`). They join the rule-group pools that set current-law rates (`reference/wi_measured_permits_2022_2025.csv`), so they feed the 786 baseline. See section D | Scripted. Open point: an archive copy of an official page may not count as the authoritative source |
+| 17 | Green Bay and Kaukauna reports | **Correction 2026-12-10: not validation only.** Both are fetched by script: Green Bay from the city's own Archive Center since 2026-12-11 (Internet Archive copies before; all 39 files byte-identical), Kaukauna from Municode Meetings with OCR (`scripts/build_wi_more_cities.py --fetch`). Green Bay joins the rule-group pools that set current-law rates (`reference/wi_measured_permits_2022_2025.csv`), so it feeds the baseline; Kaukauna is measured but left out of the pools. See section D | Scripted from the authoritative source (the archive-copy question is closed) |
 | 18 | IPEDS HD2023 (downloaded by hand) | Madison-like place screen | Side line only; scriptable from NCES if kept |
 | 19 | Pew and Mercatus reports | Cited on the Why and How sure pages | Citations, allowed |
 
@@ -62,7 +62,7 @@ These set the current-law rates where a place has its own records. Each is fetch
 | Sun Prairie | Power BI querydata API by script | [Copyright page](https://www.cityofsunprairie.com/site/copyright): "all rights reserved", no reuse grant. No bot ban (robots.txt asks for a 10-second crawl delay). Power BI public reports fall under Microsoft's terms |
 | Fitchburg | `scripts/build_wi_baseline.py --fetch` (city Excel reports) | [Copyright page](https://www.fitchburgwi.gov/site/copyright): "all rights reserved", no reuse grant. No bot ban (10-second crawl delay) |
 
-**Seven more places join the rule-group pools** (`reference/wi_measured_permits_2022_2025.csv`): Howard, Verona, Waunakee, Kaukauna, Watertown, Neenah and Green Bay. All are fetched by `scripts/build_wi_more_cities.py --fetch` (plain HTTP), and their permit counts set the group rates behind the 786 baseline. Their terms and robots.txt were checked on 2026-12-11 under the contest rules (TERMS_CHECK.md); all pass. De Pere was dropped that day (terms allow personal use only). Green Bay is fetched from the city's own Archive Center (Internet Archive copies until 2026-12-11), Kaukauna from Municode Meetings.
+**Seven more places are measured** (`reference/wi_measured_permits_2022_2025.csv`): Howard, Verona, Waunakee, Kaukauna, Watertown, Neenah and Green Bay. All are fetched by `scripts/build_wi_more_cities.py --fetch` (plain HTTP). All but Kaukauna join the rule-group pools, so their permit counts set the group rates behind the baseline (793 permits since 2026-12-11). Their terms and robots.txt were checked on 2026-12-11 under the contest rules (TERMS_CHECK.md); all pass. De Pere was dropped that day (terms allow personal use only). Green Bay is fetched from the city's own Archive Center (Internet Archive copies until 2026-12-11), Kaukauna from Municode Meetings.
 
 - **All five are fetched by script, which meets the automatic-fetch rule.**
 - **None is rehosted.** Raw files stay in git-ignored `data/raw/`, and only team-made counts are published.
@@ -119,7 +119,7 @@ Found by searching every ADU fetch script and loader for URLs (`missing_middlewa
 | Host | What it supplies | Use | Note |
 | --- | --- | --- | --- |
 | docs.google.com (BuildinganADU.com sheet) | California ADU permits by city, 2012–2019, compiled from HCD | Model (stage 1) | A third party's copy of state data. Needs a check against HCD's own files, or a rehost decision |
-| app.powerbigov.us and its usgovcloudapi.net back end | Sun Prairie permit report | Model (786 baseline) | Scripted, but through a Power BI query, not a file download |
+| app.powerbigov.us and its usgovcloudapi.net back end | Sun Prairie permit report | Model (current-law baseline) | Scripted, but through a Power BI query, not a file download |
 | efiles.portlandoregon.gov, minneapolis2040.com | City law dates for Portland and Minneapolis | Coded law (section B) | Read to code dates |
 | statecourtreport.org, urbandisplacement.org, ternercenter.berkeley.edu, state legislature sites | Law and ordinance coding | Coded law (section B) | Read only |
 

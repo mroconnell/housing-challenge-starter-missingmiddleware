@@ -31,7 +31,8 @@ from missing_middleware.comparison import pooled_regression as pr  # noqa: E402
 from missing_middleware.paths import REFERENCE  # noqa: E402
 
 VARIANTS = {"adopted (pre-law 2017-2019)": (2017, 2018, 2019), "HCD only (pre-law 2018-2019)": (2018, 2019)}
-A3 = pd.read_csv(REFERENCE / "adu_causal_a3_range.csv").set_index("version").loc["t 6 df x RMS"]
+_a3 = pd.read_csv(REFERENCE / "adu_causal_a3_range.csv").set_index("version")
+A3 = _a3.loc[_a3.index.str.fullmatch(r"t \d+ df x RMS")].iloc[0]   # degrees of freedom follow the test states (6 -> 5, Vermont out)
 
 
 def ca_dataset(pre_years, inputs):

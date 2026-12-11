@@ -1417,12 +1417,15 @@ def validate(state: dict, counties: list, munis: list, unc: dict, unk: dict | No
     check("single-family homes sum to the state", homes == WI_HOMES, f"{homes:,} vs {WI_HOMES:,}")
     if unk is not None:
         # unknown-rules variants: adopted = the adopted run; each variant's areas and counties sum to its statewide row
-        ad = next(v for v in unk["variants"] if v["adopted"])
-        gap = max([abs(ad["additional_total"][k] - sc["additional_total"]) for sc in state["scenarios"] for k in [sc["id"]]]
-                  + [abs(ad["baseline_total"] - state["baseline"]["total"])])
-        # The variant CSV keeps 3 decimals and both sides are then rounded to 2, so a value ending in 5 can differ by
-        # exactly 0.01 (double rounding, e.g. 6330.625 vs 6330.625018).
-        check("unknown rules: adopted variant equals the adopted run", gap < 0.0101, f"largest difference {gap:.4f} permits")
+        # Compared before rounding for display: the variant run's adopted rows (adu_model_unknown_rules_statewide.csv,
+        # stored to 3 decimals) against the adopted run (adu_model_statewide.csv). Comparing the 2-decimal bundle values
+        # could differ by exactly 0.01 through double rounding (6330.625 vs 6330.625018, 2026-12-11).
+        uv = pd.read_csv(REF / "adu_model_unknown_rules_statewide.csv")
+        uv = uv[uv.adopted.astype(str).eq("True")].set_index("path")
+        st_ad = pd.read_csv(REF / "adu_model_statewide.csv").set_index("path")
+        gap = max([abs(float(uv.loc[p, "additional_units"]) - float(st_ad.loc[p, "additional_units"])) for p in PATHS]
+                  + [abs(float(uv.loc[p, "baseline_units"]) - float(st_ad.loc[p, "baseline_units"])) for p in PATHS])
+        check("unknown rules: adopted variant equals the adopted run", gap < 0.001, f"largest difference {gap:.5f} permits (unrounded)")
         worst = 0.0
         for v in unk["variants"]:
             if v["adopted"]:

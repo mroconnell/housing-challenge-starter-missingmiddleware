@@ -49,11 +49,29 @@ Unit: ADU permits (second homes on single-family lots) in Wisconsin over Years 1
 | Restricted-group rate (permits ÷ thousand home-years) | 36 ÷ 699.4 = 0.0515 | 36 ÷ 679.8 = 0.0530 |
 | Unknown-rules codings, central extra ADUs | 9,593 to 11,015 | 9,599 to 11,092 |
 
+**Each drop alone** (full reruns of the baseline, the CA regression inputs, the pooled fit and the model, 2026-12-11; current-law baseline, permits over Years 1–5):
+
+| Run | Baseline | Change from 786 | Central extra ADUs |
+| --- | ---: | ---: | ---: |
+| Neither dropped (reproduces the old run) | 785.9 | 0 | 10,771.6 |
+| De Pere only | 803.2 | +17.2 | 10,754.6 |
+| Pleasant Prairie only | 775.4 | −10.6 | 10,781.8 |
+| Both (adopted) | 792.6 | +6.7 | 10,764.9 |
+
+- **De Pere raises the baseline.** It sat in the restricted pool for 36 of 48 months with no permits. Without it the restricted rate rises (0.0515 → 0.0530), and that rate also applies to every place with uncoded rules.
+- **Pleasant Prairie lowers it.** Its 3 permits made it the most active prohibited place. Without it the prohibited rate falls (0.0233 → 0.0152), and the village itself moves from its own rate (0.039) to that group rate.
+
 **Why the baseline rises while the prohibited rate falls.**
 - The baseline is about 72% assumed rates in uncoded places, which are treated like restricted places.
 - The restricted rate rose, because De Pere's 36 months of zero permits left that pool.
 
 **Why the extra ADUs barely move.** The law side does not use these cities.
+
+**Follow-up after the audit (2026-12-11).**
+- `scripts/run_ca_regression.py` writes `reference/wi_y_by_area.csv`, which `run_pooled_revision.py` reads, so it must run after `build_wi_baseline.py`. The first push skipped it. Rerunning the whole chain in order left every adopted model output byte-identical. It did update the CA-regression side tables, `ca_regression_wi_activity_groups.csv` among them, which no longer lists Pleasant Prairie.
+- `reference/gate5_pilot_multiplier_check.csv` now uses the two remaining pilots (Madison, Sun Prairie).
+- `reference/adu_no_wi_permits_*.csv` were regenerated. Three side scripts were also fixed: they looked up the A3 row by the old "t 6 df" label, which broke when Vermont left.
+- The bundle check "adopted unknown-rules variant equals the adopted run" now compares unrounded values, with a tolerance of 0.001 permits; the largest gap is 0.00003. The first push had widened the tolerance on the 2-decimal bundle values to 0.0101, because double rounding gave exactly 0.0100 (6330.625 → 6330.62 against 6330.625018 → 6330.63).
 
 **One tool change made along the way.**
 - The site bundle's range caveat ("…% of the addition…; the codings tested move the result from … to …") is now read from the outputs (`gate5_trace.csv`, `adu_model_unknown_rules_statewide.csv`), not typed in.

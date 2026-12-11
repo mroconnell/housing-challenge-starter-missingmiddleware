@@ -22,7 +22,8 @@ from missing_middleware.model import engine as e  # noqa: E402
 from missing_middleware.model.params import area_levels_spec, area_paths  # noqa: E402
 from missing_middleware.paths import PROCESSED, REFERENCE  # noqa: E402
 
-A3 = pd.read_csv(REFERENCE / "adu_causal_a3_range.csv").set_index("version").loc["t 6 df x RMS"]
+_a3 = pd.read_csv(REFERENCE / "adu_causal_a3_range.csv").set_index("version")
+A3 = _a3.loc[_a3.index.str.fullmatch(r"t \d+ df x RMS")].iloc[0]   # degrees of freedom follow the test states (6 -> 5, Vermont out)
 LO_F, HI_F = float(A3.low) / float(A3.central), float(A3.high) / float(A3.central)
 BASELINE_ADOPTED = 786.0
 

@@ -125,10 +125,10 @@ Mercatus and Pew cover states only. Every city date is cited to the city's own o
   - 53 marked "source_lead";
   - 20 "unknown".
 - **No published research covers these places.** The ordinances themselves are the citation.
-- **These set only the current-law rate groups (the 786).** Under "all ADUs" (version N) they leave the main numbers.
+- **These set only the current-law rate groups (the baseline, 793 permits since 2026-12-11; 786 before).** Under "all ADUs" (version N) they would leave the main numbers; the owner kept "extra ADUs" (2026-12-11).
 - **The audit's rule:** use the 226 verified rows; the 20 unknown stay unknown and are never guessed; the 53 "source_lead" rows are verified against the ordinance text or treated as unknown.
-- **If all 53 became unknown (rough estimate, not a model run):**
-  - 14 places have a source_lead row on a provision that sets their group. Milwaukee and Pleasant Prairie use their own permit records, so they don't move.
+- **If all 53 became unknown (rough estimate made 2026-12-10 on the 786 baseline, before De Pere and Pleasant Prairie were dropped; not a model run):**
+  - 14 places have a source_lead row on a provision that sets their group. Milwaukee and Pleasant Prairie then used their own permit records, so they didn't move (Pleasant Prairie now takes its group rate).
   - Five prohibited-group places (70,291 single-family homes) would move from 0.023 to the unknown-place rate of 0.051. That adds about 10 to the 786.
   - Appleton (18,771 homes) would move from the benchmark rate of 0.188 to 0.051. That removes about 13.
   - Net: the 786 moves by about −3, and typical adoption by about +3.
