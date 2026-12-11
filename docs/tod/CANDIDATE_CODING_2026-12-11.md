@@ -86,3 +86,25 @@
 - **Roosevelt label:** "effect already seen before coding".
 
 Coded 2026-12-11 by an AI helper (subagent) from official documents only, without opening any outcome file. This commit precedes any effect computed for the new places.
+
+## Audit fixes, set before any effect (2026-12-11)
+
+1. **Test 1 measured the same way as the originals.**
+   - The share of lot land within ¼ mile is measured by script for every candidate whose lots can be fetched: Roosevelt, Balboa Park, Glen Park, U District and Warner Center.
+   - The earlier estimates fail a place only where even the most favourable bound is over 30%:
+     - Cornfield Arroyo Seco: 46–69% counting only the Village and Center zones, so it fails;
+     - Denver 61st & Peña also fails test 2 (owner-held land, rezoned for named addresses), so it fails without a measurement.
+   - U District and Warner Center are not failed on estimates. They are measured.
+2. **"More homes per acre allowed" for zones with no density cap.**
+   - The same formula is used for the old and new zone of each lot.
+   - Formula: allowed floor area per acre ÷ 1,000 square feet per home.
+   - Allowed floor area: the zone's maximum floor-area ratio (FAR) where one is set. Otherwise, floors = height limit ÷ 10 feet, times 80% lot coverage.
+   - A lot is upzoned when the new value is higher than the old.
+3. **Portland Mixed Use Zones 2018 is left out.**
+   - Its lots sit next to and among the comparison stops of Portland 2020, and its after-years (2019–2023) overlap Portland 2020's window.
+   - Keeping it would mean either counting lots in both cases, or changing Portland 2020's comparison land.
+   - Decided now: out. This is a design overlap, not its effect.
+4. **Roosevelt, test 7.** Rail opened in October 2021, after the whole window ended. Coding this as "yes, a trait" is a judgment, unlike Salt Lake City and Saint Paul, where rail opened mid-window. The report labels it a judgment.
+
+- **Already set:** the Balboa Park permit-start check (permits must cover 2003 on), and leaving out the 2015 Balboa extension.
+- **Fetching:** honour each portal's "Crawl-delay: 1".
