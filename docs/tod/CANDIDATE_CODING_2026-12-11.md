@@ -293,3 +293,4 @@ Counts only. No effect, rate or homes by group was computed.
 - **The original places:** keep their primary build. The shared-station rule runs for them only as a labelled sensitivity, which drops 2 New York and 39 Philadelphia rezonings entirely.
 - **Leave-one-out and ranges:** Seattle (Mount Baker, Othello, and Roosevelt in the post hoc set) counts as one place, as does San Francisco. The old leave-one-out is shown beside it once.
 - **Timing:** decided before the counted run. The only value seen early is in FAKE_STOPS_PLAN section 12.
+- **Owner, 20:58 UTC, also before the run:** "for the SF places, I think we should treat them the same as the others." The San Francisco primary build therefore does not use the shared-station rule: Santa Rosa stays in both cases. The rule becomes a sensitivity, as for the originals. San Francisco still counts as one place in leave-one-out and fake draws, as Seattle does.
