@@ -51,6 +51,7 @@ CONVENTION_R4_FACTOR = 1.5                # R4: over 1.5 x the property file's u
 RULES = ("R1", "R2", "R3", "R4")
 R1_CODES = REFERENCE / "tod_r1_not_homes_codes.csv"
 HAND_CHECK = REFERENCE / "tod_hand_check_corrections.csv"
+HAND_CHECK_EVIDENCE = REFERENCE / "tod_hand_check_evidence.csv"
 SCRIPTED_RULE_PREFIXES = ("nyc_", "phl_")  # cases whose committed rows are all scripted rule rows
 
 ENV_FLAG = "AI_HELPER_ROWS_NOT_FOR_COUNTED_RESULTS"
@@ -327,17 +328,25 @@ def check(case: str, E: pd.DataFrame, yr: pd.Series, cfg: dict, traits: dict, la
     return H, log
 
 
-def scripted_rule_rows(case: str, path: Path | None = None) -> pd.DataFrame:
-    """New York and Philadelphia rule rows from the committed file (all of them are scripted rule rows). Stops with an
-    error when the file is missing, so a rebuild cannot silently drop them."""
+def scripted_rule_rows(case: str, path: Path | None = None, evidence: Path | None = None) -> pd.DataFrame:
+    """New York and Philadelphia scripted rule rows from the committed file. Only rows whose evidence_kind starts with
+    "rule " are applied (audit 2026-12-11): the 43 Philadelphia before-window rows marked "permit records" were set by
+    an AI helper, not a rule, so they are left out of counted results (pre-registered before any effect). Stops with an
+    error when either file is missing, so a rebuild cannot silently drop the rule rows."""
     path = HAND_CHECK if path is None else path
-    if not path.exists():
-        raise FileNotFoundError(f"{path} is missing; the New York and Philadelphia rule rows are required "
-                                "(see docs/REBUILD.md)")
+    evidence = HAND_CHECK_EVIDENCE if evidence is None else evidence
+    for f in (path, evidence):
+        if not f.exists():
+            raise FileNotFoundError(f"{f} is missing; the New York and Philadelphia rule rows are required "
+                                    "(see docs/REBUILD.md)")
     H = pd.read_csv(path)
     if not case.startswith(SCRIPTED_RULE_PREFIXES):
         return H.iloc[0:0]
-    return H[(H["case"] == case) & H["class"].isin(["wrong count", "duplicate"])]
+    k = ["case", "lot_index", "window", "class"]
+    E = pd.read_csv(evidence)[k + ["evidence_kind"]]
+    H = H[(H["case"] == case) & H["class"].isin(["wrong count", "duplicate"])].merge(E, on=k, how="left")
+    H = H[H["evidence_kind"].fillna("").str.startswith("rule ")]
+    return H.drop(columns="evidence_kind")
 
 
 def summary(logs: list[dict]) -> pd.DataFrame:

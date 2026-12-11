@@ -274,3 +274,15 @@ Counts only. No effect, rate or homes by group was computed.
 - **Patch, off by default.** Set `SHARED_STATION_RULE` in `cluster_north.py` and `nyc_phl.py` with the environment variable `TOD_SHARED_STATION_RULE=1`. The builder's `--shared-station-rule` flag still needs one line in `build_tod_station_lot_table.py` to set it. Turning it on is the owner's call.
 
 **Dependence (for the run code).** Leave-one-out must drop San Francisco as one place (both cases together). No range may treat the two SF cases as independent.
+
+## Big-lot check: last fix and labels for Model & Assumptions (2026-12-11, before any effect)
+
+- **Fix:** New York and Philadelphia apply only rows whose evidence is a scripted rule (3,929 rows). The 43 Philadelphia before-window "permit records" rows were set by an AI helper: one building repeated across 43 rezonings, 289 down to 248 homes. They are dropped and not replaced, decided before any effect. A test asserts that every applied row is a rule row.
+- **Labels to carry into Model & Assumptions with the run:**
+  1. R1 reads today's use code, not the use in the window years (a convention).
+  2. Cook County codes come from a secondary copy (Lincoln Institute) of the Assessor's 2018 definitions; the Assessor's PDF refuses scripts.
+  3. Charlotte (Mecklenburg) has no R1 list, so any hotels or care homes there stay counted.
+  4. The pooled set uses two rules: the new San Francisco cases follow the shared-station rule and the originals do not. That rule was written after the originals' results were known.
+  5. In New York and Philadelphia, a case's effect also picks up nearby rezonings in the same windows, so the city mean is a blend, not one reform's effect.
+  6. The fake-stops draw is shared within each city (primary); the former independent draw is shown once beside it, labelled post hoc.
+- **Still open:** the dated fallback strip in the tool.

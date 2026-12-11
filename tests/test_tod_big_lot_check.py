@@ -123,3 +123,21 @@ class CountedPath(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ScriptedRuleRowsOnlyRules(unittest.TestCase):
+    """Audit 2026-12-11: every applied New York or Philadelphia row must be a scripted rule row."""
+
+    def test_only_rule_rows_applied(self):
+        import pandas as pd
+        from missing_middleware.tod import big_lot_check as BL
+        E = pd.read_csv(BL.HAND_CHECK_EVIDENCE)
+        k = ["case", "lot_index", "window", "class"]
+        cases = sorted(c for c in pd.read_csv(BL.HAND_CHECK)["case"].unique() if c.startswith(BL.SCRIPTED_RULE_PREFIXES))
+        self.assertTrue(cases)
+        applied = 0
+        for c in cases:
+            R = BL.scripted_rule_rows(c).merge(E[k + ["evidence_kind"]], on=k, how="left")
+            applied += len(R)
+            self.assertTrue(R["evidence_kind"].str.startswith("rule ").all(), c)
+        self.assertEqual(applied, 3929)
