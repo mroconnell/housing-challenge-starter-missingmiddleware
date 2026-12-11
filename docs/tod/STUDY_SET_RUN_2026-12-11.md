@@ -281,3 +281,11 @@ Set 3 is held from any claim to Ryan until this check is settled. Roosevelt alon
 5. **If it fails:** find the cause by script (window years, case year, band edge, unit field). Fix only a cause that is a coding error, and say so.
 6. **Roosevelt's case year:** the table uses 2012. Check it against the ordinance date in the coding doc before anything else.
 7. **Earlier note:** the earlier round's figures (+79 against about 600–880 units) are recorded as the reason for the check. They do not set its result.
+
+**Added before reading the result (audit, 21:24 UTC):**
+
+8. **Independence:** if Seattle's lot-table homes already come from SDCI permits, this check is not independent. It then tests only placement, de-duplication and window years. The result says which applies.
+9. **Denominator:** report Roosevelt's ¼-mile reform and comparison lot acres against a scripted area for the same polygons, since small acreage can inflate the rate as much as a wrong count.
+10. **If it fails and no coding error is found:** Roosevelt stays held, set 3 stays out of claims, and this doc says "unit count not confirmed".
+11. **Any fix under step 5** is a proposal to the audit before it changes any number.
+12. **Terms:** record the SDCI permits terms (76t5-zqzr) under the contest standard.
