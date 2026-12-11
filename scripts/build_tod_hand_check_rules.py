@@ -11,8 +11,7 @@ New York (DOB new-building jobs; building from MapPLUTO 18v1, the lot vintage of
 building standing on the lot in 18v1 when 18v1 YearBuilt >= the job's fully-permitted year - 1.
   nyc_hotel        18v1 building class hotel (H*) or condo hotel unit (RH): the job's "dwelling units" are rooms.
                    The standing job(s) on the lot together keep only 18v1 UnitsRes (residential units; 0 for hotels).
-  nyc_condo_hotel  class RC (commercial condo) with 0 residential units in a building of 10+ floors (condo-hotels
-                   such as 246 Spring St): as above, UnitsRes (0).
+  nyc_condo_hotel  class RC (commercial condo) with 0 residential units in a building of 10+ floors (condo-hotels): as above, UnitsRes (0).
   nyc_institution  class I* (hospital, nursing and health) or N* (asylums, homes for the aged, shelters): beds or
                    rooms, not homes (same rule as the other cities' hand check): UnitsRes.
   nyc_hotel_condo  condo class (R*) tower of 20+ floors with one standing job and 18v1 UnitsTotal < 60% of the job's

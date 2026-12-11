@@ -130,7 +130,7 @@ All data are fetched by script, with the source, date, size and checksum recorde
 
 - **The law's addition:**
   - Lower at the ends of its range: 2,280 to 5,791 (90%). Central: 7,580 to 12,010 (each place left out). Upper: 9,089 to 16,771 (each place left out).
-  - Upzoning with new transit lines (the 2×2): 13,451; minus the growth already under way before the reforms: 5,624 (AQ-075). Former option D lower 824 (best lot model). Line-age matched: 6,932.
+  - Upzoning with new transit lines (the 2×2): 13,451; minus the growth already under way before the reforms: 5,624 (AQ-075). **Development checks only (owner 2026-12-10):** some station opening years behind these two were read by hand from transit agency web pages (`reference/tod_stop_grade_opening_handcoded.csv`), so under the contest organizers' answer on manual data they are shown on How sure, not on the chart, and no tool number depends on them. Former option D lower 824 (best lot model). Line-age matched: 6,932.
   - District of 10%: 8,347; of 25%: 20,868 (the upper line's method). Straight line through the places at 15%: 8,143.
   - Former lines for the broader law, recomputed with the corrected lot data: central 13,686 (shown as 13,229, AQ-070), strong 17,148 (Auckland, its own yearly pattern), little −70 (shown as 43, AQ-069). Earlier: Los Angeles TOC 171, drift rule 1,196 (AQ-068), Stacy et al. 2,509.
   - Final year smoothed: same totals, with 2,248 homes in 2031 instead of 664 (central).

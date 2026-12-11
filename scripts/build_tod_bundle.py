@@ -193,7 +193,7 @@ SENS_LABELS = {
     ("where_homes_land", "b_half"): ("All 15-minute stops count within ½ mile", "Bus stops get the same ½ mile as stations in the area counted as near stops. The law's extra homes stay the same."),
     ("baseline_only", "baseline_low"): ("Low current-law path", "The low end of a range that aims at 90%, built from all states' past five-year outcomes and set around Wisconsin's central (0.46 times the central)."),
     ("baseline_only", "baseline_high"): ("High current-law path", "The high end of a range that aims at 90%, built from all states' past five-year outcomes and set around Wisconsin's central (1.77 times the central)."),
-    ("baseline_only", "census_as_published"): ("Milwaukee's apartments as the Census published them", "The Census permit file misses most of Milwaukee's apartments; the main case uses the city's property file instead."),
+    ("baseline_only", "census_as_published"): ("Milwaukee's apartments as the Census published them", "The Census permit file misses most of Milwaukee's apartments; the main case fills them in with the ACS screen used for every under-reporting place (shared baseline v5)."),
 }
 TORNADO = {
     "current": [
@@ -370,6 +370,10 @@ def build_statewide() -> dict:
 # ---- the uniform range display (docs/UNIFORM_DISPLAY_SPEC.md) -------------------------------------
 RANGE_UNIT = "extra homes permitted near major transit stops, Wisconsin, Years 1–5"
 # Side lines across the range (spec, "Side lines"): label, the reference file and line, and one plain sentence.
+# The two new-line readings use station opening years partly read by hand from agency web pages, so they are
+# development checks only and sit on How sure, not the chart (contest organizers' answer on manual data, owner
+# 2026-12-10: "sidelines don't need to be hosted").
+HOWSURE_ONLY = {"new_lines_2x2", "new_lines_trend"}
 TOD_SIDE_LINES = [
     ("average", "Average district place, 11 places (the former central)", "tod_optiond_line.csv", "optiond_average",
      "The average measured effect of the 11 places that zoned a district near their stops, applied to Wisconsin's land within ¼ mile."),
@@ -378,7 +382,8 @@ TOD_SIDE_LINES = [
     ("scaled15", "Average scaled to a 15% district (11 places)", "tod_causal_lines.csv", "upper_average_scaled_15",
      "The same average, scaled up from the places' 12% of land to the law's 15%; bigger districts gained less per acre."),
     ("new_lines_2x2", "Rezoning near new transit lines, 2×2 (9 places)", "tod_causal_lines.csv", "causal_upper_2x2",
-     "Rezoned stops on lines that were new at the time, against new-line stops that were not rezoned."),
+     "Rezoned stops on lines that were new at the time, against new-line stops that were not rezoned. A development check: "
+     "some opening years were read by hand from transit agency web pages, so it is not on the chart."),
     ("new_lines_trend", "Same minus the growth already under way before the reforms", "tod_causal_lines.csv", "whatif_2x2_trend_adjusted",
      "The 2×2 reading after taking out the faster growth those stops already had before any reform (its before-reform check failed)."),
 ]
@@ -430,7 +435,7 @@ def build_range90(sw: dict) -> tuple[dict, list]:
     side = []
     for sid, label, fname, line, note in TOD_SIDE_LINES:
         v = float(pd.read_csv(REF / fname).set_index("line").loc[line, "extra_homes_2027_2031"])
-        side.append({"id": sid, "label": label, "value": r(v, 1), "where": "chart", "note": note,
+        side.append({"id": sid, "label": label, "value": r(v, 1), "where": "howsure" if sid in HOWSURE_ONLY else "chart", "note": note,
                      "source": f"reference/{fname} ({line})"})
     return range90, side
 

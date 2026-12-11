@@ -161,8 +161,8 @@ COUNT_RE = re.compile(r"\b" + NUM + r"\s+((?:[a-z\-/()]+\s+){0,3}?)" + UNITWORD)
 BAD_WORDS = re.compile(r"lock|storey|stor(?:age)?|parking|a/c|\bac\b|air|hrv|mechanical|heat|condens|hvac|rooftop|"
                        r"commercial|retail|office|cru|amenity|bike|bicycle|electrical|loading|hotel|room|"
                        r"sleeping|housekeeping")  # sleeping/housekeeping: added after the first run (fix)
-# Fix after the first run (labelled in the plan's results): street addresses ("1020 Nootka St - dwelling unit") and a
-# builder's name ("360 Dream Homes Ltd") were read as counts. A match is now dropped if a word between the number and
+# Fix after the first run (labelled in the plan's results): street addresses (an address followed by " - dwelling unit") and a
+# builder's name starting with a number were read as counts. A match is now dropped if a word between the number and
 # "units" is a street word, if the unit word is singular and N > 1, or if "ltd/inc/corp" follows.
 STREET = {"n", "s", "e", "w", "av", "ave", "avenue", "st", "street", "dr", "drive", "rd", "road", "blvd", "way", "pl",
           "place", "cres", "crescent", "ln", "mews", "hwy", "mall", "kingsway", "broadway", "-"}
