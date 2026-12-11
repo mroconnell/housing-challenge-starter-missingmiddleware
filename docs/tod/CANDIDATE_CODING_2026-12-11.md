@@ -146,3 +146,25 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
   - County Assessor: no robots.txt (404); only a copyright line.
   - City Planning ArcGIS: no robots.txt; an "as is" disclaimer.
   - Neither bars scripts or our use. No saved copy and no committed lot-level Los Angeles file. (Moot now that Warner Center is out.)
+
+## San Francisco measured by script (2026-12-11, before any effect)
+
+- **Code:** `scripts/run_tod_sf_candidates_check.py`.
+- **Outputs:** `reference/tod_later_round_sf_district_share.csv` and `reference/tod_later_round_sf_permit_coverage.csv`. No parcel ids, owners or addresses.
+- **Zoning before and after:** SF Planning's yearly "Historic Zoning Districts" and "Historic Height & Bulk Districts" snapshots on DataSF.
+  - Balboa Park: 2009 before, 2010 after. The 2010 snapshot leaves out the 2015 extension.
+  - Glen Park: 2012 before, 2013 after.
+  - The script checks that the plan zones are absent before and present after.
+
+| Place | Lot share at reform stops | At comparison stops | Difference (like the 11) | Acre share | Test 1 |
+|---|---:|---:|---:|---:|---|
+| Balboa Park 2009 | 2.66% | 0.08% | 2.58% | 6.4% | Passes |
+| Glen Park 2012 | 5.29% | 0.0% | 5.29% | 4.2% | Passes |
+
+- **Glen Park:** 55 lots rezoned within ¼ mile. All count as upzoned under the homes-per-acre convention, including the 30 that lost height (40 ft to 30 ft). The old NC-2 zone allowed about 54 homes per acre; the new rule gives about 105.
+- **Balboa Park permit check (set in advance):** passes. Every year 2002–2018 has permits with unit counts. City-issued units are 0.94–1.44 times the Census count for the county.
+- **Licences:**
+  - permits and parcels: Open Data Commons Public Domain Dedication and License;
+  - zoning snapshots: blank licence field, with nothing barring scripts or use, so they pass the contest standard;
+  - stops: BTS CC BY 3.0 US.
+- **Later round result:** Roosevelt, Balboa Park and Glen Park pass. U District, Warner Center, Cornfield, Denver 61st & Peña and Portland Mixed Use Zones are out.
