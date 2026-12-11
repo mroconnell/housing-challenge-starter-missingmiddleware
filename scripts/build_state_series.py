@@ -113,8 +113,14 @@ def build(log=print) -> None:
     me_pdf = SS / "me" / me_ut_fetch.MAINE_FILE
     add("ME_statewide", {2025: me["adus"]}, me_pdf)
     ut = me_ut_fetch.utah_counts(SS / "ut", GAZ_PLACE, B25024)
+    # Audit 2026-12-11: a source file that differs from the recorded checksum is flagged, not fatal. The new file is
+    # used when its parse checks pass (each parser raises if its table, totals or row checks fail); any number it
+    # moves is listed by flag_changes below.
+    for name, same in me_ut_fetch.compare_with_rehosted(SS / "me", SS / "ut").items():
+        if not same:
+            log(f"WARNING: {name} differs from its recorded checksum (reference/source_checksums); new file used")
     if ut["extracts_match_rehosted"]:
-        log(f"note: Utah extracts differ from the rehosted extracts: {ut['extracts_match_rehosted']}")
+        log(f"WARNING: Utah extracts differ from the recorded checksums: {ut['extracts_match_rehosted']}")
     add("UT_mih", ut["counts"], SS / "ut" / me_ut_fetch.UTAH_FILES[2025])
     ma_path = SS / "ma" / ma_eohlc.FILENAME
     if not ma_path.exists():
