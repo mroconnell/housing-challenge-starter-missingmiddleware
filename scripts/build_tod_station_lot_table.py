@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import urllib.error
 from pathlib import Path
 
 import numpy as np
@@ -360,7 +361,18 @@ def main(argv=None) -> None:
     out = Path(a.out_dir)
     if a.case in ext:
         mod, cfg = ext[a.case]
-        D, S = mod.build(a.case)
+        try:
+            D, S = mod.build(a.case)
+        except (OSError, urllib.error.URLError) as e:   # missing raw files, network or HTTP error (URLError: HTTPError too)
+            if a.case != "charlotte_2019":
+                raise
+            # nothing is written or removed: the station model reads the licensed fallback copy
+            # (reference/rehosted/tod_charlotte/, CC BY-NC-SA 4.0) when the counted tables are missing
+            from missing_middleware.tod import charlotte_fallback as CF
+            print(f"[FALLBACK] {a.case} live build failed ({type(e).__name__}: {e}). The station model will read "
+                  f"reference/rehosted/tod_charlotte/ when the counted tables are missing, or with --use-fallback. "
+                  f"Licence: {CF.LICENCE}.", file=sys.stderr, flush=True)
+            raise SystemExit(3)
         CASES[a.case] = cfg
         D["implausible"] = D.get("implausible", False) | implausible(D)
     else:

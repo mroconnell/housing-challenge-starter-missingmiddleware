@@ -67,13 +67,16 @@ def king_permit_years(case: str, E: pd.DataFrame, out: Path = OUT) -> pd.Series:
     return pd.Series(out, index=E.index, dtype=float)
 
 
-def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT) -> pd.DataFrame:
+def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT, E: pd.DataFrame | None = None,
+                  H: pd.DataFrame | None = None) -> pd.DataFrame:
     """Window totals per lot recomputed from the per-building events, on one date type for both sides of the case:
     mode "permit_est" (actual permit year, else completion year minus the county's gap) or "completed". Where a case
     has both a permit file and county year built for the same buildings without a one-to-one match (LA, San Diego),
-    only the source used on both sides (county year built) is read, to avoid counting a building twice."""
+    only the source used on both sides (county year built) is read, to avoid counting a building twice.
+    E and H, when given, replace the events file and the hand-check rows (the Charlotte licensed fallback)."""
     import build_tod_station_lot_table as B
-    E = pd.read_parquet(src / f"events_{case}.parquet")
+    if E is None:
+        E = pd.read_parquet(src / f"events_{case}.parquet")
     if "match" in E:
         E = E[E["match"] != "completed_only_near_permit"]
     elif E.completed_year.notna().any() and E.permit_year.notna().any():
@@ -88,7 +91,7 @@ def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT) -> pd.
         out[col] = E[yr.between(a, b)].groupby("lot_index").homes.sum().reindex(out.index).fillna(0)
     # hand-check corrections (every lot with 100+ new homes): wrong counts take the corrected number, duplicates 0
     if mode == "permit_est":
-        H = B.load_hand_check()
+        H = B.load_hand_check() if H is None else H
         H = H[(H["case"] == case) & H.lot_index.isin(out.index) & H["class"].isin(["wrong count", "duplicate"])]
         for _, r in H.iterrows():
             col = "homes_after_win" if r["window"] == "after" else "homes_before_win"
@@ -98,16 +101,52 @@ def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT) -> pd.
     return out
 
 
-def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None) -> pd.DataFrame:
-    """Effects of every case in src (default: the training cases); only = one case of src."""
+def charlotte_inputs(src: Path, use_fallback: bool) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame] | None:
+    """Charlotte 2019 from the licensed fallback copy (reference/rehosted/tod_charlotte/, CC BY-NC-SA 4.0) when
+    --use-fallback is passed or the counted tables from the live fetch and build are missing or unreadable; None
+    means: read the counted tables as usual."""
+    from missing_middleware.tod import charlotte_fallback as CF
+    if src != OUT:
+        return None
+    reason = "--use-fallback passed" if use_fallback else None
+    if reason is None:
+        if not CF.counted_available(src):
+            reason = "counted tables from the live fetch and build are missing"
+        else:
+            try:
+                pd.read_parquet(src / f"lots_{CF.CASE}.parquet", columns=["band"])
+                pd.read_parquet(src / f"events_{CF.CASE}.parquet", columns=["lot_index"])
+            except Exception as e:  # noqa: BLE001 - any unreadable counted file sends the case to the fallback
+                reason = f"counted tables unreadable ({type(e).__name__})"
+    if reason is None:
+        return None
+    out = CF.load()
+    CF.log_used(reason)
+    return out
+
+
+def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None, use_fallback: bool = False) -> pd.DataFrame:
+    """Effects of every case in src (default: the training cases); only = one case of src. Charlotte 2019 may come
+    from its licensed fallback copy (charlotte_inputs)."""
+    from missing_middleware.tod.charlotte_fallback import CASE as CLT
     rows = []
-    for f in sorted(src.glob("lots_*.parquet")):
-        case = f.stem.removeprefix("lots_")
+    clt = charlotte_inputs(src, use_fallback) if not only or only == CLT else None
+    files = {f.stem.removeprefix("lots_"): f for f in src.glob("lots_*.parquet")}
+    if clt is not None:
+        files[CLT] = None
+    for case in sorted(files):
+        f = files[case]
         if only and case != only:
             continue
-        D = pd.read_parquet(f, columns=["group", "band", "homes_existing", "homes_before_win", "homes_after_win", "in_reform_area", "implausible", "acres_land"])
-        if mode != "stored" and (src / f"events_{case}.parquet").exists():
-            D = event_windows(case, D, mode, src)
+        cols = ["group", "band", "homes_existing", "homes_before_win", "homes_after_win", "in_reform_area", "implausible", "acres_land"]
+        if case == CLT and clt is not None:
+            D = clt[0][cols]
+            if mode != "stored":
+                D = event_windows(case, D, mode, src, E=clt[1], H=clt[2])
+        else:
+            D = pd.read_parquet(f, columns=cols)
+            if mode != "stored" and (src / f"events_{case}.parquet").exists():
+                D = event_windows(case, D, mode, src)
         D = D[~D.implausible.fillna(False)]
         yb, ya = windows(case)
         g = D.groupby(["group", "band"]).agg(e=("homes_existing", "sum"), b=("homes_before_win", "sum"), a=("homes_after_win", "sum"),
@@ -182,6 +221,9 @@ def main() -> None:
     ap.add_argument("--dates", choices=["stored", "permit_est", "completed"], default="permit_est")
     ap.add_argument("--candidate", help="measure one case from data/processed/tod_station_area/candidates/ only")
     ap.add_argument("--write", help="with --candidate: file name in reference/ for its effects (same columns as by_city)")
+    ap.add_argument("--use-fallback", action="store_true",
+                    help="read Charlotte 2019 from its licensed fallback copy (reference/rehosted/tod_charlotte/, "
+                         "CC BY-NC-SA 4.0) instead of the counted tables; used anyway when those are missing")
     a = ap.parse_args()
     if a.candidate:
         C = city_level(case_effects(a.dates, CANDIDATES, a.candidate))
@@ -190,7 +232,7 @@ def main() -> None:
         if a.write:
             C.round(4).to_csv(REFERENCE / a.write, index=False)
         return
-    E = case_effects(a.dates)
+    E = case_effects(a.dates, use_fallback=a.use_fallback)
     C = city_level(E)
     pd.set_option("display.width", 200)
     print(C.round(2).to_string(index=False))

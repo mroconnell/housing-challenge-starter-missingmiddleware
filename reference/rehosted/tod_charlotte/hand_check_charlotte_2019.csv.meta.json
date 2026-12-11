@@ -1,0 +1,12 @@
+{
+  "title": "Charlotte 2019 TOD station-area inputs, de-identified (hand_check_charlotte_2019.csv)",
+  "contents": "hand-check corrections the model applies, on fallback row numbers",
+  "rows": 1,
+  "licence": "CC BY-NC-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+  "credit": "City of Charlotte and Mecklenburg County GIS (see README.md in this folder)",
+  "apache_note": "Not covered by the repository's Apache-2.0 licence",
+  "derived_from": "reference/tod_hand_check_corrections.csv",
+  "rehost_basis": "Owner approval 2026-12-11, under the audit's conditions (audit/noncommercial_licence_check_2026-12-11.md)",
+  "sha256": "e7f521e7b0881928b2947ef7d694c0b2addecd8c79954496bb450623bfe9172d"
+}

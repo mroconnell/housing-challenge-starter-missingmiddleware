@@ -38,6 +38,7 @@ import hashlib
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -494,7 +495,18 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     for c in a.city or list(FETCHERS):
         print(f"== {c}")
-        FETCHERS[c](a.refresh)
+        if c != "charlotte":
+            FETCHERS[c](a.refresh)
+            continue
+        try:
+            FETCHERS[c](a.refresh)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:   # URLError covers HTTPError
+            # live Charlotte sources failed: the station model reads the licensed fallback copy instead
+            # (reference/rehosted/tod_charlotte/, CC BY-NC-SA 4.0) whenever the counted lot tables are missing
+            from missing_middleware.tod import charlotte_fallback as CF
+            print(f"[FALLBACK] charlotte live fetch failed ({type(e).__name__}: {e}). The station model will read "
+                  f"reference/rehosted/tod_charlotte/ when data/processed/tod_station_area/lots_{CF.CASE}.parquet is missing, "
+                  f"or with --use-fallback. Licence: {CF.LICENCE}.", file=sys.stderr, flush=True)
 
 
 if __name__ == "__main__":
