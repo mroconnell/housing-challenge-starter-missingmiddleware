@@ -1,0 +1,75 @@
+# TOD study set under the terms rule: plan (draft, 2026-12-11; for the audit, then Ryan)
+
+## Why this plan
+
+- **Ryan's terms rule (2026-12-10)** removes some places from the 11. The audit (2026-12-11) drops Philadelphia, Charlotte and New York. New York can come back only if its before-years lots are rebuilt under their own plan.
+- **The audit's warning:** adding new places now, after the 7-place and drop results are known, could tune the set to the answer.
+- **This plan fixes three things before any run:**
+  - one inclusion rule;
+  - a commitment to include every place that passes;
+  - a "post hoc" label on the new set, shown beside the surviving original places alone.
+
+## The inclusion rule (one rule, set before results)
+
+The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner request of 2026-11-02, written before any of this), plus the terms rule. A place is in if all of these hold:
+
+1. **District-sized:** under 30% of lot land within ¼ mile of the reform stops is upzoned.
+2. **City-mapped:** the city mapped the station areas itself, not owner by owner.
+3. **By right:** apartments at least partly by right (design review or a bonus is allowed).
+4. **Dense enough:** at least about 15 homes per acre allowed.
+5. **Data:** homes by lot and year for about 6 years before and 5 after, plus lots and the reform area, all fetched by script.
+6. **Terms:** every source passes the terms rule (a written grant, cited).
+7. **Transit:** rail or rapid transit (including busways) at or near the reform stops. Whether service was running in the window is a trait, not a test (as for Salt Lake City and Saint Paul today).
+
+- **Already traits, not tests:** affordability rules, rail opening mid-window, and former industrial land.
+- **Chicago exception:** Chicago 2015 fails tests 2 and 3. It is in the 11 by the size rule (it is not station-targeted). It stays, as today, and is flagged.
+
+**Commitment:** every place that passes goes in, whatever its effect. No place is left out after its result is seen.
+
+## Every candidate, with the verdict
+
+- **Coding source:** codes come from `OPTION_D_CANDIDATES.md`, coded 2026-11-02, before these results. A place marked "to code" is coded under this rule before its lot table is run.
+- **Measuring rule:** where a district share is still unmeasured, it is measured with the script already used for the 11 before any effect is computed.
+
+| Place | Verdict | Reason |
+|---|---|---|
+| Chicago 2015, Denver 2018, Portland 2020, Seattle Mount Baker 2014, Seattle Othello 2012, Salt Lake City 2010 | **In** (original) | Pass; terms pass |
+| Austin 2009 | **In** (original, source swap) | Lots move to the city's public-domain land-use layer. The appraisal-district caveat is Ryan's call |
+| Saint Paul 2011 | **In** (original, source swap) | Homes move to the Met Council permit survey (public domain); lots to the Metro 7-county parcels (public domain) |
+| Philadelphia | Out | Terms: "reserves all rights" |
+| Charlotte 2019 | Out | Terms: no clean homes source |
+| New York (23 rezonings) | Out unless rebuilt | Terms: before-years lots only on the "All rights reserved" archive |
+| Seattle Roosevelt 2012 | **In** (new) | Passed the group rule on 2026-11-02 ("fits, trait flagged": rail opened 2021). Lot table built |
+| Seattle U District 2017 | To code | Not in the 2026-11-02 review. Share unmeasured; mandatory affordability is a trait |
+| Los Angeles Warner Center 2013 | To code | Not in the 2026-11-02 review. Busway (counts under test 7). Thin comparison land |
+| Los Angeles Cornfield Arroyo Seco 2013 | To code | Not in the 2026-11-02 review. Mostly industrial (a trait) |
+| Toronto Eglinton 2014 | Out | Fails test 5: the lot list must be rebuilt by hand from by-law diagrams |
+| Minneapolis Hiawatha 2008–12 | Out | Fails test 5: unit counts start in 2010 |
+| Ottawa TD 2012 | Out | Fails test 1 (broad) and test 5 (0–2 before years) |
+| Phoenix 2015 | Out | Fails test 2 (owner by owner) |
+| Raleigh 2024 | Out | Fails test 5 (too new) |
+| New Rochelle 2015 | Out | Fails test 1 (broad) |
+| San Francisco Market & Octavia 2008 | Out | Fails test 1 (broad) and test 3 (partly discretionary) |
+| White Flint 2010, Tysons 2010 | Out | Fails tests 1 and 2 |
+| Bellevue BelRed 2009 | Out | Fails test 1 (about 50% of land) and test 6 (terms) |
+| Honolulu 2017, Los Angeles TOC 2017, San Diego 2021, Chicago 2022 | Out | Fail test 1 (52–100% of land) |
+| Portland Mixed Use Zones 2018; Denver 61st & Peña 2016; San Francisco Balboa Park 2009 and Glen Park | Not coded | Suggested by a helper today, after the results. Left out of this round so the set is not chosen after seeing results. Listed for a future round |
+| All other rows of `reference/tod_cases.csv` | Out | See `docs/tod/TOD_PLACES_CONSIDERED.md` for each reason |
+
+## What gets reported
+
+- **Two results side by side:**
+  - the surviving original places alone (8: Chicago, Denver, Portland, Mount Baker, Othello, Salt Lake City, Austin, Saint Paul);
+  - the post hoc set (those 8, Roosevelt, and any "to code" place that passes).
+- **For each:** the central, the fake-stops range rebuilt, the detectable size, and the leave-one-out range for every place.
+- **When the detectable size is above the effect,** the wording is "can't tell from the fake stops", not "no effect". No zero floor.
+- **Stop rule:** 8 places meets the stop rule exactly.
+
+## Wisconsin side (separate, and larger)
+
+- **Milwaukee:** lots move to MPROP (CC BY).
+- **Madison:** acres need written permission from the city, or another source. No run until this is settled.
+
+## Not done yet
+
+- No code or numbers are changed. The audit reviews this plan first, then Ryan.

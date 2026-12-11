@@ -98,3 +98,17 @@
 - **Wisconsin side:**
   - Milwaukee lots move to MPROP (CC BY).
   - Madison needs a plan before any rerun.
+
+## Citations for the replacement sources (read 2026-12-11)
+
+| Source | Quote | Where read |
+|---|---|---|
+| Austin open data portal (covers Land Use Inventory Detailed, 7vsm-dvxg; its metadata notes no other licence) | "Unless otherwise noted in metadata, datasets … are in the public domain" | https://data.austintexas.gov/stories/s/ranj-cccq (Terms of Use, Licensing Summary), read in a browser on 2026-12-11 |
+| Met Council Residential Permits (Saint Paul homes) | "public domain under the Minnesota Government Data Practices Act" | gis.data.mn.gov item 6745b514… (metadata), read 2026-12-11 |
+| Metro Regional Parcel Dataset (includes Ramsey County, so Saint Paul) | "Use Constraints: None. This dataset is public domain" | Metro Regional Parcel Points metadata (Year End 2025), https://gisdata.mn.gov/dataset/us-mn-state-metrogis-plan-regonal-parcels-2025; lists Ramsey among the 7 counties |
+| Seattle Open Data Policy OD-1 (2016), Section 1.D | "without registration requirement, license requirement or restrictions on their use" | https://www.seattle.gov/Documents/Departments/SeattleGovPortals/CityServices/OpenDataPolicyV1.pdf. It covers "Datasets on the Open Data Portal", so it applies to layers on data.seattle.gov |
+| Los Angeles permits (dyxf-7hc4, e67z-kt2n, pi9x-tg5x) | Licence field: CC BY 4.0 | data.lacity.org dataset metadata (helper read, 2026-12-11) |
+| Los Angeles parcels, zoning and specific plans (qyra-qm2s, rryw-49uv, d9ip-g3wa) | Licence field: CC0 | data.lacity.org dataset metadata (helper read, 2026-12-11) |
+
+- **Austin caveat (Ryan's call):** the land-use layer's shapes come from the appraisal district's parcel layers, and the appraisal district bans bulk download. The city publishes this layer under its own public-domain terms.
+- **Seattle caveat:** OD-1 covers datasets on the city portal. The 2010 parcel-capacity layer must be fetched from data.seattle.gov for the policy to apply.
