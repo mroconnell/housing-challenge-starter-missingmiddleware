@@ -534,7 +534,7 @@ def build_state(p: dict) -> dict:
             {"name": "Rhode Island", "kind": "state", "area": "statewide, reporting towns (state ADU report)", "role": SL},
             {"name": "Massachusetts", "kind": "state", "area": "statewide, reporting towns (EOHLC tracker)", "role": SL},
             {"name": "Maine", "kind": "state", "area": "reporting towns (2025 state housing data)", "role": SL},
-            {"name": "Utah", "kind": "state", "area": "about 90 cities and counties (Moderate Income Housing reports; internal ADUs)", "role": SL},
+            {"name": "Utah", "kind": "state", "area": "about 90 cities and counties (Moderate Income Housing reports; all ADU types, building permits, August to July)", "role": SL},
             {"name": "Seattle", "kind": "city", "area": "city permits (in Washington's series)", "role": LL},
             {"name": "Portland", "kind": "city", "area": "city permits (in Oregon's series; fee-waiver years dropped)", "role": LL},
             {"name": "Austin", "kind": "city", "area": "city permits", "role": LL},
