@@ -227,3 +227,27 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
 - Lot traits come from 2025 land use. Undeveloped land counts as vacant. Civic, park, transport, utility and water land counts as public and gets no census homes.
 - The Travis County cut is kept. A full-city variant raises the comparison lots within ¼ mile to 80; test 1 is unchanged.
 - The trait columns added later must be re-run before the swap file is used.
+
+## Audit follow-ups on the Balboa rule and the Austin swap (2026-12-11, before any effect)
+
+Counts only. No effect, rate or homes by group was computed.
+
+**San Francisco**
+- **Santa Rosa is shared.** "San Jose Ave & Santa Rosa Ave" is one of Balboa's 7 reform stations. It is also one of Glen Park's 2. It stays reform in both main tables.
+- **Pre-registered variant:** Santa Rosa left out of both cases (lots nearest it dropped). Files: `candidates/variants/*__no_santarosa.parquet`.
+  - Test 1: Balboa 1.25% (38 of 3,045 lots); Glen Park 5.29% (55 of 1,039). Both pass.
+- **Shared ¼-mile lots (main tables):** 3,761 lots.
+  - 912 are reform lots in both cases (all at Santa Rosa).
+  - 2,849 are comparison lots in both.
+  - With the variant: 2,849, all comparison.
+- **One distance measure.** The other-case exclusion now measures to lot polygons, as the reform rule does (was lot centre points).
+  - The main and no-Church St tables did not change.
+  - The nearest-only variant now leaves out 2 stations for Balboa (was 1) and 7 for Glen Park (was 6). Its lot counts did not change.
+
+**Austin**
+- **Old build's id placements were wrong.** The counted TCAD build placed 66 permits by property id. The id check (median about 30 km from the permit point) says these were wrong. The TCAD path still does it, to reproduce that build.
+- **Time mismatch, labelled.** 2025 land use sets the vacant and public flags. These weight the spread of 2010 census homes.
+- **Primary and variant.**
+  - Primary: Travis County part. 8 comparison lots within ¼ mile; test 1 26.34%.
+  - Pre-registered variant: full city. 80 comparison lots within ¼ mile; test 1 26.34%. File: `candidates/austin_swap/variants/lots_austin_2009__fullcity.parquet`.
+- **Trait columns added.** `scripts/enrich_tod_station_lots.py` was run on `candidates/austin_swap/lots_austin_2009.parquet`, in place. Its columns now match the counted file's 111. Block group and tract traits were found for every lot.

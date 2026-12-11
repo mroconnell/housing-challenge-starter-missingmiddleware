@@ -19,7 +19,10 @@ allowed homes per acre rose), matched on the condominium set (mapblklot).
 Stops: all BTS National Transit Map rail stops inside San Francisco (BART, Muni; stop types 0, 1, 2, 12), platforms
 within 150 m merged (run_tod_sf_candidates_check.sf_stations). Reform stations (audit, set before any effect): the
 original places' rule (cluster_west.stops): any station within 1/2 mile of the case's upzoned lots (distance to the
-lot polygons). For Balboa Park this adds Muni "San Jose Ave & Ocean Ave". Sensitivity (--reform-rule nearest_only):
+lot polygons). For Balboa Park this adds Muni "San Jose Ave & Ocean Ave"; "San Jose Ave & Santa Rosa Ave" is a reform
+station of both cases (kept as reform in each; pre-registered variant --leave-out-stations "Santa Rosa Ave" drops it
+from both, written as candidates/variants/*__no_santarosa.parquet). The other-case exclusion below uses the same
+polygon distance. Sensitivity (--reform-rule nearest_only):
 the earlier rule, stations within 250 m of the case's BART station (as in the share check), written as
 candidates/variants/*__nearest_only.parquet. Comparison: the city's other stations (in-city comparison, as cluster_west). As in
 cluster_north, stations within 1/2 mile of the OTHER SF case's upzoned lots are left out when that case's reform year
@@ -350,11 +353,17 @@ def stops(case: str, L: pd.DataFrame, log: dict) -> tuple[pd.DataFrame, np.ndarr
             continue
         oy = int(other.rsplit("_", 1)[1])
         if c["before"][0] <= oy <= c["after"][1]:
+            # same measure as the reform rule: distance to the other case's upzoned lot polygons (audit 2026-12-11;
+            # was distance to lot centre points)
             U = upzoned(other)
-            d = X.nearest_lowest(st.x.values, st.y.values, U.x.values, U.y.values)[1]
+            d = X.distance_within(st.x.values, st.y.values, list(U.geometry), HALF + 1.0)
             out |= (d <= HALF) & ~ref
     log["stations_left_out_other_sf_case"] = int(out.sum())
     out |= rezoning_screen(case, st, ~ref & ~out, L, log)
+    if LEAVE_OUT_NAMES:     # pre-registered variant: stations left out whatever their group (e.g. a reform station shared by both cases)
+        lo = st.stop_name.astype(str).str.contains("|".join(map(re.escape, LEAVE_OUT_NAMES))).values
+        log["stations_left_out_any_group"] = sorted(st.stop_name[lo].astype(str).tolist())
+        out |= lo
     if DROP_NAMES:
         named = ~ref & st.stop_name.astype(str).str.contains("|".join(map(re.escape, DROP_NAMES))).values
         log["stations_left_out_by_name"] = sorted(st.stop_name[named & ~out].astype(str).tolist())
@@ -383,6 +392,7 @@ def upzoned(case: str) -> pd.DataFrame:
 # --------------------------------------------------------------------------- build
 
 DROP_NAMES: tuple = ()      # runner --drop-stations: comparison stations whose name contains any of these are left out
+LEAVE_OUT_NAMES: tuple = ()  # runner --leave-out-stations: stations (reform or comparison) whose name contains these
 REFORM_RULE = "half_mile"   # runner --reform-rule: half_mile (original places' rule) or nearest_only (250 m of BART; sensitivity)
 
 
@@ -476,12 +486,18 @@ def main(argv=None) -> None:
     ap.add_argument("--reform-rule", choices=["half_mile", "nearest_only"], default="half_mile",
                     help="reform stations: within 1/2 mile of the upzoned lots (default, original places' rule) or "
                          "nearest_only (within 250 m of the BART station; sensitivity, written to candidates/variants/)")
+    ap.add_argument("--leave-out-stations", nargs="*", default=[],
+                    help="variant: leave out stations of either group whose name contains these (pre-registered "
+                         "2026-12-11: 'Santa Rosa Ave', the reform station Balboa Park and Glen Park share); lots "
+                         "nearest them are dropped; written to candidates/variants/")
     a = ap.parse_args(argv)
-    global DROP_NAMES, REFORM_RULE
+    global DROP_NAMES, REFORM_RULE, LEAVE_OUT_NAMES
     DROP_NAMES = tuple(a.drop_stations)
+    LEAVE_OUT_NAMES = tuple(a.leave_out_stations)
     REFORM_RULE = a.reform_rule
-    out = OUT / "variants" if (DROP_NAMES or REFORM_RULE != "half_mile") else OUT
-    tag = ("__no_" + "_".join(n.lower().replace(" ", "").replace(".", "") for n in DROP_NAMES)) if DROP_NAMES else ""
+    out = OUT / "variants" if (DROP_NAMES or LEAVE_OUT_NAMES or REFORM_RULE != "half_mile") else OUT
+    names = DROP_NAMES + LEAVE_OUT_NAMES
+    tag = ("__no_" + "_".join(n.lower().replace(" ", "").replace(".", "").removesuffix("ave") for n in names)) if names else ""
     tag += "__nearest_only" if REFORM_RULE == "nearest_only" else ""
     if a.fetch:
         fetch(a.refresh)

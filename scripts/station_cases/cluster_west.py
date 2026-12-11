@@ -240,11 +240,16 @@ def portland_lots() -> pd.DataFrame:
 # it is kept only for reproducing old builds and is reached only with AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE = True
 # (runner flag --austin-tcad-fails-contest-data-rule).
 AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE = False
-AUSTIN_FULL_CITY = False          # sensitivity: keep the Williamson and Hays parts of the city (the land-use layer covers them)
+# Primary: the Travis County part of the city (as the old build). Pre-registered variant (2026-12-11): the full city
+# (adds Northwest Park & Ride as a comparison station; 80 comparison lots within 1/4 mile against 8), written to
+# candidates/austin_swap/variants/lots_austin_2009__fullcity.parquet.
+AUSTIN_FULL_CITY = False
 # Placing permits that lack coordinates by their "R" + id on the land-use layer's property_id is OFF: a check on the
 # 3,873 permits that have both coordinates and an "R" id (2026-12-11) found the id-matched lot a median ~30 km from the
 # permit point, none within 100 m, so the ids do not identify the lot (same result against the old TCAD file, where
 # only 66 no-coordinate records matched). With it on, 3,458 no-coordinate records would be placed on wrong lots.
+# NOTE (audit 2026-12-11): the old counted build (lots_austin_2009.parquet from TCAD) placed those 66 records by
+# property id, wrongly by this check; the TCAD path below still does so, to reproduce that build exactly.
 AUSTIN_PLACE_BY_PROP_ID = False
 AUS_LU = RAW / "tod_cases" / "austin_landuse"
 AUS_LU_ID = "7vsm-dvxg"
@@ -256,6 +261,9 @@ AUS_LU_LICENCE = ("City of Austin Open Data Portal Terms of Use (https://data.au
                   "field is blank (no other licence noted). Caveat (owner's call): polygons are taken from appraisal "
                   "district parcel layers, published by the city under its own terms.")
 # 2025 inventory codes (coded-value domain D_PDRD_DETAILED_LANDUSE on the city's ArcGIS layer, saved as layer_info.json)
+# TIME MISMATCH (labelled, audit 2026-12-11): these 2025 land uses set vacant and public, which weight the spread of
+# 2010 census homes (existing homes at the start of 2003). A lot built on after 2003 but undeveloped or public in
+# 2025 is rare; a lot vacant in 2003 and built on by 2025 gets weight (as every lot did in the old build).
 AUS_LU_VACANT = (900,)                                        # Undeveloped (still undeveloped in 2025: undeveloped in 2003 too)
 AUS_LU_PUBLIC = (630, 640, 670, 680, 710, 720, 730, 740, 750, 810, 820, 830, 840, 850, 860, 870, 940)
 # government, education, cemeteries, cultural, parks/greenbelts, golf, camps, common areas, preserves, rail, transport,
