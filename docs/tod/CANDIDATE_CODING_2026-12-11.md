@@ -109,3 +109,24 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
 
 - **Already set:** the Balboa Park permit-start check (permits must cover 2003 on), and leaving out the 2015 Balboa extension.
 - **Fetching:** honour each portal's "Crawl-delay: 1".
+
+## Test 1 measured by script (2026-12-11, before any effect)
+
+- **Method:** the same as the original 11. The share of lot records within ¼ mile of the reform stops that fall in the reform area (by count of lots), minus the same share at comparison stops. Reform stops are those within ½ mile of the upzoned area. The method comes from `scripts/run_tod_station_model.py`, `case_effects()`, column `coverage`.
+- **Code:** `scripts/measure_tod_later_round_share.py`.
+- **Output:** `reference/tod_later_round_district_share.csv`. No parcel ids, owners or addresses.
+
+| Place | Lot share (like the 11) | Acre share (for reference) | Test 1 |
+|---|---:|---:|---|
+| Seattle U District 2017 | 65.5% (171 of 261 lots) | 68.2% | **Fails** |
+| Los Angeles Warner Center 2013 (whole plan, all 4 reform stops) | 19.9% (121 of 608 lots) | 69.9% | **Passes** |
+
+- **Warner Center sensitivity** (recorded, not used to decide):
+  - by land rather than lot count, the share is 70%;
+  - with only the 3 stations at the plan's edge, it is 51.7%;
+  - the plan is a few large lots among many small houses.
+- **Pass basis:** the like-for-like rule (lot count, ½-mile reform stops) was set in advance, so Warner Center passes. Both sensitivities are shown in the report.
+- **Seattle homes per acre:** uses the height convention (city FAR tables could not be fetched by script). All 36 rezoned polygons rose.
+- **Differences from the 11:**
+  - no implausible-lot filter (it needs home counts);
+  - no Los Angeles contamination exclusion (Transit Oriented Communities 2017 covers the whole city).
