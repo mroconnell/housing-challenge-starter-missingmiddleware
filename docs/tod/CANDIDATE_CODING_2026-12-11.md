@@ -168,3 +168,11 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
   - zoning snapshots: blank licence field, with nothing barring scripts or use, so they pass the contest standard;
   - stops: BTS CC BY 3.0 US.
 - **Later round result:** Roosevelt, Balboa Park and Glen Park pass. U District, Warner Center, Cornfield, Denver 61st & Peña and Portland Mixed Use Zones are out.
+
+## Audit acceptance of the San Francisco places (2026-12-11)
+
+- **Glen Park label for the report:** the 30 lots whose height was cut are shown as "height cut, density cap removed". Their upzone rests on the 1,000 square feet per home convention, which was fixed in advance.
+- **Small districts:** Balboa Park has 25 reform lots and Glen Park 55, so their effects will be noisy.
+  - Report each place's own effect and its leave-one-out change.
+  - Add no special weighting after the fact.
+- **Before the run:** the audit reviews the lot tables.
