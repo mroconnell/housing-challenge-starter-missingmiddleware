@@ -34,7 +34,7 @@ Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not 
 | Input | Was | Now | Why |
 | --- | ---: | ---: | --- |
 | Maine reporting share (share of people in the 182 reporting towns) | 0.73 | 0.733 | The report's own figure, read by script |
-| Minneapolis duplex-lot share (counted ADUs on a two-family lot, 2021–2025) | 0.127 (9 of 71) | 0.151 (11 of 73) | A fixed rule on the city's permit data: two-family (TFD) occupancy. The old 9 of 71 came from reading permit text and no scripted rule reproduces it |
+| Minneapolis duplex-lot share (counted ADUs on a two-family lot, 2021–2025) | 0.127 (9 of 71) | 0.151 (11 of 73) | A fixed rule replacing a text reading: two-family (TFD) occupancy in the city's permit data. No scripted rule reproduces the old 9 of 71 |
 
 ## Effect on the results (extra ADU permits in Wisconsin, Years 1–5)
 
@@ -56,6 +56,11 @@ Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not 
 - The Madison-like side study read Oregon's DLCD tables with a whitespace split. That misread rows with blank cells (2022 Coos Bay: 8, true 2).
 - It now uses `or_dlcd.parse_pdf`, which reads by column position. Its Rhode Island town counts now come from the EOH reports.
 - Only the Minneapolis rows of `madison_like_new_house_lot_by_year.csv` moved, from the fresh permit download. The vacant-lot median is unchanged.
+
+## When a source updates (audit follow-up, 2026-12-11)
+
+- Each build compares the fetched values with the committed tables before writing them.
+- New values are taken, never silently: every difference goes to `reference/statewide_series_fetch_status.csv` (previous, current, status) and is printed as a warning. Today all 63 values are unchanged.
 
 ## Tests
 

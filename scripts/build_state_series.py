@@ -139,12 +139,44 @@ def build(log=print) -> None:
                         basis="computed: one-unit detached homes in the jurisdictions that answered / all of Utah's"))
 
     adj = [vacant_lot_share(), minneapolis_duplex_share()]
+    flag_changes(rows, cov, adj, log)
     pd.DataFrame(rows).to_csv(REF / "statewide_series_counts.csv", index=False)
     pd.DataFrame(cov).to_csv(REF / "statewide_series_coverage.csv", index=False)
     pd.DataFrame(adj).to_csv(REF / "adu_count_adjustments.csv", index=False)
     log(pd.DataFrame(rows).pivot_table(index="series", columns="year", values="count").to_string())
     log(pd.DataFrame(cov)[["series", "year", "reporting_share"]].to_string(index=False))
     log(pd.DataFrame(adj)[["name", "value", "numerator", "denominator"]].to_string(index=False))
+
+
+def flag_changes(rows, cov, adj, log=print) -> pd.DataFrame:
+    """Compare the new values with the committed tables before they are overwritten (audit 2026-12-11: a source
+    that updates, such as the yearly OFM workbook, must never change a number silently). New values are taken;
+    every difference is written to reference/statewide_series_fetch_status.csv and printed."""
+    new = {("count", r["series"], r["year"]): r["count"] for r in rows}
+    new |= {("share", r["series"], r["year"]): r["reporting_share"] for r in cov}
+    new |= {("adjustment", r["name"], ""): r["value"] for r in adj}
+    old = {}
+    for kind, f, key, val in (("count", "statewide_series_counts.csv", ("series", "year"), "count"),
+                              ("share", "statewide_series_coverage.csv", ("series", "year"), "reporting_share"),
+                              ("adjustment", "adu_count_adjustments.csv", ("name",), "value")):
+        if (REF / f).exists():
+            for r in pd.read_csv(REF / f).to_dict("records"):
+                k = (kind, r[key[0]], int(r[key[1]]) if len(key) > 1 else "")
+                old[k] = r[val]
+    out = []
+    for k in sorted(set(new) | set(old), key=str):
+        o, n = old.get(k), new.get(k)
+        status = ("new" if o is None else "dropped" if n is None
+                  else "unchanged" if abs(float(o) - float(n)) < 1e-9 else "changed")
+        out.append(dict(kind=k[0], item=k[1], year=k[2], previous=o, current=n, status=status))
+    st = pd.DataFrame(out)
+    st.to_csv(REF / "statewide_series_fetch_status.csv", index=False)
+    moved = st[st.status.ne("unchanged")]
+    if len(moved):
+        log(f"WARNING: {len(moved)} fetched values differ from the committed tables (taken; see "
+            "reference/statewide_series_fetch_status.csv):")
+        log(moved.to_string(index=False))
+    return st
 
 
 def main() -> None:

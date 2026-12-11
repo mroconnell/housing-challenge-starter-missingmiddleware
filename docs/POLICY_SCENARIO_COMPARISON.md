@@ -40,7 +40,7 @@ Extra homes permitted over 2027–2031, compared with current law. Each reform s
 | **Parking** | −46,268 to +19,649 | −37.0% to +15.7% | −16.7 to +7.1 | Measured average of 74 repeal places (−1.15 per 1,000 existing homes a year) plus the spread of 20,000 placebo sets, times Wisconsin's eligible homes | Not checked against real outcomes |
 
 - **ADUs: law-side error only.** The range leaves out Wisconsin-side inputs:
-  - today's rates where they are assumed. 72% of the addition is in such places; the codings tested move the result from 9,599 to 11,092.
+  - today's rates where they are assumed. 72% of the addition is in such places; the codings tested move the result from 9,592 to 11,085.
   - how the with-law level is spread across places.
 
 **Side lines (context, never the result).**
