@@ -1,6 +1,6 @@
 structure_type,low,central,high,case
-1unit,28864.5,63348.2,111812.3,Census as published (no under-reporting screen)
-2units,3570.2,7835.5,13829.9,Census as published (no under-reporting screen)
-3_4units,293.8,644.9,1138.3,Census as published (no under-reporting screen)
-5plus,21666.1,47550.2,83928.0,Census as published (no under-reporting screen)
-all,54394.7,119378.7,210708.5,Census as published (no under-reporting screen)
+1unit,28667.1,62915.0,111047.6,Census as published (same as the baseline since v6)
+2units,3544.9,7780.0,13732.0,Census as published (same as the baseline since v6)
+3_4units,292.4,641.7,1132.6,Census as published (same as the baseline since v6)
+5plus,21329.7,46811.7,82624.6,Census as published (same as the baseline since v6)
+all,53834.1,118148.3,208536.8,Census as published (same as the baseline since v6)

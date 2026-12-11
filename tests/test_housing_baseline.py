@@ -144,22 +144,26 @@ class TestCommittedOutputs(unittest.TestCase):
         h = pd.read_csv(REF / "housing_baseline_history.csv")
         for t in hb.TYPES:
             s = h.groupby("year")[f"units_{t}"].sum()
-            # history includes the labelled Milwaukee adjustment (AQ-048), so it sums to the adjusted total
+            # v6: state_adjusted equals state_published (no Milwaukee adjustment)
             pub = r[r["structure_type"] == t].set_index("year")["state_adjusted"]
             self.assertTrue(np.allclose(s.loc[pub.index], pub, atol=0.01), t)
 
-    def test_milwaukee_census_gaps_null_and_screened(self):
-        # v5 (owner 2026-12-09): no city property-file fix; Census gaps stay null and the ACS screen fills Milwaukee
+    def test_census_only_v6(self):
+        # v6 (owner 2026-12-11): Census as published. No hand-set gap years, no city data, no fill, no ACS adjustment;
+        # the statewide five-year central is the Census state file's 2023-2025 mean x 5.
         h = pd.read_csv(REF / "housing_baseline_history.csv", dtype={"area_id": str})
         m = h[h["area_id"] == "muni:5507953000"].set_index("year")
-        self.assertTrue(np.isnan(m.loc[2023, "units_5plus"]))     # BPS zero is missing, not zero
-        self.assertNotIn("adjusted_milwaukee_mprop", ";".join(m["allocation"].astype(str)))
-        self.assertTrue(m["units_1unit"].notna().all())
-        a = pd.read_csv(REF / "housing_baseline_by_area.csv", dtype={"area_id": str})
-        mk = a[a["area_id"] == "muni:5507953000"]
-        self.assertTrue(mk["method"].str.contains("under-reported").all())
+        self.assertEqual(m.loc[2023, "units_5plus"], 0.0)          # Census zero kept as published
+        self.assertNotIn("adjusted_milwaukee_mprop", ";".join(h["allocation"].astype(str)))
         r = pd.read_csv(REF / "housing_baseline_reconciliation.csv")
         self.assertTrue(np.allclose(r["milwaukee_adjustment"], 0.0))
+        a = pd.read_csv(REF / "housing_baseline_by_area.csv")
+        self.assertFalse(a["method"].str.startswith("imputed").any())
+        st = r[r["year"].between(2023, 2025)].groupby("structure_type")["state_published"].mean() * 5
+        got = a.groupby("structure_type")["five_year_central"].sum()
+        self.assertTrue(np.allclose(got.loc[st.index], st, atol=0.5))
+        self.assertFalse((REF / "housing_baseline_acs_screen.csv").exists())
+        self.assertFalse((REF / "housing_baseline_sensitivity_mprop.csv").exists())
 
     def test_statewide_projection_is_sum_of_areas(self):
         a = pd.read_csv(REF / "housing_baseline_by_area.csv")
@@ -177,14 +181,7 @@ class TestCommittedOutputs(unittest.TestCase):
         w = pd.read_csv(REF / "housing_baseline_window_choice.csv")
         self.assertEqual(int(w["chosen"].sum()), 1)
         a = pd.read_csv(REF / "housing_baseline_by_area.csv")
-        self.assertEqual(set(a["method"]) - {"imputed: not reported", "imputed: under-reported"}, set(w.loc[w["chosen"], "candidate"]))
-        # owner-approved fix (2026-11-01): not-reported and under-reported places carry their context class's rate
-        imp = a[a["method"].str.startswith("imputed")].groupby("name")["five_year_central"].sum()
-        self.assertGreater(imp.get("Wauwatosa city", 0), 100)
-        self.assertGreater(imp.get("Caledonia village", 0), 100)
-        scr = pd.read_csv(REF / "housing_baseline_acs_screen.csv")
-        self.assertTrue(bool(scr.loc[scr["area_id"] == "muni:5507984675", "flag_under_reported"].iloc[0]))
-
+        self.assertEqual(set(a["method"]), set(w.loc[w["chosen"], "candidate"]))
 
 if __name__ == "__main__":
     unittest.main()
