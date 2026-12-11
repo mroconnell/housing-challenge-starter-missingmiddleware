@@ -122,3 +122,12 @@
 - **Recorded conflicts:**
   - Philadelphia's dataset notice still reserves all rights.
   - Madison's ordinance excludes "image files, such as… maps".
+
+### Philadelphia basis (as the audit asked)
+
+| Item | Record |
+|---|---|
+| Ryan's words | "just use the data and cite the executive order" (2026-12-11, 00:54 UTC) |
+| Basis | Philadelphia Executive Order 1-12, section 4(C): data published "without restrictions that would impede re-use" |
+| Where read | https://cityofphiladelphia.github.io/slash-data/executive-order/ (the city's own GitHub Pages copy), read 2026-12-10 |
+| Conflicting notice | Dataset licence "City of Philadelphia License": the City "reserves all rights in the database" (https://opendataphilly.org/datasets/licenses-and-inspections-building-and-zoning-permits/, read 2026-12-10) |

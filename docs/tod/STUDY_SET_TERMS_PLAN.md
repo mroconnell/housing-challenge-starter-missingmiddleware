@@ -2,7 +2,7 @@
 
 ## Why this plan
 
-- **Ryan's terms rule (2026-12-10)** removes some places from the 11. The audit (2026-12-11) drops Philadelphia, Charlotte and New York. New York can come back only if its before-years lots are rebuilt under their own plan.
+- **Ryan's terms rule (2026-12-10)** removes some places from the 11. The audit (2026-12-11) drops Charlotte and New York. Philadelphia is kept on Ryan's ruling (Executive Order 1-12). New York can come back only if its before-years lots are rebuilt under their own plan.
 - **The audit's warning:** adding new places now, after the 7-place and drop results are known, could tune the set to the answer.
 - **This plan fixes three things before any run:**
   - one inclusion rule;
