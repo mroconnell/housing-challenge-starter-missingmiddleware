@@ -19,7 +19,7 @@ and checksum. What remains is a few **numbers typed into scripts** (derived from
 | California progress reports (HCD APR) | 5–6 unit share (26.6%); Test 6 | `scripts/fetch_ab2097_inputs.py` and others | California open data |
 | Austin permits (Socrata) | Test 6 (townhouse factor) | `scripts/middle_test6_census_gap.py` | City open data |
 | Minneapolis permits | Test 6 (townhouse factor) | scripted (see Test 6 script) | Copyright waived |
-| Oregon PSU certified populations | Test 2 side check only (not in tool) | logged download | Check terms (state university) |
+| Oregon PSU certified populations | Test 2 side check only (not in tool) | logged download | No use ban; PSU's report tables are CC BY 4.0 on PDXScholar (rechecked 2026-12-11) |
 | Test 8 tract data | Post hoc check only (not in tool) | `scripts/fetch_middle_tracts.py`, `fetch_middle_towns.py` | Public domain |
 
 ## Numbers typed into scripts
@@ -28,7 +28,7 @@ and checksum. What remains is a few **numbers typed into scripts** (derived from
 | --- | --- | --- | --- | --- |
 | First-year timing effects (OR −0.195, CA −0.298, VT +0.327; main 0.562, 0.047, 0.168) | `run_middle_wisconsin.py` `FIRST_YEAR` | Core range, Year 1 (about −21% of full size) | **Yes** | Scripted: rechecked 2026-12-10, Test 1's own method reproduces all three exactly. Compute them in the script instead of typing them. Numbers do not change. |
 | 5–6 unit share band 7.2%–26.6% (midpoint 17%) | `run_middle_wisconsin.py` | Stronger-reform and add-on lines (How sure only) | No | Already from scripted sources (`middle_five_six_range.py`); read the band from its output instead of typing it. |
-| Portland 5–6 share check, 3% | `run_middle_wisconsin.py`; bundle `portland_check` | How sure check only | No | **Development only.** Portland's permit data states no licence (Test 6 left it out for that reason). Drop it from the bundle, or keep it only as a cited note on the assumptions page. |
+| Portland 5–6 share check, 3% | `run_middle_wisconsin.py`; bundle `portland_check` | How sure check only | No | Read it from the scripted Portland permits instead of typing it. Licence rechecked 2026-12-11: City of Portland open data is under the Public Domain Dedication and License (PDDL 1.0), so it passes the contest rules. |
 | Townhouse factor ×2.25 (middle of ×1.5–×3) | `run_middle_wisconsin.py` | "With add-ons" line (How sure only) | No | Read from Test 6 output instead of typing. Calibration from scripted city data. |
 | Ratio-method core +2,790 | `build_middle_bundle.py` | How sure bar | No | Compute in the script (from Test 1 log ratio and the 2–4 baseline) instead of typing. |
 | "85 places reporting every year" | `build_middle_bundle.py` note | How sure note | No | Compute or drop. |
@@ -46,7 +46,7 @@ and checksum. What remains is a few **numbers typed into scripts** (derived from
 
 - **Essential items:** two, both fixable without changing a number. Compute the first-year timing in the script (scripted,
   option 2), and keep the legal coding as documented assumptions with citations.
-- **Portland 3%:** move to development only (option 3).
+- **Portland 3%:** passes (PDDL 1.0, rechecked 2026-12-11 under the contest rules as written); keep, read from the script.
 - **Other typed numbers:** read from their scripts' outputs. No number changes.
 
 ## If a scripted source fails (for the shared check-and-flag, 2026-12-10)
@@ -59,3 +59,17 @@ and checksum. What remains is a few **numbers typed into scripts** (derived from
 | Shared baseline | Current-law line and the three side lines (1–4, 1–6, all sizes) go | 90% range unchanged (it does not use the baseline). |
 | California progress reports | 26.6% end of the 5–6 share band goes | Range unchanged; How sure stronger-reform band would rest on the other sources only. |
 | Austin, Minneapolis permits | Townhouse factor (×1.5–×3) cannot be rebuilt | Range unchanged; "with add-ons" How sure line goes. |
+
+## Licence recheck under the contest rules (2026-12-11)
+
+Standard (Ryan, 2026-12-11): a live-fetched source fails only if it bars scripts, forbids our use, is restricted or
+personal data, or is rehosted without permission. "No licence stated" alone does not fail.
+
+| Source | Result |
+| --- | --- |
+| Census files and API (all) | Pass: public domain |
+| California HCD progress reports | Pass: CC0 |
+| Austin permits | Pass: public domain |
+| Minneapolis permits | Pass: copyright waived |
+| Portland BDS permits | Pass: City of Portland Terms of Use for Open Data, PDDL 1.0 |
+| Portland State University populations | Pass: no use ban; report tables CC BY 4.0 |
