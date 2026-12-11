@@ -118,3 +118,16 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
   - flag "CC BY-NC-SA, non-commercial" in DATA_PROVENANCE and DISCLOSURES;
   - show results with and without Charlotte.
 - **Office hours question:** "May a submission use CC BY-NC data fetched at build time, given the cash prizes?"
+
+## Charlotte decision (owner, 2026-12-11 18:14 UTC)
+
+- **Ruling:** "keep em in without a fallback if we can't do a fallback rehost."
+- **Use:** Charlotte stays in, under the audit's conditions:
+  - live fetch only;
+  - no saved or rehosted copy, and no fallback;
+  - no Charlotte-only files committed;
+  - per-place Charlotte figures kept out of the bundle, or labelled CC BY-NC-SA;
+  - flagged in DATA_PROVENANCE and DISCLOSURES;
+  - results shown with and without Charlotte;
+  - an office-hours question.
+- **Why no fallback:** a rehosted copy would have to carry the NC and share-alike terms, which clash with the repo's open licence.

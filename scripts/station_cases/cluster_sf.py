@@ -28,7 +28,8 @@ this catches other area plans (e.g. Market and Octavia, Eastern Neighborhoods) w
 Lots: DataSF Parcels - Active and Retired (acdm-wktn), citywide, parcels active on the effective date, one footprint per
 condominium set (mapblklot); acres from the polygon. Traits from the Assessor's secured roll for the roll year before the
 reform (wv5m-vpq2; 2008 for Balboa, 2011 for Glen Park), summed over the set: land and improvement value, earliest year
-built, most common use. public = no secured-roll record for the set (government land is not on the secured roll) or use
+built, most common use; sets missing from that roll are filled from the nearest other roll years (2007 then 2009 for
+Balboa, 2010 then 2012 for Glen Park; owner OK 2026-12-11), counts logged. public = no secured-roll record for the set (government land is not on the secured roll) or use
 code GOVT.
 
 New homes: DBI building permits (i98e-djp9), permit types 1 and 2 (new construction), proposed units > 0, by issued
@@ -85,6 +86,7 @@ SCREEN = {"sf_balboa_park_2009": {"zoning": ("zoning_2002", "zoning_2014"), "hei
 EVENTS: dict[str, pd.DataFrame] = {}
 KEEP_STATUS = ("complete", "issued", "reinstated", "suspend")
 ROLL_ID = "wv5m-vpq2"
+FILL_YEARS = {2008: (2007, 2009), 2011: (2010, 2012)}     # nearest other roll years, earlier first
 ROLL_FIELDS = ("closed_roll_year,parcel_number,block,lot,use_code,use_definition,year_property_built,number_of_units,"
                "assessed_land_value,assessed_improvement_value")
 
@@ -118,7 +120,7 @@ def fetch(refresh: bool = False) -> None:
                      "$where": "permit_type in ('1','2') and proposed_units > 0", "$order": "permit_number"}, refresh,
                     note="DBI Building Permits, new construction with proposed units, with block and lot for placement on "
                          "parcels; no address or contact fields requested")
-    for y in sorted({c["roll_year"] for c in CASES.values()}):
+    for y in sorted({c["roll_year"] for c in CASES.values()} | {y for c in CASES.values() for y in FILL_YEARS[c["roll_year"]]}):
         K.save_soda_csv(man, f"assessor_roll_{y}.csv", ROLL_ID,
                         {"$select": ROLL_FIELDS, "$where": f"closed_roll_year='{y}'", "$order": "parcel_number"}, refresh,
                         note=f"Assessor secured roll {y}, citywide; lot traits only (no owner, address or exemption fields)")
@@ -184,24 +186,46 @@ def lots(eff: pd.Timestamp, roll_year: int, log: dict) -> pd.DataFrame:
     q = q.sort_values(["mapblklot", "_own"], ascending=[True, False]).drop_duplicates("mapblklot").reset_index(drop=True)
     L = pd.DataFrame({"key": q.mapblklot.values, "x": q.rx.values, "y": q.ry.values,
                       "acres": X.areas(list(q.geometry)) / K.ACRE})
-    # roll traits, summed over the condominium set (blklot -> mapblklot from every parcel record)
-    r = pd.read_csv(K.DIR / f"assessor_roll_{roll_year}.csv", dtype=str)
-    r["blklot"] = r.block.str.strip() + r.lot.str.strip()
+    # roll traits, summed over the condominium set (blklot -> mapblklot from every parcel record); sets with no record
+    # in the case's roll year are filled from the nearest other roll years, in FILL_YEARS order (owner OK 2026-12-11:
+    # the 2011 roll is short about 9,000 records)
     setof = p.drop_duplicates("blklot").set_index("blklot").mapblklot
-    r["key"] = r.blklot.map(setof)
-    for c in ("assessed_land_value", "assessed_improvement_value", "year_property_built", "number_of_units"):
-        r[c] = pd.to_numeric(r[c], errors="coerce")
-    r["year_property_built"] = r.year_property_built.where(r.year_property_built > 1800)
-    g = r.dropna(subset=["key"]).groupby("key")
-    t = pd.DataFrame({"land_value": g.assessed_land_value.sum(), "bldg_value": g.assessed_improvement_value.sum(),
-                      "year_built": g.year_property_built.min(),
-                      "use": g.use_definition.agg(lambda s: s.mode().iloc[0] if s.notna().any() else None),
-                      "govt": g.use_code.agg(lambda s: (s == "GOVT").any())})
+
+    def roll(y: int) -> tuple[pd.DataFrame, float]:
+        r = pd.read_csv(K.DIR / f"assessor_roll_{y}.csv", dtype=str)
+        r["blklot"] = r.block.str.strip() + r.lot.str.strip()
+        r["key"] = r.blklot.map(setof)
+        for c in ("assessed_land_value", "assessed_improvement_value", "year_property_built", "number_of_units"):
+            r[c] = pd.to_numeric(r[c], errors="coerce")
+        r["year_property_built"] = r.year_property_built.where(r.year_property_built > 1800)
+        g = r.dropna(subset=["key"]).groupby("key")
+        t = pd.DataFrame({"land_value": g.assessed_land_value.sum(), "bldg_value": g.assessed_improvement_value.sum(),
+                          "year_built": g.year_property_built.min(),
+                          "use": g.use_definition.agg(lambda s: s.mode().iloc[0] if s.notna().any() else None),
+                          "govt": g.use_code.agg(lambda s: (s == "GOVT").any())})
+        return t, float(r.key.notna().mean())
+
+    t, matched = roll(roll_year)
     L = L.join(t, on="key")
+    L["roll_year"] = np.where(L.land_value.notna(), float(roll_year), np.nan)
+    log["roll_records_matched_to_a_set"] = round(matched, 4)
+    log[f"lots_missing_in_roll_{roll_year}"] = int(L.land_value.isna().sum())
+    for y in FILL_YEARS[roll_year]:
+        miss = L.land_value.isna().values
+        if not miss.any():
+            break
+        f, _ = roll(y)
+        fill = L.loc[miss, ["key"]].join(f, on="key")
+        got = fill.land_value.notna().values
+        idx = L.index.values[miss][got]
+        for c in ("land_value", "bldg_value", "year_built", "use", "govt"):
+            L.loc[idx, c] = fill[c].values[got]
+        L.loc[idx, "roll_year"] = float(y)
+        log[f"lots_filled_from_roll_{y}"] = int(got.sum())
     onroll = L.land_value.notna()
     L["public"] = (~onroll) | L.govt.fillna(False).astype(bool)
     L["vacant"] = onroll & (L.bldg_value.fillna(0) <= 0)
-    log["roll_records_matched_to_a_set"] = round(float(r.key.notna().mean()), 4)
+    log["lots_still_without_roll"] = int((~onroll).sum())
     log["lots_on_roll"] = round(float(onroll.mean()), 4)
     return L.drop(columns=["govt"])
 
@@ -322,6 +346,10 @@ def stops(case: str, L: pd.DataFrame, log: dict) -> tuple[pd.DataFrame, np.ndarr
             out |= (d <= HALF) & ~ref
     log["stations_left_out_other_sf_case"] = int(out.sum())
     out |= rezoning_screen(case, st, ~ref & ~out, L, log)
+    if DROP_NAMES:
+        named = ~ref & st.stop_name.astype(str).str.contains("|".join(map(re.escape, DROP_NAMES))).values
+        log["stations_left_out_by_name"] = sorted(st.stop_name[named & ~out].astype(str).tolist())
+        out |= named
     S = st[["stop_name", "stop_type_text"]].copy()
     S["group"] = np.where(ref, "reform", "comparison")
     S["place"] = "San Francisco"
@@ -343,6 +371,9 @@ def upzoned(case: str) -> pd.DataFrame:
 
 
 # --------------------------------------------------------------------------- build
+
+DROP_NAMES: tuple = ()      # runner --drop-stations: comparison stations whose name contains any of these are left out
+
 
 def build(case: str):
     c = CASES[case]
@@ -377,6 +408,7 @@ def build(case: str):
     pb = pd.Series(sub, index=L.index).groupby(bj.values).sum().reindex(hu.index).fillna(0)
     net = hu.sub(pb)
     log["census_blocks_negative_after_subtracting"] = int((net < 0).sum())
+    log["census_homes_clipped_at_0"] = float(-net[net < 0].sum())      # as Austin (cluster_west: austin_homes_clipped_at_0)
     existing = W.spread_blocks(L, B, net.clip(lower=0), weight, inb, log, "census2010_net")
     src = (f"new: DBI permits (new construction, issued year) placed on lots by block/lot; existing: 2010 census blocks "
            f"minus homes permitted {b0 - 1}-2008, spread by lot count")
@@ -427,21 +459,29 @@ def main(argv=None) -> None:
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--case", choices=list(CASES))
+    ap.add_argument("--drop-stations", nargs="*", default=[],
+                    help="variant: also leave out comparison stations whose name contains these (e.g. 'Church St'); "
+                         "written to candidates/variants/ so no lots_*.parquet glob picks it up")
     a = ap.parse_args(argv)
+    global DROP_NAMES
+    DROP_NAMES = tuple(a.drop_stations)
+    out = OUT / "variants" if DROP_NAMES else OUT
+    tag = ("__no_" + "_".join(n.lower().replace(" ", "").replace(".", "") for n in DROP_NAMES)) if DROP_NAMES else ""
     if a.fetch:
         fetch(a.refresh)
         return
     import build_tod_station_lot_table as BT
     from fix_tod_station_acres import add_acres_land
     ref_cols = list(pd.read_parquet(PROCESSED / "tod_station_area" / "lots_austin_2009.parquet").columns[:22])
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     for case in [a.case] if a.case else list(CASES):
         D, S = build(case)
         D["implausible"] = D["implausible"] | BT.implausible(D)
         keep = [c for c in D.columns if c not in ("_yb", "_un", "x", "y", "geometry")] + ["x", "y"]
         T = add_acres_land(D[keep], case=case)
-        T.to_parquet(OUT / f"lots_{case}.parquet")
-        EVENTS[case].to_parquet(OUT / f"events_{case}.parquet")
+        T.to_parquet(out / f"lots_{case}{tag}.parquet")
+        EVENTS[case].to_parquet(out / f"events_{case}{tag}.parquet")
+        print(f"written: {out / f'lots_{case}{tag}.parquet'}")
         print(f"=== {case}")
         print(f"rows {len(T):,}; columns match builder schema (first 22 of lots_austin_2009): "
               f"{[c for c in ref_cols if c not in T.columns] or 'yes'}")
