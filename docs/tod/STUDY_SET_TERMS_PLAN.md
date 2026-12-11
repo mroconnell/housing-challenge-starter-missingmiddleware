@@ -67,6 +67,17 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
   - If he adopts the contest's rules as written (audit, 2026-12-11), both come back. New York's archive files can be fetched by script from DCP. Charlotte comes back only if Ryan accepts its non-commercial clause.
   - Both are original places, so bringing them back is not a post hoc pick.
 
+## Standard adopted (owner, 2026-12-11, 00:59 UTC)
+
+- Ryan: "yes use contest rules, as we should be doing in every one of these scenarios".
+- **The contest-rules test now applies** (audit, `audit/contest_rules_vs_terms_test_2026-12-11.md`). A source fetched live fails only if:
+  - it bars scripts;
+  - it forbids our use;
+  - it is restricted, sensitive or personal data;
+  - or we rehost it without permission to redistribute.
+- **New York returns:** the DCP archive files are fetched by script. That makes 10 original places.
+- **Charlotte** waits on the audit's reading of the contest rules on non-commercial licences.
+
 ## Later round started (owner, 2026-12-11, 00:57 UTC)
 
 - Ryan, in reply to "later round, if wanted": "why later round if wanted. I want".
