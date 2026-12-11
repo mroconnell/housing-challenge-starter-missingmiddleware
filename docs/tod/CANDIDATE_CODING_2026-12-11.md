@@ -100,6 +100,7 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
    - Formula: allowed floor area per acre ÷ 1,000 square feet per home.
    - Allowed floor area: the zone's maximum floor-area ratio (FAR) where one is set. Otherwise, floors = height limit ÷ 10 feet, times 80% lot coverage.
    - A lot is upzoned when the new value is higher than the old.
+   - **Conventions, not evidence:** 1,000 square feet per home, 10 feet per floor, and 80% lot coverage.
 3. **Portland Mixed Use Zones 2018 is left out.**
    - Its lots sit next to and among the comparison stops of Portland 2020, and its after-years (2019–2023) overlap Portland 2020's window.
    - Keeping it would mean either counting lots in both cases, or changing Portland 2020's comparison land.
