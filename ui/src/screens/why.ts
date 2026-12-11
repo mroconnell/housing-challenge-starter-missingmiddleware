@@ -100,6 +100,21 @@ export function renderWhy(ctx: Ctx, main: HTMLElement): void {
   </section>
 
   ${inOutHTML(ctx.b.state.evidence_scope)}
+  ${(() => {
+    const tp = ctx.b.state.evidence_scope.typical_place;
+    if (!tp) return "";
+    return `<section class="card" id="adu-typical-place" aria-labelledby="h-adu-typical-place" data-testid="adu-typical-place">
+    <h2 id="h-adu-typical-place">What sets a typical place's rate</h2>
+    <p>The model adjusts each place's rate with the law using ${tp.kept.length} local traits. We also tested ${tp.tested_not_kept.length} others.</p>
+    <div class="in-out-cols">
+      <div><h3>Used (${tp.kept.length})</h3><ul class="plain" data-testid="tp-kept">${tp.kept.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div>
+      <div><h3>Tested, not kept (${tp.tested_not_kept.length})</h3><ul class="plain" data-testid="tp-tested">${tp.tested_not_kept.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div>
+    </div>
+    <p class="small">${esc(tp.result)}</p>
+    <p class="small muted">Source: ${esc(tp.source)}</p>
+  </section>`;
+  })()}
+
 
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="cards">${ev.cards.filter((c) => c.kind === "evidence").map(card).join("")}</div></section>
   <section aria-labelledby="h-as"><h2 id="h-as">Assumptions you can challenge</h2><div class="cards">${ev.cards.filter((c) => c.kind === "assumption").map(card).join("")}</div></section>
