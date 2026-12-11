@@ -39,10 +39,10 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
 | Philadelphia | **In** (original) | Owner ruling 2026-12-11: use the data and cite Executive Order 1-12 (data published "without restrictions that would impede re-use"). The dataset notice still says "reserves all rights"; this is recorded |
 | Charlotte 2019 | Out | Terms: no clean homes source |
 | New York (23 rezonings) | Out unless rebuilt | Terms: before-years lots only on the "All rights reserved" archive |
-| Seattle Roosevelt 2012 | **In** (new) | Passed the group rule on 2026-11-02 ("fits, trait flagged": rail opened 2021). Lot table built |
-| Seattle U District 2017 | To code | Not in the 2026-11-02 review. Share unmeasured; mandatory affordability is a trait |
-| Los Angeles Warner Center 2013 | To code | Not in the 2026-11-02 review. Busway (counts under test 7). Thin comparison land |
-| Los Angeles Cornfield Arroyo Seco 2013 | To code | Not in the 2026-11-02 review. Mostly industrial (a trait) |
+| Seattle Roosevelt 2012 | Later round | It passed the group rule on 2026-11-02 but was kept out of training that day (commit af4fdd01, "exploration B"). Its effect has since been computed and seen several times (for example 275.7 extra homes per 100 lot acres a year, `CAUSAL_FRAMEWORK_PLAN.md`). Its rail opened 2021, so there was no stop during the window. Its unit count check (+79 vs about 600–880) is open. Adding it now would be post hoc |
+| Seattle U District 2017 | Later round | Not in the 2026-11-02 review. Share unmeasured; mandatory affordability is a trait |
+| Los Angeles Warner Center 2013 | Later round | Not in the 2026-11-02 review. Busway (counts under test 7). Thin comparison land |
+| Los Angeles Cornfield Arroyo Seco 2013 | Later round | Not in the 2026-11-02 review. Mostly industrial (a trait) |
 | Toronto Eglinton 2014 | Out | Fails test 5: the lot list must be rebuilt by hand from by-law diagrams |
 | Minneapolis Hiawatha 2008–12 | Out | Fails test 5: unit counts start in 2010 |
 | Ottawa TD 2012 | Out | Fails test 1 (broad) and test 5 (0–2 before years) |
@@ -53,14 +53,23 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
 | White Flint 2010, Tysons 2010 | Out | Fails tests 1 and 2 |
 | Bellevue BelRed 2009 | Out | Fails test 1 (about 50% of land) and test 6 (terms) |
 | Honolulu 2017, Los Angeles TOC 2017, San Diego 2021, Chicago 2022 | Out | Fail test 1 (52–100% of land) |
-| Portland Mixed Use Zones 2018; Denver 61st & Peña 2016; San Francisco Balboa Park 2009 and Glen Park | Not coded | Suggested by a helper today, after the results. Left out of this round so the set is not chosen after seeing results. Listed for a future round |
+| Portland Mixed Use Zones 2018; Denver 61st & Peña 2016; San Francisco Balboa Park 2009 and Glen Park | Later round | Raised 2026-12-11, after the results |
 | All other rows of `reference/tod_cases.csv` | Out | See `docs/tod/TOD_PLACES_CONSIDERED.md` for each reason |
+
+## Decision for this round (2026-12-11)
+
+- **No new places in this round.** With Philadelphia kept, 9 original places survive, above the 8-place stop rule.
+- **All 8 places raised on 2026-12-11 go to a later round together:**
+  - Roosevelt, U District, Warner Center and Cornfield;
+  - Portland Mixed Use Zones, Denver 61st & Peña, and San Francisco Balboa Park and Glen Park.
+- **A later round needs:** each place coded under the rule from cited documents, with the share from the existing script, and that coding committed before any effect is computed.
+- **Charlotte and New York** may return if the audit's reading of the contest's own data rules (requested 2026-12-11) allows their sources.
 
 ## What gets reported
 
 - **Two results side by side:**
   - the surviving original places alone (9: Chicago, Denver, Portland, Mount Baker, Othello, Salt Lake City, Austin, Saint Paul, Philadelphia);
-  - the post hoc set (those 8, Roosevelt, and any "to code" place that passes).
+  - a post hoc set only if a later round adds places.
 - **For each:** the central, the fake-stops range rebuilt, the detectable size, and the leave-one-out range for every place.
 - **When the detectable size is above the effect,** the wording is "can't tell from the fake stops", not "no effect". No zero floor.
 - **Stop rule:** 9 original places clears the 8-place stop rule.
