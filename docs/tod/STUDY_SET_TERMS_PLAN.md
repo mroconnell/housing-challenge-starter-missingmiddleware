@@ -63,7 +63,9 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
   - Roosevelt, U District, Warner Center and Cornfield;
   - Portland Mixed Use Zones, Denver 61st & Peña, and San Francisco Balboa Park and Glen Park.
 - **A later round needs:** each place coded under the rule from cited documents, with the share from the existing script, and that coding committed before any effect is computed.
-- **Charlotte and New York** may return if the audit's reading of the contest's own data rules (requested 2026-12-11) allows their sources.
+- **Charlotte and New York wait on Ryan's choice of standard.**
+  - If he adopts the contest's rules as written (audit, 2026-12-11), both come back. New York's archive files can be fetched by script from DCP. Charlotte comes back only if Ryan accepts its non-commercial clause.
+  - Both are original places, so bringing them back is not a post hoc pick.
 
 ## What gets reported
 
