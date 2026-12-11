@@ -30,8 +30,11 @@ Existing homes (standing before the before-window starts):
               permitted 2010-2012 on each lot (about one year from permit to completion); the taxlot UNITS field
               is blank for most houses, condos and many apartments (256,145 homes on Portland lots)
     Austin    2010 census block housing units minus homes permitted 2002-2008 in the block (completed between
-              2003 and April 2010, about one year from permit to completion), spread in proportion to lot count;
-              the Travis parcel file has no year built or homes
+              2003 and April 2010, about one year from permit to completion), spread in proportion to lot count
+              (undeveloped and public-use lots weighted 0); the lot file has no year built or homes
+Austin lots (2026-12-11, contest data rule): the City of Austin Land Use Inventory Detailed (2025 inventory; public
+domain under the portal terms), fetched by fetch_austin_landuse(). The old Travis Central Appraisal District parcels fail
+the contest data rule and are reachable only behind AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE.
 ADUs are left out of new homes where the source marks them (Portland permits, SLC inventory), as in LA, San Diego and
 Honolulu; Denver and Austin permits do not mark ADUs.
 """
@@ -230,7 +233,108 @@ def portland_lots() -> pd.DataFrame:
     return _gdf(L, d.cx, d.cy)
 
 
+# Austin lot source (contest data rule, 2026-12-11; docs/tod/TOD_SOURCE_TERMS_CHECK.md, STUDY_SET_TERMS_PLAN.md).
+# Default: the City of Austin "Land Use Inventory Detailed" (data.austintexas.gov 7vsm-dvxg; portal terms: public
+# domain unless noted, no other licence in the metadata). The old source, Travis Central Appraisal District parcels
+# (City of Austin map copy), FAILS THE CONTEST DATA RULE (the appraisal district bans automated or bulk downloading);
+# it is kept only for reproducing old builds and is reached only with AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE = True
+# (runner flag --austin-tcad-fails-contest-data-rule).
+AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE = False
+AUSTIN_FULL_CITY = False          # sensitivity: keep the Williamson and Hays parts of the city (the land-use layer covers them)
+# Placing permits that lack coordinates by their "R" + id on the land-use layer's property_id is OFF: a check on the
+# 3,873 permits that have both coordinates and an "R" id (2026-12-11) found the id-matched lot a median ~30 km from the
+# permit point, none within 100 m, so the ids do not identify the lot (same result against the old TCAD file, where
+# only 66 no-coordinate records matched). With it on, 3,458 no-coordinate records would be placed on wrong lots.
+AUSTIN_PLACE_BY_PROP_ID = False
+AUS_LU = RAW / "tod_cases" / "austin_landuse"
+AUS_LU_ID = "7vsm-dvxg"
+AUS_LU_SODA = "https://data.austintexas.gov"
+AUS_LU_FIELDS = "land_use_id,land_use,general_land_use,property_id,shape_area"
+AUS_LU_ARCGIS = "https://services.arcgis.com/0L95CJ0VTaxqcmED/ArcGIS/rest/services/PLANNINGCADASTRE_land_use_inventory/FeatureServer/0"
+AUS_LU_LICENCE = ("City of Austin Open Data Portal Terms of Use (https://data.austintexas.gov/stories/s/ranj-cccq): "
+                  "\"Unless otherwise noted in metadata, datasets ... are in the public domain\"; the dataset's licence "
+                  "field is blank (no other licence noted). Caveat (owner's call): polygons are taken from appraisal "
+                  "district parcel layers, published by the city under its own terms.")
+# 2025 inventory codes (coded-value domain D_PDRD_DETAILED_LANDUSE on the city's ArcGIS layer, saved as layer_info.json)
+AUS_LU_VACANT = (900,)                                        # Undeveloped (still undeveloped in 2025: undeveloped in 2003 too)
+AUS_LU_PUBLIC = (630, 640, 670, 680, 710, 720, 730, 740, 750, 810, 820, 830, 840, 850, 860, 870, 940)
+# government, education, cemeteries, cultural, parks/greenbelts, golf, camps, common areas, preserves, rail, transport,
+# airports, marinas, parking, streets, utilities, water: no homes; weighted 0 when census homes are spread (as SF, Portland)
+
+
+def fetch_austin_landuse(refresh: bool = False) -> None:
+    """Land Use Inventory Detailed, every polygon (Austin full, limited-purpose and ETJ), as GeoJSON pages of 50,000 from
+    the Socrata API, >= 1 s apart (robots.txt Crawl-delay: 1), plus the dataset metadata and the ArcGIS layer description
+    (land-use code names). Raw files and manifest in data/raw/tod_cases/austin_landuse/."""
+    import time
+    import urllib.parse
+    import fetch_tod_cases as F
+    man = F.Manifest(AUS_LU, "tod_cases_austin_landuse", "City of Austin, Planning (Land Use Inventory Detailed)")
+
+    def get(url: str, timeout: int = 1200) -> bytes:
+        b = F.http_get(url, timeout=timeout)
+        time.sleep(1.5)
+        return b
+
+    if not man.have("metadata.json", refresh):
+        u = f"{AUS_LU_SODA}/api/views/{AUS_LU_ID}.json"
+        man.record("metadata.json", get(u), u, licence=AUS_LU_LICENCE, note="Socrata dataset metadata (licence field, update dates)")
+    if not man.have("layer_info.json", refresh):
+        u = AUS_LU_ARCGIS + "?f=json"
+        man.record("layer_info.json", get(u), u, licence=AUS_LU_LICENCE, note="the city's ArcGIS layer behind the dataset: land-use code names")
+    fn = "land_use_inventory_detailed.geojson"
+    if not man.have(fn, refresh):
+        meta = json.loads((AUS_LU / "metadata.json").read_text())
+        feats, off, first = [], 0, None
+        while True:
+            p = {"$select": f"{AUS_LU_FIELDS},the_geom", "$order": ":id", "$limit": 50000, "$offset": off}
+            url = f"{AUS_LU_SODA}/resource/{AUS_LU_ID}.geojson?" + urllib.parse.urlencode(p)
+            first = first or url
+            f = json.loads(get(url)).get("features", [])
+            feats += f
+            print(f"    land use polygons {len(feats):,}")
+            if len(f) < 50000:
+                break
+            off += 50000
+        data = json.dumps({"type": "FeatureCollection", "features": feats}).encode()
+        man.record(fn, data, first, licence=AUS_LU_LICENCE, features=len(feats), dataset_id=AUS_LU_ID,
+                   dataset_name=meta.get("name"), licence_field=(meta.get("license") or {}).get("name"),
+                   rows_updated_utc=pd.Timestamp(meta["rowsUpdatedAt"], unit="s").isoformat() if meta.get("rowsUpdatedAt") else None,
+                   note="all polygons; later pages add $offset; inventory records created 2025-12-11 (one vintage); "
+                        "property_id kept for placing permits that carry an appraisal-district property id; no owner or address fields")
+    man.save()
+
+
 def austin_lots() -> pd.DataFrame:
+    """Austin lots from the city's Land Use Inventory Detailed (2025 inventory, one vintage): one lot per polygon; acres
+    from the polygon; use = the detailed land-use name; vacant = Undeveloped; public = civic, open-space, transport,
+    utility and water uses (AUS_LU_PUBLIC). land_value, bldg_value, year_built: none (as the old TCAD extract, whose land
+    value was blank). prop_id: the layer's appraisal-district property id (permit placement by id, as before)."""
+    if AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE:
+        return austin_lots_tcad_fails_contest_data_rule()
+    f = AUS_LU / "land_use_inventory_detailed.geojson"
+    if not f.exists():
+        raise FileNotFoundError(f"{f} missing: run python scripts/station_cases/cluster_west.py --fetch-austin-landuse")
+    g = X.read_vector(f, dst=CRS)
+    g = g[X.nonempty(list(g.geometry))].reset_index(drop=True)
+    rx, ry = X.interior_points(list(g.geometry))
+    lu = pd.to_numeric(g.land_use, errors="coerce")
+    names = {c["code"]: c["name"] for fl in json.loads((AUS_LU / "layer_info.json").read_text())["fields"]
+             if fl["name"] == "LAND_USE" for c in (fl.get("domain") or {}).get("codedValues", [])}
+    L = pd.DataFrame({"city_name": "Austin", "acres": X.areas(list(g.geometry)) / 4046.8564224,
+                      "land_value": np.nan, "bldg_value": np.nan, "year_built": np.nan,
+                      "use": lu.map(lambda v: names.get(int(v), str(int(v))) if v == v else "").astype(str).values,
+                      "public": lu.isin(AUS_LU_PUBLIC).values, "vacant": lu.isin(AUS_LU_VACANT).values,
+                      "prop_id": g.property_id.astype(str).str.strip().str.lstrip("0").values})
+    L["x"], L["y"] = rx, ry
+    return L
+
+
+def austin_lots_tcad_fails_contest_data_rule() -> pd.DataFrame:
+    """OLD SOURCE - FAILS THE CONTEST DATA RULE (Travis Central Appraisal District bans automated or bulk downloading).
+    Kept only to reproduce old builds; not reachable unless AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE is set."""
+    if not AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE:
+        raise RuntimeError("TCAD parcels fail the contest data rule; set AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE explicitly")
     d = pd.read_csv(RP / "travis" / "parcels.csv", low_memory=False, dtype={"PROP_ID": str}).dropna(subset=["cx", "cy"])
     # land value and zoning are blank in this extract; no year built or homes
     L = pd.DataFrame({"city_name": "Austin", "acres": pd.to_numeric(d.Shape__Area, errors="coerce") / 43560.0,   # sq ft (checked vs polygons)
@@ -287,7 +391,8 @@ def austin_permits(L: pd.DataFrame, log: dict) -> pd.DataFrame:
     """Austin new-building permits with homes (as run_tod_station_area.permits), cleaned: final or active only (void,
     withdrawn, cancelled and expired dropped); two residential-class permits carrying a whole subdivision (1,201 and
     1,846 homes on one house permit) dropped. Permits without coordinates are placed at their parcel when the record
-    carries a TCAD property id ("R" + id); the rest (10-digit geographic ids) cannot be placed and are counted."""
+    carries an appraisal-district property id ("R" + id; matched to the land-use layer's property_id, or to the old
+    TCAD file's PROP_ID behind the contest-rule flag); the rest (10-digit geographic ids) cannot be placed and are counted."""
     pm = pd.read_json(NC / "austin" / "permits.json", dtype={"tcad_id": str})
     pm["units"] = pd.to_numeric(pm.housing_units, errors="coerce").fillna(0)
     pm["year"] = pd.to_datetime(pm.issue_date).dt.year
@@ -299,12 +404,17 @@ def austin_permits(L: pd.DataFrame, log: dict) -> pd.DataFrame:
     has = pm.latitude.notna() & pm.longitude.notna()
     a = _gdf(pm[has][["year", "units"]], pm[has].longitude, pm[has].latitude)
     rid = pm[~has].tcad_id.fillna("").str.extract(r"^R(\d+)$")[0]
+    if not AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE:
+        rid = rid.str.lstrip("0")          # land-use layer ids are compared without leading zeros
     pt = L.drop_duplicates("prop_id").set_index("prop_id")
-    hit = rid.isin(pt.index).values
+    hit = rid.isin(pt.index).to_numpy(copy=True)
+    if not (AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE or AUSTIN_PLACE_BY_PROP_ID):
+        hit[:] = False     # see AUSTIN_PLACE_BY_PROP_ID: id matches to the land-use layer land far from the permit
     b = pm[~has][["year", "units"]][hit].copy()
     b["x"], b["y"] = rid[hit].map(pt.x).values, rid[hit].map(pt.y).values
     m = rid.where(hit)
     log["austin_placed_by_prop_id"] = float(b.units.sum())
+    log["austin_no_coordinate_records_placed_share_by_prop_id"] = f"{int(hit.sum())} of {len(rid)}"
     log["austin_unplaceable_by_year"] = pm[~has][m.isna().values].groupby("year").units.sum()
     return pd.concat([a, b], ignore_index=True)
 
@@ -466,9 +576,11 @@ def events(case: str, P: pd.DataFrame, pos: np.ndarray, L: pd.DataFrame, D: pd.D
 
 def coverage_poly(case: str) -> Area:
     """The reform city, cut to the area the lot file covers (Austin: the Travis County part; 8% of the city's land, in
-    Williamson and Hays counties, has no lots in the Travis file)."""
+    Williamson and Hays counties, had no lots in the old Travis file). The land-use layer covers the whole city, but the
+    Travis cut is kept by default so the source swap changes only the lots; AUSTIN_FULL_CITY = True drops the cut
+    (sensitivity)."""
     poly = city_poly(case)
-    if case == "austin_2009":
+    if case == "austin_2009" and not AUSTIN_FULL_CITY:
         c = X.read_vector(RAW / "census_cb_2024" / "cb_2024_us_county_500k.zip", dst=CRS, columns=["STATEFP", "COUNTYFP"])
         poly = Area(poly.polys, [c[(c.STATEFP == "48") & (c.COUNTYFP == "453")].geometry.iloc[0]])
     return poly
@@ -495,9 +607,13 @@ def build(case: str):
 
     P = {"denver_2018": denver_permits, "portland_2020": portland_permits, "slc_2010": slc_inventory}.get(case)
     P = P() if P else austin_permits(L, log)
-    P = P[poly.contains(P.x.values, P.y.values)].reset_index(drop=True) if case == "austin_2009" else P   # Travis part only (lot file coverage)
+    P = P[poly.contains(P.x.values, P.y.values)].reset_index(drop=True) if case == "austin_2009" else P   # Travis part only (lot file coverage), unless AUSTIN_FULL_CITY
     pos = snap(P, L)
     pos = np.where((pos >= 0) & incity[np.maximum(pos, 0)], pos, -1)          # placed on a lot outside the city: unplaced
+    if case == "austin_2009":       # placement shares (records and homes, permits from 2000 on in the lot file's area)
+        y2k = P.year.values >= 2000
+        log["austin_permit_records_placed_share_2000_on"] = round(float((pos[y2k] >= 0).mean()), 4)
+        log["austin_permit_homes_placed_share_2000_on"] = round(float(P.units.values[y2k & (pos >= 0)].sum() / P.units.values[y2k].sum()), 4)
     notadu = ~P["adu"].values if "adu" in P else np.ones(len(P), bool)     # ADUs out of new homes
     Pn, posn = P[notadu], pos[notadu]
     before = sum_by_lot(Pn, posn, n, b0, b1)
@@ -543,8 +659,10 @@ def build(case: str):
             log["austin_homes_clipped_at_0"] = float(-net[net < 0].sum())
             neg = net[net < 0]
             existing = spread_blocks(L, B, net.clip(lower=0), weight, inb, log, "census2010_net")
-            src = ("new: city permits placed on lots (no coordinates: by TCAD id); existing: 2010 census blocks minus "
-                   "homes permitted 2002-2008, spread by lot count")
+            src = ("new: city permits placed on lots (no coordinates: by appraisal-district property id); existing: 2010 "
+                   "census blocks minus homes permitted 2002-2008, spread by lot count; lots: "
+                   + ("TCAD parcels (FAILS CONTEST DATA RULE)" if AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE
+                      else "City of Austin Land Use Inventory Detailed (2025)"))
     if case != "denver_2018":
         L["_yb"] = [()] * n
         L["_un"] = [()] * n
@@ -604,3 +722,57 @@ def build(case: str):
         print(f"  blocks with more homes permitted 2002-2008 than standing in 2010, within 1 mile: {len(nb)} "
               f"({-nb.sum():,.0f} homes clipped)")
     return D, S
+
+
+# --------------------------------------------------------------------------- runner (Austin land-use fetch and swap build)
+
+def main(argv=None) -> None:
+    """--fetch-austin-landuse: raw land-use layer (manifested). --build-austin-swap: lots_austin_2009 from the land-use
+    layer into candidates/austin_swap/ (the counted file is not touched). Prints lot counts only, no homes by group."""
+    import argparse
+    import contextlib
+    import io
+    from missing_middleware.paths import PROCESSED
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fetch-austin-landuse", action="store_true")
+    ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--build-austin-swap", action="store_true")
+    ap.add_argument("--full-city", action="store_true", help="sensitivity: keep Austin's Williamson and Hays parts")
+    ap.add_argument("--austin-tcad-fails-contest-data-rule", action="store_true",
+                    help="OLD TCAD lot source: FAILS THE CONTEST DATA RULE; only to reproduce old builds")
+    a = ap.parse_args(argv)
+    global AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE, AUSTIN_FULL_CITY
+    AUSTIN_TCAD_FAILS_CONTEST_DATA_RULE = a.austin_tcad_fails_contest_data_rule
+    AUSTIN_FULL_CITY = a.full_city
+    if a.fetch_austin_landuse:
+        fetch_austin_landuse(a.refresh)
+    if not a.build_austin_swap:
+        return
+    import build_tod_station_lot_table as BT
+    from fix_tod_station_acres import add_acres_land
+    out = PROCESSED / "tod_station_area" / "candidates" / "austin_swap"
+    if a.full_city:
+        out = out / "variants"
+    tag = ("__tcad_fails_contest_rule" if a.austin_tcad_fails_contest_data_rule else "") + ("__fullcity" if a.full_city else "")
+    out.mkdir(parents=True, exist_ok=True)
+    case = "austin_2009"
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):          # build() prints citywide home totals; not shown here
+        D, S = build(case)
+    D["implausible"] = D["implausible"] | BT.implausible(D)
+    keep = [c for c in D.columns if c not in ("_yb", "_un", "x", "y", "geometry")] + ["x", "y"]
+    T = add_acres_land(D[keep], case=case)
+    T.to_parquet(out / f"lots_{case}{tag}.parquet")
+    EVENTS[case].to_parquet(out / f"events_{case}{tag}.parquet")
+    print(f"written: {out / f'lots_{case}{tag}.parquet'} (+ events)")
+    print("stops:", S.groupby("group").stop_name.apply(list).to_dict())
+    print("lots by group and band:", T.groupby(["group", "band"]).size().to_dict())
+    print(f"lots in reform area: {int(T.in_reform_area.sum())}; implausible: {int(T.implausible.sum())}; "
+          f"public {int(T.public.sum())}; lots without acres: {int(T.acres.isna().sum())}")
+    for line in buf.getvalue().splitlines():       # placement diagnostics only (no home totals)
+        if line.startswith("city lots") or any(k in line for k in ("placed_share", "lots_outside_blocks", "share_by_prop_id")):
+            print(line)
+
+
+if __name__ == "__main__":
+    main()

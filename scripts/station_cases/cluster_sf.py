@@ -17,8 +17,11 @@ zoning or height district changed between SF Planning's yearly snapshots into on
 allowed homes per acre rose), matched on the condominium set (mapblklot).
 
 Stops: all BTS National Transit Map rail stops inside San Francisco (BART, Muni; stop types 0, 1, 2, 12), platforms
-within 150 m merged (run_tod_sf_candidates_check.sf_stations). Reform stations: within 250 m of the case's BART station
-(as in the share check). Comparison: the city's other stations (in-city comparison, as cluster_west). As in
+within 150 m merged (run_tod_sf_candidates_check.sf_stations). Reform stations (audit, set before any effect): the
+original places' rule (cluster_west.stops): any station within 1/2 mile of the case's upzoned lots (distance to the
+lot polygons). For Balboa Park this adds Muni "San Jose Ave & Ocean Ave". Sensitivity (--reform-rule nearest_only):
+the earlier rule, stations within 250 m of the case's BART station (as in the share check), written as
+candidates/variants/*__nearest_only.parquet. Comparison: the city's other stations (in-city comparison, as cluster_west). As in
 cluster_north, stations within 1/2 mile of the OTHER SF case's upzoned lots are left out when that case's reform year
 falls inside this case's windows (both do here), and lots nearest to them are dropped, not reassigned. Rezoning screen
 (coordinator rule, set before homes were counted): a comparison station is also left out if any lot within its 1/4
@@ -330,10 +333,16 @@ def stops(case: str, L: pd.DataFrame, log: dict) -> tuple[pd.DataFrame, np.ndarr
     rezoning screen)."""
     cfg = K.PLACES[CASES[case]["place"]]
     st = K.sf_stations()
-    b = K.stations(cfg["bart"])
-    ref = np.zeros(len(st), bool)
-    for x, y in zip(b.x, b.y):
-        ref |= np.hypot(st.x.values - x, st.y.values - y) <= K.STOP_RADIUS_M
+    if REFORM_RULE == "nearest_only":
+        b = K.stations(cfg["bart"])
+        ref = np.zeros(len(st), bool)
+        for x, y in zip(b.x, b.y):
+            ref |= np.hypot(st.x.values - x, st.y.values - y) <= K.STOP_RADIUS_M
+    else:       # the original places' rule: within 1/2 mile of the upzoned lots (cluster_west.stops)
+        U = upzoned(case)
+        ref = X.distance_within(st.x.values, st.y.values, list(U.geometry), HALF + 1.0) <= HALF
+    log["reform_rule"] = REFORM_RULE
+    log["reform_stations"] = sorted(st.stop_name[ref].astype(str).tolist())
     out = np.zeros(len(st), bool)
     c = CASES[case]
     for other, oc in CASES.items():
@@ -362,17 +371,19 @@ _up: dict = {}
 
 
 def upzoned(case: str) -> pd.DataFrame:
-    """The case's measured upzoned lots (key = mapblklot, x, y)."""
+    """The case's measured upzoned lots (key = mapblklot, x, y, polygon in CRS 5070)."""
     if case not in _up:
         place = CASES[case]["place"]
         _, L = K.plan_wide(place, K.PLACES[place])
-        _up[case] = L.loc[L.in_reform_area, ["mapblklot", "x", "y"]].rename(columns={"mapblklot": "key"}).reset_index(drop=True)
+        _up[case] = (L.loc[L.in_reform_area, ["mapblklot", "x", "y", "geometry"]].rename(columns={"mapblklot": "key"})
+                     .reset_index(drop=True))
     return _up[case]
 
 
 # --------------------------------------------------------------------------- build
 
 DROP_NAMES: tuple = ()      # runner --drop-stations: comparison stations whose name contains any of these are left out
+REFORM_RULE = "half_mile"   # runner --reform-rule: half_mile (original places' rule) or nearest_only (250 m of BART; sensitivity)
 
 
 def build(case: str):
@@ -462,11 +473,16 @@ def main(argv=None) -> None:
     ap.add_argument("--drop-stations", nargs="*", default=[],
                     help="variant: also leave out comparison stations whose name contains these (e.g. 'Church St'); "
                          "written to candidates/variants/ so no lots_*.parquet glob picks it up")
+    ap.add_argument("--reform-rule", choices=["half_mile", "nearest_only"], default="half_mile",
+                    help="reform stations: within 1/2 mile of the upzoned lots (default, original places' rule) or "
+                         "nearest_only (within 250 m of the BART station; sensitivity, written to candidates/variants/)")
     a = ap.parse_args(argv)
-    global DROP_NAMES
+    global DROP_NAMES, REFORM_RULE
     DROP_NAMES = tuple(a.drop_stations)
-    out = OUT / "variants" if DROP_NAMES else OUT
+    REFORM_RULE = a.reform_rule
+    out = OUT / "variants" if (DROP_NAMES or REFORM_RULE != "half_mile") else OUT
     tag = ("__no_" + "_".join(n.lower().replace(" ", "").replace(".", "") for n in DROP_NAMES)) if DROP_NAMES else ""
+    tag += "__nearest_only" if REFORM_RULE == "nearest_only" else ""
     if a.fetch:
         fetch(a.refresh)
         return

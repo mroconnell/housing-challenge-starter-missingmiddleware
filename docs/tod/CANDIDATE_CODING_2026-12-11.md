@@ -197,3 +197,33 @@ Coded 2026-12-11 by an AI helper (subagent) from official documents only, withou
 - **Gaps for the audit:**
   - 69 Balboa lots and 2,596 Glen Park lots have no Assessor roll record (the 2011 roll is short).
   - Existing homes from 2010 census blocks, minus permits, went below zero in 23 and 16 blocks, which were clipped at 0. This is a data repair on inputs, not a floor on results.
+
+## Balboa reform-station rule and Austin lot swap (2026-12-11, before any effect)
+
+**Reform stations, San Francisco.**
+- Rule (audit, set before any effect): the originals' rule from cluster_west. A reform station is any station within ½ mile of the case's upzoned lots.
+- Balboa now has 7 reform stations, including San Jose Ave & Ocean Ave. Glen Park gains San Jose Ave & Santa Rosa Ave. That station stays a reform station for Glen Park, although it lies within ½ mile of Balboa's upzoned lots. The other-case exclusion removes comparison stations only, as in cluster_north.
+- The nearest-station build is kept as a sensitivity: `candidates/variants/*__nearest_only`.
+
+| Case | Test 1 (lot share, reform minus comparison) | Reform-area lots | ¼-mile lots, reform / comparison |
+|---|---:|---:|---|
+| Balboa Park 2009 | 0.96% (was 2.66%) | 104 (was 14) | 3,957 / 5,023 |
+| Glen Park 2012 | 2.82% (was 5.29%) | 55 | 1,951 / 3,403 |
+
+**Austin lot source.**
+- New source: the City of Austin Land Use Inventory Detailed (7vsm-dvxg). It is one 2025-12-11 snapshot. The old appraisal-district extract was also a current snapshot.
+- The old path runs only with `--austin-tcad-fails-contest-data-rule`.
+
+| Measure | Old (appraisal district) | New (city land-use layer) |
+|---|---|---|
+| Comparison lots within ¼ mile | 7 | 8 |
+| Reform lots within ¼ mile | 1,049 | 1,086 |
+| Reform-area lots | 831 | 846 |
+| Test 1 | 25.74% | 26.34% |
+| Permits since 2000 placed (share of records / share of homes) | 81.45% / 71.39% | 81.00% / 70.48% |
+
+**Changes for audit review.**
+- Permit placement by property id is turned off. Matched lots sat a median of about 30 km from the permit point.
+- Lot traits come from 2025 land use. Undeveloped land counts as vacant. Civic, park, transport, utility and water land counts as public and gets no census homes.
+- The Travis County cut is kept. A full-city variant raises the comparison lots within ¼ mile to 80; test 1 is unchanged.
+- The trait columns added later must be re-run before the swap file is used.
