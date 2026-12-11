@@ -67,11 +67,22 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
   - If he adopts the contest's rules as written (audit, 2026-12-11), both come back. New York's archive files can be fetched by script from DCP. Charlotte comes back only if Ryan accepts its non-commercial clause.
   - Both are original places, so bringing them back is not a post hoc pick.
 
+## Later round started (owner, 2026-12-11, 00:57 UTC)
+
+- Ryan, in reply to "later round, if wanted": "why later round if wanted. I want".
+- **Order:**
+  1. Code all 8 places raised on 2026-12-11 under the rule, from cited documents, blind to outcomes. Commit that coding before any effect is computed.
+  2. Fetch the 7 places without lot tables by script.
+  3. Build their lot tables; the audit reviews the code.
+  4. Run.
+- **Roosevelt** is labelled "effect already seen before coding".
+- **Every place that passes is included,** whatever its effect.
+
 ## What gets reported
 
 - **Two results side by side:**
   - the surviving original places alone (9: Chicago, Denver, Portland, Mount Baker, Othello, Salt Lake City, Austin, Saint Paul, Philadelphia);
-  - a post hoc set only if a later round adds places.
+  - the post hoc set: the 9 plus every place that passes the later round, labelled post hoc.
 - **For each:** the central, the fake-stops range rebuilt, the detectable size, and the leave-one-out range for every place.
 - **When the detectable size is above the effect,** the wording is "can't tell from the fake stops", not "no effect". No zero floor.
 - **Stop rule:** 9 original places clears the 8-place stop rule.
