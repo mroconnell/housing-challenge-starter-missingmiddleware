@@ -131,3 +131,4 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
   - results shown with and without Charlotte;
   - an office-hours question.
 - **Why no fallback:** a rehosted copy would have to carry the NC and share-alike terms, which clash with the repo's open licence.
+- **Correction (18:20 UTC):** the handbook does not require data to allow commercial reuse. The OSI licence rule covers code only, and the handbook says "The code license does not cover data. Each dataset keeps its own terms" (CHALLENGE_HANDBOOK.md line 116). A separately labelled CC BY-NC-SA fallback copy may therefore be allowed. The audit has been asked; until it answers, live fetch only.
