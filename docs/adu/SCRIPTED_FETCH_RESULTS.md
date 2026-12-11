@@ -63,6 +63,13 @@ Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not 
 - Each build compares the fetched values with the committed tables before writing them.
 - New values are taken, never silently: every difference goes to `reference/statewide_series_fetch_status.csv` (previous, current, status) and is printed as a warning. Today all 63 values are unchanged.
 
+## When a file can't be fetched or read (audit, 2026-12-11)
+
+- **Download fails (network or HTTP error):** the build warns and reads the copy already on disk. Massachusetts falls back to its rehosted copy. A clean checkout with no copy on disk then fails that state's checks.
+- **A state fails its checks:** the build stops and names the state and the check that failed.
+- **`--omit-failed-states`:** the build leaves that state out of the model instead. It prints the omission and records it in `reference/statewide_series_omitted.csv`.
+- This differs from the fallback order Ryan approved earlier (fetch, then rehost, then development only). Stopping is the default because leaving out a test state changes what the model is tested on.
+
 ## Tests
 
 - New: `tests/test_wa_ofm.py`, `test_or_dlcd.py`, `test_ri_eoh.py`, `test_me_ut_fetch.py`, `test_seattle_opcd.py`.

@@ -57,16 +57,22 @@ def sha(p: Path) -> str:
 
 
 def fetch(log=print) -> None:
-    wa_ofm.fetch(SS / "wa")
-    or_dlcd.fetch(SS / "or")
-    ri_eoh.fetch(SS / "ri", log=log)
-    me_ut_fetch.fetch_maine(SS / "me", log=log)
-    me_ut_fetch.fetch_utah(SS / "ut", log=log)
-    ma_eohlc.fetch(SS / "ma", log=log)
+    """Download every source. A network failure on one source is a warning, not a stop: the build then reads the
+    file already on disk (if any) and that state's checks decide (see build)."""
+    steps = [("WA", lambda: wa_ofm.fetch(SS / "wa")), ("OR", lambda: or_dlcd.fetch(SS / "or")),
+             ("RI", lambda: ri_eoh.fetch(SS / "ri", log=log)), ("ME", lambda: me_ut_fetch.fetch_maine(SS / "me", log=log)),
+             ("UT", lambda: me_ut_fetch.fetch_utah(SS / "ut", log=log)), ("MA", lambda: ma_eohlc.fetch(SS / "ma", log=log))]
     for folder, states in PLACE_CODE_SETS.items():
         man = folder.parent if folder.parent.name == "madison_like" else None
-        census_place_codes.fetch_place_codes(folder, states, manifest_dir=man, log=log)
-    city_demolitions_fetch.fetch_all(RAW, log=log)
+        steps.append((f"place codes {folder.name}",
+                      lambda folder=folder, states=states, man=man:
+                      census_place_codes.fetch_place_codes(folder, states, manifest_dir=man, log=log)))
+    steps.append(("city demolitions", lambda: city_demolitions_fetch.fetch_all(RAW, log=log)))
+    for name, step in steps:
+        try:
+            step()
+        except Exception as e:  # noqa: BLE001  (network or HTTP errors of any kind)
+            log(f"WARNING: fetch failed for {name} ({type(e).__name__}: {e}); the build reads the copy on disk, if any")
 
 
 def minneapolis_duplex_share() -> dict:
@@ -94,55 +100,88 @@ def vacant_lot_share() -> dict:
                                           "reference/madison_like_new_house_lot_split.csv (AQ-039)")
 
 
-def build(log=print) -> None:
-    rows, cov = [], []
+def build(log=print, omit_failed_states: bool = False) -> None:
+    """Read every state's counts and reporting shares from the fetched files.
+
+    Each state's parser raises if its checks fail (table not found, town sums that miss the published total, a
+    stored checksum for a sealed source). By default such a failure stops the build with the state and the check
+    named. With omit_failed_states=True (audit 2026-12-11, `--omit-failed-states`) the state is left out of the
+    model instead: no counts or shares are written for it, and the omission is printed and recorded in
+    reference/statewide_series_omitted.csv. Leaving a test state out changes the model's test set (owner's call)."""
+    rows, cov, omitted = [], [], []
 
     def add(series, counts, src):
         for y, n in sorted(counts.items()):
             rows.append(dict(series=series, year=int(y), count=int(n), source=src.relative_to(ROOT).as_posix(),
                              sha256=sha(src)))
 
-    wa = SS / "wa" / wa_ofm.FILENAME
-    for sid, c in wa_ofm.counts(wa).items():
-        add(sid, c, wa)
-    orc = or_dlcd.counts(SS / "or")
-    add(or_dlcd.SERIES_KEY, orc, sorted((SS / "or").glob("*.pdf"))[0])
-    ri_pdf = SS / "ri" / "ri_eoh_adu_report_2026.pdf"
-    add("RI_statewide", ri_eoh.counts(ri_pdf), ri_pdf)
-    me = me_ut_fetch.maine_count(SS / "me")
-    me_pdf = SS / "me" / me_ut_fetch.MAINE_FILE
-    add("ME_statewide", {2025: me["adus"]}, me_pdf)
-    ut = me_ut_fetch.utah_counts(SS / "ut", GAZ_PLACE, B25024)
-    # Audit 2026-12-11: a source file that differs from the recorded checksum is flagged, not fatal. The new file is
-    # used when its parse checks pass (each parser raises if its table, totals or row checks fail); any number it
-    # moves is listed by flag_changes below.
-    for name, same in me_ut_fetch.compare_with_rehosted(SS / "me", SS / "ut").items():
-        if not same:
-            log(f"WARNING: {name} differs from its recorded checksum (reference/source_checksums); new file used")
-    if ut["extracts_match_rehosted"]:
-        log(f"WARNING: Utah extracts differ from the recorded checksums: {ut['extracts_match_rehosted']}")
-    add("UT_mih", ut["counts"], SS / "ut" / me_ut_fetch.UTAH_FILES[2025])
-    ma_path = SS / "ma" / ma_eohlc.FILENAME
-    if not ma_path.exists():
-        ma_path = ma_eohlc.REHOSTED
-    ma = ma_eohlc.count_2025(ma_path)
-    add("MA_statewide", {2025: ma["count"]}, ma_path)
+    def wa():
+        f = SS / "wa" / wa_ofm.FILENAME
+        return [(sid, c, f) for sid, c in wa_ofm.counts(f).items()], []
 
-    cov.append(dict(series="ME_statewide", year=2025, reporting_share=me["population_share"],
-                    basis=f"published: {me['municipalities']} reporting towns' share of Maine's population "
-                          "(no town list; a share of people, AQ-064)"))
-    ma_sh = ma_eohlc.reporting_share_2025(ma_path, GAZ_COUSUB, B25024)
-    cov.append(dict(series="MA_statewide", year=2025, reporting_share=round(ma_sh["share"], 4),
-                    basis=f"computed: one-unit detached homes in the {ma['towns']} responding towns "
-                          f"({ma['mid_year']} mid-year-only towns at half weight) / all of Massachusetts' (AQ-064)"))
-    for y, s in ri_eoh.reporting_shares(RI_PDFS, GAZ_COUSUB, B25024).items():
-        if y >= 2023:  # no town list for 2021-2022 (left at 1.0)
-            cov.append(dict(series="RI_statewide", year=y, reporting_share=s,
-                            basis="computed: one-unit detached homes in the towns listed in RI EOH ADU reports / "
-                                  "all of Rhode Island's (AQ-064)"))
-    for r in ut["shares"].itertuples():
-        cov.append(dict(series="UT_mih", year=int(r.year), reporting_share=round(float(r.share), 4),
-                        basis="computed: one-unit detached homes in the jurisdictions that answered / all of Utah's"))
+    def or_():
+        return [(or_dlcd.SERIES_KEY, or_dlcd.counts(SS / "or"), sorted((SS / "or").glob("*.pdf"))[0])], []
+
+    def ri():
+        pdf = SS / "ri" / "ri_eoh_adu_report_2026.pdf"
+        c = [dict(series="RI_statewide", year=y, reporting_share=v,
+                  basis="computed: one-unit detached homes in the towns listed in RI EOH ADU reports / "
+                        "all of Rhode Island's (AQ-064)")
+             for y, v in ri_eoh.reporting_shares(RI_PDFS, GAZ_COUSUB, B25024).items()
+             if y >= 2023]  # no town list for 2021-2022 (left at 1.0)
+        return [("RI_statewide", ri_eoh.counts(pdf), pdf)], c
+
+    def me():
+        m = me_ut_fetch.maine_count(SS / "me")
+        c = [dict(series="ME_statewide", year=2025, reporting_share=m["population_share"],
+                  basis=f"published: {m['municipalities']} reporting towns' share of Maine's population "
+                        "(no town list; a share of people, AQ-064)")]
+        return [("ME_statewide", {2025: m["adus"]}, SS / "me" / me_ut_fetch.MAINE_FILE)], c
+
+    def ut():
+        u = me_ut_fetch.utah_counts(SS / "ut", GAZ_PLACE, B25024)
+        if u["extracts_match_rehosted"]:
+            log(f"WARNING: Utah extracts differ from the recorded checksums: {u['extracts_match_rehosted']}")
+        c = [dict(series="UT_mih", year=int(r.year), reporting_share=round(float(r.share), 4),
+                  basis="computed: one-unit detached homes in the jurisdictions that answered / all of Utah's")
+             for r in u["shares"].itertuples()]
+        return [("UT_mih", u["counts"], SS / "ut" / me_ut_fetch.UTAH_FILES[2025])], c
+
+    def ma():
+        path = SS / "ma" / ma_eohlc.FILENAME
+        if not path.exists():
+            path = ma_eohlc.REHOSTED  # mass.gov refuses scripts; rehosted copy (owner 2026-12-10, 2026-12-11)
+        m = ma_eohlc.count_2025(path)
+        sh = ma_eohlc.reporting_share_2025(path, GAZ_COUSUB, B25024)
+        c = [dict(series="MA_statewide", year=2025, reporting_share=round(sh["share"], 4),
+                  basis=f"computed: one-unit detached homes in the {m['towns']} responding towns "
+                        f"({m['mid_year']} mid-year-only towns at half weight) / all of Massachusetts' (AQ-064)")]
+        return [("MA_statewide", {2025: m["count"]}, path)], c
+
+    # Audit 2026-12-11: a source file that differs from its recorded checksum is flagged, not fatal; the new file is
+    # used when its parse checks pass, and any number it moves is listed by flag_changes below.
+    try:
+        for name, same in me_ut_fetch.compare_with_rehosted(SS / "me", SS / "ut").items():
+            if not same:
+                log(f"WARNING: {name} differs from its recorded checksum (reference/source_checksums); new file used")
+    except FileNotFoundError:
+        pass  # a missing file is reported by that state's own step
+
+    for state, step in (("WA", wa), ("OR", or_), ("RI", ri), ("ME", me), ("UT", ut), ("MA", ma)):
+        try:
+            series, c = step()
+        except Exception as e:  # noqa: BLE001
+            msg = f"{state}: {type(e).__name__}: {e}"
+            if not omit_failed_states:
+                raise SystemExit(f"state check failed, {msg}\n(rerun with --omit-failed-states to leave {state} "
+                                 "out of the model with a recorded flag)") from e
+            log(f"WARNING: {state} left out of the model ({msg})")
+            omitted.append(dict(state=state, reason=msg))
+            continue
+        for sid, counts, src in series:
+            add(sid, counts, src)
+        cov.extend(c)
+    pd.DataFrame(omitted, columns=["state", "reason"]).to_csv(REF / "statewide_series_omitted.csv", index=False)
 
     adj = [vacant_lot_share(), minneapolis_duplex_share()]
     flag_changes(rows, cov, adj, log)
@@ -188,10 +227,12 @@ def flag_changes(rows, cov, adj, log=print) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--omit-failed-states", action="store_true",
+                    help="leave a state that fails its checks out of the model (recorded), instead of stopping")
     a = ap.parse_args()
     if a.fetch:
         fetch()
-    build()
+    build(omit_failed_states=a.omit_failed_states)
 
 
 if __name__ == "__main__":
