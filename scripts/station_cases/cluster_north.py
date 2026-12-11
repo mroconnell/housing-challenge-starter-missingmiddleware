@@ -54,6 +54,7 @@ Parcel ids stay in data/ (lot tables are written by the builder to data/processe
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import zipfile
@@ -117,6 +118,18 @@ def _windows() -> dict:
 
 
 CASES = _windows()
+
+# Shared-station rule (audit, 2026-12-11, set before any effect): "A station within 1/2 mile of the upzoned lots of two
+# cases in the same city, whose reform years fall in each other's windows, is left out of both cases (lots nearest it
+# dropped)." Pre-registered patch for the original places, OFF by default (a change to the originals is the owner's
+# call). Turn on with the environment variable TOD_SHARED_STATION_RULE=1 (the builder's --shared-station-rule flag,
+# once added to build_tod_station_lot_table.py, should set it); counts in docs/tod/CANDIDATE_CODING_2026-12-11.md.
+SHARED_STATION_RULE = os.environ.get("TOD_SHARED_STATION_RULE") == "1"
+
+
+def mutual(c: dict, o: dict) -> bool:
+    """Each case's reform year falls inside the other's before..after span."""
+    return c["before"][0] <= o["eff"] <= c["after"][1] and o["before"][0] <= c["eff"] <= o["after"][1]
 # one row per new-building record placed on a lot of D, any year from 2000 on (owner: keep data, compute windows later)
 EVENTS: dict[str, pd.DataFrame] = {}
 
@@ -249,6 +262,12 @@ def stops_for(case: str) -> pd.DataFrame:
         if c["before"][0] <= CASES[other]["eff"] <= c["after"][1]:
             near = dist_to_points(S.x.values, S.y.values, tp[om["unit"]]) <= HALF
             S.loc[near & (S.group == "comparison"), "excluded_reason"] = f"own rezoning {CASES[other]['eff']} ({other})"
+    if SHARED_STATION_RULE:      # see SHARED_STATION_RULE: reform stations shared with a mutual-window case, left out
+        for other, om in META.items():
+            if other == case or om["city"] != m["city"] or not mutual(c, CASES[other]):
+                continue
+            both = (S.group == "reform") & (dist_to_points(S.x.values, S.y.values, tp[om["unit"]]) <= HALF)
+            S.loc[both & S.excluded_reason.eq(""), "excluded_reason"] = f"shared station rule ({other})"
     S["own_tod_rezoning"] = nm.map(OWN_TOD).reindex(S.index).fillna("")
     hx, hy = city_hall(m["city"])
     S["downtown"] = np.hypot(S.x - hx, S.y - hy) <= MILE

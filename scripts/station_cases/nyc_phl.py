@@ -39,6 +39,7 @@ City-level data are cached in data/processed/tod_station_area/nyc_phl_cache/ (lo
 """
 from __future__ import annotations
 
+import os
 import sys
 import zipfile
 from functools import lru_cache
@@ -83,6 +84,18 @@ def _cases() -> dict:
 
 
 CASES = _cases()
+
+# Shared-station rule (audit, 2026-12-11, set before any effect): "A station within 1/2 mile of the upzoned lots of two
+# cases in the same city, whose reform years fall in each other's windows, is left out of both cases (lots nearest it
+# dropped)." Pre-registered patch for the original places, OFF by default (a change to the originals is the owner's
+# call). Turn on with the environment variable TOD_SHARED_STATION_RULE=1 (the builder's --shared-station-rule flag,
+# once added to build_tod_station_lot_table.py, should set it); counts in docs/tod/CANDIDATE_CODING_2026-12-11.md.
+SHARED_STATION_RULE = os.environ.get("TOD_SHARED_STATION_RULE") == "1"
+
+
+def mutual(c: dict, o: dict) -> bool:
+    """Each case's reform year falls inside the other's before..after span."""
+    return c["before"][0] <= o["eff"] <= c["after"][1] and o["before"][0] <= c["eff"] <= o["after"][1]
 
 
 @lru_cache(maxsize=1)
@@ -503,6 +516,13 @@ def build(case: str):
         near_o = d <= HALF
     types = set(S0.stop_type_text[near_t]) or set(S0.stop_type_text)
     grp = np.where(near_t, "reform", np.where(~near_o & S0.stop_type_text.isin(types), "comparison", "other"))
+    if SHARED_STATION_RULE:      # see SHARED_STATION_RULE: kept for the nearest-stop search, lots nearest it dropped below
+        mo = [u for u, o in CASES.items() if u != case and u.startswith(city + "_") and mutual(c, o)]
+        tm = _treated()
+        tm = tm[tm.unit.isin(mo)]
+        if len(tm) and near_t.any():
+            dm, _ = cKDTree(np.c_[tm.x5070, tm.y5070]).query(sxy)
+            grp = np.where(near_t & (dm <= HALF), "shared_left_out", grp)
     S = S0.assign(group=grp)
     S = S[S.group != "other"].reset_index(drop=True)
     S = S[["stop_id", "stop_name", "stop_type_text", "group", "place", "x", "y"]]
@@ -517,6 +537,10 @@ def build(case: str):
     D["dist_m"] = d[keep]
     D["band"] = pd.cut(D.dist_m, [-1, QUARTER, HALF, MILE], labels=["0-1/4", "1/4-1/2", "1/2-1"]).astype(str)
     D["in_reform_area"] = np.isin(rows, tr)
+    if SHARED_STATION_RULE:      # lots nearest a station left out by the shared-station rule: dropped
+        sh = D.group.eq("shared_left_out").values
+        D, rows = D[~sh].copy(), rows[~sh]
+        S = S[S.group != "shared_left_out"].reset_index(drop=True)
 
     # permits on both sides
     p = snap_permits(city, lx, ly, keys, v)

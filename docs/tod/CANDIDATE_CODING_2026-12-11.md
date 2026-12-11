@@ -251,3 +251,26 @@ Counts only. No effect, rate or homes by group was computed.
   - Primary: Travis County part. 8 comparison lots within ¼ mile; test 1 26.34%.
   - Pre-registered variant: full city. 80 comparison lots within ¼ mile; test 1 26.34%. File: `candidates/austin_swap/variants/lots_austin_2009__fullcity.parquet`.
 - **Trait columns added.** `scripts/enrich_tod_station_lots.py` was run on `candidates/austin_swap/lots_austin_2009.parquet`, in place. Its columns now match the counted file's 111. Block group and tract traits were found for every lot.
+
+## Shared-station rule (audit, 2026-12-11, set before any effect)
+
+**Rule.** "A station within ½ mile of the upzoned lots of two cases in the same city, whose reform years fall in each other's windows, is left out of both cases (lots nearest it dropped)."
+
+**San Francisco (applied now, primary).**
+- The rule is coded generally in `cluster_sf.py` (`stops()`), not by station name. It leaves out "San Jose Ave & Santa Rosa Ave" from both cases.
+- Primary build = the earlier `__no_santarosa` files (checked identical).
+  - Balboa: 6 reform stations; test 1 1.25% (38 of 3,045 lots).
+  - Glen Park: Glen Park BART only; test 1 5.29% (55 of 1,039 lots).
+- The two cases now share no reform lot within ¼ mile. They still share 2,849 comparison lots within ¼ mile.
+- Sensitivity, Santa Rosa kept: `--shared-station-rule-off`, written to `candidates/variants/*__santarosa_in.parquet`. Test 1: Balboa 0.96%, Glen Park 2.82%.
+- The no-Church St and nearest-only variants were rebuilt with the rule on.
+
+**Original places (counted only; patch ready but off).**
+- Seattle: Othello 2012 (the North Beacon Hill/Othello unit) and Mount Baker 2014 have mutual windows. Each loses Beacon Hill, 1 of its 2 reform stations. Roosevelt 2012 loses none.
+- Chicago 2015 and 2022: windows not mutual (2022 is after 2015's window). No loss.
+- New York, 23 rezonings: 13 lose at least 1 station; 57 of 158 reform stations lost. Two are left with none: 050162AZMM and 090310ZMK.
+- Philadelphia, 83 rezonings (64 with reform stations): 55 lose at least 1; 268 of 342 reform stations lost. 39 are left with none.
+- New York and Philadelphia counts measure to the lot model's upzoned lot points. The module snaps these to lots within 30 m first.
+- **Patch, off by default.** Set `SHARED_STATION_RULE` in `cluster_north.py` and `nyc_phl.py` with the environment variable `TOD_SHARED_STATION_RULE=1`. The builder's `--shared-station-rule` flag still needs one line in `build_tod_station_lot_table.py` to set it. Turning it on is the owner's call.
+
+**Dependence (for the run code).** Leave-one-out must drop San Francisco as one place (both cases together). No range may treat the two SF cases as independent.

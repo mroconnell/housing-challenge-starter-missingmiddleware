@@ -20,8 +20,9 @@ Stops: all BTS National Transit Map rail stops inside San Francisco (BART, Muni;
 within 150 m merged (run_tod_sf_candidates_check.sf_stations). Reform stations (audit, set before any effect): the
 original places' rule (cluster_west.stops): any station within 1/2 mile of the case's upzoned lots (distance to the
 lot polygons). For Balboa Park this adds Muni "San Jose Ave & Ocean Ave"; "San Jose Ave & Santa Rosa Ave" is a reform
-station of both cases (kept as reform in each; pre-registered variant --leave-out-stations "Santa Rosa Ave" drops it
-from both, written as candidates/variants/*__no_santarosa.parquet). The other-case exclusion below uses the same
+station of both cases and is left out of both by the shared-station rule (audit 2026-12-11, primary; see stops()).
+Sensitivity: --shared-station-rule-off keeps it as reform in each (candidates/variants/*__santarosa_in.parquet). The
+older named-station variant --leave-out-stations "Santa Rosa Ave" (*__no_santarosa) now equals the primary build. The other-case exclusion below uses the same
 polygon distance. Sensitivity (--reform-rule nearest_only):
 the earlier rule, stations within 250 m of the case's BART station (as in the share check), written as
 candidates/variants/*__nearest_only.parquet. Comparison: the city's other stations (in-city comparison, as cluster_west). As in
@@ -358,6 +359,15 @@ def stops(case: str, L: pd.DataFrame, log: dict) -> tuple[pd.DataFrame, np.ndarr
             U = upzoned(other)
             d = X.distance_within(st.x.values, st.y.values, list(U.geometry), HALF + 1.0)
             out |= (d <= HALF) & ~ref
+            # shared-station rule (audit 2026-12-11, set before any effect; primary): a station within 1/2 mile of the
+            # upzoned lots of both cases, whose reform years fall in each other's windows, is left out of both cases
+            # (lots nearest it dropped). Here: "San Jose Ave & Santa Rosa Ave". Off only in the sensitivity variant
+            # --shared-station-rule-off (candidates/variants/*__santarosa_in.parquet).
+            if SHARED_STATION_RULE and oc["before"][0] <= int(case.rsplit("_", 1)[1]) <= oc["after"][1]:
+                own = X.distance_within(st.x.values, st.y.values, list(upzoned(case).geometry), HALF + 1.0) <= HALF
+                sh = own & (d <= HALF)
+                log["stations_left_out_shared_station_rule"] = sorted(st.stop_name[sh].astype(str).tolist())
+                out |= sh
     log["stations_left_out_other_sf_case"] = int(out.sum())
     out |= rezoning_screen(case, st, ~ref & ~out, L, log)
     if LEAVE_OUT_NAMES:     # pre-registered variant: stations left out whatever their group (e.g. a reform station shared by both cases)
@@ -393,6 +403,7 @@ def upzoned(case: str) -> pd.DataFrame:
 
 DROP_NAMES: tuple = ()      # runner --drop-stations: comparison stations whose name contains any of these are left out
 LEAVE_OUT_NAMES: tuple = ()  # runner --leave-out-stations: stations (reform or comparison) whose name contains these
+SHARED_STATION_RULE = True  # runner --shared-station-rule-off: sensitivity with the shared station kept (Santa Rosa in)
 REFORM_RULE = "half_mile"   # runner --reform-rule: half_mile (original places' rule) or nearest_only (250 m of BART; sensitivity)
 
 
@@ -490,15 +501,20 @@ def main(argv=None) -> None:
                     help="variant: leave out stations of either group whose name contains these (pre-registered "
                          "2026-12-11: 'Santa Rosa Ave', the reform station Balboa Park and Glen Park share); lots "
                          "nearest them are dropped; written to candidates/variants/")
+    ap.add_argument("--shared-station-rule-off", action="store_true",
+                    help="sensitivity: keep the station shared by both cases (Santa Rosa) as reform in each; written to "
+                         "candidates/variants/*__santarosa_in.parquet")
     a = ap.parse_args(argv)
-    global DROP_NAMES, REFORM_RULE, LEAVE_OUT_NAMES
+    global DROP_NAMES, REFORM_RULE, LEAVE_OUT_NAMES, SHARED_STATION_RULE
+    SHARED_STATION_RULE = not a.shared_station_rule_off
     DROP_NAMES = tuple(a.drop_stations)
     LEAVE_OUT_NAMES = tuple(a.leave_out_stations)
     REFORM_RULE = a.reform_rule
-    out = OUT / "variants" if (DROP_NAMES or LEAVE_OUT_NAMES or REFORM_RULE != "half_mile") else OUT
+    out = OUT / "variants" if (DROP_NAMES or LEAVE_OUT_NAMES or REFORM_RULE != "half_mile" or not SHARED_STATION_RULE) else OUT
     names = DROP_NAMES + LEAVE_OUT_NAMES
     tag = ("__no_" + "_".join(n.lower().replace(" ", "").replace(".", "").removesuffix("ave") for n in names)) if names else ""
     tag += "__nearest_only" if REFORM_RULE == "nearest_only" else ""
+    tag += "" if SHARED_STATION_RULE else "__santarosa_in"
     if a.fetch:
         fetch(a.refresh)
         return
