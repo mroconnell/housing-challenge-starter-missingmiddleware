@@ -1,0 +1,4 @@
+version,central_per_100_acres_year,central_wi_homes
+"set 1, counted check (R1-R4 + NY/PHL rule rows)",34.213562479435204,10229.912129825874
+"set 1, no big-lot check at all",35.78121465496617,10698.64273966668
+"set 1, no big-lot check, old Austin (compare 10,717 of 2026-12-10)",35.84414981342488,10717.460456801406

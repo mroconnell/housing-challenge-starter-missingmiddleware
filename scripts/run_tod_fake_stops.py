@@ -64,8 +64,11 @@ from missing_middleware.paths import REFERENCE  # noqa: E402
 Z = 2.486
 SEED, SETS = 20261207, 10_000
 WI_FACTOR = 4874.1 / 100 * 5 * 1.2269          # 299.00; main() checks it against reference/tod_optiond_line.csv
-SANITY_MEAN = 33.5373
-CENTRAL = 10_028
+# Re-locked 2026-12-11 to the counted run's 11-place average (docs/tod/STUDY_SET_RUN_2026-12-11.md): R1-R4, NY/PHL rule
+# rows only, Austin from the city land-use swap (--austin-lots-dir). Locked 2026-12-07: 33.5373 (10,028).
+SANITY_MEAN = 34.2136
+CENTRAL = 10_230
+LOCKED_2026_12_07 = (33.5373, 10_028)
 TOOL_RANGE = (3922, 16335)
 SPILL_M = 805.0                                 # 1/2 mile
 MAX_TRIES = 200
@@ -267,10 +270,12 @@ def load(src: Path | None = None) -> dict[str, Case]:
         place = M.city_of(case)
         if place not in TRAIN:
             continue
+        if case == "austin_2009" and M.AUSTIN_SRC is not None and src == M.OUT:
+            f = Path(M.AUSTIN_SRC) / f.name                 # --austin-lots-dir (the city land-use swap)
         D = pd.read_parquet(f, columns=["group", "band", "stop_id", "homes_existing", "homes_before_win", "homes_after_win",
                                         "in_reform_area", "implausible", "acres_land"])
-        if (src / f"events_{case}.parquet").exists():
-            D = M.event_windows(case, D, "permit_est", src)
+        if (f.parent / f"events_{case}.parquet").exists():
+            D = M.event_windows(case, D, "permit_est", f.parent)
         D = D[~D.implausible.fillna(False) & (D.band == BAND)]
         yb, ya = M.windows(case)
         g = D.groupby("stop_id").agg(group=("group", "first"), a=("homes_after_win", "sum"), b=("homes_before_win", "sum"),
@@ -427,16 +432,24 @@ def main() -> None:
     ap.add_argument("--independent-draws", action="store_true",
                     help=f"{METHOD_LABEL['independent']}: run only that method; files suffixed _independent")
     ap.add_argument("--quiet", action="store_true", help="print only 'ok' and timings (smoke checks)")
+    ap.add_argument("--austin-lots-dir", nargs="?", const=str(M.AUSTIN_SWAP), default=None,
+                    help="read Austin 2009 from this folder (the city land-use swap, the default when given bare); the "
+                         "counted run of 2026-12-11 and the re-locked sanity constant use it")
     a = ap.parse_args()
+    if a.austin_lots_dir:
+        M.AUSTIN_SRC = Path(a.austin_lots_dir)
     cases = load()
-    # sanity: per case = case_effects("permit_est"); plain average over 11 places = 33.5373
+    # sanity: per case = case_effects("permit_est"); plain average over 11 places = SANITY_MEAN (re-locked 2026-12-11;
+    # needs --austin-lots-dir, the city land-use swap)
     stored = M.case_effects("permit_est")
     stored = stored[(stored.band == BAND) & stored.city.isin(TRAIN)].set_index("case").effect_per_100_acres
     mine = pd.Series({k: c.real for k, c in cases.items()}).dropna()
     assert set(mine.index) == set(stored.index), set(mine.index) ^ set(stored.index)
     assert np.allclose(mine.sort_index().values, stored.sort_index().values, atol=1e-9)
     rp = real_by_place(cases)
-    assert len(rp) == 11 and round(rp.mean(), 4) == SANITY_MEAN, rp.mean()
+    assert len(rp) == 11 and round(rp.mean(), 4) == SANITY_MEAN, (
+        f"11-place average {rp.mean():.4f} != re-locked {SANITY_MEAN}"
+        + ("" if M.AUSTIN_SRC is not None else " (the counted run reads Austin with --austin-lots-dir)"))
     real11 = float(rp.mean())
     od = pd.read_csv(REFERENCE / "tod_optiond_line.csv").set_index("line").loc["optiond_average"]
     fac = float(od.wi_acres_quarter) / 100 * 5 * float(od.statewide_scale)      # the central's factor

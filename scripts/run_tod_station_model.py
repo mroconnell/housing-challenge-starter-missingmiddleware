@@ -28,6 +28,11 @@ from missing_middleware.paths import REFERENCE  # noqa: E402
 
 OUT = ROOT / "data" / "processed" / "tod_station_area"
 CANDIDATES = OUT / "candidates"
+# Austin 2009 lot source (CANDIDATE_CODING_2026-12-11, "Austin lot source"): None = the counted folder's file (the old
+# appraisal-district build); a folder (--austin-lots-dir, e.g. candidates/austin_swap) = its lots_/events_austin_2009
+# files are read instead when the counted folder is read. Nothing in the counted folder is overwritten.
+AUSTIN_SRC: Path | None = None
+AUSTIN_SWAP = CANDIDATES / "austin_swap"
 BANDS = ["0-1/4", "1/4-1/2", "1/2-1"]
 
 
@@ -182,6 +187,8 @@ def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None,
     rows = []
     clt = charlotte_inputs(src, use_fallback) if not only or only == CLT else None
     files = {f.stem.removeprefix("lots_"): f for f in src.glob("lots_*.parquet")}
+    if AUSTIN_SRC is not None and src == OUT and "austin_2009" in files:
+        files["austin_2009"] = Path(AUSTIN_SRC) / "lots_austin_2009.parquet"
     if clt is not None:
         files[CLT] = None
     for case in sorted(files):
@@ -195,8 +202,8 @@ def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None,
                 D = event_windows(case, D, mode, src, E=clt[1], traits=clt[2])
         else:
             D = pd.read_parquet(f, columns=cols)
-            if mode != "stored" and (src / f"events_{case}.parquet").exists():
-                D = event_windows(case, D, mode, src)
+            if mode != "stored" and (f.parent / f"events_{case}.parquet").exists():
+                D = event_windows(case, D, mode, f.parent)
         D = D[~D.implausible.fillna(False)]
         yb, ya = windows(case)
         g = D.groupby(["group", "band"]).agg(e=("homes_existing", "sum"), b=("homes_before_win", "sum"), a=("homes_after_win", "sum"),
@@ -274,10 +281,16 @@ def main() -> None:
     ap.add_argument("--use-fallback", action="store_true",
                     help="read Charlotte 2019 from its licensed fallback copy (reference/rehosted/tod_charlotte/, "
                          "CC BY-NC-SA 4.0) instead of the counted tables; used anyway when those are missing")
+    ap.add_argument("--austin-lots-dir", nargs="?", const=str(AUSTIN_SWAP), default=None,
+                    help="read Austin 2009 from this folder's lots_/events_austin_2009.parquet (the city land-use swap: "
+                         f"{AUSTIN_SWAP}, the default when the flag is given bare) instead of the counted folder's file")
     ap.add_argument("--ai-helper-rows-not-for-counted-results", action="store_true",
                     help="NOT FOR COUNTED RESULTS: apply every row of reference/tod_hand_check_corrections.csv "
                          "(AI-helper labels included) instead of the scripted big-lot check R1-R4")
     a = ap.parse_args()
+    global AUSTIN_SRC
+    if a.austin_lots_dir:
+        AUSTIN_SRC = Path(a.austin_lots_dir)
     from missing_middleware.tod import big_lot_check as BL
     if a.ai_helper_rows_not_for_counted_results:
         BL.AI_HELPER_ROWS_NOT_FOR_COUNTED_RESULTS = True

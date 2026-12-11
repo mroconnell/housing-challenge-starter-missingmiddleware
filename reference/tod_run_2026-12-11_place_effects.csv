@@ -1,0 +1,26 @@
+set,level,place,cases,effect_per_100_acres_year,wi_homes_years_1_5_equiv,licence_note,note
+set1,place,New York (23 rezonings),21,19.575135860825455,5852.9982052004525,,
+set1,place,Philadelphia (83 rezonings),64,47.42652531660668,14180.610011116789,,
+set1,place,austin_2009,1,23.155559047273687,6923.550697562868,,
+set1,place,charlotte_2019,1,28.101804567901397,8402.486341256223,"Charlotte data CC BY-NC-SA 4.0 (non-commercial, share-alike)",
+set1,place,chicago_2015,1,6.566052237815095,1963.2605483006635,,
+set1,place,denver_2018,1,124.01254997369479,37079.95886102418,,
+set1,place,portland_2020,1,-32.758014196995106,-9794.70077061617,,
+set1,place,seattle_mount_baker_2014,1,75.59442242702042,22602.85813259524,,
+set1,place,seattle_othello_2012,1,21.536574187199303,6439.471529600328,,
+set1,place,slc_2010,1,48.12327984238597,14388.940774072706,,
+set1,place,stpaul_2011,1,15.015298010059604,4489.599097971361,,
+set3,place,New York (23 rezonings),21,19.575135860825455,5852.9982052004525,,
+set3,place,Philadelphia (83 rezonings),64,47.42652531660668,14180.610011116789,,
+set3,place,San Francisco,2,4.2851744146896,1281.2742826650037,,"one place = mean of Balboa Park and Glen Park (shared-station rule off, Santa Rosa kept; owner, before the run)"
+set3,place,Seattle,3,191.87897586640528,57372.13316661052,,"one place = mean of Mount Baker, Othello and Roosevelt"
+set3,place,austin_2009,1,23.155559047273687,6923.550697562868,,
+set3,place,charlotte_2019,1,28.101804567901397,8402.486341256223,"Charlotte data CC BY-NC-SA 4.0 (non-commercial, share-alike)",
+set3,place,chicago_2015,1,6.566052237815095,1963.2605483006635,,
+set3,place,denver_2018,1,124.01254997369479,37079.95886102418,,
+set3,place,portland_2020,1,-32.758014196995106,-9794.70077061617,,
+set3,place,slc_2010,1,48.12327984238597,14388.940774072706,,
+set3,place,stpaul_2011,1,15.015298010059604,4489.599097971361,,
+set3,new case (post hoc),seattle_roosevelt_2012,1,478.50593098499616,143074.069837636,,"effect already seen before coding; rail opened Oct 2021, after the window (trait: a judgment)"
+set3,new case (post hoc),sf_balboa_park_2009,1,10.634630056057697,3179.7720881029804,,small district (104 reform-area lots): noisy
+set3,new case (post hoc),sf_glen_park_2012,1,-2.0642812266784967,-617.2235227729724,,"small district (55 reform-area lots): noisy; 30 lots 'height cut, density cap removed'"

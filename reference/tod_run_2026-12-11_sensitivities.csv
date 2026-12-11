@@ -1,0 +1,10 @@
+sensitivity,set,central_per_100_acres_year,note,central_wi_homes
+primary set 1,set1,34.213562479435204,,10229.912129825874
+primary set 3 (post hoc),set3,43.21657644915114,,12921.828292287693
+Austin full city,set1,34.213562479435204,Austin effect 23.16 (primary 23.16),10229.912129825874
+Austin full city,set3,43.21657644915114,,12921.828292287693
+SF: shared-station rule on (Santa Rosa out of both),set3,43.274752760599924,"Balboa 12.73, Glen Park -2.88, SF place 4.93 (primary 10.63, -2.06, 4.29)",12939.22310624535
+SF: Church St comparison stations dropped,set3,43.16681229725887,"Balboa 9.91, Glen Park -2.44, SF place 3.74 (primary 10.63, -2.06, 4.29)",12906.948728039473
+SF: nearest-station reform rule only,set3,42.61068850514678,"Balboa -1.88, Glen Park -2.88, SF place -2.38 (primary 10.63, -2.06, 4.29)",12740.666788529907
+originals: shared-station rule on,set1,32.71309736340414,"NY 9.81 (19 rezonings with an effect; primary 19.58), PHL 3.52 (25; primary 47.43), Mount Baker 120.14 (primary 75.59), Othello 14.16 (primary 21.54); NY/PHL rule rows lost with dropped lots: 69",9781.2705626084
+originals AND SF: shared-station rule on everywhere,set3,39.521538912714554,Seattle = mean of Mount Baker and Othello (rule on) and Roosevelt,11817.005918503175
