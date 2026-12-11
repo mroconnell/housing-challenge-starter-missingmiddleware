@@ -112,3 +112,13 @@
 
 - **Austin caveat (Ryan's call):** the land-use layer's shapes come from the appraisal district's parcel layers, and the appraisal district bans bulk download. The city publishes this layer under its own public-domain terms.
 - **Seattle caveat:** OD-1 covers datasets on the city portal. The 2010 parcel-capacity layer must be fetched from data.seattle.gov for the policy to apply.
+
+## Owner ruling (2026-12-11, 00:54 UTC)
+
+- Ryan: "just use the data and cite the executive order".
+- **Read as covering both places:**
+  - Philadelphia is kept and cited to Executive Order 1-12.
+  - Madison is kept and cited to Madison General Ordinance 3.72.
+- **Recorded conflicts:**
+  - Philadelphia's dataset notice still reserves all rights.
+  - Madison's ordinance excludes "image files, such as… maps".

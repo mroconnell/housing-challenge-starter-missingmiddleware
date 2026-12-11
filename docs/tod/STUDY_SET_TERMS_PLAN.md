@@ -36,7 +36,7 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
 | Chicago 2015, Denver 2018, Portland 2020, Seattle Mount Baker 2014, Seattle Othello 2012, Salt Lake City 2010 | **In** (original) | Pass; terms pass |
 | Austin 2009 | **In** (original, source swap) | Lots move to the city's public-domain land-use layer. The appraisal-district caveat is Ryan's call |
 | Saint Paul 2011 | **In** (original, source swap) | Homes move to the Met Council permit survey (public domain); lots to the Metro 7-county parcels (public domain) |
-| Philadelphia | Out | Terms: "reserves all rights" |
+| Philadelphia | **In** (original) | Owner ruling 2026-12-11: use the data and cite Executive Order 1-12 (data published "without restrictions that would impede re-use"). The dataset notice still says "reserves all rights"; this is recorded |
 | Charlotte 2019 | Out | Terms: no clean homes source |
 | New York (23 rezonings) | Out unless rebuilt | Terms: before-years lots only on the "All rights reserved" archive |
 | Seattle Roosevelt 2012 | **In** (new) | Passed the group rule on 2026-11-02 ("fits, trait flagged": rail opened 2021). Lot table built |
@@ -59,16 +59,16 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
 ## What gets reported
 
 - **Two results side by side:**
-  - the surviving original places alone (8: Chicago, Denver, Portland, Mount Baker, Othello, Salt Lake City, Austin, Saint Paul);
+  - the surviving original places alone (9: Chicago, Denver, Portland, Mount Baker, Othello, Salt Lake City, Austin, Saint Paul, Philadelphia);
   - the post hoc set (those 8, Roosevelt, and any "to code" place that passes).
 - **For each:** the central, the fake-stops range rebuilt, the detectable size, and the leave-one-out range for every place.
 - **When the detectable size is above the effect,** the wording is "can't tell from the fake stops", not "no effect". No zero floor.
-- **Stop rule:** 8 places meets the stop rule exactly.
+- **Stop rule:** 9 original places clears the 8-place stop rule.
 
 ## Wisconsin side (separate, and larger)
 
 - **Milwaukee:** lots move to MPROP (CC BY).
-- **Madison:** acres need written permission from the city, or another source. No run until this is settled.
+- **Madison:** owner ruling 2026-12-11: use the city's layers and cite Madison General Ordinance 3.72 (open data). The ordinance's "image files, such as maps" exclusion is read as not covering vector data layers. This is recorded as the owner's reading
 
 ## Not done yet
 
