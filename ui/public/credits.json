@@ -1,0 +1,1459 @@
+{
+ "source": "reference/data_credits.csv",
+ "provenance": "docs/DATA_PROVENANCE.md",
+ "counts": {
+  "model": 67,
+  "development": 49,
+  "read": 10
+ },
+ "credit_lines": [
+  "Bus schedules: Milwaukee County Transit System. This tool is not sponsored or endorsed by MCTS.",
+  "Contains data from the City and County of Denver Open Data Catalog (CC BY 3.0).",
+  "Contains data from the City of Milwaukee Open Data Portal (CC BY).",
+  "Contains data from the Utah Geospatial Resource Center (CC BY 4.0).",
+  "Contains information licensed under the Open Government Licence – City of Ottawa.",
+  "Contains information licensed under the Open Government Licence – Toronto.",
+  "Parking reform data: Parking Reform Network reform map (MIT License).",
+  "Rhode Island ADU counts: Rhode Island Executive Office of Housing.",
+  "Ridership: Chicago Transit Authority, via the City of Chicago data portal.",
+  "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+ ],
+ "items": [
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Homes, housing types and market traits by place",
+   "use": "model",
+   "reforms": [
+    "baseline",
+    "adu",
+    "middle"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Boundaries for places, counties and maps",
+   "use": "model",
+   "reforms": [
+    "all"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2024/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Metro and micro area types",
+   "use": "model",
+   "reforms": [
+    "adu",
+    "middle"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cbsa_20m.zip",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Map outlines",
+   "use": "model",
+   "reforms": [
+    "all"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "County housing-unit counts",
+   "use": "model",
+   "reforms": [
+    "baseline"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/CO-EST2025-HU-55.xlsx",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Building permits by state, county and place",
+   "use": "model",
+   "reforms": [
+    "baseline",
+    "adu",
+    "middle"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/econ/bps/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Long-run permits for the baseline range",
+   "use": "model",
+   "reforms": [
+    "baseline"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/econ/bps/State/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Building permits in comparison places",
+   "use": "model",
+   "reforms": [
+    "parking",
+    "middle"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/econ/bps/Place/",
+   "credit": []
+  },
+  {
+   "publisher": "Parking Reform Network",
+   "used_for": "Which places changed parking rules, and when (parking research; parking is not in the tool now)",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "MIT",
+   "url": "https://github.com/ParkingReformNetwork/reform-map/tree/3a622311f83cc3ec566cb64f8f0e9d72d241b297/data",
+   "credit": [
+    "Parking reform data: Parking Reform Network reform map (MIT License)."
+   ]
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Land area for the parking trait test",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Car ownership and commuting for the parking trait test",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "Public domain",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Boundaries for the parking trait test",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. DOT Bureau of Transportation Statistics (National Transit Map)",
+   "used_for": "Transit stops near repeal places (trait test)",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "CC BY 3.0 US",
+   "url": null,
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "OpenStreetMap contributors",
+   "used_for": "Evaluated, not used (share-alike licence)",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "ODbL 1.0 (not used)",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Population, homes and rents in comparison places (parking research; parking is not in the tool now)",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "Public domain",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "City of Madison",
+   "used_for": "Madison permits: ADUs, apartment sizes",
+   "use": "model",
+   "reforms": [
+    "adu",
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://cityreports.cityofmadison.com/CityReports/ReportViewer/ReportViewer/?ReportPath=/Web%20Access/Building/Permits/Construction%20Summary",
+   "credit": []
+  },
+  {
+   "publisher": "City of Madison",
+   "used_for": "Madison parcels",
+   "use": "model",
+   "reforms": [
+    "tod",
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://maps.cityofmadison.com/arcgis/rest/services/Public/OPEN_DATA2/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "City of Madison",
+   "used_for": "Madison rezonings for the Madison test",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://webapi.legistar.com/v1/madison/matters",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Madison boundary for the Madison test",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2016/PLACE/tl_2016_55_place.zip",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Permits and housing units for the TOD scale check",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/econ/bps/",
+   "credit": []
+  },
+  {
+   "publisher": "Caltrans",
+   "used_for": "California transit stops for the AB 2097 study",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHrailroad/CA_HQ_Transit_Stops/MapServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "City of Los Angeles",
+   "used_for": "Los Angeles TOC tiers (check beside the central)",
+   "use": "development",
+   "reforms": [
+    "tod",
+    "parking"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services1.arcgis.com/tzwalEyxl2rpamKs/arcgis/rest/services/TOC_Tiers_Oct2017_new/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "California blocks for the AB 2097 study",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_06_tabblock20.zip",
+   "credit": []
+  },
+  {
+   "publisher": "Village of Pleasant Prairie",
+   "used_for": "Pleasant Prairie permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://vlg-pleasantprairie-wi.smartgovcommunity.com/Public/ReportsView",
+   "credit": []
+  },
+  {
+   "publisher": "City of Sun Prairie",
+   "used_for": "Sun Prairie permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://cityofsunprairie.com/974/Construction-Reports",
+   "credit": []
+  },
+  {
+   "publisher": "Wisconsin DOA and State Cartographer's Office",
+   "used_for": "Parcels for Pleasant Prairie and Sun Prairie",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public record (Wis. Stat. 59.72)",
+   "url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "BuildinganADU.com (from California HCD)",
+   "used_for": "California ADU permits by city, 2012–2019",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; third-party compilation of California HCD data",
+   "url": "https://docs.google.com/spreadsheets/d/10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY/edit",
+   "credit": []
+  },
+  {
+   "publisher": "California HCD",
+   "used_for": "California ADU permits from annual reports",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.ca.gov/",
+   "credit": []
+  },
+  {
+   "publisher": "California YIMBY (M. Nolan Gray)",
+   "used_for": "Report on California ADU reform",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Cited only",
+   "url": "https://cayimby.org/wp-content/uploads/2024/01/CAY-ADU_Report-2024-v4.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Incomes, tenure, rents and home values",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Place codes for the comparison states",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/docs/reference/codes2020/place/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "California comparison permits and housing units",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/econ/bps/",
+   "credit": []
+  },
+  {
+   "publisher": "National Center for Education Statistics",
+   "used_for": "University-town flag",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2023.zip",
+   "credit": []
+  },
+  {
+   "publisher": "Washington Office of Financial Management",
+   "used_for": "Washington ADU counts",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/pop/april1/hseries/ofm_april1_postcensal_permits_1990-present.xlsx",
+   "credit": []
+  },
+  {
+   "publisher": "Oregon DLCD",
+   "used_for": "Oregon ADU counts",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://digitalcollections.library.oregon.gov/assets/displaypdf/167053",
+   "credit": []
+  },
+  {
+   "publisher": "New Hampshire Office of Planning and Development",
+   "used_for": "New Hampshire conversions (descriptive)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.nheconomy.com/getmedia/10c857cf-d7df-44e2-b7c2-8ad38c515a4a/hse2020-2025-Analysis-Share_1.csv",
+   "credit": []
+  },
+  {
+   "publisher": "Rhode Island Executive Office of Housing",
+   "used_for": "Rhode Island ADU counts",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://housing.ri.gov/media/3571/download",
+   "credit": [
+    "Rhode Island ADU counts: Rhode Island Executive Office of Housing."
+   ]
+  },
+  {
+   "publisher": "Massachusetts EOHLC",
+   "used_for": "Massachusetts ADU counts",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.mass.gov/info-details/accessory-dwelling-unit-tracker",
+   "credit": []
+  },
+  {
+   "publisher": "City of Austin",
+   "used_for": "Austin ADU permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://data.austintexas.gov/resource/3syk-w9eu.csv",
+   "credit": []
+  },
+  {
+   "publisher": "Massachusetts EOHLC and Boston Indicators",
+   "used_for": "Massachusetts first-year ADU report (check)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.bostonindicators.org/-/media/indicators/boston-indicators-reports/report-files/2026/adus-turn-one.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "Maine Office of Community Affairs",
+   "used_for": "Maine ADU count",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "Utah Department of Workforce Services",
+   "used_for": "Utah ADU counts",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://housing.utah.gov/wp-content/uploads/2023-Submitted-MIH-Reports_FINAL.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "Chittenden County Regional Planning Commission",
+   "used_for": "Vermont ADU inventory",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services1.arcgis.com/KVHZNprt62ZdIujN/arcgis/rest/services/VT_Data_Housing_ChittendenCounty/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "City and County of Honolulu",
+   "used_for": "Honolulu ADU permits (fake-law check)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.honolulu.gov/resource/4vab-c87q.json",
+   "credit": []
+  },
+  {
+   "publisher": "Montgomery County, MD (dataMontgomery)",
+   "used_for": "Montgomery County ADU permits (fake-law check)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.montgomerycountymd.gov/resource/m88u-pqki.json",
+   "credit": []
+  },
+  {
+   "publisher": "City of Bozeman",
+   "used_for": "Bozeman ADU applications (descriptive)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "News outlets and vendors",
+   "used_for": "News and vendor ADU figures",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Cited only",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "Mercatus Center; E. Peterson",
+   "used_for": "State ADU law classifications",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Cited only",
+   "url": "https://www.mercatus.org/research/policy-briefs/taxonomy-state-accessory-dwelling-unit-laws-2025",
+   "credit": []
+  },
+  {
+   "publisher": "The Pew Charitable Trusts",
+   "used_for": "State ADU laws and outcomes",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Copyright; figures cited only",
+   "url": "https://www.pew.org/en/research-and-analysis/reports/2026/10/accessory-dwelling-units-can-meaningfully-boost-housing-supply",
+   "credit": []
+  },
+  {
+   "publisher": "State legislatures and city governments",
+   "used_for": "Statutes, session laws and ordinances",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public law",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "City of Seattle",
+   "used_for": "Seattle permits (cross-check)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://data.seattle.gov/resource/76t5-zqzr.csv",
+   "credit": []
+  },
+  {
+   "publisher": "City of Seattle",
+   "used_for": "Seattle ADU series",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://seattle.gov/documents/Departments/OPCD/OngoingInitiatives/EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "City of Portland (PortlandMaps)",
+   "used_for": "Portland permits and demolitions",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://gis-pdx.opendata.arcgis.com/api/download/v1/items/02d99db039e0428da88262bff513056a/csv?layers=89",
+   "credit": []
+  },
+  {
+   "publisher": "City of Austin",
+   "used_for": "Austin permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://data.austintexas.gov/resource/3syk-w9eu.csv",
+   "credit": []
+  },
+  {
+   "publisher": "City and County of Denver",
+   "used_for": "Denver permits and demolitions",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "CC BY 3.0",
+   "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_DEV_RESIDENTIALCONSTPERMIT_P/FeatureServer/316",
+   "credit": [
+    "Contains data from the City and County of Denver Open Data Catalog (CC BY 3.0)."
+   ]
+  },
+  {
+   "publisher": "City of Minneapolis",
+   "used_for": "Minneapolis permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/CCS_Permits/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "California HCD",
+   "used_for": "California project-level permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/fe505d9b-8c36-42ba-ba30-08bc4f34e022/download/tablea2.csv",
+   "credit": []
+  },
+  {
+   "publisher": "Terner Center; California HCD; California Community Investment",
+   "used_for": "California ADU rule surveys and lists",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://ternercenter.berkeley.edu/california-land-use-survey-data/",
+   "credit": []
+  },
+  {
+   "publisher": "Internet Archive and code hosts (city ordinances)",
+   "used_for": "Archived California ordinances",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public law",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "Wisconsin DOA and county zoning offices",
+   "used_for": "Wisconsin town zoning status",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://doa.wi.gov/DIR/Comp-Plan-and-Land-Regs-Inventory.xlsx",
+   "credit": []
+  },
+  {
+   "publisher": "City of Green Bay",
+   "used_for": "Green Bay permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record (Internet Archive copies; city site blocks scripts)",
+   "url": "https://www.greenbaywi.gov/625/Building-Reports",
+   "credit": []
+  },
+  {
+   "publisher": "City of De Pere",
+   "used_for": "De Pere permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.deperewi.gov/topic/index.php?topicid=476&structureid=126",
+   "credit": []
+  },
+  {
+   "publisher": "Village of Howard",
+   "used_for": "Howard permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.villageofhoward.com/Archive.aspx?AMID=41",
+   "credit": []
+  },
+  {
+   "publisher": "City of Kaukauna",
+   "used_for": "Kaukauna permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record (via Municode Meetings; host terms not yet read)",
+   "url": "https://kaukauna-wi.municodemeetings.com/",
+   "credit": []
+  },
+  {
+   "publisher": "City of Kaukauna",
+   "used_for": "Kaukauna zoning code",
+   "use": "read",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public law",
+   "url": "https://kaukauna.municipalcodeonline.com/book/print?type=ordinances&name=Chapter_17_ZONING_CODE",
+   "credit": []
+  },
+  {
+   "publisher": "City of Neenah",
+   "used_for": "Neenah permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.ci.neenah.wi.us/departments/inspections/building-activity-reports/",
+   "credit": []
+  },
+  {
+   "publisher": "City of Verona",
+   "used_for": "Verona permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.veronawi.gov/518/Construction-Reports",
+   "credit": []
+  },
+  {
+   "publisher": "City of Watertown",
+   "used_for": "Watertown permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.watertownwi.gov/page/reports-monthly-year-end",
+   "credit": []
+  },
+  {
+   "publisher": "Village of Waunakee",
+   "used_for": "Waunakee permits (sets today's ADU rate for its rule group)",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services7.arcgis.com/ITFBFLQBvUvHAQ7d/arcgis/rest/services/Residential_Building_Permits/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "City of Milwaukee",
+   "used_for": "Milwaukee permits and property file",
+   "use": "model",
+   "reforms": [
+    "adu",
+    "tod"
+   ],
+   "licence": "CC BY",
+   "url": "https://data.milwaukee.gov/dataset/buildingpermits",
+   "credit": [
+    "Contains data from the City of Milwaukee Open Data Portal (CC BY)."
+   ]
+  },
+  {
+   "publisher": "City of Fitchburg",
+   "used_for": "Fitchburg permits",
+   "use": "model",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://www.fitchburgwi.gov/3007/Building-Permit-Reports",
+   "credit": []
+  },
+  {
+   "publisher": "Los Angeles County Assessor",
+   "used_for": "Los Angeles parcels (validation only)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Parcel_Data_2016_2020_Table/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "Wisconsin Legislative Technology Services Bureau",
+   "used_for": "Legislative district maps",
+   "use": "model",
+   "reforms": [
+    "all"
+   ],
+   "licence": "Open, use at own risk",
+   "url": "https://services1.arcgis.com/FDsAtKBk8Hy4cAH0/arcgis/rest/services/WI_Assembly_Districts_2024/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Homes by census block",
+   "use": "model",
+   "reforms": [
+    "adu",
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/tl_2020_55_tabblock20.zip",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. DOT Bureau of Transportation Statistics (National Transit Map)",
+   "used_for": "Wisconsin transit stops and routes",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY 3.0 US",
+   "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "Wisconsin transit agencies",
+   "used_for": "Wisconsin bus schedules (frequency)",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "Milwaukee County Transit System",
+   "used_for": "Milwaukee County bus schedules (frequency)",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "MCTS developer terms",
+   "url": "https://files.mobilitydatabase.org/mdb-2127/latest.zip",
+   "credit": [
+    "Bus schedules: Milwaukee County Transit System. This tool is not sponsored or endorsed by MCTS."
+   ]
+  },
+  {
+   "publisher": "Wisconsin DOA and State Cartographer's Office",
+   "used_for": "Parcels near Wisconsin transit stops",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public record (Wis. Stat. 59.72)",
+   "url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0",
+   "credit": []
+  },
+  {
+   "publisher": "City of Milwaukee",
+   "used_for": "Milwaukee zoning near stops",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY",
+   "url": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/planning/zoning/MapServer/11",
+   "credit": [
+    "Contains data from the City of Milwaukee Open Data Portal (CC BY)."
+   ]
+  },
+  {
+   "publisher": "City of Madison",
+   "used_for": "Madison zoning near stops",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://maps.cityofmadison.com/arcgis/rest/services/Public/OPEN_DATA/MapServer/9",
+   "credit": []
+  },
+  {
+   "publisher": "City of Madison",
+   "used_for": "Madison TOD overlay boundary (Madison test)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://maps.cityofmadison.com/arcgis/rest/services/Public/OPEN_DATA_PLANNING/MapServer/16",
+   "credit": []
+  },
+  {
+   "publisher": "City of Madison and City of Milwaukee",
+   "used_for": "Madison and Milwaukee zoning codes",
+   "use": "read",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public law",
+   "url": "https://www.cityofmadison.com/development-services-center/documents/ZoningTable.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "Mecklenburg County (via City of Charlotte)",
+   "used_for": "Charlotte permits",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://hub.arcgis.com/api/v3/datasets/645eba06f0af44e5ac5d40ffc69d81e6_0/downloads/data?format=csv&spatialRefId=2264&where=1%3D1",
+   "credit": []
+  },
+  {
+   "publisher": "City of Charlotte",
+   "used_for": "Charlotte rezonings and zoning",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://gis.charlottenc.gov/arcgis/rest/services/PLN",
+   "credit": []
+  },
+  {
+   "publisher": "City of Saint Paul",
+   "used_for": "Saint Paul housing and zoning",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services",
+   "credit": []
+  },
+  {
+   "publisher": "City of New York (Buildings; City Planning)",
+   "used_for": "New York permits, rezonings and lots",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.cityofnewyork.us/d/ic3t-wcy2",
+   "credit": []
+  },
+  {
+   "publisher": "City of Philadelphia",
+   "used_for": "Philadelphia permits and zoning",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://phl.carto.com/api/v2/sql",
+   "credit": []
+  },
+  {
+   "publisher": "City of Raleigh",
+   "used_for": "Raleigh permits (context)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services",
+   "credit": []
+  },
+  {
+   "publisher": "City of Phoenix; Maricopa County Assessor",
+   "used_for": "Phoenix permits (context)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://apps-secure.phoenix.gov/PDD/Search/IssuedPermit",
+   "credit": []
+  },
+  {
+   "publisher": "City of Los Angeles",
+   "used_for": "Los Angeles specific plans (context)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.lacity.org",
+   "credit": []
+  },
+  {
+   "publisher": "City of Seattle",
+   "used_for": "Seattle permits and zoning",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain (Seattle); stops CC BY 3.0 US",
+   "url": "https://data.seattle.gov/resource/76t5-zqzr",
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "City of Bellevue",
+   "used_for": "Bellevue permits (context)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; stops CC BY 3.0 US",
+   "url": "https://services1.arcgis.com/EYzEZbDhXZjURPbP/arcgis/rest/services",
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "City of Toronto",
+   "used_for": "Toronto permits and zoning (context)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Open Government Licence – Toronto",
+   "url": "https://open.toronto.ca",
+   "credit": [
+    "Contains information licensed under the Open Government Licence – Toronto."
+   ]
+  },
+  {
+   "publisher": "City of Ottawa",
+   "used_for": "Ottawa permits (context)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Open Government Licence – Ottawa",
+   "url": "https://maps.ottawa.ca/arcgis/rest/services",
+   "credit": [
+    "Contains information licensed under the Open Government Licence – City of Ottawa."
+   ]
+  },
+  {
+   "publisher": "City of Minneapolis",
+   "used_for": "Minneapolis permits (no usable data)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC0 (public domain)",
+   "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services",
+   "credit": []
+  },
+  {
+   "publisher": "City of Chicago",
+   "used_for": "Chicago permits",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.cityofchicago.org/d/ydr8-5enu",
+   "credit": []
+  },
+  {
+   "publisher": "Cook County",
+   "used_for": "Cook County parcels",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://datacatalog.cookcountyil.gov/d/77tz-riq7",
+   "credit": []
+  },
+  {
+   "publisher": "Chicago Transit Authority (City of Chicago data portal)",
+   "used_for": "Chicago L ridership (check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": "https://data.cityofchicago.org/d/5neh-572f",
+   "credit": [
+    "Ridership: Chicago Transit Authority, via the City of Chicago data portal."
+   ]
+  },
+  {
+   "publisher": "U.S. DOT Bureau of Transportation Statistics (National Transit Map)",
+   "used_for": "Rail stops in the study places",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY 3.0 US",
+   "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Homes by block and permits in the study places",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2010BLKPOPHU/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Rents by building age (cost check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25111.dat",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. HUD",
+   "used_for": "Building cost limits (cost check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://hud.gov/sites/dfiles/PIH/documents/2024_Units_TDC_Limits.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "CBRE",
+   "used_for": "Apartment cap rate (cost check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Copyright; figures cited only",
+   "url": "https://taasinvestments.com/wp-content/uploads/2024/08/Cap-Rate-Survey-H1-2024.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "IREM",
+   "used_for": "Apartment costs and rents (cost check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Copyright; figures cited only",
+   "url": "https://www.irem.org/file%20library/globalnavigation/learning/tools/irem-income-expense-iq-national-summary-24.pdf",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Tract traits (trait test)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2010/data/5_year_by_state/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. EPA",
+   "used_for": "Jobs reachable by transit (trait test)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://geodata.epa.gov/arcgis/rest/services/OA/SmartLocationDatabase/MapServer/16",
+   "credit": []
+  },
+  {
+   "publisher": "Transit agencies (via Mobility Database)",
+   "used_for": "Bus schedules in the study cities (coverage check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Agency developer terms",
+   "url": "https://files.mobilitydatabase.org/feeds_v2.csv",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. DOT Bureau of Transportation Statistics (National Transit Map)",
+   "used_for": "Rail stops and boundaries (coverage check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY 3.0 US",
+   "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Car use (trait check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/acs2010_5yr/summaryfile/2006-2010_ACSSF_By_State_By_Sequence_Table_Subset/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Tract traits (all-variables test)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/acs2012_5yr/summaryfile/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Place traits (predictive test)",
+   "use": "development",
+   "reforms": [
+    "adu"
+   ],
+   "licence": "Public domain",
+   "url": "https://api.census.gov/data/2024/acs/acs5",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Geological Survey",
+   "used_for": "Hard surface from satellite (pilot)",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "CC0 (public domain)",
+   "url": "https://doi.org/10.5066/P94UXNTS",
+   "credit": []
+  },
+  {
+   "publisher": "City and county open-data portals (12 study places)",
+   "used_for": "Parcels, permits and stops in the study places",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Varies by place (see the data sources document)",
+   "url": null,
+   "credit": [
+    "Contains data from the Utah Geospatial Resource Center (CC BY 4.0)."
+   ]
+  },
+  {
+   "publisher": "Austin, Denver, Portland and Salt Lake City open data",
+   "used_for": "Austin, Denver, Portland and Salt Lake City parcels and permits",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Varies by city (Denver CC BY 3.0)",
+   "url": null,
+   "credit": [
+    "Contains data from the City and County of Denver Open Data Catalog (CC BY 3.0).",
+    "Contains data from the Utah Geospatial Resource Center (CC BY 4.0)."
+   ]
+  },
+  {
+   "publisher": "Utah Geospatial Resource Center (UGRC)",
+   "used_for": "Salt Lake County housing inventory (shift check)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY 4.0",
+   "url": null,
+   "credit": [
+    "Contains data from the Utah Geospatial Resource Center (CC BY 4.0)."
+   ]
+  },
+  {
+   "publisher": "Cook County",
+   "used_for": "Cook County parcels and homes",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "City of Austin; City of Chicago",
+   "used_for": "Austin and Chicago reform plans",
+   "use": "read",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "No licence stated; public record",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau (LEHD)",
+   "used_for": "Jobs by block (station traits)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://lehd.ces.census.gov/data/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. EPA",
+   "used_for": "Station-area traits",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://edg.epa.gov/",
+   "credit": []
+  },
+  {
+   "publisher": "National Park Service",
+   "used_for": "Historic places (station traits)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "National Transit Map; agency layers; Mobility Database; Wikidata",
+   "used_for": "Stop points in the study places",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Mixed: stops CC BY 3.0 US; Wikidata CC0",
+   "url": null,
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "Wikidata",
+   "used_for": "Station opening years (checks only)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC0 (public domain)",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Building permits by place",
+   "use": "model",
+   "reforms": [
+    "middle"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/econ/bps/Place/",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "County neighbours",
+   "use": "model",
+   "reforms": [
+    "middle"
+   ],
+   "licence": "Public domain",
+   "url": "https://www2.census.gov/geo/docs/reference/county_adjacency/county_adjacency2023.txt",
+   "credit": []
+  },
+  {
+   "publisher": "U.S. Census Bureau",
+   "used_for": "Inputs for choosing the baseline method",
+   "use": "development",
+   "reforms": [
+    "baseline"
+   ],
+   "licence": "Public domain",
+   "url": null,
+   "credit": []
+  },
+  {
+   "publisher": "Oregon cities, DLCD, transit agencies and other cities (pilot)",
+   "used_for": "Zoning and transit layers for the parking exemption pilot (not shipped)",
+   "use": "development",
+   "reforms": [
+    "parking"
+   ],
+   "licence": "Varies by layer (see the data sources document)",
+   "url": null,
+   "credit": []
+  }
+ ]
+}

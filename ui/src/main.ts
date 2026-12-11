@@ -8,7 +8,7 @@
 // and "#/combined" addresses open the Introduction.
 //
 // URLs: the bare root ("#/", or no hash) is the Introduction, the landing page above every reform; "#/wisconsin-today"
-// is the shared Wisconsin today page. The default reform has no prefix ("#/summary"), so existing ADU links keep
+// is the shared Wisconsin today page; "#/credits" is the Data credits page. The default reform has no prefix ("#/summary"), so existing ADU links keep
 // working ("#/adu/" opens its first screen); other reforms are prefixed with their id ("#/tod/summary"). The query
 // part ("?per=1000") belongs to the reform.
 //
@@ -21,6 +21,7 @@ import { labelScrollers } from "./app";
 import { COMING_SOON, comingSoonHTML, isFinished, watchUnfinishedLinks, wisconsinTodayFinished } from "./finished";
 import { esc } from "./format";
 import { aduReform } from "./scenarios/adu";
+import { loadCredits, renderCredits } from "./screens/credits";
 import { introLoading, loadIntro, renderIntro } from "./screens/intro";
 import { renderWisconsinToday, type TodayData } from "./screens/wisconsin_today";
 import { middleReform } from "./scenarios/middle";
@@ -137,7 +138,7 @@ function shell(e: ReformEntry, m: MountedReform): void {
   <main id="main" class="wrap" tabindex="-1"></main>
   <div id="announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="announce"></div>
   <footer class="site-foot">
-    <div class="wrap">${m.footer}</div>
+    <div class="wrap">${m.footer}${CREDITS_LINK}</div>
   </footer>${m.extra}`;
   document.querySelector<HTMLAnchorElement>(".skip")!.addEventListener("click", (ev) => {
     ev.preventDefault();
@@ -183,7 +184,10 @@ async function activate(id: string): Promise<Active> {
 
 /** The Introduction's page (and the shared Wisconsin today page): header with the reform picker (no reform current),
  *  no status strip or screen tabs. */
-function homeShell(page: "home" | "today" = "home"): void {
+/** The footer link to the Data credits page, on every reform screen (the home footer has its own). */
+const CREDITS_LINK = `<p class="muted"><a href="#/credits" data-testid="foot-credits">Data credits</a>: every outside source and how we used it</p>`;
+
+function homeShell(page: "home" | "today" | "credits" = "home"): void {
   document.body.innerHTML = `
   <a class="skip" href="#main">Skip to main content</a>
   <header class="site-head no-print">
@@ -197,7 +201,7 @@ function homeShell(page: "home" | "today" = "home"): void {
   <main id="main" class="wrap" tabindex="-1"></main>
   <div id="announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="announce"></div>
   <footer class="site-foot">
-    <div class="wrap"><p class="muted"><a href="${esc(REGISTRY.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p></div>
+    <div class="wrap"><p class="muted"><a href="${esc(REGISTRY.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0 · <a href="#/credits" data-testid="foot-credits">Data credits</a></p></div>
   </footer>`;
   document.querySelector<HTMLAnchorElement>(".skip")!.addEventListener("click", (ev) => {
     ev.preventDefault();
@@ -278,6 +282,28 @@ async function wisconsinToday(keepFocus: boolean): Promise<void> {
   lastKey = "wisconsin-today";
 }
 
+/** True for the Data credits page. */
+function isCredits(): boolean {
+  return (location.hash.replace(/^#/, "") || "/").split("?")[0].replace(/\/$/, "") === "/credits";
+}
+
+/** The Data credits page (owner 2026-12-10): every outside source, by how the tool uses it. */
+async function credits(): Promise<void> {
+  active?.m.leave?.();
+  active = null;
+  homeShell("credits");
+  document.title = "Data credits · Missing Middleware";
+  const main = document.getElementById("main")!;
+  main.innerHTML = `<h1>Data credits</h1><p class="muted">Loading…</p>`;
+  const c = await loadCredits();
+  if (!isCredits()) return;
+  renderCredits(main, c, REGISTRY.repo_url);
+  labelScrollers(main);
+  window.scrollTo(0, 0);
+  if (lastKey) main.focus({ preventScroll: true });
+  lastKey = "credits";
+}
+
 /** Reforms taken off the tool (parking, and TOD and parking together): their old addresses open the Introduction. */
 const RETIRED = new Set(["parking", "combined"]);
 
@@ -293,6 +319,7 @@ async function route(keepFocus = false): Promise<void> {
   }
   if (isHome()) return home();
   if (isWiToday()) return wisconsinToday(keepFocus);
+  if (isCredits()) return credits();
   const { reform, path: rawPath, params } = parse();
   let switched = false;
   if (!active || active.entry.id !== reform || moduleFor(active.entry) !== active.mod) {

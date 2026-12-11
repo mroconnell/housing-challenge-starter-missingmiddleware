@@ -6,6 +6,8 @@ Document every dataset your tool uses. The code license does **not** relicense d
 
 Complete one row per dataset.
 
+The tool's **Data credits** page (`#/credits`) is built from this inventory: `reference/data_credits.csv` gives each outside dataset below its use (in the model, development only, or read), a plain licence label and any credit line its licence asks for, and `scripts/build_credits.py` writes `ui/public/credits.json`. The build fails if a dataset here has no credits row, so add one when you add a source.
+
 | Dataset | Source | Version / vintage | Access date | License / terms | Category |
 | ------- | ------ | ----------------- | ----------- | --------------- | -------- |
 | ACS 5-year detailed tables B25024, B25002, B25034, B01003 | U.S. Census Bureau, [table-based summary file](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/) | ACS 2020–2024 5-year | 2026-10-23 | Public domain (17 U.S.C. §105); Census terms of service | Public |
