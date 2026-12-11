@@ -4,5 +4,5 @@
   "accessed": "2026-10-24",
   "sha256": "8e59bb7178599863681775bd69a1afeaf4f189842cdbbfe049a2ab32ef01e8ac",
   "bytes": 4270320,
-  "rehost_basis": "Owner decision 2026-12-10: rehost as a stop gap in case the source URL changes; cite the original report first. See docs/adu/TERMS_CHECK.md"
+  "status": "Checksum only (2026-12-11): fetched by script from its source; not republished here (owner: rehosting without permission to redistribute fails the contest rules)."
 }

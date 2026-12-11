@@ -536,8 +536,9 @@ def main():
     # ---------------- coverage shares used (AQ-061) ----------------
     from missing_middleware.comparison import statewide_states as ss
     ut_dir = RAW / "statewide_states/ut"
-    if not (ut_dir / "ut_mih_2023_adu_extracted.json").exists():  # stop gap: rehosted copy (owner decision 2026-12-10)
-        ut_dir = ROOT / "reference/rehosted/ut"
+    if not (ut_dir / "ut_mih_2023_adu_extracted.json").exists():  # no rehosted fallback since 2026-12-11
+        raise SystemExit("Utah extracts missing: run scripts/build_state_series.py --fetch, then "
+                         "scripts/extract_ut_mih_adu.py --out data/raw/statewide_states/ut")
     ut = ss.ut_reporting_share(ut_dir, RAW / "census_gazetteer_2024/2024_Gaz_place_national.zip",
                                RAW / "census_acs5_2024_tbsf/acsdt5y2024-b25024.dat")
     for row in ut.itertuples():

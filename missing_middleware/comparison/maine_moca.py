@@ -2,7 +2,8 @@
 
 Source: Maine Office of Community Affairs, "2025 Statewide Housing Data Collection Results Summary (FINAL)",
 https://mobile.maine.gov/moca/sites/maine.gov.moca/files/2025%20Statewide%20Housing%20Data%20Collection%20Results%20Summary%20FINAL.pdf
-Rehosted as a stop gap at reference/rehosted/me/ (owner decision 2026-12-10). Text is extracted with poppler's
+Fetched by script (me_ut_fetch.fetch_maine) into data/raw/statewide_states/me/; only its checksum is committed, in
+reference/source_checksums/me/ (the stop-gap rehost was removed 2026-12-11: Maine's terms don't allow republishing). Text is extracted with poppler's
 pdftotext (a system tool, not a Python dependency).
 """
 from __future__ import annotations
@@ -14,19 +15,20 @@ import shutil
 import subprocess
 from pathlib import Path
 
-REHOSTED_PDF = (Path(__file__).resolve().parents[2] / "reference" / "rehosted" / "me"
-                / "me_2025_housing_data_summary.pdf")
+_ROOT = Path(__file__).resolve().parents[2]
+FETCHED_PDF = _ROOT / "data" / "raw" / "statewide_states" / "me" / "me_2025_housing_data_summary.pdf"
+CHECKSUM_DIR = _ROOT / "reference" / "source_checksums" / "me"
 
 
-def check_sha256(pdf: Path = REHOSTED_PDF) -> str:
-    meta = json.loads(pdf.with_name(pdf.name + ".meta.json").read_text())
+def check_sha256(pdf: Path = FETCHED_PDF) -> str:
+    meta = json.loads((CHECKSUM_DIR / (pdf.name + ".meta.json")).read_text())
     got = hashlib.sha256(pdf.read_bytes()).hexdigest()
     if got != meta["sha256"]:
         raise ValueError(f"{pdf.name}: sha256 {got} does not match recorded {meta['sha256']}")
     return got
 
 
-def read_2025(pdf: Path = REHOSTED_PDF) -> dict:
+def read_2025(pdf: Path = FETCHED_PDF) -> dict:
     """ADUs permitted in 2025 by the statewide survey, the number of reporting municipalities, and their share
     of Maine's population, parsed from the report's tables."""
     check_sha256(pdf)

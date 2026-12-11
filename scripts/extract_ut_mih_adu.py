@@ -1,6 +1,8 @@
-"""Re-extract the ADU answers from the rehosted Utah Moderate Income Housing (MIH) report PDFs.
+"""Re-extract the ADU answers from the fetched Utah Moderate Income Housing (MIH) report PDFs.
 
-Rebuilds the two team-derived extracts in reference/rehosted/ut/ from the three rehosted PDFs:
+Rebuilds the two team-derived extracts from the three PDFs fetched into data/raw/statewide_states/ut/
+(me_ut_fetch.fetch_utah). Since 2026-12-11 neither the PDFs nor the extracts are committed; --check compares
+the output with the SHA-256 recorded in reference/source_checksums/ut/:
 
 * ut_mih_2023_adu_extracted.json  (2023 reports: list of {juris, known, bp, bp_num}; the four
   "Initial Reports" have no ADU questions and appear as {juris, bp_num: null})
@@ -34,7 +36,7 @@ Usage:
   uv run python scripts/extract_ut_mih_adu.py [--out DIR]   # default: a new temp directory
   uv run python scripts/extract_ut_mih_adu.py --check       # exit 1 unless output equals the committed files
 
-Never overwrites the committed extracts (refuses --out reference/rehosted/ut).
+Never writes into reference/source_checksums/ut (refuses that --out).
 """
 from __future__ import annotations
 
@@ -51,8 +53,9 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UT_DIR = ROOT / "reference" / "rehosted" / "ut"
-PDFS = {y: UT_DIR / f"mih_{y}_combined.pdf" for y in (2023, 2024, 2025)}
+RAW_UT = ROOT / "data" / "raw" / "statewide_states" / "ut"   # fetched by me_ut_fetch.fetch_utah
+UT_DIR = ROOT / "reference" / "source_checksums" / "ut"       # checksums of the expected extracts (2026-12-11)
+PDFS = {y: RAW_UT / f"mih_{y}_combined.pdf" for y in (2023, 2024, 2025)}
 JSON_NAME = "ut_mih_2023_adu_extracted.json"
 CSV_NAME = "ut_mih_adu_building_permits_2024_2025_extracted.csv"
 CSV_COLUMNS = ["juris", "bp_2024", "bp_2025", "raw24", "raw25", "known24", "known25", "track25"]
@@ -140,7 +143,7 @@ def sha256(path: Path) -> str:
 
 def check_pdfs() -> None:
     for year, pdf in PDFS.items():
-        meta = json.loads(pdf.with_name(pdf.name + ".meta.json").read_text())
+        meta = json.loads((UT_DIR / (pdf.name + ".meta.json")).read_text())
         got = sha256(pdf)
         if got != meta["sha256"]:
             raise SystemExit(f"{pdf.name}: sha256 {got} does not match its .meta.json ({meta['sha256']})")
@@ -295,26 +298,24 @@ def build() -> dict[str, str]:
 
 
 def compare(files: dict[str, str]) -> list[str]:
-    """Differences from the committed extracts (CSV byte for byte, JSON parsed-equal)."""
+    """Differences from the expected extracts: each file's SHA-256 against the one recorded in
+    reference/source_checksums/ut/ (the extracts themselves are no longer committed, 2026-12-11)."""
     problems = []
     for name, text in files.items():
-        committed = (UT_DIR / name).read_bytes()
-        if name.endswith(".json"):
-            if json.loads(text) != json.loads(committed):
-                problems.append(f"{name}: parsed content differs")
-        elif text.encode("utf-8") != committed:
-            problems.append(f"{name}: bytes differ")
+        want = json.loads((UT_DIR / (name + ".meta.json")).read_text())["sha256"]
+        if hashlib.sha256(text.encode("utf-8")).hexdigest() != want:
+            problems.append(f"{name}: sha256 differs from the recorded extract")
     return problems
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", type=Path, help="output directory (default: a new temp directory)")
-    ap.add_argument("--check", action="store_true", help="exit 1 unless output equals the committed extracts")
+    ap.add_argument("--check", action="store_true", help="exit 1 unless output equals the recorded extracts")
     args = ap.parse_args(argv)
     out = args.out or Path(tempfile.mkdtemp(prefix="ut_mih_adu_"))
     if out.resolve() == UT_DIR.resolve():
-        raise SystemExit("refusing to overwrite the committed extracts; choose another --out")
+        raise SystemExit("refusing to overwrite the recorded extracts; choose another --out")
     files = build()
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
@@ -326,7 +327,7 @@ def main(argv: list[str] | None = None) -> int:
             print("MISMATCH", p, file=sys.stderr)
         if problems:
             return 1
-        print("matches the committed extracts")
+        print("matches the recorded extracts")
     return 0
 
 

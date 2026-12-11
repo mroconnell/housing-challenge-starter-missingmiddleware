@@ -32,8 +32,8 @@ NO_PDFTOTEXT = shutil.which("pdftotext") is None
 @unittest.skipIf(NO_PDFTOTEXT, "pdftotext (poppler) not installed")
 @unittest.skipUnless(_fetched(ME_DIR, [f.MAINE_FILE]), f"Maine PDF not fetched into {ME_DIR}")
 class MaineFetchedTest(unittest.TestCase):
-    def test_same_bytes_as_rehosted(self):
-        meta = json.loads((f.ROOT / "reference/rehosted/me" / (f.MAINE_FILE + ".meta.json")).read_text())
+    def test_same_bytes_as_recorded(self):
+        meta = json.loads((f.ROOT / "reference/source_checksums/me" / (f.MAINE_FILE + ".meta.json")).read_text())
         self.assertEqual(f.check_against_manifest(ME_DIR, f.MAINE_FILE), meta["sha256"])
 
     def test_count_matches_model(self):
@@ -51,9 +51,9 @@ class UtahFetchedTest(unittest.TestCase):
     def setUpClass(cls):
         cls.got = f.utah_counts(UT_DIR)
 
-    def test_same_bytes_as_rehosted(self):
+    def test_same_bytes_as_recorded(self):
         for n in f.UTAH_FILES.values():
-            meta = json.loads((f.ROOT / "reference/rehosted/ut" / (n + ".meta.json")).read_text())
+            meta = json.loads((f.ROOT / "reference/source_checksums/ut" / (n + ".meta.json")).read_text())
             self.assertEqual(f.check_against_manifest(UT_DIR, n), meta["sha256"], n)
 
     def test_counts_match_model(self):

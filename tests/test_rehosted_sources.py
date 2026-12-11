@@ -19,7 +19,7 @@ class RehostedSourcesTest(unittest.TestCase):
 
     def test_every_rehosted_file_matches_its_meta(self):
         metas = sorted(REHOSTED.glob("*/*.meta.json"))
-        self.assertGreaterEqual(len(metas), 7)
+        self.assertGreaterEqual(len(metas), 1)  # Massachusetts only since 2026-12-11 (Maine and Utah: checksums only)
         for meta_path in metas:
             data = meta_path.with_name(meta_path.name[: -len(".meta.json")])
             with self.subTest(file=data.name):

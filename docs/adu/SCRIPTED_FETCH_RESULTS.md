@@ -27,7 +27,8 @@ Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not 
 | Portland, Denver, Minneapolis demolition and permit data | `comparison/city_demolitions_fetch.py` | Vacant-lot share unchanged (0.049) |
 
 - **Massachusetts.** mass.gov still answers HTTP 403 to scripts. The build tries the official URL first. On a refusal it reads the rehosted copy in `reference/rehosted/ma/`, checked against its recorded SHA-256 (owner decision 2026-12-10).
-- **Maine and Utah.** They are fetched live from the official hosts. The rehosted copies are byte-identical and are no longer read by the model.
+- **Maine and Utah.** They are fetched live from the official hosts. The stop-gap rehosted copies were removed from the repo (owner, 2026-12-11: no permission to redistribute). Only their SHA-256 checksums stay, in `reference/source_checksums/`, and each download and the Utah extracts are checked against them.
+- **Massachusetts decision.** Ryan, 2026-12-11: keep Massachusetts on the rehosted copy. The terms that allow redistribution still need quoting (audit follow-up).
 
 ## Two inputs moved
 

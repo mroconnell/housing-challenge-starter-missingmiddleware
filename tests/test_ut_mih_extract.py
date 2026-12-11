@@ -1,5 +1,6 @@
-"""The Utah MIH ADU extractor (scripts/extract_ut_mih_adu.py) reproduces the committed extracts
-in reference/rehosted/ut/ from the rehosted report PDFs. Needs poppler's pdftotext; skipped without it."""
+"""The Utah MIH ADU extractor (scripts/extract_ut_mih_adu.py) reproduces the recorded extracts (SHA-256 in
+reference/source_checksums/ut/) from the fetched report PDFs. Needs poppler's pdftotext and the fetched PDFs."""
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -8,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-UT_DIR = ROOT / "reference" / "rehosted" / "ut"
+UT_DIR = ROOT / "reference" / "source_checksums" / "ut"
 
 
 def _load():
@@ -37,6 +38,7 @@ class CountRuleTest(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext (poppler) not installed")
+@unittest.skipUnless(all(p.exists() for p in ex.PDFS.values()), "Utah PDFs not fetched (scripts/build_state_series.py --fetch)")
 class ReproduceCommittedExtractsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -50,15 +52,10 @@ class ReproduceCommittedExtractsTest(unittest.TestCase):
     def test_check_mode_passes(self):
         self.assertEqual(self.rc, 0)
 
-    def test_csv_byte_for_byte(self):
-        self.assertEqual((self.tmp / ex.CSV_NAME).read_bytes(), (UT_DIR / ex.CSV_NAME).read_bytes())
-
-    def test_json_parsed_equal(self):
-        got = json.loads((self.tmp / ex.JSON_NAME).read_text(encoding="utf-8"))
-        want = json.loads((UT_DIR / ex.JSON_NAME).read_text(encoding="utf-8"))
-        self.assertEqual(len(got), len(want))
-        for g, w in zip(got, want):
-            self.assertEqual(g, w)
+    def test_extracts_match_recorded_checksums(self):
+        for name in (ex.CSV_NAME, ex.JSON_NAME):
+            want = json.loads((UT_DIR / (name + ".meta.json")).read_text())["sha256"]
+            self.assertEqual(hashlib.sha256((self.tmp / name).read_bytes()).hexdigest(), want, name)
 
     def test_refuses_to_overwrite_committed_files(self):
         with self.assertRaises(SystemExit):

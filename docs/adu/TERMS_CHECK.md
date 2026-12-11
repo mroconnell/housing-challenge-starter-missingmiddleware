@@ -109,6 +109,7 @@ robots.txt read on every host the adapters fetch from, 2026-12-11, plain user ag
 
 ## Owner decisions, 2026-12-10
 
-- **Maine and Utah kept and rehosted.** Ryan, 21:07 UTC: "Be sure to cite those specific PDF reports. And we will rehost that data on our site as a stop gap should the reports not be fetchable because of changes in URLs." The finding behind it: the Maine notice is a site footer only (not on the PDF), and Utah has no explicit limit on its reports or on housing.utah.gov.
+- **Superseded 2026-12-11 (owner): Maine and Utah copies removed.** Both are fetched by script; only their checksums stay (`reference/source_checksums/`). Massachusetts stays rehosted (owner, 2026-12-11).
+- **Maine and Utah kept and rehosted (2026-12-10, superseded).** Ryan, 21:07 UTC: "Be sure to cite those specific PDF reports. And we will rehost that data on our site as a stop gap should the reports not be fetchable because of changes in URLs." The finding behind it: the Maine notice is a site footer only (not on the PDF), and Utah has no explicit limit on its reports or on housing.utah.gov.
 - **Vermont out.** Ryan, 22:55 UTC: "we do not do one county studies". Vermont's only series is one county (Chittenden).
 - **Process lapse.** In the statewide search, an AI helper read the Arizona Department of Housing SB 1162 report through a search tool's page reader after the site returned HTTP 403. Nothing is cited from it and no copy is kept.

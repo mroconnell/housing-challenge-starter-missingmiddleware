@@ -8,7 +8,7 @@ raw_dir/_downloads.json, and runs the existing parsers on the fresh files:
 * Utah: scripts/extract_ut_mih_adu.py (2023-2025 Moderate Income Housing report PDFs), then
   statewide_states.ut_reporting_lists / ut_reporting_share for the reporting shares.
 
-The parsers were written for the rehosted copies (reference/rehosted/me, /ut), which they check against a
+The parsers were written for the former rehosted copies; their checksums stay in reference/source_checksums/me, /ut, checked against a
 .meta.json sidecar. Here that check is swapped for one against raw_dir/_downloads.json, so no sidecar files
 are needed and the parser code is not changed.
 
@@ -168,7 +168,7 @@ def _ut_counts_from(ext_dir: Path) -> dict[int, int]:
 def utah_counts(raw_dir: Path = DEFAULT_UT_DIR, gazetteer_zip: Path | None = DEFAULT_GAZETTEER,
                 b25024: Path | None = DEFAULT_B25024) -> dict:
     """{"counts": {year: ADU permits}, "shares": DataFrame from ut_reporting_share (None without ACS files),
-    "extracts_match_rehosted": list of differences from reference/rehosted/ut extracts (empty = same)}."""
+    "extracts_match_rehosted": list of differences from the recorded extract checksums (empty = same)}."""
     from missing_middleware.comparison import statewide_states as ss
     with _ut_extracts(raw_dir) as ext_dir:
         counts = _ut_counts_from(ext_dir)
@@ -183,10 +183,10 @@ def utah_counts(raw_dir: Path = DEFAULT_UT_DIR, gazetteer_zip: Path | None = DEF
 
 
 def compare_with_rehosted(me_dir: Path = DEFAULT_ME_DIR, ut_dir: Path = DEFAULT_UT_DIR) -> dict[str, bool]:
-    """{file name: fetched sha256 == reference/rehosted .meta.json sha256}."""
+    """{file name: fetched sha256 == reference/source_checksums .meta.json sha256}."""
     out = {}
     for folder, sub, name in [(me_dir, "me", MAINE_FILE)] + [(ut_dir, "ut", n) for n in UTAH_FILES.values()]:
-        meta = json.loads((ROOT / "reference" / "rehosted" / sub / (name + ".meta.json")).read_text())
+        meta = json.loads((ROOT / "reference" / "source_checksums" / sub / (name + ".meta.json")).read_text())
         out[name] = _sha256(Path(folder) / name) == meta["sha256"]
     return out
 
