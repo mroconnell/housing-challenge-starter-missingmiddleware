@@ -132,3 +132,35 @@ No set had an empty slot. Redraws were few (most: Portland in the spillover vers
 - **Per place:** Denver's fakes are lopsided (median 21.7, 5th to 95th −155.0 to 108.1); the other places' fake medians
   sit near 0. Saint Paul takes only 6 values.
 - **Not changed:** nothing in the tool. Showing the fake range on How sure needs Ryan's OK.
+
+## 11. Method fix: shared city draw (coded 2026-12-11; not yet run for counted results)
+
+- **Error (audit):** New York and Philadelphia rezonings drew fake stops independently, then were averaged.
+- **Why it matters:** the real city mean averages cases sharing stops and lots. So the fake spread was too narrow.
+- **Fix (audit spec), now the default:**
+  - Each fake set: one random order of each city's stations, keyed by `stop_key`.
+  - Each case takes, in that order, the first k stops of its own pool (after its spillover screen).
+  - Matched land: stops added in that same order until the acre share is met.
+  - Same city order for every case in a city: New York, Philadelphia, Seattle (Mount Baker, Othello; Roosevelt if
+    present), San Francisco (Balboa Park, Glen Park, if present).
+  - Seattle under the shared draw: the former no-overlap joint draw from the 10 shared stations is replaced.
+  - A failed split redraws the whole city order (at most 200 tries).
+  - Austin unchanged. The swap candidate table still has 1 comparison stop within 1/4 mile.
+  - Same seed (20261207), same 10,000 sets.
+- **Former method kept:** `--independent-draws`, labelled "former method, too narrow for multi-case cities (post hoc
+  comparison)".
+- **Label:** nested draws make fake reform sets overlap more than real ones (in NY, 57 of 158 real reform stations are
+  shared); the shared draw is probably a little wide (conservative), the independent draw a little narrow; the truth
+  lies between.
+- **Both reported, shared draw primary.** New files from a default run:
+
+| File | What |
+|---|---|
+| `reference/tod_fake_stops_detect_rank_shared.csv` | Smallest detectable effect and rank, shared draw |
+| `reference/tod_fake_stops_detect_rank_independent.csv` | Same, former method (post hoc) |
+| `reference/tod_fake_stops_detect_rank_change.csv` | Change, Wisconsin homes near stops, Years 1-5 |
+
+- Tool units: effect per 100 lot acres a year x 4,874.1 / 100 x 5 x 1.2269 (299.00).
+- **Before the counted run:** the sanity mean no longer matches. Current data give 34.2765, not 33.5373 (11-place
+  plain average, per 100 lot acres a year). The data changed since 2026-12-07; the constants need the audit's OK.
+- Test: `tests/test_tod_fake_stops_shared_draw.py` (made-up city, no data).
