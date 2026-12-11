@@ -1,0 +1,52 @@
+item,value,note
+case_year_in_table,2012,Ordinance 123816 effective 2012-03-02 (CANDIDATE_CODING_2026-12-11)
+after_window,2013-2017,eff+1..eff+5
+lot_table_after_homes_counted,1845.0,"reform stop Roosevelt, 0-1/4 band, counted path (permit year est., R1-R4)"
+lot_table_after_homes_completion_year,1211.0,"same lots, King County year built 2013-2017 (diagnostic)"
+r1_r4_lots_changed,1,R1 after: -238
+counted_after_homes_year_from_sdci_permit,1778.0,year = SDCI permit year matched within 40 m (king_permit_years)
+counted_after_homes_year_estimated,67.0,year = King County year built minus 1
+reform_lots_quarter,571,
+reform_lots_with_polygon,506,"2016 layer 506, 2010 layer 0"
+reform_lots_without_polygon_counted_homes,1.0,homes on lots with no polygon
+sdci_rows_duplicate_permitnum,0,dropped
+sdci_after_units_added,1527.0,"20 permits issued 2013-2017, point inside a reform 0-1/4 lot polygon"
+sdci_after_units_removed_same_permits,0.0,diagnostic
+sdci_after_units_by_type_Addition/Alteration,3.0,diagnostic
+sdci_after_units_by_type_New,1524.0,diagnostic
+sdci_after_units_by_status_Completed,1400.0,diagnostic
+sdci_after_units_by_status_Expired,127.0,diagnostic
+sdci_after_units_issued_2013,116.0,
+sdci_after_units_issued_2014,461.0,
+sdci_after_units_issued_2015,1.0,
+sdci_after_units_issued_2016,507.0,
+sdci_after_units_issued_2017,442.0,
+lot_table_after_homes_year_2013,116.0,counted year
+lot_table_after_homes_year_2014,459.0,counted year
+lot_table_after_homes_year_2015,79.0,counted year
+lot_table_after_homes_year_2016,691.0,counted year
+lot_table_after_homes_year_2017,500.0,counted year
+ratio_lot_table_to_permits,1.208,pass band 0.75-1.25 (step 4)
+check,pass,
+largest_lot_1,260.0,counted year(s) 2014
+largest_lot_2,235.0,counted year(s) 2016
+largest_lot_3,201.0,counted year(s) 2017
+largest_lot_4,196.0,counted year(s) 2014
+largest_lot_5,188.0,counted year(s) 2016
+largest_lot_6,112.0,counted year(s) 2013
+largest_lot_7,106.0,counted year(s) 2017
+largest_lot_8,80.0,counted year(s) 2016
+largest_lot_9,79.0,counted year(s) 2015
+largest_lot_10,76.0,counted year(s) 2016
+reform_quarter_lots,571,
+reform_quarter_acres_land_table,69.24,acres_land (rate denominator)
+reform_quarter_lots_with_seattle_polygon,506,Seattle layer covers Seattle lots only
+reform_quarter_acres_land_table_same_lots,66.63,
+reform_quarter_acres_polygon_scripted,65.38,"sum of parcel polygon areas, EPSG 5070"
+reform_quarter_acres_lots_without_polygon,2.62,
+comparison_quarter_lots,1589,
+comparison_quarter_acres_land_table,579.03,acres_land (rate denominator)
+comparison_quarter_lots_with_seattle_polygon,1329,Seattle layer covers Seattle lots only
+comparison_quarter_acres_land_table_same_lots,453.75,
+comparison_quarter_acres_polygon_scripted,466.71,"sum of parcel polygon areas, EPSG 5070"
+comparison_quarter_acres_lots_without_polygon,125.29,

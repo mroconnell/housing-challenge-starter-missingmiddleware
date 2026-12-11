@@ -289,3 +289,54 @@ Set 3 is held from any claim to Ryan until this check is settled. Roosevelt alon
 10. **If it fails and no coding error is found:** Roosevelt stays held, set 3 stays out of claims, and this doc says "unit count not confirmed".
 11. **Any fix under step 5** is a proposal to the audit before it changes any number.
 12. **Terms:** record the SDCI permits terms (76t5-zqzr) under the contest standard.
+
+### Result (run 2026-12-11, 21:25 UTC)
+
+- **Script:** `scripts/check_tod_roosevelt_units.py`. **Output:** `reference/tod_roosevelt_unit_check_2026-12-11.csv` (no ids or addresses).
+- **Result: pass.** Ratio 1.21, inside the 0.75–1.25 band. It sits near the upper edge.
+- No reform-minus-comparison effect was computed.
+
+**Step 6, case year:**
+- Ordinance 123816 took effect 2012-03-02 (coding doc). The table's 2012 is right.
+- The after window is 2013–2017 (eff + 1 to eff + 5), so the part-year 2012 is left out.
+
+**Steps 1–4, counts (new homes, after window 2013–2017, lots nearest Roosevelt within ¼ mile):**
+
+| Count | New homes | Source |
+|---|---:|---|
+| Lot table, counted path (R1–R4 on) | 1,845 | King County Assessor homes; year = permit year |
+| SDCI permits, units added | 1,527 | 20 permits issued 2013–2017, point inside one of the lots' polygons |
+| Ratio, lot table ÷ permits | 1.21 | 1,845 ÷ 1,527 |
+
+- **Same lots, completion year 2013–2017:** 1,211 homes (diagnostic). The counted path moves projects one year earlier, or to their matched permit year.
+- **R1–R4:** one lot changed, R1, after window, −238 homes.
+- **De-duplication:** 0 repeated permit numbers.
+- **Polygons:** 506 of the 571 lots have a 2016 City parcel polygon. The 65 without one hold 1 counted home.
+- **Units by issue year, permits / lot table (counted year):** 2013: 116 / 116; 2014: 461 / 459; 2015: 1 / 79; 2016: 507 / 691; 2017: 442 / 500.
+- **Diagnostic, not a rule change:** 127 of the 1,527 permit units are on permits now "Expired". Without them the ratio is 1,845 ÷ 1,400 = 1.32, which would fail. The method counts units issued, so they stay in.
+
+**10 largest lots (counted after-window homes, counted year):** 260 (2014), 235 (2016), 201 (2017), 196 (2014), 188 (2016), 112 (2013), 106 (2017), 80 (2016), 79 (2015), 76 (2016).
+
+**Step 8, independence:**
+- The homes come from the King County Assessor, not SDCI. So the count is independent.
+- The window years are not fully independent. 1,778 of the 1,845 counted homes (96%) take their year from an SDCI permit within 40 m (`king_permit_years`). The other 67 use year built minus 1.
+- So, for years, the check tests placement and matching, not a separate source.
+
+**Step 9, lot acres within ¼ mile (table vs scripted City parcel polygons, 2016 layer, EPSG 5070):**
+
+| Group | Lots | Table acres, all lots | Lots with polygon | Table acres, same lots | Polygon acres, same lots |
+|---|---:|---:|---:|---:|---:|
+| Reform (Roosevelt) | 571 | 69.24 | 506 | 66.63 | 65.38 |
+| Comparison | 1,589 | 579.03 | 1,329 | 453.75 | 466.71 |
+
+- Reform acres agree within 2% (65.38 ÷ 66.63). Comparison within 3% (466.71 ÷ 453.75).
+- The denominator is not small by error.
+
+**Step 5:** not needed (pass). No fix proposed. **Step 10–11:** do not apply.
+
+**Step 12, SDCI permits terms (76t5-zqzr), contest standard, read 2026-12-11 21:25 UTC by script:**
+- Licence field: "Public Domain" (`PUBLIC_DOMAIN`). Attribution: City of Seattle, SDCI.
+- robots.txt: `Crawl-delay: 1`; it bars only `/browse` search pages. The API dataset path is allowed.
+- No new permit fetch was needed. The on-disk copy (read 2026-10-27) covers 2013–2017.
+
+**What this does not settle:** set 3 stays post hoc, with its labels. Whether to lift the hold is the audit's call.
