@@ -9,7 +9,7 @@ Limit 25 pages. Estimate: about 7,500 words with 9 tables, **16 to 19 pages**.
 | Part | Status | Maintained by |
 | --- | --- | --- |
 | Whole-tool introduction (question, three reforms, horizon, outcome definitions, what is common) | Draft, final numbers | ADU conductor |
-| Part A, ADUs | Final (adopted numbers since Vermont out, owner 2026-12-10: baseline 786; 90% range 7,882 to 14,721; lower 6,337 / central 10,772 / upper 21,540; reference line 8,767; all additional permits, 2027–2031; Madison on the statewide model; Massachusetts 2025 divided by a full year; see [VERMONT_OUT_RESULTS.md](../adu/VERMONT_OUT_RESULTS.md)) | ADU conductor |
+| Part A, ADUs | Final (adopted numbers since De Pere and Pleasant Prairie left the Wisconsin rate pools, owner 2026-12-11, after Vermont out, owner 2026-12-10: baseline 793; 90% range 7,877 to 14,712; lower 6,330 / central 10,765 / upper 21,533; reference line 8,760; all additional permits, 2027–2031; Madison on the statewide model; Massachusetts 2025 divided by a full year; pilots Madison and Sun Prairie; see [VERMONT_OUT_RESULTS.md](../adu/VERMONT_OUT_RESULTS.md)) | ADU conductor |
 | Part B, parking | Final: word-for-word copy of [parking/MODEL_AND_ASSUMPTIONS_PARKING.md](../parking/MODEL_AND_ASSUMPTIONS_PARKING.md), heading levels changed | Parking session; recopy if the master changes |
 | Part C, TOD | Final copy of [tod/MODEL_AND_ASSUMPTIONS_TOD.md](../tod/MODEL_AND_ASSUMPTIONS_TOD.md) at commit 8ea24b0, heading levels changed. Current through AQ-071 (option D); the earlier pending post-check items no longer apply. | TOD session; recopy if the master changes |
 

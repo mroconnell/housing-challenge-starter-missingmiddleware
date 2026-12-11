@@ -130,7 +130,7 @@ class TestUIBundle(unittest.TestCase):
 
     def test_pilots(self):
         slugs = {p["slug"]: p for p in self.pilots}
-        self.assertEqual(set(slugs), {"madison", "pleasant-prairie", "sun-prairie"})
+        self.assertEqual(set(slugs), {"madison", "sun-prairie"})
         mad = slugs["madison"]
         self.assertAlmostEqual(sum(mad["add"]["central"]), 382.85, delta=0.05)   # Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
         self.assertLess(sum(mad["add"]["lower"]), sum(mad["add"]["upper"]))      # AQ-066: Madison follows the scenarios
@@ -264,8 +264,8 @@ class TestUIBundle(unittest.TestCase):
         self.assertNotIn("like_restricted", self.unk["areas"])
         # the plain-language figures quoted on screen (docs/gate5/UI_CONTRACT.md)
         pro, ben = self.unk["variants"][1], self.unk["variants"][2]
-        self.assertEqual((round(pro["baseline_total"]), round(pro["additional_total"]["central"]), round(pro["with_law_total"]["central"])), (522, 11015, 11537))   # Vermont out 2026-12-10 (was 522, 10734, 11256)
-        self.assertEqual((round(ben["baseline_total"]), round(ben["additional_total"]["central"]), round(ben["with_law_total"]["central"])), (2065, 9593, 11658))   # Vermont out 2026-12-10 (was 2065, 9319, 11384)
+        self.assertEqual((round(pro["baseline_total"]), round(pro["additional_total"]["central"]), round(pro["with_law_total"]["central"])), (438, 11092, 11530))  # De Pere and Pleasant Prairie out 2026-12-11 (was 522, 11015, 11537; before Vermont out: 522, 10734, 11256)
+        self.assertEqual((round(ben["baseline_total"]), round(ben["additional_total"]["central"]), round(ben["with_law_total"]["central"])), (2058, 9599, 11657))  # De Pere and Pleasant Prairie out 2026-12-11 (was 2065, 9593, 11658; before Vermont out: 2065, 9319, 11384)
 
     def test_unknown_rules_areas_and_counties_reconcile(self):
         munis = {a["id"]: a for a in self.areas["munis"]}
@@ -338,7 +338,7 @@ class TestUIBundle(unittest.TestCase):
         tr = {t["status"]: t for t in self.unc["trace"]}
         tot = sum(t["additional_central"] for t in tr.values())
         self.assertAlmostEqual(tot, self.scen["central"]["additional_total"], delta=0.05)
-        self.assertEqual([round(tr[k]["additional_central"] / tot * 100, 1) for k in ("observed", "estimated", "assumed")], [7.3, 20.6, 72.1])  # AQ-066 (AQ-065: 4.9, 21.2, 73.9; AQ-061: 5.2, 21.2, 73.6; before: 5.5, 21.1, 73.4)
+        self.assertEqual([round(tr[k]["additional_central"] / tot * 100, 1) for k in ("observed", "estimated", "assumed")], [6.8, 21.2, 72.0])  # De Pere and Pleasant Prairie out 2026-12-11 (was 7.3, 20.6, 72.1); AQ-066 (AQ-065: 4.9, 21.2, 73.9; AQ-061: 5.2, 21.2, 73.6; before: 5.5, 21.1, 73.4)
 
 
     def test_context_why_equals_csv(self):

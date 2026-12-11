@@ -6,7 +6,7 @@
 Inputs:
     data/processed/foundation/{areas,inventory}.parquet           (statewide foundation build)
     reference/wi_rights_exposure.csv, wi_adu_rules.csv           (37 coded places)
-    reference/madison_adu_permits_by_year.csv, pleasant_prairie_*.csv, sun_prairie_*.csv
+    reference/madison_adu_permits_by_year.csv, sun_prairie_*.csv
     reference/wi_holdout_coded_places.csv                        (drawn before estimation; verified here)
     data/raw/milwaukee_permits/buildingpermits.csv               (data.milwaukee.gov, CC-BY)
     data/raw/milwaukee_mprop/mprop.csv                           (Master Property file; owner fields never loaded)
@@ -52,7 +52,7 @@ ADU_TYPE = ["second_home_sf_lot:adu_detached", "second_home_sf_lot:adu_attached"
             "second_home_sf_lot:adu_teardown_rebuild"]  # AQ-039
 # Permit sources for a later rate test of each held-out place (docs/gate2/COMPARISON_CITY_SEARCH.md).
 HOLDOUT_SOURCES = {
-    "5500919775": "De Pere: monthly valuation PDFs ~2014-2026 (PARTIAL->GOOD; site blocks scripts)",
+    "5500919775": "De Pere: dropped (owner 2026-12-11; site terms allow personal use only)",
     "5503178650": "Superior: no record-level source found in the Gate 2 search",
     "5507927300": "Franklin: NONE (no public list)",
     "5507984675": "Wauwatosa: NONE (EnerGov unreachable)",
@@ -66,18 +66,16 @@ HOLDOUT_SOURCES = {
 # 2022-2025 permits and home-years (reference/wi_measured_permits_2022_2025.csv) join the pool of the rules group in
 # force during its window (window_class in reference/wi_rules_vs_activity_places.csv). A place whose rules changed
 # inside the window is split by months; both split places counted 0 permits, so only home-years are divided.
-# Not added: Madison, Pleasant Prairie, Sun Prairie and Fitchburg (already in the pools, with their own windows);
+# Not added: Madison, Sun Prairie and Fitchburg (already in the pools, with their own windows);
 # Milwaukee (its measured rate is its own current-law rate, owner 2026-10-26; its window mixes RS districts that
 # barred second units with RT districts that allowed them as two-family homes); Kaukauna (provisional "no ADU
 # provision", confirmed by the official Chapter 17 text, but its 7 "Additional dwelling unit" permits cannot be
 # placed in a rules group without each permit's zoning district: docs/ASSUMPTIONS_AND_QUESTIONS.md AQ-061).
 MEASURED_POOL_SPLITS = {   # GEOID -> ((group, months of 48), ...) for places whose rules changed inside 2022-2025
-    "5500919775": (("prohibited", 12), ("restricted", 36)),   # De Pere: ADUs allowed from 2023-01-01
     "5502584350": (("prohibited", 28), ("restricted", 20)),   # Waunakee: prohibited until the 2024-05-06 amendment
 }
 MEASURED_POOL_EXCLUDED = {
     "5502548000": "Madison: already in the pools (benchmark 2022-2025; restricted 2014-2023)",
-    "5505963300": "Pleasant Prairie: already in the prohibited pool (2014-2025)",
     "5502578600": "Sun Prairie: already in the prohibited pool (2016-2026-05)",
     "5502525950": "Fitchburg: already in the restricted pool (2022-2026-07)",
     "5507953000": "Milwaukee: its measured rate is its own current-law rate (owner 2026-10-26); mixed RS/RT regimes",
@@ -295,12 +293,10 @@ def main() -> None:
         literal.loc[literal.holdout, "jurisdiction_id"], "jurisdiction_name"].tolist()
 
     H = muni.set_index("geoid")["homes"]
-    hm, hpp, hsp, hfb, hmk = (float(H[i]) for i in (bl.MADISON, bl.PLEASANT_PRAIRIE, bl.SUN_PRAIRIE,
-                                                     bl.FITCHBURG, bl.MILWAUKEE))
+    hm, hsp, hfb, hmk = (float(H[i]) for i in (bl.MADISON, bl.SUN_PRAIRIE, bl.FITCHBURG, bl.MILWAUKEE))
 
     # 2. Observed rates.
     mad = pd.read_csv(REFERENCE / "madison_adu_permits_by_year.csv")
-    pp = pd.read_csv(REFERENCE / "pleasant_prairie_adu_equivalent_by_year.csv")
     sp = pd.read_csv(REFERENCE / "sun_prairie_adu_equivalent_by_year.csv")
     y2225 = range(2022, 2026)
     O = bl.Observation
@@ -330,24 +326,14 @@ def main() -> None:
           bl.madison_units(mad, "second_home_sf_lot", range(2022, 2024)), hm, 2, "restricted", "observed",
           "By right, owner occupancy still required"),
     ]
-    pp_s, pp_e = date(2014, 1, 1), date(2025, 12, 31)
+    # Pleasant Prairie (prohibited pool, 2014-2025) dropped, owner 2026-12-11: robots.txt on its SmartGov
+    # portal disallows /Public/ReportsView, the report its adapter read. De Pere dropped the same day (terms).
     sp_s, sp_e = date(2016, 1, 1), date(2026, 5, 4)
-    pleasant = O("pleasant_prairie_2014_2025", "Pleasant Prairie village", bl.PLEASANT_PRAIRIE,
-                 "second homes on SF lots", "2014-2025", bl.comparison_units(pp, "second_home_sf_lot", pp_s, pp_e),
-                 hpp, 12, "prohibited", "observed", "Issued permits; read as 0-3 (2 uncertain second dwellings, 1 attached in-law unit)")
     sun = O("sun_prairie_2016_2026may", "Sun Prairie city", bl.SUN_PRAIRIE, "second homes on SF lots",
             f"{sp_s} to {sp_e}", bl.comparison_units(sp, "second_home_sf_lot", sp_s, sp_e), hsp,
             bl.years_between(sp_s, sp_e), "prohibited", "observed",
             "Submitted applications; prohibited until Ord. 984 (ADUs by right from 2026-05-08)")
     obs += [
-        pleasant,
-        O("pleasant_prairie_2014_2025_upper", "Pleasant Prairie village", bl.PLEASANT_PRAIRIE,
-          "second homes, unconfirmed upper bound", "2014-2025",
-          bl.comparison_units(pp, "second_home_sf_lot_upper_bound", pp_s, pp_e), hpp, 12, "prohibited", "observed",
-          "Restores 3 parcel-rule hits judged likely false"),
-        O("pleasant_prairie_2014_2025_adu_type", "Pleasant Prairie village", bl.PLEASANT_PRAIRIE,
-          "ADU-type component", "2014-2025",
-          sum(bl.comparison_units(pp, c, pp_s, pp_e) for c in ADU_TYPE), hpp, 12, "prohibited", "observed", ""),
         sun,
         O("sun_prairie_2016_2026may_adu_type", "Sun Prairie city", bl.SUN_PRAIRIE, "ADU-type component",
           f"{sp_s} to {sp_e}", sum(bl.comparison_units(sp, c, sp_s, sp_e) for c in ADU_TYPE), hsp,
@@ -358,7 +344,7 @@ def main() -> None:
     obs += [fitch] + mke_obs
     ob = {o.key: o for o in obs}
 
-    # 3. Group rates (fitting set: Madison, Pleasant Prairie, Sun Prairie, plus Fitchburg, which
+    # 3. Group rates (fitting set: Madison, Sun Prairie, plus Fitchburg, which
     # is not held out, and since AQ-061 the measured cities in MEASURED_POOL; Milwaukee candidates are a check only).
     meas_all = pd.read_csv(REFERENCE / "wi_measured_permits_2022_2025.csv", dtype={"GEOID": str}).set_index("GEOID")
     places_rules = pd.read_csv(REFERENCE / "wi_rules_vs_activity_places.csv", dtype={"GEOID": str})
@@ -366,7 +352,7 @@ def main() -> None:
     obs += pool_obs
     pool_tab.to_csv(REFERENCE / "wi_baseline_measured_pool.csv", index=False)
     rates = bl.group_rates(benchmark=madison,
-                           prohibited=[pleasant, sun] + [o for o in pool_obs if o.regime == "prohibited"],
+                           prohibited=[sun] + [o for o in pool_obs if o.regime == "prohibited"],
                            restricted=[ob["madison_2014_2021"], ob["madison_2022_2023"], fitch]
                            + [o for o in pool_obs if o.regime == "restricted"],
                            restricted_high=ob["madison_2022_2023"])
@@ -379,8 +365,7 @@ def main() -> None:
         lo, hi = o.interval
         return {"low": lo, "central": o.rate, "high": hi, "basis": basis}
 
-    observed = {bl.MADISON: own(madison, "observed 2022-2025 (G2-9)"),
-                bl.PLEASANT_PRAIRIE: own(pleasant, "observed 2014-2025")}
+    observed = {bl.MADISON: own(madison, "observed 2022-2025 (G2-9)")}
 
     # 4. Recently liberalized places ramp from their pre-reform rate to their class rate.
     lib = bl.liberalizations(rules)

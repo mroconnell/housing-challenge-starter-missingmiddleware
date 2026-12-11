@@ -6,7 +6,7 @@ Outcome: ADUs (units where counted) per 1,000 ACS 2020-2024 one-unit detached ho
 holding the effective date) is dropped; before = years -3..-1, after = +1..+3, at least one year each.
 
 Inputs (all already in the repo): reference/statewide_states_annual.csv, other_cities_annual.csv, other_cities_acs.csv,
-madison_adu_permits_by_year.csv, sun_prairie_ / pleasant_prairie_adu_equivalent_by_year.csv,
+madison_adu_permits_by_year.csv, sun_prairie_adu_equivalent_by_year.csv,
 wi_measured_permits_2022_2025.csv, madison_like_annual.csv. The Wisconsin part reruns the adopted engine
 (scripts/run_adu_model.py scenario, levels and Madison path) with only the baseline changed; it needs
 data/processed/model_baseline/ and writes nothing to reference/adu_model_*.csv.
@@ -141,7 +141,7 @@ def load_series() -> list[Series]:
     mad = pd.read_csv(REF / "madison_adu_permits_by_year.csv")
     mad = mad[mad.category.eq("second_home_sf_lot") & mad.year.le(2025)]
     small = []
-    for f, place in (("sun_prairie", "Sun Prairie city"), ("pleasant_prairie", "Pleasant Prairie village")):
+    for f, place in (("sun_prairie", "Sun Prairie city"),):  # Pleasant Prairie dropped 2026-12-11 (robots.txt)
         d = pd.read_csv(REF / f"{f}_adu_equivalent_by_year.csv")
         d = d[d.series.eq("second_home_sf_lot") & d.year.le(2025)].drop_duplicates("year")
         small.append(Member(float(wim.loc[place, "homes"]), _counts(d, "year", "units")))
@@ -178,8 +178,8 @@ def load_series() -> list[Series]:
         city("portland", group="C", nolaw=(2005, 2017), reforms=(2010, 2016)),
         Series("madison", "C", "Madison city, WI", "Madison second-home permits on single-family lots (issued)",
                members=[Member(53292.0, _counts(mad, "year", "units"))], nolaw=(2014, 2025), reforms=(2021,)),
-        Series("wi_small", "C", "Sun Prairie city and Pleasant Prairie village, WI (pooled)",
-               "second-home permits on single-family lots (Sun Prairie applications, Pleasant Prairie issued)",
+        Series("wi_small", "C", "Sun Prairie city, WI",
+               "second-home permits on single-family lots (Sun Prairie applications)",
                members=small, nolaw=(2014, 2025)),
         state("HI_honolulu", group="C", data_type="Honolulu permits flagged ADU", nolaw=(2016, 2023), reforms=(2015,),
               note="moved from B: all data before Hawaii's 2024-05-28 law"),

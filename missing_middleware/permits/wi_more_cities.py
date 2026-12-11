@@ -35,7 +35,10 @@ import pandas as pd
 from ..contracts import POISON_PILL_FLAGS, SECONDARY_FLAGS
 
 YEARS = (2022, 2023, 2024, 2025)
-ADAPTERS = ("howard", "de_pere", "neenah", "green_bay", "kaukauna", "verona", "watertown", "waunakee")
+# Dropped under the contest rules as written (owner, 2026-12-11): De Pere's terms allow personal use only;
+# Pleasant Prairie's SmartGov robots.txt disallows /Public/ReportsView, the report the adapter read.
+DROPPED_SOURCES = ("de_pere", "pleasant_prairie")
+ADAPTERS = ("howard", "neenah", "green_bay", "kaukauna", "verona", "watertown", "waunakee")
 
 # Quality grades (A: descriptions + type/units + lot check; B: descriptions or type, no lot check;
 # C: flags only / sparse text / structural gaps). Per place, from the adapter reviews.
@@ -50,8 +53,8 @@ QUALITY = {
     "de_pere": ("C", "fixed permit-type names and census codes only, no free text; ADUs filed as remodel or "
                      "addition are invisible (likely undercount since ADUs became legal 2023-01-01)"),
     "neenah": ("A", "descriptions + template + parcel lot checks (2024-2025); 2022-2023 months missing"),
-    "green_bay": ("A", "descriptions + type codes + parcel IDs with a 2019 tax-roll lot check; Internet Archive "
-                       "copies of the city's reports (live site blocks plain HTTP)"),
+    "green_bay": ("A", "descriptions + type codes + parcel IDs with a 2019 tax-roll lot check; city "
+                       "report PDFs"),
     "kaukauna": ("C", "permit system work target 'Additional dwelling unit' only; no free text; some months print "
                       "no work target; 2022 Jan-Feb missing"),
     "verona": ("B", "descriptions + units + parcel in 2022 and 2025; 2023 no parcel; 2024 type/cost only (grade C)"),
@@ -63,7 +66,6 @@ QUALITY = {
 
 PILOT_GEOIDS = {
     "madison": ("Madison city", "5502548000", "issued"),
-    "pleasant_prairie": ("Pleasant Prairie village", "5505963300", "issued"),
     "sun_prairie": ("Sun Prairie city", "5502578600", "application"),
     "fitchburg": ("Fitchburg city", "5502525950", "issued"),
     "milwaukee": ("Milwaukee city", "5507953000", "issued"),
@@ -85,8 +87,7 @@ def _pilot_rows(ref_dir: Path) -> list[dict]:
         rows.append({"slug": "madison", "year": y, "units": int(g.get("second_home_sf_lot", 0)),
                      "upper_units": int(g.get("second_home_sf_lot_upper_bound", g.get("second_home_sf_lot", 0))),
                      "months": 12, "complete": True, "note": "madison_adu_permits_by_year.csv"})
-    for slug, f in (("pleasant_prairie", "pleasant_prairie_adu_equivalent_by_year.csv"),
-                    ("sun_prairie", "sun_prairie_adu_equivalent_by_year.csv")):
+    for slug, f in (("sun_prairie", "sun_prairie_adu_equivalent_by_year.csv"),):
         d = pd.read_csv(ref_dir / f)
         for y in YEARS:
             g = d[d["year"] == y].set_index("series")["units"]

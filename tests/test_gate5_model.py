@@ -69,9 +69,9 @@ class TestUnknownRulesOutputs(unittest.TestCase):
         r = self.row("like_prohibited", "central")
         # AQ-065: the baseline carries the no-reform trend (x about 1.48 over 2027-2031), so the switch moves it more
         # than before (AQ-064: -178.34, +153.9, -24.4)
-        self.assertAlmostEqual(r.d_baseline_units, -264.35, delta=0.05)
-        self.assertAlmostEqual(r.d_additional_units, 243.6, delta=0.5)   # Vermont out 2026-12-10 (was 242.5)
-        self.assertAlmostEqual(r.d_total_with_law, -20.7, delta=0.5)   # Vermont out 2026-12-10 (was -21.9)
+        self.assertAlmostEqual(r.d_baseline_units, -354.88, delta=0.05)  # De Pere and Pleasant Prairie out 2026-12-11 (was -264.35)
+        self.assertAlmostEqual(r.d_additional_units, 327.0, delta=0.5)  # De Pere and Pleasant Prairie out 2026-12-11 (was 243.6; Vermont out: 242.5)
+        self.assertAlmostEqual(r.d_total_with_law, -27.9, delta=0.5)  # De Pere and Pleasant Prairie out 2026-12-11 (was -20.7; Vermont out: -21.9)
 
     def test_totals_and_ordering(self):
         for t in uv.VARIANTS:

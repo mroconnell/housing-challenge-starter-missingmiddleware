@@ -1,8 +1,8 @@
 case,central_additional_5yr,numerator,denominator,note,share_of_adopted
-adopted statewide method (central),10771.6,"sum over 1,925 areas of homes x (with-law rate - current-law rate) x ramp / 1,000",,with-law rate from the pooled 8-state + 5-city model; current-law rate by area,1.0
-Madison multiplier: Madison's addition per single-family home x Wisconsin's homes,13215.5,Madison addition 382.9 permits,"Madison homes 53,292; x 1,839,569 state homes",not used,1.2269
-Three-pilot multiplier: pilots' addition per home x Wisconsin's homes,13516.0,pilots' addition 497.7 permits,"pilots' homes 67,742; x 1,839,569 state homes",not used,1.2548
-Madison ratio: statewide baseline x (Madison with-law / Madison baseline) - baseline,4059.8,Madison with-law 457.0,Madison baseline 74.1; x state baseline 785.9,not used,0.3769
-adopted method without the Madison floor and without Madison's own path,10771.6,"as the adopted method, floor 0 and Madison at its pooled level",,"lower 6336.7, upper 21540.1",1.0
+adopted statewide method (central),10764.9,"sum over 1,925 areas of homes x (with-law rate - current-law rate) x ramp / 1,000",,with-law rate from the pooled 8-state + 5-city model; current-law rate by area,1.0
+Madison multiplier: Madison's addition per single-family home x Wisconsin's homes,13214.9,Madison addition 382.8 permits,"Madison homes 53,292; x 1,839,569 state homes",not used,1.2276
+Three-pilot multiplier: pilots' addition per home x Wisconsin's homes,13542.2,pilots' addition 498.7 permits,"pilots' homes 67,742; x 1,839,569 state homes",not used,1.258
+Madison ratio: statewide baseline x (Madison with-law / Madison baseline) - baseline,4094.2,Madison with-law 456.9,Madison baseline 74.1; x state baseline 792.6,not used,0.3803
+adopted method without the Madison floor and without Madison's own path,10764.9,"as the adopted method, floor 0 and Madison at its pooled level",,"lower 6330.2, upper 21533.4",1.0
 addition in areas where the Madison floor sets the with-law rate (central),0.0,"1 areas, 11 homes",,floor binds where the pooled level is below 0.2345,0.0
-addition in the three pilot areas (central),497.7,"Madison city 382.9, Pleasant Prairie village 50.0, Sun Prairie city 64.8","67,742 homes (3.7% of the state)",,0.0462
+addition in the three pilot areas (central),498.7,"Madison city 382.8, Pleasant Prairie village 51.1, Sun Prairie city 64.8","67,742 homes (3.7% of the state)",,0.0463

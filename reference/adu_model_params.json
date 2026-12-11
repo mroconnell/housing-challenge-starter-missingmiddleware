@@ -1,6 +1,6 @@
 {
   "scenario_id": "adu_benchmark_statewide",
-  "status": "Adopted 2026-10-25 (AQ-042): pooled revision option (ii) cap+A2, configuration A (California in the common level); Madison on the observed Madison-like path. Revised 2026-10-26 (AQ-043): lower = mean of Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate; reference line = median of all 8 statewide-law states. Revised 2026-10-28 (AQ-061): reporting-share coverage applied (Maine, Massachusetts, Rhode Island 2025; Utah 2023-2025), Massachusetts 2025 as 11/12 of a year, Washington law years from local compliance, value gap top-coded at California's maximum for allocation, measured Wisconsin cities pooled into the current-law group rates. Revised 2026-11-01 (AQ-066): Madison on the statewide model (the Madison-like path is a sensitivity). Revised 2026-12-10 (owner): Vermont out of the fit and the test states (no statewide ADU source with a reuse licence); post hoc",
+  "status": "Adopted 2026-10-25 (AQ-042): pooled revision option (ii) cap+A2, configuration A (California in the common level); Madison on the observed Madison-like path. Revised 2026-10-26 (AQ-043): lower = mean of Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate; reference line = median of all 8 statewide-law states. Revised 2026-10-28 (AQ-061): reporting-share coverage applied (Maine, Massachusetts, Rhode Island 2025; Utah 2023-2025), Massachusetts 2025 as 11/12 of a year, Washington law years from local compliance, value gap top-coded at California's maximum for allocation, measured Wisconsin cities pooled into the current-law group rates. Revised 2026-11-01 (AQ-066): Madison on the statewide model (the Madison-like path is a sensitivity). Revised 2026-12-10 (owner): Vermont out of the fit and the test states (no statewide ADU source with a reuse licence); post hoc. Revised 2026-12-11 (owner): De Pere and Pleasant Prairie out of the Wisconsin rate pools (contest-rules terms check); ramps refit",
   "units": "second-home permits on single-family lots per 1,000 one-unit detached homes per year",
   "area_levels": {
     "file": "reference/pooled_revision_wi_y_by_area.csv",
@@ -33,7 +33,7 @@
       "level": 0.2345,
       "spillover": 0.0,
       "ramp": [
-        0.6804,
+        0.6802,
         0.9066,
         0.9589,
         1.0,
@@ -57,9 +57,9 @@
       "level": 0.2345,
       "spillover": 0.0,
       "ramp": [
-        0.6892,
+        0.6891,
         0.9092,
-        0.9601,
+        0.96,
         1.0,
         1.0
       ],
@@ -71,7 +71,7 @@
       "level": 0.2345,
       "spillover": 0.0,
       "ramp": [
-        0.6957,
+        0.6956,
         0.9111,
         0.9609,
         1.0,

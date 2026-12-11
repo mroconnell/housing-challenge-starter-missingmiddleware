@@ -8,7 +8,7 @@ bundle is built only from the adopted outputs:
 - reference/wi_baseline_*.csv, wi_measured_permits_2022_2025.csv (current-law baseline);
 - reference/pooled_revision_*.csv, eligible_basis_g3f2.csv (scenarios, robustness checks);
 - reference/wi_adu_rules.csv, wi_rights_exposure.csv, wi_town_zoning_status.csv (rules, coverage);
-- reference/madison_adu_permits_by_year.csv, pleasant_prairie_/sun_prairie_adu_equivalent_by_year.csv (pilots);
+- reference/madison_adu_permits_by_year.csv, sun_prairie_adu_equivalent_by_year.csv (pilots);
 - reference/statewide_states_annual.csv, pooled_adoption_points.csv, madison_like_*.csv (charts);
 - reference/adu_model_baseline_only_effects.csv (scripts/run_baseline_only_effects.py), pooled_convergence.csv (text);
 - data/processed/foundation/state_conditions.parquet, areas.parquet, geo/*.parquet (context, area list);
@@ -56,7 +56,7 @@ INPUTS = [
     "reference/wi_baseline_statewide.csv", "reference/wi_baseline_by_municipality.csv",
     "reference/wi_baseline_sensitivities.csv", "reference/wi_measured_permits_2022_2025.csv",
     "reference/wi_adu_rules.csv", "reference/wi_rights_exposure.csv", "reference/wi_town_zoning_status.csv",
-    "reference/madison_adu_permits_by_year.csv", "reference/pleasant_prairie_adu_equivalent_by_year.csv",
+    "reference/madison_adu_permits_by_year.csv",
     "reference/sun_prairie_adu_equivalent_by_year.csv", "reference/statewide_states_annual.csv",
     "reference/adu_model_baseline_only_effects.csv", "reference/pooled_convergence.csv", "reference/madison_like_cities.csv",
     "reference/pooled_adoption_points.csv", "reference/statewide_adoption_curve.csv",
@@ -104,8 +104,6 @@ CB_URL = "https://www2.census.gov/geo/tiger/GENZ2024/shp/"
 PILOTS = {
     "madison": {"area_ids": ["muni:5502548000"], "jurisdiction_id": "5502548000", "role": "pilot",
                 "permit_file": "reference/madison_adu_permits_by_year.csv", "stage": "issued"},
-    "pleasant-prairie": {"area_ids": ["muni:5505963300"], "jurisdiction_id": "5505963300", "role": "pilot",
-                         "permit_file": "reference/pleasant_prairie_adu_equivalent_by_year.csv", "stage": "issued"},
     "sun-prairie": {"area_ids": ["muni:5502578600"], "jurisdiction_id": "5502578600", "role": "same_market_check",
                     "permit_file": "reference/sun_prairie_adu_equivalent_by_year.csv", "stage": "application"},
 }
@@ -226,7 +224,7 @@ def basis_text(status: str, basis: str) -> str:
     if b == "benchmark_group_rate":
         return "the rate of places with partial reform (Madison's observed rate)"
     if b == "prohibited_group_rate":
-        return "the prohibited-group rate (Pleasant Prairie and Sun Prairie before reform, pooled)"
+        return "the prohibited-group rate (Sun Prairie before reform and measured places that prohibit ADUs, pooled)"
     if b.startswith("restricted group rate, ramping from its observed"):
         return f"the restricted-group rate, ramping up from its own observed prohibited-period rate since {since}"
     if b.startswith("restricted group rate, ramping"):
@@ -461,6 +459,12 @@ def build_state(p: dict) -> dict:
         return float(sens[sens.change.str.startswith(prefix)].iloc[0].central_additional_5yr)
     a3e = pd.read_csv(REF / "adu_causal_a3_by_state.csv").log_error
     bias, sd = float(a3e.mean()), float(a3e.std(ddof=1)) * math.sqrt(1 + 1 / len(a3e))   # prediction interval for a new state, bias removed
+    # Caveat figures read from the outputs so they follow a rerun: the share of the central addition in places whose
+    # current rate is assumed (gate5_trace.csv, as the Uncertainty trace) and the central addition across the
+    # unknown-rules codings (adu_model_unknown_rules_statewide.csv).
+    tr = {x["status"]: x["additional_central"] for x in build_trace()}
+    assumed_pct = round(100 * tr["assumed"] / sum(tr.values()))
+    unk_c = pd.read_csv(REF / "adu_model_unknown_rules_statewide.csv").query("path == 'central'").additional_units
     range90 = {
         "low": r(a3_lo, 0), "high": r(a3_hi, 0), "unit": "ADU permits, Wisconsin, 2027–2031",
         "method": (f"Held-out prediction error: each of the {len(a3e)} non-California statewide-law states was hidden in turn and "
@@ -470,7 +474,8 @@ def build_state(p: dict) -> dict:
                    "plan needed 24, and no weak-law or no-law state publishes a statewide ADU count)."),
         "coverage": "Checked on 6 states: 6 of 6 inside ranges built from the other 5; too few to measure a factor, so not widened.",
         "caveat": ("Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed "
-                   "(74% of the addition is in such places; the codings tested move the result from 9,593 to 11,015), "
+                   f"({assumed_pct}% of the addition is in such places; the codings tested move the result from "
+                   f"{unk_c.min():,.0f} to {unk_c.max():,.0f}), "
                    "and how the with-law level is spread across places."),
         "years": [{"year": y, "low": r(a * a3_lo / cen_tot, 2), "high": r(a * a3_hi / cen_tot, 2)}
                   for y, a in zip(YEARS, cen.additional_units)],
@@ -1066,9 +1071,6 @@ def build_pilots(areas: list) -> list:
         "madison": ("Madison already allows ADUs, but not at the benchmark: parking rules and excluded neighbourhoods remain "
                     "(its rules are below). In California, cities that already allowed ADUs before the state law still "
                     "rose several-fold once it passed. So Madison follows the statewide estimate like every other place."),
-        "pleasant-prairie": ("Pleasant Prairie, a village in Kenosha County, prohibits ADUs today: its own permit records show "
-                             "{n} second homes on single-family lots in 2014–2025. The law would allow one ADU on every lot "
-                             "with a single-family home, so here it starts from almost nothing."),
         "sun-prairie": ("Madison's neighbour, used as a check from the same housing market. It began allowing ADUs in May "
                         "2026, so even without the law its permits are expected to rise for a few years. Its records are "
                         "applications, not issued permits."),
@@ -1418,7 +1420,9 @@ def validate(state: dict, counties: list, munis: list, unc: dict, unk: dict | No
         ad = next(v for v in unk["variants"] if v["adopted"])
         gap = max([abs(ad["additional_total"][k] - sc["additional_total"]) for sc in state["scenarios"] for k in [sc["id"]]]
                   + [abs(ad["baseline_total"] - state["baseline"]["total"])])
-        check("unknown rules: adopted variant equals the adopted run", gap < 0.01, f"largest difference {gap:.4f} permits")
+        # The variant CSV keeps 3 decimals and both sides are then rounded to 2, so a value ending in 5 can differ by
+        # exactly 0.01 (double rounding, e.g. 6330.625 vs 6330.625018).
+        check("unknown rules: adopted variant equals the adopted run", gap < 0.0101, f"largest difference {gap:.4f} permits")
         worst = 0.0
         for v in unk["variants"]:
             if v["adopted"]:
@@ -1524,7 +1528,7 @@ def main():
             {"what": "Legislative districts", "vintage": "Wisconsin State Assembly and Senate districts, 2024 plan (2023 Wisconsin Act 94), LTSB; homes split with 2020 census blocks"},
             {"what": "Local ADU rules", "vintage": f"Ordinances retrieved {rules.retrieved.min()} to {rules.retrieved.max()}"},
             {"what": "Town zoning status", "vintage": "Wisconsin DOA land-regulation inventory, 2025-01-30"},
-            {"what": "Wisconsin permit records", "vintage": "Madison and Pleasant Prairie issued permits, Sun Prairie applications, through 2025 (2026 provisional)"},
+            {"what": "Wisconsin permit records", "vintage": "Madison issued permits, Sun Prairie applications, through 2025 (2026 provisional)"},
             {"what": "Comparison states and cities", "vintage": "State and city permit series through 2025 (see Gate 3 packet)"},
         ],
         "terms": {
@@ -1542,8 +1546,8 @@ def main():
         "pilot_intro": {
             "title": "What is a pilot page?",
             "text": ("This pilot page allows you to see a few of the steps we took on the way to building the statewide "
-                     "model. The work started here: real permit records from Wisconsin places, above all these three "
-                     "(Madison, Pleasant Prairie and Sun Prairie), measure how many second homes places permit today under their current "
+                     "model. The work started here: real permit records from Wisconsin places, above all these two "
+                     "(Madison and Sun Prairie), measure how many second homes places permit today under their current "
                      "rules, and Madison's level sets the minimum rate every Wisconsin place reaches with the law."),
             "how": ("The statewide estimate itself is built top-down, from how seven other states responded to their "
                     "statewide ADU laws. Each pilot page then shows how that statewide result is shared out to one real "

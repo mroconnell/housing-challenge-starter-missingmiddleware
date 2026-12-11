@@ -138,11 +138,12 @@ class TestAQ059Outputs(unittest.TestCase):
     def test_measured_pool(self):
         m = pd.read_csv(self.REF / "wi_baseline_measured_pool.csv", dtype={"GEOID": str})
         used = m[m.used]
-        self.assertEqual(sorted(used.place.unique()), sorted(["Howard village", "De Pere city", "Verona city", "Waunakee village",
+        self.assertEqual(sorted(used.place.unique()), sorted(["Howard village", "Verona city", "Waunakee village",
                                                               "Watertown city", "Neenah city", "Green Bay city"]))
         self.assertFalse(m.loc[m.place.eq("Kaukauna city"), "used"].any())
         self.assertFalse(m.loc[m.place.eq("Milwaukee city"), "used"].any())
         g = pd.read_csv(self.REF / "wi_baseline_rates_by_group.csv").set_index("group")
-        # prohibited 5 permits / 214.27 thousand home-years; restricted 36 / 699.35
-        self.assertAlmostEqual(g.loc["prohibited", "x_central"], 5 / 214.2738, places=4)
-        self.assertAlmostEqual(g.loc["restricted", "x_central"], 36 / 699.3503, places=4)
+        # De Pere and Pleasant Prairie out 2026-12-11: prohibited 2 permits / 131.77 thousand home-years; restricted 36 / 679.78
+        # (was 5 / 214.27 and 36 / 699.35)
+        self.assertAlmostEqual(g.loc["prohibited", "x_central"], 2 / 131.7678, places=4)
+        self.assertAlmostEqual(g.loc["restricted", "x_central"], 36 / 679.7843, places=4)

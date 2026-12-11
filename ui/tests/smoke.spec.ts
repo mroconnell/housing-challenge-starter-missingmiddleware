@@ -11,7 +11,7 @@ async function bundle(page: Page) {
   return { run_id, state: await get("state.json"), pilots: await get("pilots.json"), areas: await get("areas.json"),
     unknown: await get("unknown_rules.json"), districts: await get("districts.json") };
 }
-const SCREENS = ["summary", "where", "how-sure", "why", "pilot/madison", "pilot/pleasant-prairie", "pilot/sun-prairie", "brief"];
+const SCREENS = ["summary", "where", "how-sure", "why", "pilot/madison", "pilot/sun-prairie", "brief"];
 
 test("every screen loads without errors and shows the run id", async ({ page }) => {
   const errors: string[] = [];
@@ -58,8 +58,8 @@ test("Where shows the 90% range, not the three scenarios; pilots keep their scen
   await page.goto("#/where");
   await expect(page.locator('input[name="scen-where"]')).toHaveCount(0);
   await expect(page.getByTestId("reconcile")).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)}`);
-  await page.goto("#/pilot/pleasant-prairie?s=upper");
-  const pp = b.pilots.find((p: { slug: string }) => p.slug === "pleasant-prairie");
+  await page.goto("#/pilot/sun-prairie?s=upper");
+  const pp = b.pilots.find((p: { slug: string }) => p.slug === "sun-prairie");
   await expect(page.getByTestId("pilot-additional")).toHaveText("+" + fmt(sum(pp.add.upper)));
 });
 
@@ -101,7 +101,7 @@ test("pilot pages show baselines and additions from the bundle", async ({ page }
     await expect(obs).toHaveCount(p.permits.years.length);
   }
   const mad = b.pilots.find((p: { slug: string }) => p.slug === "madison");
-  expect(sum(mad.add.central).toFixed(1)).toBe("382.9");   // Vermont out 2026-12-10 (was 372.1)
+  expect(sum(mad.add.central).toFixed(1)).toBe("382.8"); // De Pere and Pleasant Prairie out 2026-12-11 (was 382.9; before Vermont out: 372.1)
 });
 
 test("keyboard: skip link, tab navigation and scenario radios", async ({ page, isMobile }) => {
@@ -233,9 +233,9 @@ test("unknown-rules switch shows each precomputed run", async ({ page }) => {
   const b = await bundle(page);
   await page.goto("#/how-sure");
   // AQ-066 values (AQ-065: 73.9%, 4.9%, 21.2%; AQ-061: 73.6%, 5.2%, 21.2%)
-  await expect(page.getByTestId("trace-summary")).toContainText("72.1%");
-  await expect(page.getByTestId("trace-summary")).toContainText("7.3%");
-  await expect(page.getByTestId("trace-summary")).toContainText("20.6%");
+  await expect(page.getByTestId("trace-summary")).toContainText("72.0%"); // De Pere and Pleasant Prairie out 2026-12-11 (was 72.1%)
+  await expect(page.getByTestId("trace-summary")).toContainText("6.8%"); // was 7.3%
+  await expect(page.getByTestId("trace-summary")).toContainText("21.2%"); // was 20.6%
   for (const v of b.unknown.variants) {
     await page.locator(`input[name="unk-howsure"][value="${v.id}"]`).check();
     await expect(page.getByTestId("unk-baseline")).toHaveText(fmt(v.baseline_total));
@@ -436,7 +436,7 @@ test("ADU How sure and Where carry the 90% range, its coverage note and the How-
   const hs = b.state.side_lines.filter((s: { where: string }) => s.where === "howsure");
   await expect(page.getByTestId("howsure-side-lines").locator("li")).toHaveCount(hs.length);
   for (const s of hs) await expect(page.getByTestId("howsure-side-lines")).toContainText(s.label);
-  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,218 to 14,073");
+  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,213 to 14,064"); // De Pere and Pleasant Prairie out 2026-12-11 (was 7,218 to 14,073)
   await page.goto("#/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(R.low)} to ${fmt(R.high)}`);
 });

@@ -9,7 +9,7 @@ const SCREENS: [string, string?, ((p: Page) => Promise<void>)?][] = [
   ["middle/summary"], ["tod/summary"], ["middle/how-sure"], ["tod/how-sure"], ["where"],
   ["where", "municipalities", async (p) => { await p.getByRole("radio", { name: "Cities, villages and towns" }).check(); }],
   ["where", "Assembly districts", async (p) => { await p.getByRole("radio", { name: "Assembly districts" }).check(); }],
-  ["how-sure"], ["why"], ["pilot/madison"], ["pilot/pleasant-prairie"], ["pilot/sun-prairie"], ["brief"],
+  ["how-sure"], ["why"], ["pilot/madison"], ["pilot/sun-prairie"], ["brief"],
 ];
 // roles that must always carry a name (a <details> is a "group" whose name is its summary text, so it is not listed)
 const NAMED_ROLES = ["button", "link", "radio", "checkbox", "slider", "textbox", "searchbox", "combobox", "spinbutton", "img", "table", "region", "radiogroup", "dialog", "navigation"];

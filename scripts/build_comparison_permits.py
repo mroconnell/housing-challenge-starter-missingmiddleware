@@ -29,12 +29,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from missing_middleware import contracts  # noqa: E402
 from missing_middleware.paths import PROCESSED, REFERENCE, processed_dir, raw_dir  # noqa: E402
 from missing_middleware.permits import comparison as cmp  # noqa: E402
-from missing_middleware.permits import geo, pleasant_prairie, second_homes, sun_prairie  # noqa: E402
+from missing_middleware.permits import geo, second_homes, sun_prairie  # noqa: E402
 from missing_middleware.permits.match import AddressIndex  # noqa: E402
 from missing_middleware.permits.pipeline import build_permits_observed, by_area_year, to_contract  # noqa: E402
 
+# Pleasant Prairie dropped (owner 2026-12-11): robots.txt on its SmartGov portal disallows /Public/ReportsView,
+# the report the adapter reads, so it is neither fetched nor used.
 CITIES = {
-    "pleasant_prairie": (pleasant_prairie, pleasant_prairie.PleasantPrairieAdapter),
     "sun_prairie": (sun_prairie, sun_prairie.SunPrairieAdapter),
 }
 ADU_TEXT = ["adu_detached", "adu_attached", "adu_conversion", "adu_legalization"]

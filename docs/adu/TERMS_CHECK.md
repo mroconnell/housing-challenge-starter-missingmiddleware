@@ -1,5 +1,7 @@
 # ADU sources against Ryan's terms rule (2026-12-10)
 
+> **Superseded 2026-12-11 (owner): the contest rules as written are the standard** (audit/contest_rules_vs_terms_test_2026-12-11.md in the project files). A source the tool fetches live fails only if its terms or robots.txt bar scripts (or a bot wall blocks it), its terms forbid our use, it is restricted or personal data, or we rehost it without permission to redistribute. "All rights reserved" alone no longer stops a live fetch. The Wisconsin table below is rechecked under that standard; the rest of this page is the 2026-12-10 record.
+
 Ryan, 2026-12-10, ADU thread: "we need to be able to have a script fetch the data and be able to use it. all rights reserved seems like it shouldn't pass". The audit's suggested reading:
 - **Fetch allowed:** robots.txt and the site terms allow it, and there is no bot wall.
 - **Use allowed only with a written grant:** an open licence, a federal work, an open-data policy, or a reuse statute cited by section.
@@ -63,25 +65,33 @@ Oregon has a cited reuse statute (above), so it stays. It anchors the slow side 
 - **Austin, Denver:** open-data portals with stated licences (public domain; CC BY 3.0). Pass.
 - **Portland, Minneapolis:** not yet checked.
 
-## Wisconsin permit sources (the 786 baseline only)
+## Wisconsin permit sources (the current-law baseline), rechecked 2026-12-11 under the contest rules
 
-| Place | Terms | Verdict |
+robots.txt read on every host the adapters fetch from, 2026-12-11, plain user agent.
+
+| Place | Host fetched | Terms / robots.txt | Verdict |
+| --- | --- | --- | --- |
+| Milwaukee | data.milwaukee.gov | CC BY | **Passes** |
+| Madison | cityofmadison.com (SSRS export) | Conditions allow copying | **Passes** |
+| Sun Prairie | app.powerbigov.us (public Power BI report) | "All rights reserved"; no script ban | **Passes** (back in) |
+| Fitchburg | fitchburgwi.gov DocumentCenter | "All rights reserved"; robots.txt bars only admin paths | **Passes** (back in) |
+| Howard, Verona | CivicPlus city sites | "All rights reserved"; robots.txt bars only admin paths | **Passes** |
+| Green Bay | greenbaywi.gov Archive Center | Same as above; the site now answers scripts | **Passes**; fetch moved off the Internet Archive to the city's own site (all 39 files byte-identical) |
+| Neenah, Watertown | city sites | "All rights reserved"; report paths not barred (Watertown bars only `/api/`) | **Passes** |
+| Kaukauna | kaukauna-wi.municodemeetings.com, meetings.municode.com | Municode: `Allow: /`, content signal `use=reference` | **Passes** |
+| Waunakee | ArcGIS feature layer | No licence stated; no script ban found | **Passes** |
+| De Pere | deperewi.gov | Terms: "noncommercial; personal use only … You may not … reuse" | **Fails (use banned): dropped 2026-12-11** |
+| Pleasant Prairie | vlg-pleasantprairie-wi.smartgovcommunity.com | robots.txt `Disallow: /Public/ReportsView`, the exact report path the adapter read | **Fails (scripts barred): dropped 2026-12-11** |
+
+**Effect of the two drops** (extra ADU permits in Wisconsin, Years 1–5): current-law baseline 786 → 793; 90% range 7,882 to 14,721 → 7,877 to 14,712; central 10,772 → 10,765. The prohibited-group rate is now 2 permits / 131.8 thousand home-years (was 5 / 214.3); the restricted-group rate 36 / 679.8 (was 36 / 699.4). Framing kept as extra ADUs over the baseline (owner 2026-12-11).
+
+### Record of the 2026-12-10 strict reading (superseded)
+
+| Place | Terms | Verdict then |
 | --- | --- | --- |
-| Milwaukee | CC BY (data.milwaukee.gov) | **Passes** |
-| Madison | Conditions allow copying (recorded in MANUAL_DATA_INVENTORY.md) | Passes; re-read the exact sentence |
-| Sun Prairie, Fitchburg | "All rights reserved" | **Dropped (Ryan, 2026-12-10)** |
-| Green Bay, Howard, Verona | "All content © 2006–2026 … and its representatives. All rights reserved." (CivicPlus copyright pages) | **Fails** |
-| Neenah | "All rights reserved"; a limited licence to copy without modification | **Fails** (no reuse grant for derived data) |
-| De Pere | Terms of use: "noncommercial; personal use only … You may not … distribute, modify, … reuse, repost" | **Fails** |
-| Watertown, Kaukauna | "All rights reserved" footer | **Fails** |
-| Waunakee (ArcGIS layer) | No licence stated on the layer; the village site reset the connection | Unknown |
-| Pleasant Prairie | Village site returns 403; no terms on the SmartGov host | Unknown |
-
-**What this means for the 786.**
-- Under the strict reading, only Milwaukee and Madison clearly pass.
-- The "prohibited" pool would be left with Pleasant Prairie and Waunakee, both unknown. Without them it has no members at all.
-- The "restricted" pool would keep only Madison's earlier years.
-- So the current-law baseline could no longer be built from Wisconsin's own records in the same way.
+| Sun Prairie, Fitchburg | "All rights reserved" | Dropped (Ryan, 2026-12-10); restored 2026-12-11 |
+| Green Bay, Howard, Verona, Neenah, Watertown, Kaukauna | "All rights reserved" | Failed |
+| Waunakee, Pleasant Prairie | not read | Unknown |
 
 **The "all ADUs" framing** (8,647 to 14,670) needs none of these Wisconsin sources.
 

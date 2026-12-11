@@ -6,6 +6,8 @@ Revised 2026-11-11: ADU thread review (3 ADU rows moved or noted, 5 How-sure sid
 
 Revised 2026-12-10 (owner): Vermont out of the ADU model. The ADU pivot moves from 10,492 to 10,772 added ADU permits, and the two Vermont rows are gone ([VERMONT_OUT_RESULTS.md](../adu/VERMONT_OUT_RESULTS.md)).
 
+Revised 2026-12-11 (owner): De Pere and Pleasant Prairie out of the Wisconsin ADU rate pools (contest-rules terms check). The ADU pivot moves from 10,772 to 10,765 added ADU permits; the rows are unchanged.
+
 - **Inputs**: "What moves the estimate: model inputs". A tornado. Each row changes one input of the main model.
 - **Other ways**: "Other ways to estimate it". Other methods and robustness checks, as dots against the 90% range.
 
@@ -22,7 +24,7 @@ Code: `ui/src/tornado.ts`; the splits are `aduWhatIfs` (`ui/src/screens/howsure.
 
 | Reform | Pivot | What it is | Bundle field |
 |---|---|---|---|
-| ADUs | 10,772 added ADU permits, 2027–2031 | Typical adoption | `state.json` scenario `central` |
+| ADUs | 10,765 added ADU permits, 2027–2031 | Typical adoption | `state.json` scenario `central` |
 | Middle housing | 1,570 extra homes in 2–4 unit buildings, 2027–2031 | Four-state result | `statewide.json` `core.central` (= side line `four_state`) |
 | TOD | 10,028 extra homes near stops, 2027–2031 | 11-place average | `howsure.json` `tornado.central` |
 | Parking | −15,380 extra homes permitted, 2027–2031 | Measured average, 74 repeal places | `statewide.json` side line `measured_average` |
@@ -52,16 +54,16 @@ Code: `ui/src/tornado.ts`; the splits are `aduWhatIfs` (`ui/src/screens/howsure.
 | milwaukee-rises-to-madison-s-rate-after- (added) | Inputs | Baseline assumption |
 | wisconsin-s-baseline-rises-like-no-law-p (added) | Inputs | Baseline assumption |
 | let-small-high-value-villages-keep-their (added) | Inputs (no change) | Coding; moves the total by 0 |
-| lower-scenario-at-the-10th-percentile-of | Inputs (no change) | Note: "changes only the OR & RI side line (6,337 → 5,202)" |
-| comparison-state-counts-and-coding-as-at | Inputs (one bundled bar) | "Three data settings at once (as at Gate 4)", 8,272. Note: "no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12" |
+| lower-scenario-at-the-10th-percentile-of | Inputs (no change) | Note: "changes only the OR & RI side line (6,330 → 5,195)" |
+| comparison-state-counts-and-coding-as-at | Inputs (one bundled bar) | "Three data settings at once (as at Gate 4)", 8,265. Note: "no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12" |
 | count-per-eligible-property--not-per-sin | Other ways | Note: "a separate model with its own baseline (636)" |
 | the-law-multiplies-today-s-rates--instea | Other ways | Different method (= side line `whatif_791`, not repeated) |
 | predict-wisconsin-from-california-s-citi | Other ways | Different method (= side line `whatif_2255`, not repeated) |
-| side:drift_main (added) | Other ways | Market-heat adjustment, 11,592 |
-| side:drift_heat_only (added) | Other ways | Market heat, heat part only, 10,743; note "post hoc" |
-| side:drift_equal_weight (added) | Other ways | Market heat, states weighted equally, 11,022; note "post hoc" |
-| side:ca_high (added) | Other ways | 90th-percentile high, 21,540 |
-| side:bias_corrected (added) | Other ways | Range 7,218 to 14,073, drawn as a bar from low to high |
+| side:drift_main (added) | Other ways | Market-heat adjustment, 11,586 |
+| side:drift_heat_only (added) | Other ways | Market heat, heat part only, 10,736; note "post hoc" |
+| side:drift_equal_weight (added) | Other ways | Market heat, states weighted equally, 11,016; note "post hoc" |
+| side:ca_high (added) | Other ways | 90th-percentile high, 21,533 |
+| side:bias_corrected (added) | Other ways | Range 7,213 to 14,064, drawn as a bar from low to high |
 
 ## Middle housing (bundle `howsure.json` `bars`)
 

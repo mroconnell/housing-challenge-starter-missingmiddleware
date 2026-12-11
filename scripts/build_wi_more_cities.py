@@ -7,7 +7,7 @@ Inputs:
     data/raw/wimc_<slug>/            one folder per adapter (missing_middleware/permits/wimc_<slug>.py)
     data/raw/milwaukee_permits, milwaukee_mprop (Gate 3 baseline caches)
     data/raw/census_acs5_2024_tbsf_market (ACS B25077/B19013, from scripts/run_ca_regression.py)
-    reference/madison_adu_permits_by_year.csv, pleasant_prairie_*, sun_prairie_*, wi_baseline_observed.csv
+    reference/madison_adu_permits_by_year.csv, sun_prairie_*, wi_baseline_observed.csv
     reference/wi_baseline_by_municipality.csv (homes), wi_rights_exposure.csv, wi_adu_rules.csv,
     wi_holdout_coded_places.csv
 Outputs:
@@ -92,7 +92,6 @@ def aq039_by_place_year(py: pd.DataFrame, ref_dir: Path, raw_root: Path, adapter
 
     vals: dict[tuple[str, int], tuple[float, float]] = {}
     for slug, f, col in (("madison", "madison_adu_permits_by_year.csv", "category"),
-                         ("pleasant_prairie", "pleasant_prairie_adu_equivalent_by_year.csv", "series"),
                          ("sun_prairie", "sun_prairie_adu_equivalent_by_year.csv", "series")):
         path = ref_dir / f
         if not path.exists():

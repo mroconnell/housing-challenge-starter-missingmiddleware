@@ -29,7 +29,7 @@ const ADU_INPUT_LABEL: Record<string, string> = { "comparison-state-counts-and-c
 const ADU_INPUT_SETTING: Record<string, string> = { "comparison-state-counts-and-coding-as-at": "as at Gate 4" };
 const ADU_INPUT_NOTE: Record<string, string> = {
   "comparison-state-counts-and-coding-as-at": "no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12",
-  "lower-scenario-at-the-10th-percentile-of": "changes only the OR & RI scenario (6,337 → 5,202)",
+  "lower-scenario-at-the-10th-percentile-of": "changes only the OR & RI scenario (6,330 → 5,195)",
 };
 /** Other ways: notes. */
 const ADU_OTHER_NOTE: Record<string, string> = {
@@ -130,7 +130,7 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
       <div class="table-wrap"><table class="data"><caption>${esc(v.label)}: by type of place, permits over Years 1–5 (added at typical adoption, the former central; change from the adopted assumption in brackets)</caption>
       <thead><tr><th scope="col">Type of place</th><th scope="col" class="num">Single-family homes (uncoded)</th><th scope="col" class="num">Baseline</th><th scope="col" class="num">Added, typical adoption</th></tr></thead>
       <tbody>${v.contexts.map((c) => { const a0 = ad.contexts.find((z) => z.id === c.id)!; const d = (x: number, y: number) => (v.adopted ? "" : ` (${Math.abs(x - y) < 0.5 ? "0" : `${x > y ? "+" : "−"}${int(Math.abs(x - y))}`})`); return `<tr><th scope="row">${esc(CTX_LABEL[c.id] ?? c.id)}</th><td class="num">${int(c.homes)} (${int(c.uncoded_homes)})</td><td class="num">${int(c.baseline)}${d(c.baseline, a0.baseline)}</td><td class="num">${int(c.additional_central)}${d(c.additional_central, a0.additional_central)}</td></tr>`; }).join("")}</tbody></table></div>
-      <p class="small">Each assumption is a full rerun of the model that changes only the current rate of places with uncoded rules: like places that restrict ADUs (Madison 2014–2023 and Fitchburg; adopted), like places that prohibit them (Pleasant Prairie and Sun Prairie before reform), or like places that already allow them as the bill would (Madison 2022–2025). The Where map uses the same switch for counties and municipalities; legislative districts are shown for the adopted assumption only. Run group ${esc(U.run_group_id)}; ${esc(U.source)}.</p>`)}
+      <p class="small">Each assumption is a full rerun of the model that changes only the current rate of places with uncoded rules: like places that restrict ADUs (Madison 2014–2023 and Fitchburg; adopted), like places that prohibit them (Sun Prairie before reform and other measured places), or like places that already allow them as the bill would (Madison 2022–2025). The Where map uses the same switch for counties and municipalities; legislative districts are shown for the adopted assumption only. Run group ${esc(U.run_group_id)}; ${esc(U.source)}.</p>`)}
   </section>
 
   <section class="card" aria-labelledby="h-cov">

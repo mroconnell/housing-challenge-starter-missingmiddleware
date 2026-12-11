@@ -58,15 +58,15 @@ These set the current-law rates where a place has its own records. Each is fetch
 | --- | --- | --- |
 | Milwaukee (permit candidates, `reference/adu_ask_why_findings.csv` row 17) | `scripts/build_wi_baseline.py --fetch` downloads `buildingpermits.csv` and `mprop.csv` | data.milwaukee.gov; CC-BY (`DATA_COMPLIANCE.md`: all checks pass) |
 | Madison | `scripts/build_madison_permits.py --fetch` (SSRS report export) | [Conditions](https://www.cityofmadison.com/policy/conditions): site data is public information and may generally be copied or distributed. [Data policy](https://www.cityofmadison.com/policy/data): no licence, no accuracy guarantee. No bot ban |
-| Pleasant Prairie | SmartGov report export by script, host `vlg-pleasantprairie-wi.smartgovcommunity.com` (still answers) | No terms page found. The village's own site now sits behind a Cloudflare challenge; its mirror footer reads "All Rights Reserved" |
+| Pleasant Prairie | **Dropped 2026-12-11 (owner).** robots.txt on `vlg-pleasantprairie-wi.smartgovcommunity.com` disallows `/Public/ReportsView`, the report the script read | No longer fetched or used |
 | Sun Prairie | Power BI querydata API by script | [Copyright page](https://www.cityofsunprairie.com/site/copyright): "all rights reserved", no reuse grant. No bot ban (robots.txt asks for a 10-second crawl delay). Power BI public reports fall under Microsoft's terms |
 | Fitchburg | `scripts/build_wi_baseline.py --fetch` (city Excel reports) | [Copyright page](https://www.fitchburgwi.gov/site/copyright): "all rights reserved", no reuse grant. No bot ban (10-second crawl delay) |
 
-**Eight more places join the rule-group pools** (`reference/wi_measured_permits_2022_2025.csv`): Howard, De Pere, Verona, Waunakee, Kaukauna, Watertown, Neenah and Green Bay. All are fetched by `scripts/build_wi_more_cities.py --fetch` (plain HTTP), and their permit counts set the group rates behind the 786 baseline. Their site terms have not been read yet (owner item D1). Green Bay and Kaukauna come from the Internet Archive and Municode Meetings, because the cities' own sites block scripts.
+**Seven more places join the rule-group pools** (`reference/wi_measured_permits_2022_2025.csv`): Howard, Verona, Waunakee, Kaukauna, Watertown, Neenah and Green Bay. All are fetched by `scripts/build_wi_more_cities.py --fetch` (plain HTTP), and their permit counts set the group rates behind the 786 baseline. Their terms and robots.txt were checked on 2026-12-11 under the contest rules (TERMS_CHECK.md); all pass. De Pere was dropped that day (terms allow personal use only). Green Bay is fetched from the city's own Archive Center (Internet Archive copies until 2026-12-11), Kaukauna from Municode Meetings.
 
 - **All five are fetched by script, which meets the automatic-fetch rule.**
 - **None is rehosted.** Raw files stay in git-ignored `data/raw/`, and only team-made counts are published.
-- **Madison's terms allow copying.** Sun Prairie, Fitchburg and Pleasant Prairie reserve their rights. Publishing derived counts with credit is the same practice as for every other source.
+- **Madison's terms allow copying.** Sun Prairie and Fitchburg reserve their rights, which the contest rules allow for a live fetch (owner 2026-12-11). Publishing derived counts with credit is the same practice as for every other source.
 - **The Madison floor, 0.2345.** The value is typed into `reference/adu_model_params.json`. Its inputs come from scripts: 40 second-home units over 2022–2025 (`reference/madison_adu_permits_by_year.csv`, category `second_home_sf_lot`, rechecked today: 40) ÷ 213.168 thousand home-years (ACS) ÷ 0.8. A test that recomputes it from those files would close the gap. That is a code change, so it needs Ryan's OK.
 
 **Utah and Maine (audit note).** Their terms don't allow rehosting, so the plan scripts both from the official source (items 3 and 4) and never rehosts them. If Maine's official mirror hosts stop answering scripts, Maine moves to development only. It is not rehosted. **Maine check (2026-12-10):** robots.txt on mobile.maine.gov and www11.maine.gov bars only development, stats and search paths, not the MOCA files. The [maine.gov policies](https://www11.maine.gov/portal/policies/) say nothing on automated access; content is "all rights reserved", with no reuse grant. So a script may fetch the file, but it can't be rehosted.
@@ -125,7 +125,7 @@ Found by searching every ADU fetch script and loader for URLs (`missing_middlewa
 
 **Ten Wisconsin permit adapters also have judgment tables in code, written by AI helpers, not by a script.** Each `JUDGMENTS` table is a yes/no on each candidate permit:
 - the 8 places;
-- Madison and Pleasant Prairie (`SECOND_HOME_JUDGMENTS`).
+- Madison (`SECOND_HOME_JUDGMENTS`); Pleasant Prairie's table is no longer used (dropped 2026-12-11).
 
 - **Who wrote them.** AI helpers (Claude sessions in this project) wrote these tables in Gate 2. Checked in this project's session records on 2026-12-10.
 - **Why it matters.** Under Ryan's rule (2026-12-10), everything in the tool must be scripted, so these need a scripted rule or a dev-only switch. See [SOURCE_FAILURE_PLAN.md](SOURCE_FAILURE_PLAN.md), "Judgment tables".
