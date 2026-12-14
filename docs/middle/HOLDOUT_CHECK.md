@@ -21,6 +21,9 @@ tool's 90% range or any line.
 
 ## Results (run 2026-12-14, after the method commit ea063576)
 
+Process note (audit): the method was committed first (ea063576); the script landed together with the results
+(ad08a47c), not with the method. Both went straight to main; later changes go by pull request.
+
 Small sample: 4 states, each predicted from 3. Tool units = extra homes in 2–4 unit buildings in Wisconsin over Years 1–5.
 
 | Held-out state | Actual (per 1,000 SF homes/yr) | Predicted from other 3 | Miss | Miss, tool units (homes) | Miss, log ratio |
@@ -31,8 +34,10 @@ Small sample: 4 states, each predicted from 3. Tool units = extra homes in 2–4
 | Vermont | +0.17 | +0.24 | −0.08 | −532 | +0.08 |
 | **RMS miss** | | | **0.27** | **1,849** | **0.25** |
 
-- **Reading (descriptive only):** a single state's effect can miss the others' average by about 1,850 extra homes
-  over Years 1–5 in Wisconsin terms (RMS), against a 90% range 4,997 homes wide (−482 to +4,515).
+- **Reading (descriptive only):** a single state's effect misses the others' average by about 1,850 extra homes over
+  Years 1–5 in Wisconsin terms (RMS). For scale only, the tool's 90% range is 4,997 homes wide (−482 to +4,515); the
+  two are not the same kind of number. By construction each miss is 4/3 of that state's gap from the four-state mean,
+  so this check restates the spread between states rather than testing a separate prediction.
 - **Oregon is the outlier:** it gained far more than the other three predict (+3,126 homes). California gained less.
-- Every prediction stays positive; the misses are about size, not direction.
+- In this check, every state's actual and predicted effect is positive.
 - Not a new range and no tool change.

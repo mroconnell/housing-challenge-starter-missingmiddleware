@@ -196,7 +196,9 @@ class TestTodBundle(unittest.TestCase):
         central = ne[(ne["group"] == "main") & (ne["scenario"] == "typical")]["addition_2027_2031"].iloc[0]
         self.assertAlmostEqual(hs["tornado"]["central"], central, delta=0.1)
         rows = hs["tornado"]["rows"]
-        self.assertEqual(len(rows), 20)
+        # owner 2026-12-14 ("TOD can drop them"): the three earlier-method rows that used the team-coded zoning tables
+        # (former central at 71% coverage, former little station-area model, drift rule) are gone
+        self.assertEqual(len(rows), 17)
         # AQ-075: the upper bar is the scaled average (12,521); the 2x2 readings are current what-ifs
         byid = {x["id"]: x for x in rows}
         self.assertAlmostEqual(byid["main:strong"]["extra"], 12520.8, delta=0.1)
@@ -205,6 +207,8 @@ class TestTodBundle(unittest.TestCase):
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)
+        for k in ("former_central_average_reform:typical", "former_little_station_area:little", "drift_central:typical"):
+            self.assertNotIn(k, byid)
         for row in rows:
             sens, sc = row["id"].split(":")
             src = ne[(ne["group"] == ("main" if sens == "main" else "law_addition")) & (ne["sensitivity"] == sens) & (ne["scenario"] == sc)]
@@ -214,6 +218,26 @@ class TestTodBundle(unittest.TestCase):
         ids = {x["id"].split(":")[0] for x in rows}
         self.assertNotIn("ramp_year5_alt", ids)   # timing only: the five-year total is unchanged
         self.assertNotIn("ramp_new_york", ids)
+
+    def test_no_zoning_table_outputs(self):
+        # owner 2026-12-14: no tool output rests on reference/tod_zoning_rules_{milwaukee,madison}.csv
+        hs = json.loads((self.d / "howsure.json").read_text())
+        why = json.loads((self.d / "why.json").read_text())
+        areas = json.loads((self.d / "areas.json").read_text())
+        self.assertNotIn("per_acre", hs)
+        self.assertNotIn("madison_share", hs)
+        self.assertNotIn("madison", why)
+        self.assertFalse(any("eligible_acres" in m for m in areas["munis"]))
+        where = next(g for g in hs["groups"] if g["id"] == "where_homes_land")
+        self.assertNotIn("old_law_placement", {r["id"] for r in where["rows"]})
+        man = json.loads((self.d / "manifest.json").read_text())
+        for p in [x["path"] for x in man["inputs"]]:
+            self.assertNotIn("tod_zoning_rules", p)
+            self.assertNotIn("tod_madison_test", p)
+        for f in ("build_tod_bundle.py", "run_tod_model.py"):
+            src = (ROOT / "scripts" / f).read_text()
+            self.assertNotIn("read_rules", src, f)
+            self.assertNotIn('tod_zoning_rules_{', src, f)
 
     def test_in_out_card(self):
         """Why's "In and out of the model": the 11 D-11 places average 33.54 (the central's per-acre effect), their

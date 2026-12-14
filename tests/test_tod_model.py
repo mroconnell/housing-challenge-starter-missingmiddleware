@@ -80,81 +80,9 @@ def read(name):
     return pd.read_csv(REF / name, dtype={"area_id": str})
 
 
-class TestOutputs(unittest.TestCase):
-    """Per-acre sizing (method A), now a sensitivity: reference/tod_model_per_acre_*.csv."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.area = read("tod_model_per_acre_by_area.csv")
-        cls.state = read("tod_model_per_acre_statewide.csv")
-        cls.add_cols = [f"add_{y}" for y in range(2027, 2032)] + ["add_2027_2031"]
-
-    def test_no_negative_additions(self):
-        for df, cols in ((self.area, self.add_cols), (self.state, ["addition"])):
-            self.assertTrue(M.check_no_negative(df[cols].to_numpy().ravel()))
-
-    def test_land_at_the_law_adds_zero(self):
-        a = self.area[self.area.method == "A"]
-        z = a[a.added_far_acres <= 0]
-        self.assertTrue((z.add_2027_2031.fillna(0) == 0).all())
-        b = self.area[self.area.method == "B"]
-        self.assertTrue((b[b.feasible_capacity_gain <= 0].add_2027_2031.fillna(0) == 0).all())
-
-    def test_areas_add_to_state(self):
-        tot = self.state[self.state.year == "2027-2031"].set_index(["method", "scenario"])
-        s = self.area.groupby(["method", "scenario"]).add_2027_2031.sum(min_count=1)
-        for k, v in s.items():
-            exp = tot.loc[k, "addition"]
-            if pd.isna(exp):
-                self.assertTrue(pd.isna(v) or v == 0)
-            else:
-                self.assertAlmostEqual(v, exp, delta=0.01 * len(self.area))
-        # years add to the five-year total
-        yrs = self.state[self.state.year != "2027-2031"].groupby(["method", "scenario"]).addition.sum(min_count=1)
-        for k, v in yrs.items():
-            if pd.notna(v):
-                self.assertAlmostEqual(v, tot.loc[k, "addition"], delta=0.01)
-
-    def test_counties_and_districts_add_to_state(self):
-        tot = self.state[self.state.year == "2027-2031"].set_index(["method", "scenario"]).addition
-        for name in ("tod_model_per_acre_by_county.csv",):
-            df = read(name)
-            s = df.groupby(["method", "scenario"]).add_2027_2031.sum(min_count=1)
-            for k, v in s.items():
-                if pd.notna(tot.loc[k]):
-                    self.assertAlmostEqual(v, tot.loc[k], delta=max(1.0, 1e-5 * tot.loc[k]), msg=f"{name} {k}")
-            b = df.groupby(["method", "scenario"]).baseline_near_central_2027_2031.sum()
-            for v in b:
-                self.assertAlmostEqual(v, 15_342.82, delta=1.0, msg=name)
-
-    def test_baseline_matches_shared_near_stop_split(self):
-        b = pd.read_csv(REF / "housing_baseline_by_area.csv", dtype={"area_id": str})
-        s = pd.read_csv(REF / "tod_near_stop_homes_by_muni.csv", dtype={"area_id": str})
-        t = b.groupby("area_id").five_year_central.sum().reset_index().merge(s[["area_id", "share_near_main"]], on="area_id", how="left")
-        expected = float((t.five_year_central * t.share_near_main.fillna(0)).sum())
-        row = self.state[(self.state.year == "2027-2031") & (self.state.method == "A") & (self.state.scenario == "typical")]
-        self.assertAlmostEqual(float(row.baseline_near_stops_central.iloc[0]), expected, delta=0.5)
-        self.assertAlmostEqual(expected, 15_343, delta=1)
-
-    def test_capacity_matches_station_area_table(self):
-        st = pd.read_csv(REF / "tod_station_area_summary.csv")
-        cap = st[(st.definition == "main") & (st.area == "State total")].capacity_gain.iloc[0]
-        row = self.state[(self.state.year == "2027-2031") & (self.state.method == "A")].iloc[0]
-        self.assertAlmostEqual(row.capacity_gain, cap, delta=1.0)
-        sa = pd.read_csv(REF / "tod_station_areas.csv")
-        coded_dose = sa[(sa.in_main == 1) & (sa.zoning_coded == 1)].added_floor_area_sqft.sum() / M.SQFT_PER_ACRE
-        a = self.area[(self.area.method == "A") & (self.area.scenario == "typical")]
-        coded = a[a.name.isin(["Milwaukee city", "Madison city"])].added_far_acres.sum()
-        self.assertAlmostEqual(coded, coded_dose, delta=1.0)
-
-    def test_scenarios_ordered(self):
-        t = self.state[(self.state.year == "2027-2031") & (self.state.method == "A")].set_index("scenario").addition
-        self.assertLess(t["little"], t["reference_line"])
-        self.assertLess(t["reference_line"], t["typical"])
-        self.assertLess(t["typical"], t["strong"])
-
-
 class TestMadisonPredictions(unittest.TestCase):
+    """The Madison test's blind prediction (2026-10-26): a frozen record since 2026-12-14, no longer written or shown."""
+
     def test_file_and_rows(self):
         p = read("tod_madison_test_predictions.csv")
         self.assertIn("A", set(p.method))
@@ -312,28 +240,18 @@ class TestNetSizing(unittest.TestCase):
         fs = se[(se.sensitivity == "former_strong_auckland") & (se.scenario == "strong")].iloc[0]
         self.assertAlmostEqual(fs.parameter, 21_808 / 530_300 / 0.752, places=4)
         self.assertAlmostEqual(fs.addition_2027_2031, 17_147.6, delta=0.5)
-        sal = read("tod_station_area_line.csv").set_index("line")
-        fc = se[(se.sensitivity == "former_central_average_reform") & (se.scenario == "typical")].addition_2027_2031.iloc[0]
-        self.assertAlmostEqual(fc, sal.loc["average_reform_scaled", "extra_homes_2027_2031"], delta=0.1)
-        fl = se[(se.sensitivity == "former_little_station_area") & (se.scenario == "little")].addition_2027_2031.iloc[0]
-        self.assertAlmostEqual(fl, sal.loc["station_area", "extra_homes_2027_2031"], delta=0.1)
+        # owner 2026-12-14 ("TOD can drop them"): the earlier lines that used the team-coded zoning tables are gone
+        for gone in ("former_central_average_reform", "former_little_station_area", "drift_central", "old_law_placement"):
+            self.assertNotIn(gone, set(se.sensitivity), gone)
+        self.assertEqual(set(read("tod_model_sensitivities.csv").sizing), {"net_effect"})
         for sens, k in (("typical_range", "typical"), ("strong_range", "strong"), ("little_range", "little")):
             g = se[se.sensitivity == sens].set_index("scenario").addition_2027_2031
             self.assertAlmostEqual(g[f"{k}_low"], net.loc[k, "addition_range_low"], delta=0.05)
             self.assertAlmostEqual(g[f"{k}_high"], net.loc[k, "addition_range_high"], delta=0.05)
-        lot = read("tod_lot_model_line.csv").set_index("line")
-        dc = read("tod_model_sensitivities.csv")
-        dc = dc[(dc.sensitivity == "drift_central") & (dc.scenario == "typical")].addition_2027_2031.iloc[0]
-        self.assertAlmostEqual(dc, lot.loc["lot_model_drift", "extra_homes_2027_2031"], delta=1.0)
         # Stacy et al. kept as a labelled comparison, at its published 0.008
         sens = read("tod_model_sensitivities.csv")
         st = sens[(sens.sensitivity == "stacy_typical") & (sens.scenario == "typical")]
         self.assertAlmostEqual(float(st.parameter.iloc[0]), 0.008, places=7)
-        # per-acre sizing still in the sensitivity file and ordered
-        pa = read("tod_model_per_acre_statewide.csv")
-        pa = pa[(pa.year == "2027-2031") & (pa.method == "A")].set_index("scenario").addition
-        self.assertLess(pa["little"], pa["typical"])
-        self.assertLess(pa["typical"], pa["strong"])
 
     def test_auckland_rescaled_profile(self):
         sys.path.insert(0, str(ROOT / "scripts"))
@@ -348,7 +266,8 @@ class TestNetSizing(unittest.TestCase):
 
     def test_placement_and_year5_sensitivity(self):
         # AQ-071: each place's share of the statewide homes = its share of lot acres within 1/4 mile of rail and rapid
-        # stops; the old-law placement (AQ-051) is a what-if with the same totals
+        # stops. The old-law placement what-if (AQ-051) and its coded/fallback ratio were dropped on 2026-12-14 (they
+        # used the team-coded zoning tables).
         sa = read("tod_station_areas.csv")
         qa = sa[(sa.band == "rapid_quarter") & (sa.in_main == 1)].groupby("city").acres.sum()
         area0 = read("tod_model_by_area.csv")
@@ -356,16 +275,13 @@ class TestNetSizing(unittest.TestCase):
         tot = typ0.sum()
         for city in ("Milwaukee city", "Madison city", "Wauwatosa city", "Kenosha city"):
             self.assertAlmostEqual(typ0[city] / tot, qa[city] / qa.drop("(unknown)", errors="ignore").sum(), delta=0.002, msg=city)
-        par = read("tod_model_params.csv").set_index("parameter")
-        fr = float(par.loc["fallback_ratio", "value"])
-        self.assertTrue(0.6 < fr < 0.8)
         area = read("tod_model_by_area.csv")
         typ = area[area.scenario == "typical"].set_index("name")
         self.assertGreater(typ.loc["Wauwatosa city", "add_2027_2031"], 0)
         sens = read("tod_model_sensitivities.csv")
         net = sens[sens.sizing == "net_effect"]
         main = net[net.sensitivity == "main"].set_index("scenario").addition_2027_2031
-        for sid in ("no_suburbs", "old_law_placement", "ramp_new_york", "ramp_year5_alt", "rapid_only", "high", "b_half"):
+        for sid in ("no_suburbs", "ramp_new_york", "ramp_year5_alt", "rapid_only", "high", "b_half"):
             alt = net[net.sensitivity == sid].set_index("scenario").addition_2027_2031
             for k in ("little", "typical", "strong"):
                 self.assertAlmostEqual(alt[k], main[k], delta=0.01, msg=sid)
@@ -383,11 +299,18 @@ class TestNetSizing(unittest.TestCase):
         m5 = net[(net.sensitivity == "main") & (net.scenario == "typical")].iloc[0]
         self.assertGreater(y5.add_2031, m5.add_2031)
 
-    def test_capped_sensitivity_within_cap(self):
+    def test_checks_are_the_net_effect_scale_check(self):
+        # the Madison share rows and the per-acre scale rows (team-coded zoning tables) were dropped on 2026-12-14
         ck = read("tod_model_checks.csv")
-        c = ck[(ck.check == "scale") & (ck.scenario == "wisconsin_measured_capped")]
-        for r in c.itertuples():
-            self.assertLessEqual(r.total_per_1000, max(r.p95, r.baseline_per_1000) + 1e-6)
+        self.assertEqual(set(ck.check), {"scale"})
+        self.assertEqual(set(ck.sizing), {"net_effect"})
+        self.assertEqual(set(ck.scenario), {"little", "typical", "strong", "reference_line"})
+
+    def test_model_never_opens_the_zoning_tables(self):
+        src = (ROOT / "scripts" / "run_tod_model.py").read_text()
+        self.assertNotIn("read_rules", src)
+        self.assertNotIn("rule_table", src)
+        self.assertNotIn("tod_zoning_rules_{", src)
 
 
 class TestPrivacy(unittest.TestCase):
