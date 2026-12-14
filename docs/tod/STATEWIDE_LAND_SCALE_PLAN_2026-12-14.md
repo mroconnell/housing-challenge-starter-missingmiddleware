@@ -152,6 +152,30 @@ The TOD central is `e × A / 100 × 5 × s`:
 - Statewide sum of by-place additions = statewide line (each scenario).
 - Python tests, UI type check, UI build, Playwright.
 
+## Audit additions (2026-12-14, before computing)
+
+**Owner answers**
+- Decision 1: **yes.** The lower line scales. Its data label stays "3,958 (2026-12-07 data)", plus "land scale updated 2026-12-14".
+- Decision 2: **yes.** Placement and the shown acres switch to the new table. A note keeps saying corridor existing homes come from the old table.
+
+**1. Keep the two causes apart**
+- The old s did **not** use merged stations. `build_tod_station_areas.py` measures each lot to the nearest **raw** stop (all 266 `flag_a_rapid` stops, no 75 m merge). City lots were measured against every stop, in or outside the city.
+- So two things differ: the lot method and the stop set.
+- I also report s with the new lot method on the **old stop set**:
+  - every lot measured to the nearest raw stop of all 266;
+  - s_oldstops = all lots within 402 m ÷ the two cities' lots within 402 m.
+- Comparison table: old s, s_oldstops (lot method only), s_new (lot method + stations).
+
+**2. Sources and code**
+- V12 county files (`v12_milwaukee`, `v12_dane`, `v12_kenosha`, `v12_waukesha`, `v12_ozaukee`, `v12_eau_claire`): fetched by `scripts/fetch_tod_parcels_zoning.py` (`fetch_v12`). Manifest: `data/raw/tod_capacity/manifest.json`, accessed 2026-10-26; parcels within 0.6 mile of stops.
+- Geometry: the repo's own `missing_middleware/geom.py` and `missing_middleware/geom_extra_station.py` only.
+  - The interior point is `geom_extra_station.interior_points`: a numpy port of the GEOS rule. No shapely, no GEOS library.
+  - Dependencies used: numpy, pandas, scipy, pyarrow. All already in `pyproject.toml`. None added.
+
+**3. Stop before scaling**
+- After the land run, I send: s_new; parts 1–3 by place; the duplicate count; any "(unknown)" place lots.
+- No scaled output is built until the coordinator says go.
+
 ## Results
 
 Not yet computed.
