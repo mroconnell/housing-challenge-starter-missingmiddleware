@@ -19,6 +19,15 @@ Fake stops: run_tod_fake_stops.fake_sets (shared city draw primary; --independen
     uv run --all-extras python scripts/run_tod_study_set_2026_12_11.py fakes JOB   # one fake job (see JOBS)
     uv run --all-extras python scripts/run_tod_study_set_2026_12_11.py report      # CSVs in reference/
 
+Post hoc copies (owner 2026-12-14, "rehost the post hoc"): Seattle Roosevelt (candidates/) and both San Francisco
+cases (candidates/variants/*__santarosa_in) read their rehosted copy (missing_middleware.tod.rehosted_fallback, under
+the source's own licence) when their counted tables are missing or unreadable, or with --use-fallback. Each use prints
+a [FALLBACK] line and writes a dated 'saved copy' row to reference/fetch_status.csv. A copy has no stop ids, so it gives
+the case's central (effect per 100 acres a year, same formula on the group totals) but no fake draw: the set 3 fake
+jobs refuse to run on copies and the report keeps the last counted fake-stops range, with its file date.
+
+    uv run --all-extras python scripts/run_tod_study_set_2026_12_11.py prep --use-fallback
+
 Pickles and symlink folders go to data/processed/tod_station_area/run_2026-12-11/ (new folder; nothing under data/
 is overwritten). No parcel ids, owners or addresses are written to reference/.
 """
@@ -42,6 +51,7 @@ from missing_middleware.paths import REFERENCE  # noqa: E402
 import run_tod_fake_stops as F  # noqa: E402
 import run_tod_station_model as M  # noqa: E402
 from missing_middleware.tod import big_lot_check as BL  # noqa: E402
+from missing_middleware.tod import rehosted_fallback as RF  # noqa: E402
 
 RUN = M.OUT / "run_2026-12-11"
 WORK = RUN / "work"
@@ -55,6 +65,9 @@ CLT = "charlotte_2019"
 AUS = "austin_2009"
 VAR = M.CANDIDATES / "variants"
 NC_LABEL = "Charlotte data CC BY-NC-SA 4.0 (non-commercial, share-alike)"
+POST_HOC = (ROOS,) + SF
+USE_FALLBACK = False        # --use-fallback: the post hoc cases read their rehosted copies
+COPIED: dict = {}           # case -> reason its rehosted copy was read (one [FALLBACK] line and fetch-status row each)
 
 
 def factor() -> float:
@@ -106,9 +119,14 @@ def stop_table() -> pd.DataFrame:
     if _T is None:
         T = pd.read_csv(REFERENCE / "tod_stop_table.csv", usecols=["case", "role", "stop_id", "stop_key", "lat", "lon"],
                         low_memory=False)
-        from station_cases import cluster_sf as S
-        st = S.K.sf_stations()
         rows = []
+        try:
+            from station_cases import cluster_sf as S
+            st = S.K.sf_stations()
+        except Exception as e:  # noqa: BLE001 - only the San Francisco counted cases need these stations
+            print(f"San Francisco stations not available ({type(e).__name__}); SF cases need their rehosted copies",
+                  flush=True)
+            st = pd.DataFrame(columns=["x", "y"])
         for c in SF:
             for i, r in st.iterrows():
                 rows.append({"case": c, "stop_id": i, "stop_key": f"San Francisco|{r.x:.0f}|{r.y:.0f}", "x": r.x, "y": r.y})
@@ -146,6 +164,63 @@ def load_case(case: str, src: Path, place: str, reform_xy: dict) -> F.Case:
         if dm <= F.SPILL_M:
             near.add(sid)
     return F.Case(case, place, g[g.group == "reform"], g[g.group == "comparison"], near, t.stop_key.to_dict())
+
+
+def fallback_reason(case: str) -> str | None:
+    """Why a post hoc case reads its rehosted copy (None = read the counted tables): --use-fallback, or its counted
+    tables (rehosted_fallback.counted_files: candidates/ for Roosevelt, candidates/variants/*__santarosa_in for San
+    Francisco) missing or unreadable. Only the post hoc cases; the originals keep run_tod_station_model's own switch."""
+    if case not in POST_HOC:
+        return None
+    if USE_FALLBACK:
+        return "--use-fallback passed"
+    lf, ef = RF.counted_files(case)
+    if not (lf.exists() and ef.exists()):
+        return "counted tables from the live fetch and build are missing"
+    try:
+        pd.read_parquet(lf, columns=["band"])
+        pd.read_parquet(ef, columns=["lot_index"])
+    except Exception as e:  # noqa: BLE001 - any unreadable counted file sends the case to its copy
+        return f"counted tables unreadable ({type(e).__name__})"
+    return None
+
+
+def copy_case(case: str, place: str, reason: str) -> F.Case:
+    """A post hoc case from its rehosted copy: the same window totals and big-lot check as load_case (the copy carries
+    the check's inputs), the same filters, then one row per group instead of one per stop (the copy has no stop ids).
+    The effect formula only sums the groups, so the case's effect is the counted one; the fake draws cannot run on it."""
+    L, E, T = RF.load(case)
+    if case not in COPIED:
+        RF.log_used(case, reason, used_by="scripts/run_tod_study_set_2026_12_11.py")
+        COPIED[case] = reason
+    D = M.event_windows(case, L, "permit_est", E=E, traits=T)
+    D = D[~D.implausible.fillna(False) & (D.band == BAND)]
+    yb, ya = M.windows(case)
+    g = D.groupby("group").agg(a=("homes_after_win", "sum"), b=("homes_before_win", "sum"), ac=("acres_land", "sum"),
+                               e=("homes_existing", "sum"))
+    g["d"] = g.a / ya - g.b / yb
+    g.insert(0, "group", g.index)
+    g.index = [f"copy:{x}" for x in g.index]
+    c = F.Case(case, place, g[g.group == "reform"], g[g.group == "comparison"], set(), {})
+    c.from_copy = reason
+    return c
+
+
+def copied_cases(cases: dict) -> dict:
+    """case -> reason, for the cases of a set read from a rehosted copy."""
+    return {k: getattr(c, "from_copy") for k, c in cases.items() if getattr(c, "from_copy", None)}
+
+
+def post_hoc_lots(case: str, counted: Path) -> Path:
+    """The lot table of a post hoc case: its copy when the case falls back, else the counted file."""
+    return RF.files(case)[0] if fallback_reason(case) else counted
+
+
+def sf_source() -> Path:
+    """The SF primary build folder; the SF copies' folder when a counted SF file is missing (those cases fall back)."""
+    if any(fallback_reason(c) for c in SF) and not all(f.exists() for c in SF for f in RF.counted_files(c)):
+        return RF.folder(SF[0])
+    return sf_dir("__santarosa_in")
 
 
 def reform_points(case_src: dict, place_of: dict) -> dict:
@@ -196,10 +271,14 @@ def set_place(case: str, merged: bool) -> str:
 
 def load_cases(case_src: dict, merged: bool) -> dict:
     place_of = {c: set_place(c, merged) for c in case_src}
+    copies = {c: r for c in case_src if (r := fallback_reason(c))}
     # spillover scope: set1 as run_tod_fake_stops.load (place = city_of: each Seattle case its own reform stops);
-    # merged (set 3): all reform stops of the merged place
-    rp = reform_points(case_src, place_of)
-    return {c: load_case(c, s, place_of[c], rp) for c, s in case_src.items()}
+    # merged (set 3): all reform stops of the merged place. A San Francisco copy has no stop ids, so its reform points
+    # are left out (they set only the SF comparison stops' spillover screen, which no copy has); Roosevelt's come from
+    # the committed stop table, so they stay.
+    rp = reform_points({c: s for c, s in case_src.items() if not (c in copies and c in SF)}, place_of)
+    return {c: copy_case(c, place_of[c], copies[c]) if c in copies else load_case(c, s, place_of[c], rp)
+            for c, s in case_src.items()}
 
 
 # --------------------------------------------------------------------------------------------- big-lot check switches
@@ -249,7 +328,7 @@ def prep() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     out = {}
     t0 = time.perf_counter()
-    sfp = sf_dir("__santarosa_in")
+    sfp = sf_source()
     # --- counted path
     check_mode("counted")
     src1 = case_sources(M.AUSTIN_SWAP)
@@ -274,6 +353,7 @@ def prep() -> None:
     out["set2"] = {k: v for k, v in c1.items() if k != CLT}
     src3 = case_sources(M.AUSTIN_SWAP, sfp, roosevelt=True)
     out["set3"] = load_cases(src3, merged=True)
+    out["copies"] = copied_cases(out["set3"])
     # set 3 cross-check: originals' reals equal set 1's
     for k, c in c1.items():
         a, b = c.real, out["set3"][k].real
@@ -442,6 +522,14 @@ def run_job(name: str) -> None:
     key, how, spill, method = JOBS[name]
     P = pickle.load(open(WORK / "prep.pkl", "rb"))
     cases = P[key]
+    cp = copied_cases(cases)
+    if cp:
+        f = WORK / f"{name}.pkl"
+        kept = (f"the last counted draw ({f.name}, {time.strftime('%Y-%m-%d', time.localtime(f.stat().st_mtime))}) is kept"
+                if f.exists() else "no counted draw on disk")
+        print(f"[FALLBACK] {name}: {', '.join(sorted(cp))} read from rehosted copies, which carry no stop ids; no fake "
+              f"draw run; {kept}", flush=True)
+        return
     t0 = time.perf_counter()
     if method == "seattle_joint":
         Fr = fake_sets_seattle_joint(cases, how, spill)
@@ -475,6 +563,17 @@ def real_versions(key: str, cases: dict) -> dict:
 
 def place_label(p: str) -> str:
     return {"New York": "New York (23 rezonings)", "Philadelphia": "Philadelphia (83 rezonings)"}.get(p, p)
+
+
+def fake_note(key: str, P: dict, job: str) -> str:
+    """With rehosted copies in a set: the fake-stops range is the last counted one (its file date)."""
+    cp = copied_cases(P[key]) if key in P else {}
+    if not cp:
+        return ""
+    f = WORK / f"{job}.pkl"
+    when = time.strftime("%Y-%m-%d", time.localtime(f.stat().st_mtime)) if f.exists() else "none on disk"
+    return (f"central uses rehosted copies of {', '.join(sorted(cp))}; fake-stops range is the last counted one "
+            f"(file date {when}), as copies carry no stop ids")
 
 
 def report() -> None:
@@ -557,7 +656,8 @@ def report() -> None:
                        "real_rank_from_top": dr["real_rank_from_top"], "rank_out_of": dr["rank_out_of"],
                        "reading": sm["reading"],
                        "licence_note": NC_LABEL if key in ("set1", "set3", "nocheck_set1") else "",
-                       "post_hoc": "post hoc" if (key == "set3" or method != "shared") else ""})
+                       "post_hoc": "post hoc" if (key == "set3" or method != "shared") else "",
+                       "fallback_note": fake_note(key, P, job)})
         for (case, kind), n in sorted(J["stats"].items()):
             DC.append({"job": job, "set": key, "method": method, "draw_version": tag, "case_or_city": case, "count": kind, "n": n})
         if how == "main" and not spill:
@@ -684,9 +784,10 @@ def report() -> None:
     # ---- lot vs acre share
     import measure_tod_original_lot_vs_acre_share as LV
     old = pd.read_csv(REFERENCE / "tod_original_lot_vs_acre_share.csv")
-    sfp = sf_dir("__santarosa_in")
-    new = [LV.shares(M.CANDIDATES / f"lots_{ROOS}.parquet"), LV.shares(sfp / f"lots_{SF[0]}.parquet"),
-           LV.shares(sfp / f"lots_{SF[1]}.parquet"), LV.shares(M.AUSTIN_SWAP / f"lots_{AUS}.parquet")]
+    sfp = sf_source()
+    new = [LV.shares(post_hoc_lots(ROOS, M.CANDIDATES / f"lots_{ROOS}.parquet")),
+           LV.shares(post_hoc_lots(SF[0], sfp / f"lots_{SF[0]}.parquet")),
+           LV.shares(post_hoc_lots(SF[1], sfp / f"lots_{SF[1]}.parquet")), LV.shares(M.AUSTIN_SWAP / f"lots_{AUS}.parquet")]
     N = pd.DataFrame(new)
     N["city"] = [ROOS, SF[0], SF[1], "austin_2009 (city land-use swap, primary)"]
     N = N.rename(columns={}).assign(rezonings=1)
@@ -729,6 +830,7 @@ def report() -> None:
             h.update({"loo_low_wi_homes": lo.central_wi_homes.min(), "loo_high_wi_homes": lo.central_wi_homes.max()})
         h["licence_note"] = NC_LABEL if key != "set2" else ""
         h["post_hoc"] = "post hoc" if key == "set3" else ""
+        h["fallback_note"] = fake_note(key, P, job)
         H.append(h)
     pd.DataFrame(H).to_csv(REFERENCE / f"{PFX}headline.csv", index=False)
     pd.set_option("display.width", 250)
@@ -742,7 +844,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["prep", "sens", "fakes", "report"])
     ap.add_argument("job", nargs="?")
+    ap.add_argument("--use-fallback", action="store_true",
+                    help="post hoc cases (Roosevelt, Balboa Park, Glen Park) read their rehosted copies")
     a = ap.parse_args()
+    global USE_FALLBACK
+    USE_FALLBACK = a.use_fallback
     if a.cmd == "prep":
         prep()
     elif a.cmd == "sens":
