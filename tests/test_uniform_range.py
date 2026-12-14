@@ -6,9 +6,13 @@ import re
 import unittest
 from pathlib import Path
 
+import sys
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from missing_middleware.tod import study_run as SR  # noqa: E402
 REF = ROOT / "reference"
 TOD = ROOT / "ui" / "public" / "scenarios" / "tod" / "runs"
 ADU = ROOT / "ui" / "public" / "runs"
@@ -26,16 +30,19 @@ class TestTodRange(unittest.TestCase):
         cls.R = cls.sw["range90"]
 
     def test_ends_are_the_fake_stops_range(self):
-        fk = pd.read_csv(REF / "tod_fake_stops.csv")
-        m = fk[fk["version"].str.startswith("main")].iloc[0]
-        self.assertEqual(round(self.R["low"]), 4184)
-        self.assertEqual(round(self.R["high"]), 16288)
-        self.assertAlmostEqual(self.R["low"], m["range_low_wi"], delta=0.1)
-        self.assertAlmostEqual(self.R["high"], m["range_high_wi"], delta=0.1)
+        # the counted study-set run of 2026-12-11, set 1 (11 original places, shared city draw; owner 2026-12-14)
+        fk = pd.read_csv(REF / "tod_run_2026-12-11_fake_stops.csv")
+        m = fk[(fk["job"] == "set1_shared_main") & (fk["slots_version"] == "all slots (Austin borrowed)")].iloc[0]
+        self.assertEqual(round(self.R["low"]), 3830)
+        self.assertEqual(round(self.R["high"]), 16745)
+        self.assertAlmostEqual(self.R["low"], m["range_low_wi_homes"], delta=0.1)
+        self.assertAlmostEqual(self.R["high"], m["range_high_wi_homes"], delta=0.1)
         # middle-housing style: real minus the fake 95th / 5th percentile, times the central's factor
-        f = m["range_low_wi"] / (m["real_average"] - m["fake_p95"])
-        self.assertAlmostEqual(f, 4874.1 / 100 * 5 * 1.2269, places=6)
-        self.assertAlmostEqual(m["range_high_wi"], (m["real_average"] - m["fake_p5"]) * f, places=6)
+        f = m["range_low_wi_homes"] / (m["real_per_100_acres_year"] - m["fake_p95"])
+        self.assertAlmostEqual(f, m["real_wi_homes"] / m["real_per_100_acres_year"], places=6)
+        self.assertAlmostEqual(m["range_high_wi_homes"], (m["real_per_100_acres_year"] - m["fake_p5"]) * f, places=6)
+        self.assertEqual(int(m["fake_sets_at_or_above_real"]), 35)
+        self.assertIn("35 of 10,000 fake sets", self.R["coverage"])
         self.assertIn("10,000 sets of fake reforms", self.R["method"])
         self.assertIn("not widened", self.R["coverage"])
         self.assertIn("3,922 to 16,335", self.R["coverage"])
@@ -53,14 +60,15 @@ class TestTodRange(unittest.TestCase):
         self.assertAlmostEqual(sum(y["high"] for y in self.R["years"]), self.R["high"], delta=0.1)
 
     def test_side_lines_match_reference(self):
-        want = {"average": ("tod_optiond_line.csv", "optiond_average", 10028), "edge": ("tod_causal_lines.csv", "causal_lower_edge", 3958),
-                "scaled15": ("tod_causal_lines.csv", "upper_average_scaled_15", 12521),
+        want = {"average": ("tod_optiond_line.csv", "optiond_average", 10230), "edge": ("tod_causal_lines.csv", "causal_lower_edge", 3958),
+                "scaled15": ("tod_causal_lines.csv", "upper_average_scaled_15", 12714),
                 "new_lines_2x2": ("tod_causal_lines.csv", "causal_upper_2x2", 13451),
                 "new_lines_trend": ("tod_causal_lines.csv", "whatif_2x2_trend_adjusted", 5624)}
         got = {s["id"]: s for s in self.sw["side_lines"]}
         self.assertEqual(list(got), list(want))
         for k, (f, line, shown) in want.items():
-            v = pd.read_csv(REF / f).set_index("line").loc[line, "extra_homes_2027_2031"]
+            tab = SR.optiond_table() if f == "tod_optiond_line.csv" else SR.causal_table()
+            v = tab.loc[line, "extra_homes_2027_2031"]
             self.assertAlmostEqual(got[k]["value"], v, delta=0.05)
             self.assertEqual(round(got[k]["value"]), shown)
             self.assertEqual(got[k]["where"], "chart")
@@ -82,7 +90,7 @@ class TestAduRangeFields(unittest.TestCase):
     def test_adu_bundle_has_the_fields_the_screens_read(self):
         s = json.loads((latest(ADU) / "state.json").read_text())
         R = s["range90"]
-        self.assertEqual((R["low"], R["high"]), (7885.0, 14679.0))  # all inputs fetched by script 2026-12-11 (was 7877, 14712; De Pere and Pleasant Prairie out: 7882, 14721; before Vermont out: 8055, 13666)
+        self.assertEqual((R["low"], R["high"]), (8261.0, 20698.0))  # states-only main 2026-12-14 (was 7885, 14679); all inputs fetched by script 2026-12-11 (was 7877, 14712; De Pere and Pleasant Prairie out: 7882, 14721; before Vermont out: 8055, 13666)
         for k in ("unit", "method", "coverage", "caveat", "source"):
             self.assertTrue(R[k], k)
         self.assertEqual(len(R["years"]), 5)

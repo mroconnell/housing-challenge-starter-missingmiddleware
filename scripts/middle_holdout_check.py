@@ -35,6 +35,28 @@ def main() -> None:
     out.round(4).to_csv(REF / "middle_holdout_check.csv", index=False)
     print(out.round(3).to_string(index=False))
 
+    # Hold-out 90% range (method in docs/middle/HOLDOUT_CHECK.md): prediction + centred spread of single fake states
+    fk = pd.read_csv(REF / "middle_test1_fakestates.csv")
+    fk = fk[(fk["mode"] == "real") & (fk["measure"] == "M2") & fk["data"].str.startswith("reported")]
+    rr = []
+    for st in s.index:
+        f = fk[fk["windows_of"] == st]
+        rest = s.drop(st)
+        for unit, col in (("rate", "diff"), ("log", "log_ratio")):
+            q05, q50, q95 = f[col].quantile([0.05, 0.5, 0.95])
+            pred = rest[col].mean()
+            lo, hi, act = pred + q05 - q50, pred + q95 - q50, s.at[st, col]
+            row = dict(state=st, unit=unit, fake_states=len(f), actual=act, predicted=pred, low=lo, high=hi,
+                       inside=bool(lo <= act <= hi))
+            if unit == "rate":
+                row.update(actual_tool=act * tool, predicted_tool=pred * tool, low_tool=lo * tool, high_tool=hi * tool)
+            rr.append(row)
+    rg = pd.DataFrame(rr)
+    rg.round(4).to_csv(REF / "middle_holdout_range.csv", index=False)
+    print(rg.round(3).to_string(index=False))
+    for unit in ("rate", "log"):
+        print(unit, "inside:", int(rg[rg["unit"] == unit]["inside"].sum()), "of 4")
+
 
 if __name__ == "__main__":
     main()

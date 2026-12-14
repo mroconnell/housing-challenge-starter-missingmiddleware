@@ -292,8 +292,8 @@ def main():
         o = e.run(a, sc, g, lv, ap)
         return path_totals(o), float(e.five_year_totals(o)["baseline_units"].iloc[0])
 
-    add("adopted: pooled revision (ii) cap+A2, configuration A, Madison on the statewide model (AQ-066); lower = mean of "
-        "Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate", "none (adopted)",
+    add("adopted: pooled revision (ii) cap+A2, configuration A, the 7 law states only, no Wisconsin permit data or coded "
+        "rules (owner, 2026-12-14); lower = mean of Rhode Island and Oregon", "none (adopted)",
         "The three scenarios as adopted.", "engine", "statewide model", main_t, "this run")
     t10, _ = run_t(sc=load_scenario(lower={"ramp": revision_ramps(rev, opt0, cfg0)["lower"]["ramp"]}),
                    lv=load_area_levels(lower="percentile10"))
@@ -354,6 +354,13 @@ def main():
              "Seattle 2024 as a law year)",
              "The adopted fit counts a law year only where the state law changed a place's rules, and counts Vermont's "
              "ADUs by permit year (AQ-065). This case restores the earlier coding; the no-reform trend stays."),
+            ("cap_a2|with_cities", "states and cities: the 5 city series back in the fit (adopted until 2026-12-14)",
+             "Seattle, Portland, Austin, Denver and Minneapolis rejoin the 7 law states as fitting points. The Washington "
+             "and Oregon series leave Seattle and Portland out, so nothing is counted twice. The main fit uses the 7 "
+             "states only (owner, 2026-12-14)."),
+            ("cap_a2|no_vacant_lot", "no vacant-lot share (state counts not reduced by 4.9%)",
+             "The state counts include ADUs built together with a new house. The main fit removes 4.9% of them, a share "
+             "measured in Portland, Denver and Minneapolis permit data. This case removes none."),
             ("cap_a2|coverage_me_homes_estimate", "Maine's reporting share as a homes share (0.62, not 0.73)",
              "Maine's published share (0.73) counts people in the 182 reporting towns; no town list is published. "
              "Reporting towns are mostly the larger ones, and the largest towns holding 73% of Maine's people hold "
@@ -382,47 +389,31 @@ def main():
     floor = madison_floor()
     lv2.loc[lv2.area_id.isin(rural_ids), "y_central"] = floor
     t, _ = run_t(lv=lv2)
-    add(f"rural and small-community places at the Madison floor ({floor:g})", "statewide addition",
-        f"Rural areas and small communities, which have no measured activity, get only the minimum rate set from "
-        f"Madison's permits ({floor:g} per 1,000 single-family homes per year) instead of their level from the "
-        "statewide estimate. Shows how much of the addition comes from those places.",
-        "engine", "statewide model", {"central": t["central"]}, "engine, rural y_central = floor")
+    # (case dropped 2026-12-14: it needs Wisconsin permit data or today's rates, which the main no longer uses)
     eb = pd.read_csv(REFERENCE / "eligible_basis_wi.csv")
     r = eb[eb["run"].eq("denominator without one-unit attached homes")].iloc[0]
-    add("eligible-property basis without one-unit attached homes: permits per 1,000 properties eligible under each "
-        "state's law (detached homes plus multifamily properties)", "statewide addition",
-        "Rates are divided by the properties each state's law makes eligible (houses plus small multifamily "
-        "properties) instead of by single-family homes. A separate model with its own baseline "
-        f"({float(r['engine_baseline']):,.0f} permits); it was run at Gate 3 (Milwaukee on its assumed ramp) and is not "
-        "rerun here, and its 10th-percentile lower is left out because the adopted lower is defined differently.",
-        "model", "statewide model", {"central": r["engine_central"], "upper": r["engine_upper_tau90"]},   # AQ-066: Madison on the model
-        "reference/eligible_basis_wi.csv (docs/gate3/ELIGIBLE_BASIS.md; Gate 3 run, not recomputed)",
-        baseline=float(r["engine_baseline"]))
+    # (case dropped 2026-12-14: it needs Wisconsin permit data or today's rates, which the main no longer uses)
     refit = refit_model_sensitivities({"adopted": (areas, growth)})
     for k, col in (("multiplicative", "sens_multiplicative"), ("ca_only", "sens_ca_only_regression")):
         if abs(refit["adopted"][k] - float(ref[col])) > 0.5:
             raise SystemExit(f"{k}: refit {refit['adopted'][k]:.1f} != pooled_revision_wi.csv {ref[col]:.1f}")
-    add("multiplicative: the law only multiplies each place's current rate by the pooled statewide-law factor",
-        "statewide addition",
-        "Each place's current rate is multiplied by one statewide factor, instead of rising to the level that similar "
-        "places reached in the seven statewide-law states. Places that permit almost nothing today would stay near "
-        "zero. Before-and-after counts in other states contradict this, but no Midwest state has data after a "
-        "statewide law yet.", "model", "multiplicative like every place",
-        {"central": refit["adopted"]["multiplicative"]},
-        "scripts/run_pooled_revision.py multiplicative(), refitted on the adopted current-law rates")
+    # (case dropped 2026-12-14: it needs Wisconsin permit data or today's rates, which the main no longer uses)
     add("California-only market regression (refitted on cap+A2 counts)", "statewide addition",
         "Wisconsin places are predicted from a model fitted on California cities alone, where cities like Madison "
         "responded weakly. A downside case.", "model", "regression like every place",
         {"central": refit["adopted"]["ca_only"]},
         "scripts/run_pooled_revision.py ca_only_regression(), on the adopted current-law rates")
 
-    # baseline-only cases (scripts/run_baseline_only_effects.py builds the same cases and checks each baseline
-    # against reference/wi_baseline_sensitivities.csv)
-    from run_baseline_only_effects import CASE_TEXT, baseline_only_cases
-    for cid, label, a, g, _chk in baseline_only_cases(areas, growth):
-        t, b = run_t(a=a, g=g)
-        add(label, "baseline only", CASE_TEXT[cid], "baseline", "statewide model", t, f"engine with only the current-law rate "
-            f"changed (reference/adu_model_baseline_only_effects.csv, case {cid})", baseline=b)
+    # Today's ADUs (owner, 2026-12-14): the main uses no Wisconsin permit data and no coded rules (x = 0). This case
+    # subtracts today's ADUs again, with the rates from permits and coded rules (engine_areas_today.parquet), as the
+    # tool did until 2026-12-14. The baseline-only cases that varied today's rates left with them.
+    today = pd.read_parquet(PROCESSED / "model_baseline/engine_areas_today.parquet")
+    t, b = run_t(a=today)
+    add("minus today's ADUs: Wisconsin permit data and coded rules (the tool's main until 2026-12-14)", "statewide addition",
+        "Subtracts the ADUs Wisconsin would permit anyway, using permits from 11 Wisconsin cities and villages and the "
+        "coded rules of 37 places, both removed from the main numbers. The result counts extra ADUs over today instead "
+        "of all ADUs the law produces.", "engine", "statewide model", t,
+        "engine on data/processed/model_baseline/engine_areas_today.parquet", baseline=b)
     sdf = pd.DataFrame(sens)
     sdf.to_csv(REFERENCE / "adu_model_sensitivities.csv", index=False)
 

@@ -89,21 +89,23 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   const bars = await ids(page, "adu-inputs", ".tn-row"), flat = await ids(page, "adu-inputs", ".tn-flat [data-whatif]"), other = await ids(page, "adu-other", "[data-whatif]");
   // the lower scenario is tested and leaves the total alone; it only moves the OR & RI side line
   expect(flat).toContain("lower-scenario-at-the-10th-percentile-of");
-  await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (6,330 → 5,193)");
-  // Gate 4's three data settings are one bar at 8,265 (8,272 before De Pere and Pleasant Prairie left, 2026-12-11; 8,402 before Vermont left, 2026-12-10)
+  await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (10,647 → 8,491)");
+  // Gate 4's three data settings are one bar at 10,430 (states-only main, 2026-12-14; 8,265 before; 8,272 before De Pere and Pleasant Prairie left, 2026-12-11; 8,402 before Vermont left, 2026-12-10)
   expect(bars).toContain("comparison-state-counts-and-coding-as-at");
   const g4 = page.getByTestId("adu-inputs").locator('.tn-row[data-whatif="comparison-state-counts-and-coding-as-at"]');
   await expect(g4).toContainText("Three data settings at once (as at Gate 4)");
-  await expect(g4).toContainText("8,265");
+  await expect(g4).toContainText("10,430");
   await expect(page.getByTestId("adu-inputs")).toContainText("no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12");
   // no slow start stays an input
   expect([...bars, ...flat]).toContain("no-slow-start--full-effect-from-2027");
-  // other ways: count per eligible property (with its note) and the five How-sure-only side lines, not the two that repeat cases
-  expect(other).toContain("count-per-eligible-property--not-per-sin");
+  // other ways: minus today's ADUs (with its note) and the five How-sure-only side lines, not the ones that repeat cases
+  expect(other).toContain("minus-today-s-adus--wisconsin-permit-dat");
+  expect(other).not.toContain("side:with_cities");
+  expect(other).not.toContain("side:minus_today");
   for (const id of ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected"]) expect(other.filter((x) => x === `side:${id}`), id).toHaveLength(1);
   expect(other).not.toContain("side:whatif_791");
   expect(other).not.toContain("side:whatif_2255");
-  const want: Record<string, string> = { drift_main: "11,578", drift_heat_only: "10,729", drift_equal_weight: "11,009", ca_high: "21,516", bias_corrected: "7,225 to 14,021" }; // De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
+  const want: Record<string, string> = { drift_main: "13,977", drift_heat_only: "13,045", drift_equal_weight: "13,356", ca_high: "20,138", bias_corrected: "7,496 to 16,813" }; // states-only main 2026-12-14 (was 11,578 / 10,729 / 11,009 / 21,516 / 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
   for (const [id, v] of Object.entries(want)) {
     const r = page.getByTestId("adu-other").locator(`[data-whatif="side:${id}"]`);
     await expect(r).toContainText(st.side_lines.find((s: { id: string }) => s.id === id).label);
@@ -112,10 +114,10 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   // the corrected range is a bar from its low to its high, not a dot
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:bias_corrected"] .vs-span')).toHaveCount(1);
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:bias_corrected"] .vs-dot')).toHaveCount(0);
-  // counts: 13 + 2 moved = 15 former rows in Inputs, 3 former rows + 5 side lines in Other ways
-  expect(other).toHaveLength(8);
+  // counts: 2 former rows (California's cities, minus today's ADUs) + 5 side lines in Other ways
+  expect(other).toHaveLength(7);
   await page.getByTestId("adu-other").getByText("Show as a table").click();
-  await expect(page.getByTestId("adu-other-table")).toContainText("a separate model with its own baseline (636)");
+  await expect(page.getByTestId("adu-other-table")).toContainText("uses the Wisconsin permit data and coded rules removed from the main");
   await expect(page.getByTestId("adu-other-table")).toContainText("post hoc");
 });
 

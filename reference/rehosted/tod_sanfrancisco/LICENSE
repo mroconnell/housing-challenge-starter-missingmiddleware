@@ -1,0 +1,12 @@
+Open Data Commons Public Domain Dedication and License v1.0 (PDDL 1.0)
+
+Applies to every data file in this folder (lots_*.parquet, events_*.parquet).
+
+Licence or terms: https://opendatacommons.org/licenses/pddl/1-0/
+
+The DataSF Terms of Use apply, including section VI: do not try to re-identify people from the data.
+These files are an adapted (derived, de-identified) version of that data.
+
+Not covered by the repository's Apache-2.0 licence.
+
+Source of the terms and the date read: see README.md in this folder and docs/tod/REHOST_TERMS_CHECK_2026-12-14.md.

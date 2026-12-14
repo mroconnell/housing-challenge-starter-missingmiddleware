@@ -1,0 +1,219 @@
+[
+ {
+  "id": "holdout",
+  "title": "Hold Out Prediction",
+  "version": "set1",
+  "label": "post hoc check, not in the tool",
+  "rms_miss": 12698,
+  "unit": "extra homes near stops, Wisconsin, Years 1-5",
+  "inside": {
+   "count": 7,
+   "total": 10
+  },
+  "rows": [
+   {
+    "place": "New York (23 rezonings)",
+    "actual": 5853,
+    "predicted": 10239,
+    "low": 4751,
+    "high": 14432,
+    "miss": -4386,
+    "inside": true
+   },
+   {
+    "place": "Philadelphia (83 rezonings)",
+    "actual": 14181,
+    "predicted": 9314,
+    "low": 6148,
+    "high": 14470,
+    "miss": 4866,
+    "inside": true
+   },
+   {
+    "place": "austin_2009",
+    "actual": 6924,
+    "predicted": 10120,
+    "low": -9549,
+    "high": 28817,
+    "miss": -3197,
+    "inside": true
+   },
+   {
+    "place": "charlotte_2019",
+    "actual": 8402,
+    "predicted": 9956,
+    "low": 1356,
+    "high": 18460,
+    "miss": -1554,
+    "inside": true
+   },
+   {
+    "place": "chicago_2015",
+    "actual": 1963,
+    "predicted": 10672,
+    "low": 8283,
+    "high": 13051,
+    "miss": -8708,
+    "inside": false
+   },
+   {
+    "place": "denver_2018",
+    "actual": 37080,
+    "predicted": 6770,
+    "low": -38098,
+    "high": 39436,
+    "miss": 30310,
+    "inside": true
+   },
+   {
+    "place": "portland_2020",
+    "actual": -9795,
+    "predicted": 11978,
+    "low": 5808,
+    "high": 17551,
+    "miss": -21773,
+    "inside": false
+   },
+   {
+    "place": "slc_2010",
+    "actual": 14389,
+    "predicted": 9291,
+    "low": 969,
+    "high": 17803,
+    "miss": 5098,
+    "inside": true
+   },
+   {
+    "place": "stpaul_2011",
+    "actual": 4490,
+    "predicted": 10391,
+    "low": 7921,
+    "high": 12861,
+    "miss": -5901,
+    "inside": false
+   },
+   {
+    "place": "Seattle (Mount Baker, Othello)",
+    "actual": 14521,
+    "predicted": 9276,
+    "low": -14309,
+    "high": 32917,
+    "miss": 5245,
+    "inside": true
+   }
+  ]
+ },
+ {
+  "id": "holdout",
+  "title": "Hold Out Prediction",
+  "version": "set1_plus_post_hoc",
+  "label": "post hoc check, not in the tool",
+  "rms_miss": 19656,
+  "unit": "extra homes near stops, Wisconsin, Years 1-5",
+  "inside": {
+   "count": 5,
+   "total": 11
+  },
+  "rows": [
+   {
+    "place": "New York (23 rezonings)",
+    "actual": 5853,
+    "predicted": 13629,
+    "low": 8102,
+    "high": 17807,
+    "miss": -7776,
+    "inside": false
+   },
+   {
+    "place": "Philadelphia (83 rezonings)",
+    "actual": 14181,
+    "predicted": 12796,
+    "low": 9648,
+    "high": 18128,
+    "miss": 1385,
+    "inside": true
+   },
+   {
+    "place": "San Francisco",
+    "actual": 1281,
+    "predicted": 14086,
+    "low": 12857,
+    "high": 16742,
+    "miss": -12805,
+    "inside": false
+   },
+   {
+    "place": "Seattle",
+    "actual": 57372,
+    "predicted": 8477,
+    "low": -14218,
+    "high": 35890,
+    "miss": 48895,
+    "inside": false
+   },
+   {
+    "place": "austin_2009",
+    "actual": 6924,
+    "predicted": 13522,
+    "low": -1266,
+    "high": 31163,
+    "miss": -6598,
+    "inside": true
+   },
+   {
+    "place": "charlotte_2019",
+    "actual": 8402,
+    "predicted": 13374,
+    "low": 4902,
+    "high": 21786,
+    "miss": -4971,
+    "inside": true
+   },
+   {
+    "place": "chicago_2015",
+    "actual": 1963,
+    "predicted": 14018,
+    "low": 11641,
+    "high": 16364,
+    "miss": -12054,
+    "inside": false
+   },
+   {
+    "place": "denver_2018",
+    "actual": 37080,
+    "predicted": 10506,
+    "low": -34259,
+    "high": 43115,
+    "miss": 26574,
+    "inside": true
+   },
+   {
+    "place": "portland_2020",
+    "actual": -9795,
+    "predicted": 15193,
+    "low": 9239,
+    "high": 20719,
+    "miss": -24988,
+    "inside": false
+   },
+   {
+    "place": "slc_2010",
+    "actual": 14389,
+    "predicted": 12775,
+    "low": 4457,
+    "high": 21341,
+    "miss": 1614,
+    "inside": true
+   },
+   {
+    "place": "stpaul_2011",
+    "actual": 4490,
+    "predicted": 13765,
+    "low": 11295,
+    "high": 16235,
+    "miss": -9275,
+    "inside": false
+   }
+  ]
+ }
+]

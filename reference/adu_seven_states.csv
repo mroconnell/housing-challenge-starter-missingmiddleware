@@ -1,0 +1,7 @@
+case,cities_in_fit,vacant_lot_share,version_n,n_fit_rows,typical_5yr,range_low,range_high,rms_log_miss,t_multiplier,inside,n_states,like_or_ri_lower,upper_path,current_law_baseline_5yr,ramp_central,overlap_with_all_housing_baseline_approx
+adopted,True,True,False,2720.0,10757.9896,7884.5285,14678.6632,0.1542,2.015,6.0,6.0,6330.4376,21515.5913,792.6034,0.6891|0.9091|0.9600|1.0000|1.0000,
+step 2 only: version N on the adopted fit,True,True,True,2720.0,11536.0418,8454.7629,15740.2712,0.1542,2.015,6.0,6.0,7107.8524,22293.3649,0.0,0.7023|0.9130|0.9617|1.0000|1.0000,
+"step 1 only: cities dropped, Wisconsin side as adopted",False,True,False,2677.0,12314.8181,7779.9163,19493.1076,0.2279,2.015,5.0,6.0,9886.6867,19376.7878,792.6034,0.5817|0.7622|0.7969|1.0000|1.0000,
+main: 7 states only + version N,False,True,True,2677.0,13076.0814,8260.8463,20698.1101,0.2279,2.015,5.0,6.0,10647.3929,20138.3495,0.0,0.5960|0.7704|0.8039|1.0000|1.0000,332.8934
+sensitivity: main with no vacant-lot share,False,False,True,2677.0,13601.3453,8673.8351,21328.1196,0.2232,2.015,5.0,6.0,11152.3397,20440.6035,0.0,0.6007|0.7721|0.8030|1.0000|1.0000,
+sensitivity: main minus today's ADUs (adopted current-law baseline),False,True,True,,12283.478,7760.1171,19443.4993,0.2279,,,,,,792.6034,,

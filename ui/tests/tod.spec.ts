@@ -254,7 +254,9 @@ test("TOD How sure: the district-share tornado and the other ways against the 90
   const earlier = rows.filter((r) => r.kind === "earlier");
   // AQ-075: the two 2x2 readings join the current what-ifs; the option D upper is now the upper line itself
   expect(current.length).toBe(13);
-  expect(earlier.length).toBe(7);
+  // owner 2026-12-14 ("TOD can drop them"): the three earlier rows that used the team-coded zoning tables are gone
+  expect(earlier.length).toBe(4);
+  for (const id of ["former_central_average_reform:typical", "former_little_station_area:little", "drift_central:typical"]) expect(rows.some((r) => r.id === id)).toBe(false);
   await page.goto("#/tod/how-sure?preview=1");
   // the study stops are all rail; Wisconsin's are mostly bus rapid transit (owner, 2026-11-13)
   await expect(page.getByTestId("stop-types")).toContainText("No measured bus rapid transit case can check that yet.");
@@ -274,6 +276,15 @@ test("TOD How sure: the district-share tornado and the other ways against the 90
   await expect(page.locator("main")).not.toContainText("compared with the central");
   await expect(page.getByTestId("tod-inputs-flat")).toBeVisible();
   await expect(page.locator("main")).toContainText("Homes that would have been built elsewhere in the city anyway");
+  // dropped with the team-coded zoning tables (owner 2026-12-14): the per-acre paragraph, the Madison share check,
+  // the old-law placement what-if, and the Madison test card on Why
+  await expect(page.getByTestId("per-acre")).toHaveCount(0);
+  await expect(page.getByTestId("madison-share")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("Homes placed as under the broader law");
+  await page.goto("#/tod/why?preview=1");
+  await expect(page.getByTestId("tod-in-out")).toBeVisible();
+  await expect(page.getByTestId("madison-test")).toHaveCount(0);
+  await expect(page.getByTestId("madison-years")).toHaveCount(0);
 });
 
 for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/how-sure", "scenarios/tod/runs/"]] as const) {

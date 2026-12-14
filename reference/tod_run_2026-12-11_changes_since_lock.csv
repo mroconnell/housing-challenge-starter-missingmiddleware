@@ -1,0 +1,7 @@
+step,label,central_per_100_acres_year,central_wi_homes,change_per_100_acres_year,change_wi_homes,places_changed
+locked 2026-12-07,Locked value (FAKE_STOPS_PLAN section 4),33.5373,10027.708522835852,,,
+s0_lock_recomputed,"Lock recomputed today (AI-helper rows, all 43 PHL rows, old Austin)",33.537310625872,10027.711699989268,1.062587200095777e-05,0.0031771534150503195,
+s1_r14_replace_ai_rows,R1-R4 replace the AI-helper rows (NY/PHL rows all kept),34.282461473292976,10250.513043671725,0.7451508474209732,222.80134368245655,"charlotte_2019 28.36 to 28.10, chicago_2015 6.71 to 6.57, denver_2018 115.42 to 124.01"
+s2_drop_43_phl_rows,43 Philadelphia AI-helper rows dropped,34.276497637893904,10248.729846960598,-0.005963835399072082,-1.7831967111265745,Philadelphia (83 rezonings) 47.49 to 47.43
+s3_austin_swap,Austin lots swapped to the city land-use layer = new central,34.213562479435204,10229.912129825874,-0.0629351584586999,-18.81771713472253,austin_2009 23.85 to 23.16
+x_lock_plus_austin_swap_only,(order check) lock + Austin swap only,33.4743754674133,10008.893982854544,-0.0629351584586999,-18.81771713472253,austin_2009 23.85 to 23.16

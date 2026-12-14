@@ -93,7 +93,9 @@ class TestFloor(unittest.TestCase):
         self.assertEqual(params.madison_floor("adopted_2026_10_24"), 0.229)
         self.assertEqual(params.madison_floor("g3f_revision_2026_10_25"), 0.2345)
         spec = json.loads(params.PARAMS.read_text())
-        self.assertNotIn("floor_rate", json.dumps(spec["paths"]))       # paths read the shared floor
+        # states-only main (owner 2026-12-14): every path sets the floor to 0 (no Wisconsin permit data); the shared
+        # floor stays defined for the sensitivity that uses today's rates
+        self.assertEqual({p["floor_rate"] for p in spec["paths"].values()}, {0.0})
         v = spec["madison_floor"]["variants"]["g3f_revision_2026_10_25"]
         self.assertAlmostEqual(v["numerator_units"] / v["home_years_thousands"] / v["divisor"], v["rate"], places=3)
         with tempfile.TemporaryDirectory() as t:

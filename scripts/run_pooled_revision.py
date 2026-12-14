@@ -168,13 +168,14 @@ def wa_partial_inputs():
 
 
 def build(d, panel, vacant=True, mpls=True, coverage=True, coding=None, drop_vt_2024=False, coverage_states=None,
-          year_homes=True, coverage_override=None, law_year_rule=True, wa_partial=False, ma_full_year=False):
+          year_homes=True, coverage_override=None, law_year_rule=True, wa_partial=False, ma_full_year=False,
+          cities=None):
     """The pooled data for one California option. Defaults = the adopted fit (AQ-061, AQ-064). coverage_states limits
     the coverage correction to those series (None = every series in COVERAGE); coding=pr.STATE_CODING restores the
     Gate 3 Washington coding (law years from enactment); year_homes=False reads every year against ACS 2020-2024
     homes (before AQ-064); coverage_override replaces COVERAGE shares ({series: {year: share}}); law_year_rule=False
     restores the coding before AQ-065 (Vermont by year built, Oregon from 2019, Seattle 2024 as a law year)."""
-    p = rp.pooled({**d, "panel": panel}, state_coding=coding or ADOPTED_CODING)
+    p = rp.pooled({**d, "panel": panel}, state_coding=coding or ADOPTED_CODING, cities=cities)
     rows = p.rows
     if drop_vt_2024:      # before the year shift: Vermont's 2024 count is the state housing layer's
         rows = rows[~(rows["series"].eq("VT_chittenden") & rows["year"].eq(VT_SOURCE_CHANGE_YEAR))].reset_index(drop=True)
@@ -224,6 +225,8 @@ FIT_VARIANTS = {
     "cap_a2|homes_2020_24_every_year": dict(year_homes=False),
     "cap_a2|coverage_me_homes_estimate": dict(coverage_override=pr.COVERAGE_ME_HOMES_ESTIMATE),
     "cap_a2|before_aq065_coding": dict(law_year_rule=False),
+    "cap_a2|with_cities": dict(cities=True),     # the 5 city series back in the fit (adopted until 2026-12-14)
+    "cap_a2|no_vacant_lot": dict(vacant=False),  # no vacant-lot share (it uses Portland, Denver, Minneapolis data)
 }
 
 

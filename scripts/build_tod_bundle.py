@@ -4,14 +4,17 @@ The browser runs no model: every number it shows comes from this bundle, which i
 committed files:
 
 - reference/tod_model_statewide.csv, _by_area.csv, _by_county.csv, _by_assembly_district.csv,
-  _by_senate_district.csv, _sensitivities.csv, _checks.csv, _params.csv (the Gate 3 model, AQ-050, AQ-051)
+  _by_senate_district.csv, _sensitivities.csv, _checks.csv (scripts/run_tod_model.py, AQ-050)
 - reference/tod_definition_summary.csv, tod_stops.csv, tod_station_areas.csv, tod_near_stop_homes_by_muni.csv
-- reference/tod_case_estimates.csv, tod_cases.csv, tod_madison_test_results.csv, tod_madison_test_rates_by_year.csv,
-  tod_madison_test_predictions.csv, tod_scale_check.csv, tod_scale_check_metro_years.csv
+- reference/tod_case_estimates.csv, tod_cases.csv, tod_scale_check.csv, tod_scale_check_metro_years.csv
 - reference/housing_baseline_statewide_by_year.csv, housing_baseline_by_area.csv (the shared all-housing baseline)
 - reference/tod_today_density.csv (the "today" snapshot: existing homes per acre of land within 1/4 and 1/2 mile of
   rail and rapid stops and in the 1/2-1 mile ring around them, 2020 census blocks; scripts/build_tod_today_density.py).
   The near-stops-vs-rest-of-city ratio (reference/tod_today_ratio.csv) is no longer on the screen (owner 2026-11-02).
+- No output rests on the team-coded zoning tables (reference/tod_zoning_rules_milwaukee.csv,
+  reference/tod_zoning_rules_madison.csv; owner 2026-12-14, "TOD can drop them"): the Madison test card, the Madison
+  share check, the per-acre paragraph, the old-law placement what-if, three earlier-method tornado rows and each
+  place's eligible acres were removed.
 - the municipality outlines already published in the ADU bundle (ui/public/runs/<run>/geo_munis.json), cut to the
   map views and rounded to about 100 m
 
@@ -27,11 +30,14 @@ import hashlib
 import json
 import math
 import shutil
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from missing_middleware.tod import study_run as SR  # noqa: E402
 REF = ROOT / "reference"
 OUT_ROOT = ROOT / "ui" / "public" / "scenarios" / "tod" / "runs"
 REPO_URL = "https://github.com/mroconnell/housing-challenge-starter-missingmiddleware"
@@ -57,20 +63,18 @@ INPUTS = [
     "scripts/build_tod_bundle.py",
     "reference/tod_model_statewide.csv", "reference/tod_model_by_area.csv", "reference/tod_model_by_county.csv",
     "reference/tod_model_by_assembly_district.csv", "reference/tod_model_by_senate_district.csv",
-    "reference/tod_model_sensitivities.csv", "reference/tod_model_checks.csv", "reference/tod_model_params.csv",
+    "reference/tod_model_sensitivities.csv", "reference/tod_model_checks.csv",
     "reference/tod_definition_summary.csv", "reference/tod_stops.csv", "reference/tod_station_areas.csv",
     "reference/tod_near_stop_homes_by_muni.csv", "reference/tod_optiond_line.csv", "reference/tod_causal_lines.csv",
     "reference/tod_case_estimates.csv", "reference/tod_cases.csv", "reference/tod_trait_pairs.csv", "reference/tod_trait_tools.csv",
     "reference/tod_allvars_models.csv", "reference/tod_allvars_variable_map.csv", "reference/tod_net_effect_by_case.csv",
     "reference/tod_control_cities_results.csv", "reference/tod_control_cities_pooled.csv",
-    "reference/tod_madison_test_results.csv", "reference/tod_madison_test_rates_by_year.csv",
-    "reference/tod_madison_test_predictions.csv",
     "reference/tod_scale_check.csv", "reference/tod_scale_check_metro_years.csv",
     "reference/housing_baseline_statewide_by_year.csv", "reference/housing_baseline_by_area.csv",
     "reference/housing_baseline_history.csv",
     "reference/gate5_housing_health.csv", "reference/adu_model_district_crosswalk.csv",
     "reference/tod_today_density.csv",
-    "reference/tod_fake_stops.csv",
+    "missing_middleware/tod/study_run.py", *SR.INPUTS,
     "reference/tod_causal_central_pretrend.csv", "reference/tod_optiond_candidates.csv",
     "reference/tod_causal_edge_test.csv", "reference/tod_optiond_broad_check.csv",
     GEO_MUNIS,
@@ -89,11 +93,11 @@ SCEN_TEXT = {
     # rapid stops zones a by-right multifamily district on 15% of the lot acres within 1/4 mile of them.
     "little": {
         "label": "Lower: the rezoned parcels' own gain only", "evidence": "edge test at district boundaries, 5 places",
-        "info": "Just inside a district's boundary versus just outside it, before and after the rezoning, in the 5 places whose two sides were alike beforehand: about 88 extra new homes per 100 acres of district lots a year. Applied to a district of 15% of Wisconsin's land within ¼ mile of rail and rapid stops, for five years: about 3,960 extra homes over Years 1–5 (90% range about 2,280 to 5,790). It counts only the rezoned lots' own gain, not any lift to nearby lots, so it is a floor. Fake boundaries drawn where nothing changed show about zero. The former lower line (the best lot model, 824) is on How sure.",
+        "info": "Just inside a district's boundary versus just outside it, before and after the rezoning, in the 5 places whose two sides were alike beforehand: about 88 extra new homes per 100 acres of district lots a year. Applied to a district of 15% of Wisconsin's land within ¼ mile of rail and rapid stops, for five years: about 3,960 extra homes over Years 1–5 (90% range about 2,280 to 5,790). It counts only the rezoned lots' own gain, not any lift to nearby lots, so it is a floor. Fake boundaries drawn where nothing changed show about zero. The former lower line (the best lot model, 824) is on How sure. From the 2026-12-07 data, before R1 to R4 and the Austin swap: the edge test was not rerun on the study-set run's counted tables.",
     },
     "typical": {
         "label": "Central: the average district place, across about 12% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops",
-        "info": "The 11 places' districts covered on average about 12% of the land within ¼ mile (from 2% to 26%), a little less than the law's 15%; this line keeps their effect as measured, without scaling it to 15%. Their average measured effect within ¼ mile of their reform stops, compared with similar stops without reform, before and after: about 34 extra new homes per 100 acres of lots a year. Applied to Wisconsin's lots within ¼ mile of rail and rapid stops (about 4,870 acres in Milwaukee and Madison, scaled to the state by its share of that land, ×1.227) for five years: about 10,030 extra homes over Years 1–5 (range about 7,580 to 12,010, leaving out one place at a time). No model we tried beat this average on places it had not seen, so by the rule set before the results it is the central line. Caution: those cities chose their district land themselves, often land builders already wanted; a state mandate may do less. Land beyond ¼ mile counts zero. The earlier central line for the broader law (the average reform city at 71% coverage) is shown on How sure as a comparison.",
+        "info": "The 11 places' districts covered on average about 12% of the land within ¼ mile (from 2% to 26%), a little less than the law's 15%; this line keeps their effect as measured, without scaling it to 15%. Their average measured effect within ¼ mile of their reform stops, compared with similar stops without reform, before and after: about {effect} extra new homes per 100 acres of lots a year. Applied to Wisconsin's lots within ¼ mile of rail and rapid stops (about 4,870 acres in Milwaukee and Madison, scaled to the state by its share of that land, ×1.227) for five years: about {central} extra homes over Years 1–5 (range about {loo_low} to {loo_high}, leaving out one place at a time). No model we tried beat this average on places it had not seen, so by the rule set before the results it is the central line. Caution: those cities chose their district land themselves, often land builders already wanted; a state mandate may do less. Land beyond ¼ mile counts zero.",
     },
     "strong": {
         "label": "Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops, scaled to the law's 15%",
@@ -104,7 +108,7 @@ SCEN_TEXT = {
 
 def upper_info() -> str:
     """The upper card's text (AQ-075, owner 2026-11-03 11:52), numbers read from reference/tod_causal_lines.csv."""
-    cl = pd.read_csv(REF / "tod_causal_lines.csv").set_index("line")
+    cl = SR.causal_table()
     up, x2, ta = cl.loc["upper_average_scaled_15"], cl.loc["causal_upper_2x2"], cl.loc["whatif_2x2_trend_adjusted"]
     k = lambda v: f"{whole(round(v, -1)):,}"  # noqa: E731
     return ("Same 11 places as the central line. Their districts covered about 12% of the land within ¼ mile; the law asks for 15%. "
@@ -178,15 +182,11 @@ SENS_LABELS = {
     ("law_addition", "little_range"): ("Lower line at the low and high ends of its range", "The 90% range of the edge test, from resampling stretches of boundary. Leaving out one place at a time gives about 1,600 to 4,870."),
     ("law_addition", "district_10"): ("District of 10% instead of 15%", "The upper line's method (the places' pooled effect per share of land zoned) at a 10% district."),
     ("law_addition", "district_25"): ("District of 25% instead of 15%", "The same at a 25% district. The places' effect fell as their district share grew, so this may overstate."),
-    ("law_addition", "former_central_average_reform"): ("Former central line: average reform city, broader law", "The line used before 2 November 2026, for a law that upzoned about 71% of the land within ¼ mile: 16 places' pooled effect per share of land upzoned, applied at 71% (13,229 as shown then; recomputed with the corrected lot data)."),
     ("law_addition", "former_strong_auckland"): ("Former strong line: Auckland", "Auckland, New Zealand, upzoned three-quarters of its residential land in 2016 and permitted 21,808 extra homes over 2016–2021 (4.1% of its homes, per upzoned home). Timed like Auckland."),
-    ("law_addition", "former_little_station_area"): ("Former little line: station-area model, broader law", "The station-area lot model's answer for the broader law (about 71% of the land within ¼ mile upzoned): 43 as shown then; recomputed with the corrected lot data, now slightly below zero."),
     ("law_addition", "la_toc_little"): ("Earlier little line: Los Angeles's transit program", "Los Angeles's Transit Oriented Communities program (2017) added 0.04 percentage points to the city's housing growth over six years (per upzoned home). It required affordable homes, which the modelled law does not."),
-    ("law_addition", "drift_central"): ("Earlier central line: upzoned-share trend in 9 cities", "From our lot data on 9 US cities: upzoned lots' share of new homes rose after each reform, more where it started low (a rule found after seeing the results). About 1,200."),
     ("law_addition", "stacy_typical"): ("Earlier typical line: the average loosening reform", "Stacy and others (2023): about +0.8% more addresses after a loosening reform in 1,136 US cities. Most of those reforms were about accessory dwellings and lot sizes, not transit."),
     ("law_addition", "ramp_new_york"): ("Timing: New York rezonings' build-up (the former ramp)", "Each line spread over the years like the build-up measured after the New York rezonings, the timing used before 11 November 2026: most homes in Year 4, few in Year 5. Changes timing only; the five-year totals stay the same."),
     ("law_addition", "ramp_year5_alt"): ("Smoother final year (New York build-up)", "The former New York build-up with Year 5 set to the average of Years 3–5 instead of its measured drop. Changes timing only; the five-year totals stay the same."),
-    ("where_homes_land", "old_law_placement"): ("Homes placed as under the broader law", "Each place gets homes in proportion to the extra floor area the broader law would have allowed, not its land within ¼ mile of rail and rapid stops. Statewide totals are the same."),
     ("where_homes_land", "no_suburbs"): ("Only Milwaukee and Madison get homes", "Suburbs with rail or rapid stops (Wauwatosa, Kenosha, Shorewood Hills, Sun Prairie and others) get none of the extra homes. Statewide totals are the same."),
     ("where_homes_land", "rapid_only"): ("Only rail and rapid transit stations count as near stops", "Changes which homes count as near stops, so current law near stops changes. The law's extra homes stay the same: the district is within ¼ mile of rail and rapid stops either way."),
     ("where_homes_land", "high"): ("Buses every 20 minutes count as near stops too", "Adds 20-minute bus routes within ¼ mile, including Eau Claire's, to the area counted as near stops. The law's extra homes stay the same."),
@@ -213,11 +213,8 @@ TORNADO = {
     ],
     "earlier": [
         ("Former lower: best lot model", "optiond_lower", "little"),
-        ("Former central: average reform city, broader law", "former_central_average_reform", "typical"),
         ("Former strong: Auckland", "former_strong_auckland", "strong"),
-        ("Former little: station-area model, broader law", "former_little_station_area", "little"),
         ("Earlier little: Los Angeles transit program", "la_toc_little", "little"),
-        ("Earlier central: upzoned-share trend, 9 cities", "drift_central", "typical"),
         ("Earlier typical: average loosening reform", "stacy_typical", "typical"),
     ],
 }
@@ -251,6 +248,11 @@ def whole(v) -> int:
 
 
 SCEN_TEXT["strong"]["info"] = upper_info()
+# The central card's numbers come from the counted study-set run, set 1 (missing_middleware/tod/study_run.py).
+_H = SR.headline()
+SCEN_TEXT["typical"]["info"] = SCEN_TEXT["typical"]["info"].format(
+    effect=whole(_H["effect_per_100_acres"]), central=f"{whole(round(_H['central'], -1)):,}",
+    loo_low=f"{whole(round(_H['loo_low'], -1)):,}", loo_high=f"{whole(round(_H['loo_high'], -1)):,}")
 
 
 def s(v):
@@ -345,7 +347,7 @@ def build_statewide() -> dict:
     for sc_, g in ck.groupby("scenario", sort=False):
         for metro, h in g.groupby("metro", sort=True):
             record.append({"scenario": sc_, "metro": METROS[SCALE_METRO[metro]][0], "years": [int(y) for y in sorted(h["year"])]})
-    od = pd.read_csv(REF / "tod_optiond_line.csv").set_index("line")
+    od = SR.optiond_table()
     district = {**DISTRICT, "places": int(od.loc["optiond_average", "places"]),
                 "places_mean_share": r(od.loc["optiond_average", "mean_district_share"], 3),
                 "effect_per_100_acres": r(od.loc["optiond_average", "mean_effect_per_100_acres"], 2),
@@ -371,10 +373,10 @@ def build_statewide() -> dict:
 RANGE_UNIT = "extra homes permitted near major transit stops, Wisconsin, Years 1–5"
 # Side lines across the range (spec, "Side lines"): label, the reference file and line, and one plain sentence.
 TOD_SIDE_LINES = [
-    ("average", "Average district place, 11 places (the former central)", "tod_optiond_line.csv", "optiond_average",
+    ("average", "Average district place, 11 places (the former central)", SR.HEADLINE_FILE, "optiond_average",
      "The average measured effect of the 11 places that zoned a district near their stops, applied to Wisconsin's land within ¼ mile."),
     ("edge", "Edge test, rezoned lots' own gain (5 places)", "tod_causal_lines.csv", "causal_lower_edge",
-     "Only the gain on the rezoned lots themselves, just inside against just outside district boundaries."),
+     "Only the gain on the rezoned lots themselves, just inside against just outside district boundaries. From the 2026-12-07 data, before R1 to R4 and the Austin swap."),
     ("scaled15", "Average scaled to a 15% district (11 places)", "tod_causal_lines.csv", "upper_average_scaled_15",
      "The same average, scaled up from the places' 12% of land to the law's 15%; bigger districts gained less per acre."),
     ("new_lines_2x2", "Rezoning near new transit lines, 2×2 (9 places)", "tod_causal_lines.csv", "causal_upper_2x2",
@@ -385,31 +387,31 @@ TOD_SIDE_LINES = [
 
 
 def build_range90(sw: dict) -> tuple[dict, list]:
-    """TOD's 90% range: fake reform stops (docs/tod/FAKE_STOPS_PLAN.md, reference/tod_fake_stops.csv, main row), built as
+    """TOD's 90% range: fake reform stops (docs/tod/FAKE_STOPS_PLAN.md; the study-set run's set 1, shared city draw), built as
     middle housing's: the real 11-place result minus the 95th, and minus the 5th, percentile of 10,000 fake sets. Not
     widened (shared rule 5: a fake-law range already carries the spread). Each end is spread over the years by the
     central line's yearly shares."""
-    fk = pd.read_csv(REF / "tod_fake_stops.csv")
-    m = fk[fk["version"].str.startswith("main")].iloc[0]
-    lo_tot, hi_tot = float(m["range_low_wi"]), float(m["range_high_wi"])
+    h = SR.headline()
+    lo_tot, hi_tot = h["range_low"], h["range_high"]
     typ = next(x for x in sw["scenarios"] if x["id"] == "typical")
     shares = [v / sum(typ["by_year"]) for v in typ["by_year"]]
     # Each end of the range follows the yearly shares (the 11 places' build-up, owner 2026-11-11), so each year's low and
     # high add up to the five-year ends. Year 2's share is negative as measured, so there its low end is above its high end.
     years = [{"year": y, "low": r(lo_tot * sh, 2), "high": r(hi_tot * sh, 2)} for y, sh in zip(YEARS, shares)]
     k = lambda v: f"{whole(v):,}"  # noqa: E731
-    n_at = round(float(m["rank_share_at_or_above_real"]) * int(m["fake_sets"]))
+    n_at, n_sets = h["fake_sets_at_or_above"], h["fake_sets"]
     range90 = {
         "low": r(lo_tot, 2), "high": r(hi_tot, 2), "unit": RANGE_UNIT,
-        "method": (f"The real result of the 11 district places placed against {int(m['fake_sets']):,} sets of fake reforms: "
+        "method": (f"The real result of the {h['places']} district places placed against {n_sets:,} sets of fake reforms: "
                    "in each place, stops that got no reform were picked at random and treated as if rezoned. The range is the "
                    f"real result ({k(typ['additional_total'])}) minus the 5th to 95th "
                    "percentile of the fake results, as for middle housing."),
         "coverage": (f"Built from fake-law estimates, so it already carries their spread and is not widened (shared rule 5). "
-                     f"{n_at} of {int(m['fake_sets']):,} fake sets were as big as the real result. The earlier range, from "
+                     f"{n_at} of {n_sets:,} fake sets were as big as the real result. The earlier range, from "
                      "resampling the 11 places and widened after a coverage test, was 3,922 to 16,335."),
         "years_method": "Each end of the range is spread over the years by the same yearly shares as the lines, so each year's ends add up to the five-year ends.",
-        "source": "reference/tod_fake_stops.csv (main: 11 slots); docs/tod/FAKE_STOPS_PLAN.md; docs/UNIFORM_DISPLAY_SPEC.md",
+        "source": (f"reference/{SR.HEADLINE_FILE} (set 1: 11 original places, shared-draw fake stops); "
+                   "docs/tod/STUDY_SET_RUN_2026-12-11.md; docs/UNIFORM_DISPLAY_SPEC.md"),
         "years": years,
     }
     # The record-year warning, checked at the range's high end (spec): the tool spreads homes by fixed shares, so each
@@ -429,9 +431,10 @@ def build_range90(sw: dict) -> tuple[dict, list]:
     range90["record_check_high"] = record
     side = []
     for sid, label, fname, line, note in TOD_SIDE_LINES:
-        v = float(pd.read_csv(REF / fname).set_index("line").loc[line, "extra_homes_2027_2031"])
+        tab = SR.optiond_table() if fname == SR.HEADLINE_FILE else SR.causal_table()
+        v = float(tab.loc[line, "extra_homes_2027_2031"])
         side.append({"id": sid, "label": label, "value": r(v, 1), "where": "chart", "note": note,
-                     "source": f"reference/{fname} ({line})"})
+                     "source": f"reference/{fname} ({'set 1' if fname == SR.HEADLINE_FILE or line == 'upper_average_scaled_15' else line})"})
     return range90, side
 
 
@@ -464,7 +467,7 @@ def build_areas() -> dict:
         m = munis.setdefault(x.area_id, {
             "id": x.area_id, "name": x.name, "county": x.county, "metro": metro_of(x.county), "coded": x.name in coded,
             "homes_near": int(near.loc[x.area_id, "homes_near_main"]), "share_near": r(x.share_near_stops, 4),
-            "eligible_acres": r(x.eligible_acres, 1), "baseline": r(x.baseline_near_central_2027_2031, 4),
+            "baseline": r(x.baseline_near_central_2027_2031, 4),
             "baseline_low": r(x.baseline_near_low_2027_2031, 4), "baseline_high": r(x.baseline_near_high_2027_2031, 4),
             "add": {}, "add_years": {}})
         if x.scenario in SCEN:
@@ -619,14 +622,6 @@ def build_howsure(sw: dict, areas: dict) -> dict:
                     row["typical_by_year"] = [r(sg.loc["typical", f"add_{y}"], 4) for y in YEARS]
             rows.append(row)
         groups.append({"id": gid, "label": glabel, "rows": rows})
-    pa = se[se["sizing"] == "per_acre"]
-    pmain = pa[(pa["group"] == "per_acre: main") & pa["scenario"].isin(SCEN)].set_index("scenario")
-    wis = pa[pa["group"] == "per_acre"].set_index("sensitivity")
-    per_acre = {
-        "add": {sc: r(pmain.loc[sc, "addition_2027_2031"], 4) for sc in SCEN},
-        "wisconsin_uncapped": r(wis.loc["wisconsin_measured_uncapped", "addition_2027_2031"], 4),
-        "wisconsin_capped": r(wis.loc["wisconsin_measured_capped", "addition_2027_2031"], 4),
-    }
     # scale check: peak year of apartment permitting per metro and scenario
     ck = pd.read_csv(REF / "tod_model_checks.csv")
     sc_rows = ck[(ck["check"] == "scale") & (ck["sizing"] == "net_effect") & ck["scenario"].isin(SCEN)]
@@ -645,14 +640,6 @@ def build_howsure(sw: dict, areas: dict) -> dict:
             row["baseline_per_1000"] = r(pk.baseline_per_1000, 2)
             row["peak"][sc] = {"year": int(pk.year), "total_per_1000": r(pk.total_per_1000, 2), "exceeds_own_max": bool(pk.exceeds_own_max == True)}  # noqa: E712
         scale.append(row)
-    msh = ck[ck["check"] == "madison_share"]
-    measured = msh[(msh["sizing"] == "measured") & msh["basis"].str.startswith("judged")].iloc[0]
-    measured_main = msh[(msh["sizing"] == "measured") & msh["basis"].str.startswith("main estimate x treated acres / all homes")].iloc[0]
-    scen3 = msh[(msh["sizing"] == "net_effect") & msh["scenario"].isin(SCEN)].set_index("scenario")
-    madison = {"judged": {"share": r(measured.share_3yr, 6), "low": r(measured.share_3yr_low, 6), "high": r(measured.share_3yr_high, 6),
-                          "homes": r(measured.extra_homes_3yr, 0), "stock": int(measured.stock_homes)},
-               "main": {"share": r(measured_main.share_3yr, 6)},
-               "scenarios": {sc: r(scen3.loc[sc, "share_3yr"], 6) for sc in SCEN}}
     mt = {m["id"]: m for m in areas["munis"]}
     coded_typ = sum(m["add"]["typical"] for m in mt.values() if m["coded"])
     tot_typ = next(x for x in sw["scenarios"] if x["id"] == "typical")["additional_total"]
@@ -690,12 +677,12 @@ def build_howsure(sw: dict, areas: dict) -> dict:
                            f"predicting each of {n_cities} cities from the others. "
                            + ("None reliably predicts where upzoning added more homes" if n_pass == 0 else f"{n_pass} passed")
                            + ", so the scenarios stay wide (docs/tod/TRAITS_RESULTS.md, docs/tod/ALLVARS_RESULTS.md).")}
-    _cl = pd.read_csv(REF / "tod_causal_lines.csv").set_index("line")
+    _cl = SR.causal_table()
     cannot = [
         {"title": "Whether a required district does as well as a chosen one",
          "text": "The lines rest on 11 US places that chose to zone a district near some of their stops, often on land builders already wanted. A state mandate makes every city act, on land it may pick less well, so it may do less. Near Milwaukee's new streetcar, building rose by a similar amount with no rezoning, so part of the measured gain may come from new transit or booming neighborhoods rather than zoning."},
         {"title": "Whether a bigger district adds proportionally more",
-         "text": "The places' districts averaged about 12% of the land within ¼ mile; the law asks for 15%. The central line does not scale it. Among the 11 places the effect fell as the district share grew, so scaling up (the upper line, 12,521) leans on the smallest districts."},
+         "text": "The places' districts averaged about 12% of the land within ¼ mile; the law asks for 15%. The central line does not scale it. Among the 11 places the effect fell as the district share grew, so scaling up (the upper line, " + f"{whole(_cl.loc['upper_average_scaled_15', 'extra_homes_2027_2031']):,}" + ") leans on the smallest districts."},
         {"title": "How much comes from the new lines themselves",
          "text": "Stops on new lines gained about 18 extra homes per 100 lot acres a year with no rezoning (about 5,300 homes in Wisconsin over five years). That belongs to current law, not the law. Compared only with stops on lines of a similar age, the central falls to about 6,930. "
                  f"Rezoned stops on new lines were already gaining faster before any reform, so the new-lines reading ({whole(_cl.loc['causal_upper_2x2', 'extra_homes_2027_2031']):,}) "
@@ -723,11 +710,50 @@ def build_howsure(sw: dict, areas: dict) -> dict:
         for label, sens, sc in items:
             v = float(main.loc[sc, "addition_2027_2031"]) if sens == "main" else float(la.loc[(sens, sc)])
             tornado.append({"kind": kind, "id": f"{sens}:{sc}", "label": label, "extra": r(v, 1), "vs_central": r(v - central, 1)})
-    return {"main_baseline": r(main.loc["typical", "baseline_near_stops_2027_2031"], 4), "groups": groups, "per_acre": per_acre,
+    return {"main_baseline": r(main.loc["typical", "baseline_near_stops_2027_2031"], 4), "groups": groups,
             "tornado": {"central": r(central, 1), "rows": tornado},
             "scale": scale, "scale_benchmarks": {"observed_max": r(obsmax.value, 2), "observed_max_metro": s(obsmax.metro),
                                                  "observed_max_year": int(obsmax.year), "p95": r(p95.value, 2)},
-            "madison_share": madison, "trace": trace, "cannot_tell": cannot}
+            "trace": trace, "cannot_tell": cannot, "checks": build_checks(sw)}
+
+
+# How sure's two tests side by side (Ryan, 2026-12-14; docs/shared/HOWSURE_TWO_TESTS_WORDING.md), in the shape middle
+# housing's howsure.json uses: the fake-stops test behind the range, and the hold-out prediction. The hold-out predicts
+# each place's effect from the mean of the other places (Seattle counts as one place), with a 90% range around each
+# prediction. Only its "set1" entry goes in the tool; the entry that adds post hoc places stays out.
+TOD_HOLDOUT_FILE = "reference/tod_holdout_check_2026-12-14.json"
+INPUTS.append(TOD_HOLDOUT_FILE)
+HOLDOUT_PLACE = {"austin_2009": "Austin", "charlotte_2019": "Charlotte", "chicago_2015": "Chicago", "denver_2018": "Denver",
+                 "portland_2020": "Portland", "slc_2010": "Salt Lake City", "stpaul_2011": "Saint Paul"}
+
+
+def build_checks(sw: dict) -> list[dict]:
+    h = SR.headline()  # the study-set run of 2026-12-11, set 1 (the same numbers as the range)
+    n_sets, n_at = h["fake_sets"], h["fake_sets_at_or_above"]
+    R = sw["range90"]
+    fake = {"id": "fake_stops", "title": "Fake stops",
+            "text": (f"In each of the 11 study places (Seattle's two rezonings counted separately), we picked stops that got no "
+                     "reform at random and treated them as if "
+                     f"rezoned, {n_sets:,} times. Only {n_at} of the {n_sets:,} fake sets were as big as the real result, so "
+                     "the real result stands out from chance. The projected range is built from the spread of these fakes."),
+            "range": {"low": whole(R["low"]), "high": whole(R["high"]), "unit": RANGE_UNIT},
+            # no dated file name here: the page's year check reads "2026" beside "projected" as a forecast year
+            "source": "the counted study-set run, set 1 (shared-draw fake stops); docs/tod/FAKE_STOPS_PLAN.md"}
+    h = next(x for x in json.loads((ROOT / TOD_HOLDOUT_FILE).read_text()) if x["id"] == "holdout" and x["version"] == "set1")
+    rows = [{"place": HOLDOUT_PLACE.get(x["place"], x["place"]), **{k: x[k] for k in ("actual", "predicted", "low", "high", "miss", "inside")}}
+            for x in h["rows"]]
+    n, ins = len(rows), h["inside"]
+    assert ins["total"] == n and ins["count"] == sum(x["inside"] for x in rows)
+    holdout = {"id": "holdout", "title": "Hold Out Prediction",
+               "text": (f"We hid each of the {n} study places in turn (Seattle's two rezonings count as one place) and predicted "
+                        f"its effect from the average of the others. The typical miss is about {h['rms_miss']:,} extra homes "
+                        f"near stops over Years 1–5 in Wisconsin terms, and {ins['count']} of the {n} places land inside the "
+                        "90% range around their prediction. Each row shows what Wisconsin would get if it responded like "
+                        "that place; the tool's estimate is the average over all places, so single places miss by far more "
+                        f"than the average does. Small sample: {n} places."),
+               "rms_miss": h["rms_miss"], "unit": RANGE_UNIT, "inside": {"count": ins["count"], "total": ins["total"]},
+               "rows": rows, "source": f"{TOD_HOLDOUT_FILE} (set1)"}
+    return [holdout, fake]
 
 
 # ---- why ----------------------------------------------------------------------------------------
@@ -783,20 +809,20 @@ def city_checks() -> list[dict]:
     return out
 
 
-# The Why tab's "In and out of the model" card. Names: (display name, row in tod_causal_central_pretrend.csv,
-# row in tod_optiond_candidates.csv). New York and Philadelphia are many rezonings each, pooled into one effect.
+# The Why tab's "In and out of the model" card. Names: (display name, place in reference/tod_run_2026-12-11_place_effects.csv
+# (set 1), row in tod_optiond_candidates.csv). New York and Philadelphia are many rezonings each, pooled into one effect.
 IN_OUT_PLACES = [
-    ("New York (rezonings pooled)", "New York", "New York (pooled)"),
-    ("Philadelphia (rezonings pooled)", "Philadelphia", "Philadelphia (remapping)"),
-    ("Austin 2009", "Austin", "Austin 2009"),
-    ("Charlotte 2019", "Charlotte", "Charlotte 2019"),
-    ("Chicago 2015", "Chicago 2015", "Chicago 2015"),
-    ("Denver 2018", "Denver", "Denver 2018"),
-    ("Portland 2020", "Portland 2020", "Portland 2020"),
-    ("Seattle Mount Baker 2014", "Seattle Mount Baker", "Seattle Mount Baker 2014"),
-    ("Seattle Othello 2012", "Seattle Othello", "Seattle Othello 2012"),
-    ("Salt Lake City 2010", "Salt Lake City", "Salt Lake City 2010"),
-    ("Saint Paul 2011", "Saint Paul", "Saint Paul 2011"),
+    ("New York (rezonings pooled)", "New York (23 rezonings)", "New York (pooled)"),
+    ("Philadelphia (rezonings pooled)", "Philadelphia (83 rezonings)", "Philadelphia (remapping)"),
+    ("Austin 2009", "austin_2009", "Austin 2009"),
+    ("Charlotte 2019", "charlotte_2019", "Charlotte 2019"),
+    ("Chicago 2015", "chicago_2015", "Chicago 2015"),
+    ("Denver 2018", "denver_2018", "Denver 2018"),
+    ("Portland 2020", "portland_2020", "Portland 2020"),
+    ("Seattle Mount Baker 2014", "seattle_mount_baker_2014", "Seattle Mount Baker 2014"),
+    ("Seattle Othello 2012", "seattle_othello_2012", "Seattle Othello 2012"),
+    ("Salt Lake City 2010", "slc_2010", "Salt Lake City 2010"),
+    ("Saint Paul 2011", "stpaul_2011", "Saint Paul 2011"),
 ]
 BROAD_NAMES = {"la_toc_2017": "Los Angeles TOC 2017", "san_diego_2021": "San Diego 2021", "chicago_2022": "Chicago 2022",
                "bellevue_belred_2009": "Bellevue BelRed 2009", "honolulu_2017": "Honolulu 2017"}
@@ -804,7 +830,7 @@ BROAD_NAMES = {"la_toc_2017": "Los Angeles TOC 2017", "san_diego_2021": "San Die
 OUT_OTHER = [
     {"name": "Seattle Roosevelt 2012", "why": "no lot table for the ¼-mile measure, so not in the 11; in the edge test it is extreme and fragile: a few large projects, only 4 boundary segments, and it dominates any pool it enters",
      "source": "docs/tod/OPTION_D_PLAN.md (evidence sets) and docs/tod/CAUSAL_FRAMEWORK_PLAN.md (E1)"},
-    {"name": "Madison 2023 transit overlay", "why": "too recent: overlay 2023, after years 2023–2025 only; kept as Wisconsin's own test (the Madison test below)",
+    {"name": "Madison 2023 transit overlay", "why": "too recent: overlay 2023, after years 2023–2025 only; its Wisconsin test used team-coded zoning tables, so the tool no longer shows it",
      "source": "docs/tod/CAUSAL_FRAMEWORK_PLAN.md (beside, not pooled or scored)"},
     {"name": "Toronto, Eglinton Connects 2014", "why": "context only: sizeable buildings get their own later rezoning, so the measured lots leave out the lots where the projects stand; no US census values",
      "source": "docs/tod/CASE_ANALYSIS_PLAN.md (batch 2) and docs/tod/ALLVARS_RESULTS.md"},
@@ -816,18 +842,17 @@ OUT_OTHER = [
 def build_in_out() -> dict:
     """The 11 places behind the central and upper lines (share of ¼-mile land in the district, measured effect), the
     5 edge-test places behind the lower line, and the places left out, each with its documented reason."""
-    pt = pd.read_csv(REF / "tod_causal_central_pretrend.csv")
-    real = pt[pt["row"] == "place"].set_index("name")["real"]
-    central = float(pt[(pt["version"] == "current") & (pt["row"] == "central")]["value"].iloc[0])
+    real = SR.place_effects()
+    central = SR.headline()["effect_per_100_acres"]
     cand = pd.read_csv(REF / "tod_optiond_candidates.csv").set_index("place")
     places = []
     for name, key, ckey in IN_OUT_PLACES:
-        share = float(str(cand.loc[ckey, "district_share_quarter_mile"]).rstrip("%")) / 100
+        share = SR.lot_shares()[key]  # set 1's lot share (reference/tod_run_2026-12-11_lot_vs_acre_share.csv)
         places.append({"name": name, "share": r(share, 3), "effect": r(real[key], 4)})
     assert len(real) == 11 and len(places) == 11, "the in/out card needs all 11 D-11 places"
     mean = sum(p["effect"] for p in places) / 11
     assert abs(mean - central) < 1e-3, (mean, central)
-    od = pd.read_csv(REF / "tod_optiond_line.csv").set_index("line")
+    od = SR.optiond_table()
     et = pd.read_csv(REF / "tod_causal_edge_test.csv")
     main_ = et[et["variant"] == "main (91 m)"]
     pooled = main_[main_["place"].str.startswith("POOLED")].iloc[0]
@@ -868,7 +893,8 @@ def build_why() -> dict:
     used = {"charlotte_tod_2019": "Measured: used to place homes", "nyc_bloomberg_rezonings_2003_2013": "Measured: used to place homes",
             "nyc_park_slope_fourth_ave_2003": "Measured: used to place homes", "nyc_downtown_brooklyn_2004": "Measured: used to place homes",
             "philadelphia_2012_code": "Measured: used to place homes", "stpaul_green_line_2011": "Measured, background only (too few years before)",
-            "chicago_tod_2013_2015": "Measured: kept aside to test the model", "madison_tod_overlay_2023": "Measured: the Wisconsin test",
+            "chicago_tod_2013_2015": "Measured: kept aside to test the model",
+            "madison_tod_overlay_2023": "Measured, not shown: its test used team-coded zoning tables, which the tool no longer uses",
             "annarbor_tc1_2021": "Kept aside to test the model (no usable permit data)", "auckland_aup_2016": "Former strong scenario (comparison)",
             "la_toc_2017": "Earlier little scenario (comparison)", "raleigh_new_bern_2024": "Left out: too new",
             "phoenix_walkable_urban_code_2015": "Background only (no usable permit data)"}
@@ -896,35 +922,9 @@ def build_why() -> dict:
                        "use": plain_use(x.case_id, x.recommended_use, x.affordability_mandate)}
                       for x in inv.sort_values("rank").itertuples()]
     counts = inv.groupby("policy_strength").size().to_dict()
-    res = pd.read_csv(REF / "tod_madison_test_results.csv").set_index("estimate")
-    judged = res[res.index.str.startswith("judged")].iloc[0]
-    mainr = res[res.index.str.startswith("main")].iloc[0]
-    pred = pd.read_csv(REF / "tod_madison_test_predictions.csv")
-    pa = pred[(pred["method"] == "A") & pred["variant"].str.startswith("main")].iloc[0]
-    rby = pd.read_csv(REF / "tod_madison_test_rates_by_year.csv")
-    u = rby[rby["areas"] == "uniform rule"]
-    years = []
-    for y in sorted(u["year"].unique()):
-        row = {"year": int(y)}
-        for area in ("treatment", "comparison"):
-            z = u[(u["year"] == y) & (u["area"] == area)].iloc[0]
-            row[area] = {"units": int(z.units), "rate": r(z.rate_per_acre, 3), "acres": r(z.eligible_acres, 1)}
-            row["period"] = z.period
-        years.append(row)
-    ramp = res[res.index.str.startswith("ramp check")]
-    madison = {
-        "prediction": {"value": r(pa.prediction, 3), "low": r(pa.interval90_low, 3), "high": r(pa.interval90_high, 3)},
-        "measured": {"value": r(judged.value, 3), "low": r(judged.interval90_low, 3), "high": r(judged.interval90_high, 3)},
-        "main": {"value": r(mainr.value, 3), "low": r(mainr.interval90_low, 3), "high": r(mainr.interval90_high, 3)},
-        "per_far": {"measured": r(judged.per_added_far, 3), "low": r(judged.per_added_far_low, 3), "high": r(judged.per_added_far_high, 3),
-                    "predicted": r(res.loc["info: r_method_a", "value"], 3)},
-        "confirmed": bool(judged.interval90_low <= pa.prediction <= judged.interval90_high),
-        "years": years,
-        "ramp": [{"label": i.replace("ramp check: after = ", ""), "value": r(v, 3)} for i, v in ramp["value"].items()],
-    }
-    od = pd.read_csv(REF / "tod_optiond_line.csv").set_index("line")
+    od = SR.optiond_table()
     plan = DOC + "docs/tod/OPTION_D_PLAN.md"
-    cl = pd.read_csv(REF / "tod_causal_lines.csv").set_index("line")
+    cl = SR.causal_table()
     cf = DOC + "docs/tod/CAUSAL_FRAMEWORK_PLAN.md"
     lo_, up_ = cl.loc["causal_lower_edge"], cl.loc["upper_average_scaled_15"]
     sources = [
@@ -933,7 +933,7 @@ def build_why() -> dict:
          "finding": f"Lots just inside a district line against lots just outside (within 300 feet), after minus before, in the 5 places whose two sides were alike before the rezoning: {lo_.effect_per_100_acres:.1f} extra new homes per 100 acres of district lots a year. × 15% of Wisconsin's {od.loc['optiond_average', 'wi_acres_quarter']:,.0f} lot acres × 5 years × {od.loc['optiond_average', 'statewide_scale']:.3f}: {lo_.extra_homes_2027_2031:,.0f} extra homes (90% {lo_.range_low:,.0f} to {lo_.range_high:,.0f}). The rezoned lots' own gain only; fake lines show about zero.",
          "status": "calculated"},
         {"scenario": "typical", "study": "Average of 11 district places, across about 12% of lots within ¼ mile (our own lot data)",
-         "citation": "docs/tod/OPTION_D_PLAN.md and reference/tod_optiond_line.csv", "url": plan,
+         "citation": f"docs/tod/STUDY_SET_RUN_2026-12-11.md and reference/{SR.HEADLINE_FILE} (set 1)", "url": DOC + "docs/tod/STUDY_SET_RUN_2026-12-11.md",
          "finding": f"Within ¼ mile of reform stops, against similar stops without reform: on average {od.loc['optiond_average', 'mean_effect_per_100_acres']:.1f} extra new homes per 100 lot acres a year. Times Wisconsin's {od.loc['optiond_average', 'wi_acres_quarter']:,.0f} lot acres within ¼ mile of rail and rapid stops in Milwaukee and Madison, 5 years and the statewide scale (×{od.loc['optiond_average', 'statewide_scale']:.3f}, all ¼-mile land ÷ the two cities'): {od.loc['optiond_average', 'extra_homes_2027_2031']:,.0f} extra homes (range {od.loc['optiond_average', 'range_low']:,.0f} to {od.loc['optiond_average', 'range_high']:,.0f}, each place left out).",
          "status": "calculated"},
         {"scenario": "strong", "study": "Average of the same 11 district places, scaled up to a 15% district (our own lot data)",
@@ -942,9 +942,9 @@ def build_why() -> dict:
          "status": "calculated"},
     ]
     return {"cases": cases, "classification": classification, "strength_counts": {k: int(v) for k, v in counts.items()},
-            "madison": madison, "sources": sources, "city_checks": city_checks(), "in_out": build_in_out(),
+            "sources": sources, "city_checks": city_checks(), "in_out": build_in_out(),
             "docs": [doc("docs/tod/CAUSAL_FRAMEWORK_PLAN.md", "Causal framework (lower and upper lines)"), doc("docs/tod/OPTION_D_PLAN.md", "Option D plan and log"), doc("docs/tod/GATE3_PACKET.md", "Gate 3 packet"), doc("docs/tod/MODEL.md", "Model"),
-                     doc("docs/tod/CASE_RESULTS.md", "Comparison cases"), doc("docs/tod/MADISON_TEST_RESULTS.md", "Madison test"),
+                     doc("docs/tod/CASE_RESULTS.md", "Comparison cases"),
                      doc("docs/tod/research/NET_EFFECT_SOURCES.md", "Source check of the three studies")]}
 
 
@@ -1168,10 +1168,10 @@ def validate(sw: dict, areas: dict, pilots: list, today: dict) -> dict:
             check(f"{sc['id']}: {lvl} add up to the state", abs(t - sc["additional_total"]) < 1, f"{t:,.1f}")
     check("baseline: places add up to the state", abs(sum(m["baseline"] for m in areas["munis"]) - sw["baseline"]["total"]) < 1,
           f"{sw['baseline']['total']:,.1f}")
-    lines = {"little": ("tod_causal_lines.csv", "causal_lower_edge"), "typical": ("tod_optiond_line.csv", "optiond_average"),
+    lines = {"little": ("tod_causal_lines.csv", "causal_lower_edge"), "typical": (SR.HEADLINE_FILE, "optiond_average"),
              "strong": ("tod_causal_lines.csv", "upper_average_scaled_15")}
     for sid, (f, line) in lines.items():
-        od = pd.read_csv(REF / f).set_index("line")
+        od = SR.optiond_table() if f == SR.HEADLINE_FILE else SR.causal_table()
         sc = next(x for x in sw["scenarios"] if x["id"] == sid)
         check(f"{sid}: total and range match reference/{f} ({line}, AQ-072/AQ-075)",
               abs(sc["additional_total"] - od.loc[line, "extra_homes_2027_2031"]) < 0.1
@@ -1208,16 +1208,15 @@ def validate(sw: dict, areas: dict, pilots: list, today: dict) -> dict:
     check("Eau Claire has no homes near main-case stops", pilots[2]["city_homes_near"] == 0, "no 15-minute routes")
     validate_today(today, check)
     rg = sw["range90"]
-    fk = pd.read_csv(REF / "tod_fake_stops.csv")
-    fm = fk[fk["version"].str.startswith("main")].iloc[0]
-    check("90% range ends equal the fake-stops range (spec)", abs(rg["low"] - fm["range_low_wi"]) < 0.5 and abs(rg["high"] - fm["range_high_wi"]) < 0.5,
+    hl = SR.headline()
+    check("90% range ends equal the study-set run's fake-stops range (set 1)", abs(rg["low"] - hl["range_low"]) < 0.5 and abs(rg["high"] - hl["range_high"]) < 0.5,
           f"{rg['low']:,.1f} to {rg['high']:,.1f}")
     check("90% range: yearly bands add up to the ends (shares are fixed)", abs(sum(y["low"] for y in rg["years"]) - rg["low"]) < 1
           and abs(sum(y["high"] for y in rg["years"]) - rg["high"]) < 1, "Years 1–5")
     byid = {x["id"]: x["additional_total"] for x in sw["scenarios"]}
     sl = {x["id"]: x["value"] for x in sw["side_lines"]}
     check("side lines equal the former scenario totals", abs(sl["average"] - byid["typical"]) < 0.1 and abs(sl["edge"] - byid["little"]) < 0.1
-          and abs(sl["scaled15"] - byid["strong"]) < 0.1, "10,028 / 3,958 / 12,521")
+          and abs(sl["scaled15"] - byid["strong"]) < 0.1, " / ".join(f"{whole(byid[k]):,}" for k in ("typical", "little", "strong")))
     return {"passed": sum(c["passed"] for c in checks), "failed": sum(not c["passed"] for c in checks), "checks": checks}
 
 
@@ -1248,7 +1247,7 @@ def main():
                      {"what": "Census 2020 homes and land by block (homes per acre near rail and rapid stops, here and in five older non-industrial reform places)", "vintage": "2020"},
                      {"what": "Wisconsin's total homes for cross-reform shares (ACS B25002)", "vintage": "ACS 2020–2024 five-year"},
                      {"what": "Census Building Permits Survey (current-law forecast)", "vintage": "2015–2025 annual"},
-                     {"what": "Milwaukee and Madison parcels and zoning", "vintage": "2025–2026"}],
+                     {"what": "Milwaukee and Madison parcels (land near stops)", "vintage": "2025–2026"}],
         "validation": val, "repo_url": REPO_URL, "inputs": hashes,
         "files": ["statewide.json", "areas.json", "map.json", "howsure.json", "why.json", "pilots.json", "additions_by_area.json", "today.json"],
     }

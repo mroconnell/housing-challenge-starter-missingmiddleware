@@ -24,11 +24,11 @@ def latest(root: Path) -> Path:
 class TestIntroSources(unittest.TestCase):
     def test_adu_range(self):
         r = json.loads((latest(PUB / "runs") / "state.json").read_text())["range90"]
-        self.assertEqual((round(r["low"]), round(r["high"])), (7885, 14679))  # all inputs fetched by script 2026-12-11 (was 7877, 14712; De Pere and Pleasant Prairie out: 7882, 14721)
+        self.assertEqual((round(r["low"]), round(r["high"])), (8261, 20698))  # states-only main, nothing subtracted for today (owner 2026-12-14; was 7885, 14679); all inputs fetched by script 2026-12-11 (was 7877, 14712; De Pere and Pleasant Prairie out: 7882, 14721)
 
     def test_tod_range(self):
         r = json.loads((latest(PUB / "scenarios" / "tod" / "runs") / "statewide.json").read_text())["range90"]
-        self.assertEqual((round(r["low"]), round(r["high"])), (4184, 16288))
+        self.assertEqual((round(r["low"]), round(r["high"])), (3830, 16745))  # study-set run 2026-12-11, set 1 (was 4184, 16288)
 
     def test_parking_range(self):
         base = latest(PUB / "scenarios" / "parking" / "runs")
@@ -70,9 +70,9 @@ class TestIntroSources(unittest.TestCase):
         for k, (f, call) in calls.items():
             src = f.read_text()
             self.assertIn(call, src, k)
-            for n in ("7,882", "14,721", "4,184", "16,288", "46,268", "19,649", "4,515"):
+            for n in ("7,882", "14,721", "4,184", "16,288", "3,830", "16,745", "46,268", "19,649", "4,515"):
                 self.assertNotIn(f"estimateCardHTML(\"{k}\", {{ low: {n}", src)
-        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|46268|19649|482|4515)\b", est))
+        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|3830|16745|46268|19649|482|4515)\b", est))
         self.assertIn('{ path: "/brief", label: "Brief"', (S / "scenarios" / "middle" / "index.ts").read_text())
 
     def test_baseline(self):
@@ -91,9 +91,9 @@ class TestIntroSources(unittest.TestCase):
         src = INTRO.read_text()
         for f in ("housing_baseline_statewide_by_year.csv",):   # stored yearly rows; no multipliers since v5
             self.assertIn(f"reference/{f}?raw", src)
-        for n in ("7,882", "14,721", "4,184", "16,288", "46,268", "19,649", "125,081", "56,993", "220,774", "4,515"):
+        for n in ("7,882", "14,721", "4,184", "16,288", "3,830", "16,745", "46,268", "19,649", "125,081", "56,993", "220,774", "4,515"):
             self.assertFalse(n in src, f"{n} is typed into intro.ts")   # numbers are never typed into the page
-        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|46268|19649|125081|56993|220774|482|4515)\b", src))
+        self.assertIsNone(re.search(r"\b(8055|13666|4184|16288|3830|16745|46268|19649|125081|56993|220774|482|4515)\b", src))
 
 
 if __name__ == "__main__":

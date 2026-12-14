@@ -58,21 +58,29 @@ class TestHandCheckReference(unittest.TestCase):
                 P.placebo_windows("x", pd.DataFrame({"homes_before_win": [1.0], "homes_after_win": [1.0]}, index=[0]))
 
     def test_apply_hand_check_rules(self):
+        """Counted builds apply only scripted rule rows (New York / Philadelphia); the AI-helper rows of other places
+        apply only behind the not-for-counted flag."""
+        def frame():
+            return pd.DataFrame({"homes_before_win": [5.0, 150.0, 0.0], "homes_after_win": [200.0, 0.0, 120.0]},
+                                index=[1, 2, 3])
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "hc.csv"
-            pd.DataFrame({"case": ["c", "c", "c", "other"], "lot_index": [1, 2, 3, 1],
-                          "window": ["after", "before", "after", "after"],
-                          "class": ["wrong count", "duplicate", "unverifiable", "duplicate"],
-                          "homes_recorded": [200.0, 150.0, 120.0, 200.0],
-                          "homes_corrected": [20.0, None, None, None]}).to_csv(f, index=False)
-            D = pd.DataFrame({"homes_before_win": [5.0, 150.0, 0.0], "homes_after_win": [200.0, 0.0, 120.0]},
-                             index=[1, 2, 3])
-            with mock.patch.object(B, "HAND_CHECK", f):
-                B.apply_hand_check(D, "c")
-        self.assertEqual(D.loc[1, "homes_after_win"], 20.0)
-        self.assertEqual(D.loc[2, "homes_before_win"], 0.0)
-        self.assertEqual(D.loc[3, "homes_after_win"], 120.0)
-        self.assertEqual(list(D.hand_check), ["wrong count", "duplicate", "unverifiable"])
+            rows = {"lot_index": [1, 2, 3, 1], "window": ["after", "before", "after", "after"],
+                    "class": ["wrong count", "duplicate", "unverifiable", "duplicate"],
+                    "homes_recorded": [200.0, 150.0, 120.0, 200.0], "homes_corrected": [20.0, None, None, None]}
+            for case, legacy, applied in (("nyc_c", None, True), ("c", None, False), ("c", True, True)):
+                pd.DataFrame({"case": [case, case, case, "other"], **rows}).to_csv(f, index=False)
+                D = frame()
+                with mock.patch.object(B, "HAND_CHECK", f):
+                    B.apply_hand_check(D, case, ai_helper_rows_not_for_counted_results=legacy)
+                if applied:
+                    self.assertEqual(D.loc[1, "homes_after_win"], 20.0)
+                    self.assertEqual(D.loc[2, "homes_before_win"], 0.0)
+                    self.assertEqual(D.loc[3, "homes_after_win"], 120.0)
+                    self.assertEqual(list(D.hand_check), ["wrong count", "duplicate", "unverifiable"])
+                else:
+                    pd.testing.assert_frame_equal(D.drop(columns="hand_check"), frame())
+                    self.assertEqual(list(D.hand_check), ["", "", ""])
 
 
 class TestFetchMiddleInputs(unittest.TestCase):

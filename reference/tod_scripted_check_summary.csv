@@ -1,0 +1,993 @@
+case,rule,window,ran,reason,lots_in_scope,lots_changed,homes_removed,source
+austin_2009,R1,before,False,no R1 list for this place (not in the plan's code-list set),11.0,0,0.0,counted tables
+austin_2009,R1,after,False,no R1 list for this place (not in the plan's code-list set),14.0,0,0.0,counted tables
+austin_2009,R2,before,False,no permit-only and completion-only records side by side (one record type counted),11.0,0,0.0,counted tables
+austin_2009,R2,after,False,no permit-only and completion-only records side by side (one record type counted),14.0,0,0.0,counted tables
+austin_2009,R3,before,True,ok,11.0,0,0.0,counted tables
+austin_2009,R3,after,True,ok,14.0,0,0.0,counted tables
+austin_2009,R4,before,False,no property-file unit count for this place,11.0,0,0.0,counted tables
+austin_2009,R4,after,False,no property-file unit count for this place,14.0,0,0.0,counted tables
+bellevue_belred_2009,R1,before,True,7 cited codes,18.0,0,0.0,counted tables
+bellevue_belred_2009,R1,after,True,7 cited codes,8.0,0,0.0,counted tables
+bellevue_belred_2009,R2,before,False,no permit-only and completion-only records side by side (one record type counted),18.0,0,0.0,counted tables
+bellevue_belred_2009,R2,after,False,no permit-only and completion-only records side by side (one record type counted),8.0,0,0.0,counted tables
+bellevue_belred_2009,R3,before,False,no permit records,18.0,0,0.0,counted tables
+bellevue_belred_2009,R3,after,False,no permit records,8.0,0,0.0,counted tables
+bellevue_belred_2009,R4,before,False,no property-file unit count for this place,18.0,0,0.0,counted tables
+bellevue_belred_2009,R4,after,False,no property-file unit count for this place,8.0,0,0.0,counted tables
+charlotte_2019,R1,before,False,flagged: no dictionary reached,31.0,0,0.0,counted tables
+charlotte_2019,R1,after,False,flagged: no dictionary reached,37.0,0,0.0,counted tables
+charlotte_2019,R2,before,False,no permit-only and completion-only records side by side (one record type counted),31.0,0,0.0,counted tables
+charlotte_2019,R2,after,False,no permit-only and completion-only records side by side (one record type counted),37.0,0,0.0,counted tables
+charlotte_2019,R3,before,True,ok,31.0,3,142.0,counted tables
+charlotte_2019,R3,after,True,ok,37.0,5,243.0,counted tables
+charlotte_2019,R4,before,False,no property-file unit count for this place,31.0,0,0.0,counted tables
+charlotte_2019,R4,after,False,no property-file unit count for this place,37.0,0,0.0,counted tables
+chicago_2015,R1,before,True,10 cited codes,56.0,0,0.0,counted tables
+chicago_2015,R1,after,True,10 cited codes,85.0,0,0.0,counted tables
+chicago_2015,R2,before,False,no permit-only and completion-only records side by side (one record type counted),56.0,0,0.0,counted tables
+chicago_2015,R2,after,False,no permit-only and completion-only records side by side (one record type counted),85.0,0,0.0,counted tables
+chicago_2015,R3,before,False,no permit records,56.0,0,0.0,counted tables
+chicago_2015,R3,after,False,no permit records,85.0,0,0.0,counted tables
+chicago_2015,R4,before,False,no property-file unit count for this place,56.0,0,0.0,counted tables
+chicago_2015,R4,after,False,no property-file unit count for this place,85.0,0,0.0,counted tables
+chicago_2022,R1,before,True,10 cited codes,94.0,0,0.0,counted tables
+chicago_2022,R1,after,True,10 cited codes,9.0,0,0.0,counted tables
+chicago_2022,R2,before,False,no permit-only and completion-only records side by side (one record type counted),94.0,0,0.0,counted tables
+chicago_2022,R2,after,False,no permit-only and completion-only records side by side (one record type counted),9.0,0,0.0,counted tables
+chicago_2022,R3,before,False,no permit records,94.0,0,0.0,counted tables
+chicago_2022,R3,after,False,no permit records,9.0,0,0.0,counted tables
+chicago_2022,R4,before,False,no property-file unit count for this place,94.0,0,0.0,counted tables
+chicago_2022,R4,after,False,no property-file unit count for this place,9.0,0,0.0,counted tables
+denver_2018,R1,before,True,10 cited codes,94.0,2,528.0,counted tables
+denver_2018,R1,after,True,10 cited codes,98.0,0,0.0,counted tables
+denver_2018,R2,before,True,ok,94.0,9,2287.0,counted tables
+denver_2018,R2,after,True,ok,98.0,1,431.0,counted tables
+denver_2018,R3,before,True,ok,94.0,2,166.0,counted tables
+denver_2018,R3,after,True,ok,98.0,4,667.0,counted tables
+denver_2018,R4,before,True,ok (vintage 2025 > 2017 + lag 0),94.0,3,742.0000000000001,counted tables
+denver_2018,R4,after,True,ok (vintage 2025 > 2023 + lag 0),98.0,1,107.0,counted tables
+honolulu_2017,R1,before,False,no R1 list for this place (not in the plan's code-list set),15.0,0,0.0,counted tables
+honolulu_2017,R1,after,False,no R1 list for this place (not in the plan's code-list set),17.0,0,0.0,counted tables
+honolulu_2017,R2,before,False,no permit-only and completion-only records side by side (one record type counted),15.0,0,0.0,counted tables
+honolulu_2017,R2,after,False,no permit-only and completion-only records side by side (one record type counted),17.0,0,0.0,counted tables
+honolulu_2017,R3,before,True,ok,15.0,2,454.0,counted tables
+honolulu_2017,R3,after,True,ok,17.0,1,46.0,counted tables
+honolulu_2017,R4,before,False,no property-file unit count for this place,15.0,0,0.0,counted tables
+honolulu_2017,R4,after,False,no property-file unit count for this place,17.0,0,0.0,counted tables
+la_toc_2017,R1,before,False,no R1 list for this place (not in the plan's code-list set),106.0,0,0.0,counted tables
+la_toc_2017,R1,after,False,no R1 list for this place (not in the plan's code-list set),120.0,0,0.0,counted tables
+la_toc_2017,R2,before,False,no permit-only and completion-only records side by side (one record type counted),106.0,0,0.0,counted tables
+la_toc_2017,R2,after,False,no permit-only and completion-only records side by side (one record type counted),120.0,0,0.0,counted tables
+la_toc_2017,R3,before,False,no permit records,106.0,0,0.0,counted tables
+la_toc_2017,R3,after,False,no permit records,120.0,0,0.0,counted tables
+la_toc_2017,R4,before,False,no property-file unit count for this place,106.0,0,0.0,counted tables
+la_toc_2017,R4,after,False,no property-file unit count for this place,120.0,0,0.0,counted tables
+nyc_030194azmk,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_030194azmk,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040171zmk,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040273zmq,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040331zmm,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_040499azmm,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050111azmk,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050120zmx,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050153zmq,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050162azmm,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_050277zmq,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060335zmx,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_060471zmr,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_070314azmq,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_080099azmm,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090104zmq,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090272zmk,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090303zmx,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090310zmk,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_090365zmx,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100369zmm,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_100407zmx,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_110177zmm,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+nyc_130273zmx,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130349,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_130727,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140149,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140410,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140436,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140444-A,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140447,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140633,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140647,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140744,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140799,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140887,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140888,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140889,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140901,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_140936,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_141031,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150215,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150289,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150489,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150666,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150721,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150843,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150859,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_150863,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160299,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160327,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160328,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160336,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160465,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160466,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160521,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160680,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160776,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160916,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160917,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160918,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_160969,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_161112,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170005,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170007,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170019,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170140-A,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170265-A,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170310,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170430,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170463,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170465,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170496,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170501,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170503,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170516,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170793,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170803,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170819,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170924,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170995,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_170996,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180003,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180075,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180137,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180172,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180173,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180286-A,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180385,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180423,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180454,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180503,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180505,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180698,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_180872,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190016,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190256,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190312,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190409,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190415,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190551,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190638-A,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190711,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190718,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190897,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190898,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R1,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R1,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R2,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R2,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R3,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R3,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R4,before,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+phl_190917,R4,after,False,New York / Philadelphia: own scripted rules (scripts/build_tod_hand_check_rules.py) applied instead,,0,0.0,counted tables
+portland_2020,R1,before,True,7 cited codes,79.0,0,0.0,counted tables
+portland_2020,R1,after,True,7 cited codes,32.0,0,0.0,counted tables
+portland_2020,R2,before,False,no permit-only and completion-only records side by side (one record type counted),79.0,0,0.0,counted tables
+portland_2020,R2,after,False,no permit-only and completion-only records side by side (one record type counted),32.0,0,0.0,counted tables
+portland_2020,R3,before,True,ok,79.0,0,0.0,counted tables
+portland_2020,R3,after,True,ok,32.0,0,0.0,counted tables
+portland_2020,R4,before,True,ok (vintage 2025 > 2019 + lag 2),79.0,0,0.0,counted tables
+portland_2020,R4,after,False,property file vintage 2025 not later than window end 2025 + lag 2,32.0,0,0.0,counted tables
+san_diego_2021,R1,before,False,no R1 list for this place (not in the plan's code-list set),40.0,0,0.0,counted tables
+san_diego_2021,R1,after,False,no R1 list for this place (not in the plan's code-list set),25.0,0,0.0,counted tables
+san_diego_2021,R2,before,False,no permit-only and completion-only records side by side (one record type counted),40.0,0,0.0,counted tables
+san_diego_2021,R2,after,False,no permit-only and completion-only records side by side (one record type counted),25.0,0,0.0,counted tables
+san_diego_2021,R3,before,False,no permit records,40.0,0,0.0,counted tables
+san_diego_2021,R3,after,False,no permit records,25.0,0,0.0,counted tables
+san_diego_2021,R4,before,False,no property-file unit count for this place,40.0,0,0.0,counted tables
+san_diego_2021,R4,after,False,no property-file unit count for this place,25.0,0,0.0,counted tables
+seattle_mount_baker_2014,R1,before,True,7 cited codes,39.0,0,0.0,counted tables
+seattle_mount_baker_2014,R1,after,True,7 cited codes,68.0,0,0.0,counted tables
+seattle_mount_baker_2014,R2,before,False,no permit-only and completion-only records side by side (one record type counted),39.0,0,0.0,counted tables
+seattle_mount_baker_2014,R2,after,False,no permit-only and completion-only records side by side (one record type counted),68.0,0,0.0,counted tables
+seattle_mount_baker_2014,R3,before,False,no permit records,39.0,0,0.0,counted tables
+seattle_mount_baker_2014,R3,after,False,no permit records,68.0,0,0.0,counted tables
+seattle_mount_baker_2014,R4,before,False,no property-file unit count for this place,39.0,0,0.0,counted tables
+seattle_mount_baker_2014,R4,after,False,no property-file unit count for this place,68.0,0,0.0,counted tables
+seattle_othello_2012,R1,before,True,7 cited codes,31.0,0,0.0,counted tables
+seattle_othello_2012,R1,after,True,7 cited codes,70.0,1,238.0,counted tables
+seattle_othello_2012,R2,before,False,no permit-only and completion-only records side by side (one record type counted),31.0,0,0.0,counted tables
+seattle_othello_2012,R2,after,False,no permit-only and completion-only records side by side (one record type counted),70.0,0,0.0,counted tables
+seattle_othello_2012,R3,before,False,no permit records,31.0,0,0.0,counted tables
+seattle_othello_2012,R3,after,False,no permit records,70.0,0,0.0,counted tables
+seattle_othello_2012,R4,before,False,no property-file unit count for this place,31.0,0,0.0,counted tables
+seattle_othello_2012,R4,after,False,no property-file unit count for this place,70.0,0,0.0,counted tables
+slc_2010,R1,before,False,cited: no not-homes class in the field,10.0,0,0.0,counted tables
+slc_2010,R1,after,False,cited: no not-homes class in the field,26.0,0,0.0,counted tables
+slc_2010,R2,before,False,no permit-only and completion-only records side by side (one record type counted),10.0,0,0.0,counted tables
+slc_2010,R2,after,False,no permit-only and completion-only records side by side (one record type counted),26.0,0,0.0,counted tables
+slc_2010,R3,before,False,no permit records,10.0,0,0.0,counted tables
+slc_2010,R3,after,False,no permit records,26.0,0,0.0,counted tables
+slc_2010,R4,before,False,no property-file unit count for this place,10.0,0,0.0,counted tables
+slc_2010,R4,after,False,no property-file unit count for this place,26.0,0,0.0,counted tables
+stpaul_2011,R1,before,False,no R1 list for this place (not in the plan's code-list set),0.0,0,0.0,counted tables
+stpaul_2011,R1,after,False,no R1 list for this place (not in the plan's code-list set),5.0,0,0.0,counted tables
+stpaul_2011,R2,before,False,no permit-only and completion-only records side by side (one record type counted),0.0,0,0.0,counted tables
+stpaul_2011,R2,after,False,no permit-only and completion-only records side by side (one record type counted),5.0,0,0.0,counted tables
+stpaul_2011,R3,before,False,no permit records,0.0,0,0.0,counted tables
+stpaul_2011,R3,after,False,no permit records,5.0,0,0.0,counted tables
+stpaul_2011,R4,before,False,no property-file unit count for this place,0.0,0,0.0,counted tables
+stpaul_2011,R4,after,False,no property-file unit count for this place,5.0,0,0.0,counted tables
+seattle_roosevelt_2012,R1,before,True,7 cited codes,34.0,0,0.0,candidates
+seattle_roosevelt_2012,R1,after,True,7 cited codes,80.0,1,238.0,candidates
+seattle_roosevelt_2012,R2,before,False,no permit-only and completion-only records side by side (one record type counted),34.0,0,0.0,candidates
+seattle_roosevelt_2012,R2,after,False,no permit-only and completion-only records side by side (one record type counted),80.0,0,0.0,candidates
+seattle_roosevelt_2012,R3,before,False,no permit records,34.0,0,0.0,candidates
+seattle_roosevelt_2012,R3,after,False,no permit records,80.0,0,0.0,candidates
+seattle_roosevelt_2012,R4,before,False,no property-file unit count for this place,34.0,0,0.0,candidates
+seattle_roosevelt_2012,R4,after,False,no property-file unit count for this place,80.0,0,0.0,candidates
+sf_balboa_park_2009,R1,before,False,no R1 list for this place (not in the plan's code-list set),0.0,0,0.0,candidates
+sf_balboa_park_2009,R1,after,False,no R1 list for this place (not in the plan's code-list set),1.0,0,0.0,candidates
+sf_balboa_park_2009,R2,before,False,no permit-only and completion-only records side by side (one record type counted),0.0,0,0.0,candidates
+sf_balboa_park_2009,R2,after,False,no permit-only and completion-only records side by side (one record type counted),1.0,0,0.0,candidates
+sf_balboa_park_2009,R3,before,True,ok,0.0,0,0.0,candidates
+sf_balboa_park_2009,R3,after,True,ok,1.0,0,0.0,candidates
+sf_balboa_park_2009,R4,before,False,no property-file unit count for this place,0.0,0,0.0,candidates
+sf_balboa_park_2009,R4,after,False,no property-file unit count for this place,1.0,0,0.0,candidates
+sf_glen_park_2012,R1,before,False,no R1 list for this place (not in the plan's code-list set),0.0,0,0.0,candidates
+sf_glen_park_2012,R1,after,False,no R1 list for this place (not in the plan's code-list set),1.0,0,0.0,candidates
+sf_glen_park_2012,R2,before,False,no permit-only and completion-only records side by side (one record type counted),0.0,0,0.0,candidates
+sf_glen_park_2012,R2,after,False,no permit-only and completion-only records side by side (one record type counted),1.0,0,0.0,candidates
+sf_glen_park_2012,R3,before,True,ok,0.0,0,0.0,candidates
+sf_glen_park_2012,R3,after,True,ok,1.0,0,0.0,candidates
+sf_glen_park_2012,R4,before,False,no property-file unit count for this place,0.0,0,0.0,candidates
+sf_glen_park_2012,R4,after,False,no property-file unit count for this place,1.0,0,0.0,candidates
+charlotte_2019,R1,before,False,flagged: no dictionary reached,31.0,0,0.0,fallback copy
+charlotte_2019,R1,after,False,flagged: no dictionary reached,37.0,0,0.0,fallback copy
+charlotte_2019,R2,before,False,no permit-only and completion-only records side by side (one record type counted),31.0,0,0.0,fallback copy
+charlotte_2019,R2,after,False,no permit-only and completion-only records side by side (one record type counted),37.0,0,0.0,fallback copy
+charlotte_2019,R3,before,True,ok,31.0,3,142.0,fallback copy
+charlotte_2019,R3,after,True,ok,37.0,5,243.0,fallback copy
+charlotte_2019,R4,before,False,no property-file unit count for this place,31.0,0,0.0,fallback copy
+charlotte_2019,R4,after,False,no property-file unit count for this place,37.0,0,0.0,fallback copy

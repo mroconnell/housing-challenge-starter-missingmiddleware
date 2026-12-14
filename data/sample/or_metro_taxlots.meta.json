@@ -1,6 +1,6 @@
 {
   "source_id": "or_metro_taxlots",
-  "fetched_at": "2026-12-09T23:46:44+00:00",
+  "fetched_at": "2026-12-14T20:20:23+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -332,7 +332,7 @@
       "type": "Feature Service",
       "url": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Master_Address_File_MAF/FeatureServer",
       "owner": "OregonMetro.RLIS",
-      "modified": "2026-11-05"
+      "modified": "2026-12-11"
     }
   ],
   "geometry_sample": {
