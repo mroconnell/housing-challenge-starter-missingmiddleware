@@ -1,4 +1,4 @@
 path,baseline_units,additional_units,as_run_additional,bootstrap_total_at_central_ramp
-central,792.6,2240.0,6519.0,
-lower,792.6,952.8,884.3,1407.1
-upper,792.6,5823.0,23276.3,5176.5
+central,0.0,2749.5,6519.0,
+lower,0.0,1306.5,884.3,1912.8
+upper,0.0,6389.8,23276.3,5686.0

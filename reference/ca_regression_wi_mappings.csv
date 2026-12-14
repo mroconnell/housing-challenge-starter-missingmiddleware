@@ -1,5 +1,5 @@
 mapping,rule,lower,central,upper,madison_y_lower,madison_y_central,madison_y_upper,madison_additional_central,areas_active,areas_middle,active_places,middle_places,recommended
-v1_state_relative,state_relative,952.848,2240.035,5822.992,2.063,2.501,5.7,360.23,1,1,Madison city,Sun Prairie city,True
-a_absolute,absolute,852.558,2029.973,5560.315,0.955,1.159,1.159,141.429,0,5,,Appleton city; Madison city; Wauwatosa city,False
-b_relative,relative,988.32,2321.544,6067.689,2.063,2.501,2.501,360.23,5,0,Appleton city; Madison city; Wauwatosa city,,False
-c_rules,rules,1045.341,2433.742,6181.68,1.686,2.501,2.892,360.23,5,24,Appleton city; Madison city; Wauwatosa city,Beloit city; De Pere city; Eau Claire city; Fitchburg city; Fond du Lac city; Franklin city; Green Bay city; Kenosha city; La Crosse city; Mequon city; Milwaukee city; Mount Pleasant village; Muskego city; New Berlin city; Oak Creek city; Oshkosh city; Stevens Point city; Sun Prairie city; Waukesha city; Wausau city; West Allis city,False
+v1_state_relative,state_relative,1306.514,2749.456,6389.773,2.063,2.501,5.7,407.791,1,1,Madison city,Sun Prairie city,True
+a_absolute,absolute,1155.108,2484.542,6018.173,0.52,0.906,1.195,147.786,0,0,,,False
+b_relative,relative,1155.108,2484.542,6018.173,0.52,0.906,1.195,147.786,0,0,,,False
+c_rules,rules,1155.108,2484.542,6018.173,0.52,0.906,1.195,147.786,0,0,,,False
