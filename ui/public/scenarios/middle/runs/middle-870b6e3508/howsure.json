@@ -1,0 +1,129 @@
+{
+ "bars": [
+  {
+   "id": "flat_timing",
+   "label": "Same effect every year (timing toggle off)",
+   "central": 2073
+  },
+  {
+   "id": "townhouses",
+   "label": "Add townhouses and split-lot homes (×1.5–3)",
+   "central": 3854
+  },
+  {
+   "id": "five_six",
+   "label": "Add 5–6 unit buildings (7–27% share)",
+   "central": 1892
+  },
+  {
+   "id": "stronger",
+   "label": "Stronger reform, share 7.2%–26.6%",
+   "low": 1692,
+   "high": 2139
+  },
+  {
+   "id": "m2_ratio",
+   "label": "Core converted by ratio instead of rate",
+   "central": 2790,
+   "note": "+32.7% (−21.4% to +91.9%) on 8,546 baseline 2–4 unit homes (audit, 2026-11-10)."
+  },
+  {
+   "id": "match_nationally",
+   "chart": "Inputs",
+   "label": "Match unmatched places nationally (comparison group)",
+   "central": 1560
+  },
+  {
+   "id": "oregon_before",
+   "chart": "Inputs",
+   "label": "Oregon's before years 2015–2018 instead of 2015–2019",
+   "central": 1454
+  },
+  {
+   "id": "census_filled",
+   "chart": "Inputs",
+   "label": "Census filled-in permit counts instead of reported only",
+   "central": -382,
+   "note": "This version failed the fake-years check (it showed a rise before any law), so it is read as partly a trend."
+  },
+  {
+   "id": "leave_one_state",
+   "chart": "Inputs",
+   "label": "Leave one law state out (Oregon out to California out)",
+   "low": 788,
+   "high": 1984
+  },
+  {
+   "id": "first_year_share",
+   "chart": "Inputs",
+   "label": "2027 share: Oregon's alone (-35%) to none (0%)",
+   "low": 1515,
+   "high": 1658
+  }
+ ],
+ "notes": [
+  "Trend-adjusted view (post hoc): projecting each state's pre-law trend forward, the after-law years fall below it.",
+  "Weakest point: the West comparison group is thin (85 places reporting every year) and lumpy."
+ ],
+ "checks": [
+  {
+   "id": "fake_law",
+   "title": "Fake law test",
+   "text": "We ran the same comparison on 10,000 sets of 4 states that passed no law. The real four states' result sits inside the spread of those fakes, so the evidence can't tell yet whether the law adds homes.",
+   "range": {
+    "low": -482,
+    "high": 4515,
+    "unit": "extra homes in 2–4 unit buildings, Years 1–5"
+   }
+  },
+  {
+   "id": "holdout",
+   "title": "Hold Out Prediction",
+   "text": "We hid each law state in turn and predicted it from the other three, with a 90% range sized by how much single states without a law vary by chance. 4 of 4 states landed inside their range: each state's miss is within the chance noise of one state. This is a weak check, not proof the range is right. One state's chance noise is wide, so landing inside is easy, and with 4 states all 4 land inside about 2 times in 3 even when a range is exactly right. The typical miss is about 1,849 extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than predicted; California, Maine and Vermont gained less.",
+   "inside": {
+    "count": 4,
+    "total": 4
+   },
+   "rms_miss": 1849,
+   "unit": "extra homes in 2–4 unit buildings, Years 1–5",
+   "rows": [
+    {
+     "state": "Oregon",
+     "actual": 3914,
+     "predicted": 788,
+     "miss": 3126,
+     "low": -8111,
+     "high": 5509,
+     "inside": true
+    },
+    {
+     "state": "California",
+     "actual": 327,
+     "predicted": 1984,
+     "miss": -1657,
+     "low": -3355,
+     "high": 7982,
+     "inside": true
+    },
+    {
+     "state": "Maine",
+     "actual": 867,
+     "predicted": 1804,
+     "miss": -937,
+     "low": -1750,
+     "high": 4946,
+     "inside": true
+    },
+    {
+     "state": "Vermont",
+     "actual": 1171,
+     "predicted": 1703,
+     "miss": -532,
+     "low": -4179,
+     "high": 5466,
+     "inside": true
+    }
+   ]
+  }
+ ]
+}
