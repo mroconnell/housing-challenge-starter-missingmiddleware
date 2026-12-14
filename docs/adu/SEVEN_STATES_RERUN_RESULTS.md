@@ -1,20 +1,19 @@
 # ADU rerun: 7 law states only, no Wisconsin permits, no Wisconsin rules (results)
 
 Run 2026-12-14 under [SEVEN_STATES_RERUN_PLAN.md](SEVEN_STATES_RERUN_PLAN.md) (locked at commit 6ee465e1 before
-running). Outputs: `reference/adu_seven_states.csv`, `reference/adu_seven_states_by_state.csv`. Audit review of the
-method pending. Nothing in the tool has changed.
+running). Outputs: `reference/adu_seven_states.csv`, `reference/adu_seven_states_by_state.csv`. Audit: CLEAR on 6ee465e1, with the additions below. Nothing in the tool has changed.
 
 Units: ADU permits in Wisconsin over Years 1–5 (2027–2031). Ranges: typical × exp(± t(5 df) × RMS log miss of the
 6 hidden states).
 
-| Case | Typical | 90% range | Hold-out RMS log miss | Inside (of 6) |
+| Case | Typical | 90% range | Hold-out RMS log miss | Inside (of 6; small sample) |
 | --- | ---: | --- | ---: | ---: |
 | Adopted (cities in the fit; extra ADUs over today) | 10,758 | 7,885 to 14,679 | 0.154 | 6 |
 | Step 2 only: version N on the adopted fit | 11,536 | 8,455 to 15,740 | 0.154 | 6 |
 | Step 1 only: cities dropped, Wisconsin side as adopted | 12,315 | 7,780 to 19,493 | 0.228 | 5 |
 | **Main: 7 states only + version N (all ADUs the law produces)** | **13,076** | **8,261 to 20,698** | **0.228** | **5** |
 | Sensitivity: main with no vacant-lot share | 13,601 | 8,674 to 21,328 | 0.223 | 5 |
-| Sensitivity: main minus today's ADUs (adopted current-law baseline, 793) | 12,283 | 7,760 to 19,443 | 0.228 | n/a |
+| Sensitivity: main minus today's ADUs (adopted current-law baseline, 793; uses the Wisconsin permit data and coded rules removed from the main) | 12,283 | 7,760 to 19,443 | 0.228 | n/a |
 
 - **Dropping the 5 cities raises the typical figure by 1,557 (+14%) and worsens the hold-out test.** The typical
   miss rises from about 15% to about 23%, and Oregon falls outside the range built from the other 5 states (predicted
@@ -48,3 +47,14 @@ drops Seattle (its OPCD report states no terms). Same code with `CITIES = ("seat
 | Seattle dropped + version N | 12,018 | 8,614 to 16,767 | 0.165 | 6 |
 
 Log misses: WA +0.221, OR +0.253, RI −0.030, MA +0.199, ME −0.102, UT −0.002.
+
+## Audit additions (2026-12-14)
+
+- **Wisconsin rules are gone from the main.** With every Wisconsin place's benchmark flag, rate bases and today's
+  rates blanked, in the engine and in the per-area level inputs, the main central is unchanged: 13,076.08 both ways
+  (`scripts/check_adu_seven_states_no_rules.py`). No observed area paths are in use.
+- **Hold-out is a small sample.** With 6 states, a correctly sized 90% range catches all 6 only about 53% of the time
+  (0.9^6), so "6 of 6" or "5 of 6" says little on its own.
+- **Vacant-lot share, Ryan's choice (option 1 only).** The share uses data from 3 of the dropped cities (Portland,
+  Denver, Minneapolis). Side by side for option 1: share 0.049 gives 13,076 (8,261 to 20,698); share 0 gives 13,601
+  (8,674 to 21,328). Option 2 keeps those cities, so the question doesn't arise there.
