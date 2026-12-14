@@ -84,11 +84,15 @@ def load():
 
 
 def pooled(d, city_measure="units_incl_new_house", la_event=False, ca_years=range(2020, 2026), ca_law_year=2020,
-           state_coding=None):
+           state_coding=None, cities=None):
+    """cities=None follows pr.FIT_CITIES (the main fit: states only, owner 2026-12-14)."""
     s = pr.state_rows(d["annual"], state_coding or pr.STATE_CODING)
     c = pr.city_rows(d["cities"], measure=city_measure)
     car, cam = pr.ca_rows(d["panel"], d["ca"], years=ca_years, law_year=ca_law_year, la_event=la_event)
-    return pr.assemble([(s, d["members"]), (c, d["members"]), (car, cam)])
+    p = pr.assemble([(s, d["members"]), (c, d["members"]), (car, cam)])
+    if not (pr.FIT_CITIES if cities is None else cities):
+        p = pr.subset(p, ~p.rows["series"].isin(tuple(pr.CITY_CODING)).to_numpy())
+    return p
 
 
 # ---------------------------------------------------------------------------

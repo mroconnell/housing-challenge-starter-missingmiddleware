@@ -430,6 +430,13 @@ def main() -> None:
         x_rate=assigned["x_central"], at_benchmark=assigned["rate_group"].eq("benchmark"),
         rights_basis=assigned["current_class"])[["area_id", "homes", "x_rate", "x_low", "x_high",
                                                  "at_benchmark", "x_basis", "x_status", "rights_basis"]]
+    # Main (owner, 2026-12-14): no Wisconsin permit data and no coded Wisconsin rules in the main numbers. Today's
+    # rates (x) are 0 everywhere, so the main result counts all ADUs the law produces. The rates from permits and
+    # rules are kept beside it for the "minus today's ADUs" sensitivity (engine_areas_today.parquet).
+    engine_areas.to_parquet(out / "engine_areas_today.parquet", index=False)
+    engine_areas = engine_areas.assign(x_rate=0.0, x_low=0.0, x_high=0.0, at_benchmark=False,
+                                       x_basis="none (main: no Wisconsin permit data)", x_status="none",
+                                       rights_basis="")
     engine_areas.to_parquet(out / "engine_areas.parquet", index=False)
     yidx = {y: i + 1 for i, y in enumerate(bl.FORECAST_YEARS)}
     growth = central[central.year.isin(bl.FORECAST_YEARS) & (central.g < 1 - 1e-12)]

@@ -45,6 +45,9 @@ TOP_CODES = {"value": 2000001, "rent": 3501, "income": 250001}
 # licence allows reuse ("we do not do one county studies"). Vermont (Chittenden County only, no licence) is out.
 # City series stay as training data only (proposal, pending owner ruling). Post hoc: decided after seeing results.
 STATEWIDE_STATES = ("WA", "OR", "RI", "MA", "ME", "UT")
+# Fit rows (owner, 2026-12-14: "Do states only for the main tool and fit"): the 7 law states only. The 5 city series
+# (CITY_CODING) leave the main fit and stay as a named sensitivity (run_pooled_revision FIT_VARIANTS "with_cities").
+FIT_CITIES = False
 EXCLUDED_SERIES = {"VT_chittenden": "one county only; no statewide ADU source with a reuse licence (owner, 2026-12-10)"}
 LOWER_VALUE_STATES = ("ME", "OR", "VT")
 

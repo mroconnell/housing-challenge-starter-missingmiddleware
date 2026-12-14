@@ -36,7 +36,7 @@ NAMES = {"WA": "Washington", "OR": "Oregon", "RI": "Rhode Island", "MA": "Massac
 
 
 def fit(ctx, cities: bool, vacant: bool = True):
-    p = rv.build(ctx["d"], ctx["pan"], vacant=vacant)
+    p = rv.build(ctx["d"], ctx["pan"], vacant=vacant, cities=cities)
     if not cities:
         p = pr.subset(p, ~p.rows["series"].isin(CITIES).to_numpy())
         left = set(p.rows["series"]) & set(CITIES)
