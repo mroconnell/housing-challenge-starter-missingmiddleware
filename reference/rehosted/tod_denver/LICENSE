@@ -1,0 +1,12 @@
+Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+
+Applies to every data file in this folder (lots_*.parquet, events_*.parquet).
+
+Licence or terms: https://creativecommons.org/licenses/by/3.0/legalcode
+
+Attribution as the source asks: credit the "City of Denver Open Data Catalog" and indicate the licence (CC BY 3.0).
+These files are an adapted (derived, de-identified) version of that data.
+
+Not covered by the repository's Apache-2.0 licence.
+
+Source of the terms and the date read: see README.md in this folder and docs/tod/REHOST_TERMS_CHECK_2026-12-14.md.
