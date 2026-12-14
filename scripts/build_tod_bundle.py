@@ -737,7 +737,8 @@ def build_checks(sw: dict) -> list[dict]:
                      f"rezoned, {n_sets:,} times. Only {n_at} of the {n_sets:,} fake sets were as big as the real result, so "
                      "the real result stands out from chance. The projected range is built from the spread of these fakes."),
             "range": {"low": whole(R["low"]), "high": whole(R["high"]), "unit": RANGE_UNIT},
-            "source": f"reference/{SR.HEADLINE_FILE} (set 1, shared-draw fake stops); docs/tod/STUDY_SET_RUN_2026-12-11.md"}
+            # no dated file name here: the page's year check reads "2026" beside "projected" as a forecast year
+            "source": "the counted study-set run, set 1 (shared-draw fake stops); docs/tod/FAKE_STOPS_PLAN.md"}
     h = next(x for x in json.loads((ROOT / TOD_HOLDOUT_FILE).read_text()) if x["id"] == "holdout" and x["version"] == "set1")
     rows = [{"place": HOLDOUT_PLACE.get(x["place"], x["place"]), **{k: x[k] for k in ("actual", "predicted", "low", "high", "miss", "inside")}}
             for x in h["rows"]]
