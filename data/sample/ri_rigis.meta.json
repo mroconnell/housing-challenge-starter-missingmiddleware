@@ -1,6 +1,6 @@
 {
   "source_id": "ri_rigis",
-  "fetched_at": "2026-12-09T23:48:24+00:00",
+  "fetched_at": "2026-12-14T18:17:24+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -135,12 +135,12 @@
       "modified": "2025-11-05"
     },
     {
-      "id": "1bf2525b7be1430aa1ffe65dd4f1de5c",
-      "title": "Industrial Areas",
+      "id": "e6a388fcfd2140338f70b4fd8e425620",
+      "title": "GIRAS",
       "type": "Feature Service",
-      "url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/Industrial_Areas/FeatureServer",
+      "url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/GIRAS/FeatureServer",
       "owner": "URIEDC_RIGIS",
-      "modified": "2023-08-01"
+      "modified": "2024-09-26"
     }
   ],
   "geometry_sample": {

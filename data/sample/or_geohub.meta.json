@@ -1,6 +1,6 @@
 {
   "source_id": "or_geohub",
-  "fetched_at": "2026-12-09T23:46:45+00:00",
+  "fetched_at": "2026-12-14T18:17:12+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -142,12 +142,12 @@
       "modified": "2024-01-31"
     },
     {
-      "id": "e8dd096362c8414684b0ae9e31562309",
+      "id": "0219836a8d7a494f8b12b09cce384814",
       "title": "SLIS Public",
       "type": "Feature Service",
       "url": "https://maps.dsl.state.or.us/arcgis/rest/services/SlisPublic/FeatureServer",
       "owner": "OR_FRAMEWORK",
-      "modified": "2026-01-26"
+      "modified": "2026-12-10"
     }
   ],
   "zoning_hits": [
