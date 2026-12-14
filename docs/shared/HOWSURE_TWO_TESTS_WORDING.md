@@ -39,7 +39,7 @@ Source: `ui/public/runs/<run>/howsure.json` (main 5cafe330; its wording was alre
 | Item | Value |
 | --- | --- |
 | Hold-out text | We hid each of the 6 statewide-law states in turn and predicted it from the others. The typical miss is about 15%, or about 1,526 extra ADU permits over Years 1–5 in Wisconsin terms. The model predicted too many in Washington, Oregon and Massachusetts, and too few in Rhode Island, Maine and Utah. 6 of 6 landed inside ranges built from the other states. This test sets the projected range. |
-| Projected range from this test | 7,885 to 14,679 extra ADU permits, Years 1–5 (from `state.json` range90, because ADU's range is built from this test) |
+| Projected range from this test | 8,261 to 20,698 extra ADU permits, Years 1–5 (from `state.json` range90, because ADU's range is built from this test) |
 | Typical miss | 1,526 extra ADU permits, Years 1–5, in Wisconsin terms |
 | Inside | 6 of 6 real places (states) land inside their 90% range |
 | Table | 6 rows, one per state. Each is Wisconsin's addition if the model missed it like that state. Washington: actual 8,623, predicted 10,758, range 8,035 to 14,404, inside: yes, miss −2,135. |
@@ -71,8 +71,8 @@ places is left out.
 | Typical miss | 12,698 extra homes permitted near major transit stops, Wisconsin, Years 1–5 |
 | Inside | 7 of 10 real places land inside their 90% range (outside: Chicago, Portland, Saint Paul) |
 | Table rows | New York (23 rezonings), Philadelphia (83 rezonings), Austin, Charlotte, Chicago, Denver, Portland, Salt Lake City, Saint Paul, Seattle (Mount Baker, Othello) |
-| Fake test | Fake stops. Text: In each of the 11 study places (Seattle's two rezonings counted separately), we picked stops that got no reform at random and treated them as if rezoned, 10,000 times. Only 11 of the 10,000 fake sets were as big as the real result, so the real result stands out from chance. The projected range is built from the spread of these fakes. |
-| Fake range | 4,184 to 16,288 extra homes permitted near major transit stops, Wisconsin, Years 1–5 |
+| Fake test | Fake stops. Text: In each of the 11 study places (Seattle's two rezonings counted separately), we picked stops that got no reform at random and treated them as if rezoned, 10,000 times. Only 35 of the 10,000 fake sets were as big as the real result, so the real result stands out from chance. The projected range is built from the spread of these fakes. |
+| Fake range | 3,830 to 16,745 extra homes permitted near major transit stops, Wisconsin, Years 1–5 |
 
 ## Parking and fees
 
