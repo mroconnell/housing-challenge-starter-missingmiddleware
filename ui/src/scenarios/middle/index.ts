@@ -6,6 +6,7 @@ import { estimateCardHTML } from "../../estimate";
 import { loadWiHomes, renderSummary, type SummaryInput, type WiHomes } from "../../summary";
 import { inOutCardHTML } from "../../inout";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
+import { twoTestsHTML, type Check } from "../../checks";
 import type { MountedReform, ReformEntry, ReformModule, Route, ShellEnv } from "../types";
 import { assumptionLine, yearLabel } from "../../years";
 
@@ -32,7 +33,7 @@ interface Statewide {
 }
 interface Scope { in: { name: string; kind: string; area: string; role: string; note?: string }[]; out: { name: string; kind: string; reason: string }[]; source: string }
 interface Area extends Range { area_id: string; name: string; sf_homes: number }
-interface HowSure { bars: { id: string; label: string; chart?: string; central?: number; low?: number; high?: number; note?: string }[]; notes: string[] }
+interface HowSure { bars: { id: string; label: string; chart?: string; central?: number; low?: number; high?: number; note?: string }[]; notes: string[]; checks?: Check[] }
 interface Why { evidence: { label: string; url: string }[]; cannot_tell: string[] }
 interface Manifest { run_id: string; outcome: { short: string; rate_units: string }; dates: { last_observed_year: number }; repo_url: string }
 export interface MiddleBundle { manifest: Manifest; statewide: Statewide; areas: Area[]; howsure: HowSure; why: Why; homes: WiHomes }
@@ -170,6 +171,7 @@ function howSure(b: MiddleBundle, main: HTMLElement): void {
   ${howSureChartsHTML({ prefix: "mid", unit: "Extra homes in 2–4 unit buildings, Years 1–5", range: R,
     pivot: w.pivot, pivotName: "as used (measured slow start)", pivotLabel: `The number the projected range is built on: ${num(w.pivot)} (the four-state result)`,
     inputs: w.inputs, others: w.others })}
+  ${twoTestsHTML("mid", b.howsure.checks, [{ id: "fake_law", text: "We ran the same comparison on sets of states that passed no law. The projected range is built from the spread of those fakes.", range: { low: R.low, high: R.high, unit: "extra homes in 2–4 unit buildings, Years 1–5" } }])}
   <section class="card"><h2>Possibilities beyond what was measured</h2>${sideLinesHTML(hs, "extra homes, Years 1–5", "howsure-lines")}</section>
   <section class="card"><h2>Notes</h2><ul class="plain"><li data-testid="building-count-note">${esc(BUILDING_COUNT_NOTE)}</li>${b.howsure.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>
   ${details(b)}`;

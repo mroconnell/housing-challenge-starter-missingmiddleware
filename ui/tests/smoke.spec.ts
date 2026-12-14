@@ -236,7 +236,7 @@ test("no coded Wisconsin rules or today's rates in the main (owner, 2026-12-14)"
   expect(b.unknown.variants).toHaveLength(1);
   expect(b.state.baseline.total).toBe(0);
   await page.goto("#/how-sure");
-  await expect(page.getByTestId("adu-checks")).toBeVisible();
+  await expect(page.getByTestId("adu-two-tests")).toBeVisible();   // How sure's two tests (PR 41) replaced "adu-checks"
   for (const id of ["trace-summary", "unknown-switch", "unknown-table", "coverage-table", "baseline-only-table"])
     await expect(page.getByTestId(id)).toHaveCount(0);
   await page.goto("#/where");

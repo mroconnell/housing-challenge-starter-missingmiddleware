@@ -1,5 +1,6 @@
 // Bundle types for the transit-oriented density (TOD) reform. Written by scripts/build_tod_bundle.py.
 import type { Range90, SideLine } from "../../range";
+import type { Check } from "../../checks";
 export type ScenId = "little" | "typical" | "strong";
 export const SCEN_IDS: ScenId[] = ["little", "typical", "strong"];
 export type ByScen = Record<ScenId, number>;
@@ -67,6 +68,8 @@ export interface SensRow {
 }
 export interface HowSure {
   main_baseline: number;
+  /** How sure's two tests (docs/shared/HOWSURE_TWO_TESTS_WORDING.md); absent in bundles built before 2026-12-14 */
+  checks?: Check[];
   groups: { id: string; label: string; rows: SensRow[] }[];
   scale: { metro: string; name: string; own_max: number; own_max_year: number; baseline_per_1000: number;
     peak: Record<ScenId, { year: number; total_per_1000: number; exceeds_own_max: boolean }> }[];

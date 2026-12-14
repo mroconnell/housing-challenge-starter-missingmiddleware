@@ -714,7 +714,46 @@ def build_howsure(sw: dict, areas: dict) -> dict:
             "tornado": {"central": r(central, 1), "rows": tornado},
             "scale": scale, "scale_benchmarks": {"observed_max": r(obsmax.value, 2), "observed_max_metro": s(obsmax.metro),
                                                  "observed_max_year": int(obsmax.year), "p95": r(p95.value, 2)},
-            "trace": trace, "cannot_tell": cannot}
+            "trace": trace, "cannot_tell": cannot, "checks": build_checks(sw)}
+
+
+# How sure's two tests side by side (Ryan, 2026-12-14; docs/shared/HOWSURE_TWO_TESTS_WORDING.md), in the shape middle
+# housing's howsure.json uses: the fake-stops test behind the range, and the hold-out prediction. The hold-out predicts
+# each place's effect from the mean of the other places (Seattle counts as one place), with a 90% range around each
+# prediction. Only its "set1" entry goes in the tool; the entry that adds post hoc places stays out.
+TOD_HOLDOUT_FILE = "reference/tod_holdout_check_2026-12-14.json"
+INPUTS.append(TOD_HOLDOUT_FILE)
+HOLDOUT_PLACE = {"austin_2009": "Austin", "charlotte_2019": "Charlotte", "chicago_2015": "Chicago", "denver_2018": "Denver",
+                 "portland_2020": "Portland", "slc_2010": "Salt Lake City", "stpaul_2011": "Saint Paul"}
+
+
+def build_checks(sw: dict) -> list[dict]:
+    h = SR.headline()  # the study-set run of 2026-12-11, set 1 (the same numbers as the range)
+    n_sets, n_at = h["fake_sets"], h["fake_sets_at_or_above"]
+    R = sw["range90"]
+    fake = {"id": "fake_stops", "title": "Fake stops",
+            "text": (f"In each of the 11 study places (Seattle's two rezonings counted separately), we picked stops that got no "
+                     "reform at random and treated them as if "
+                     f"rezoned, {n_sets:,} times. Only {n_at} of the {n_sets:,} fake sets were as big as the real result, so "
+                     "the real result stands out from chance. The projected range is built from the spread of these fakes."),
+            "range": {"low": whole(R["low"]), "high": whole(R["high"]), "unit": RANGE_UNIT},
+            # no dated file name here: the page's year check reads "2026" beside "projected" as a forecast year
+            "source": "the counted study-set run, set 1 (shared-draw fake stops); docs/tod/FAKE_STOPS_PLAN.md"}
+    h = next(x for x in json.loads((ROOT / TOD_HOLDOUT_FILE).read_text()) if x["id"] == "holdout" and x["version"] == "set1")
+    rows = [{"place": HOLDOUT_PLACE.get(x["place"], x["place"]), **{k: x[k] for k in ("actual", "predicted", "low", "high", "miss", "inside")}}
+            for x in h["rows"]]
+    n, ins = len(rows), h["inside"]
+    assert ins["total"] == n and ins["count"] == sum(x["inside"] for x in rows)
+    holdout = {"id": "holdout", "title": "Hold Out Prediction",
+               "text": (f"We hid each of the {n} study places in turn (Seattle's two rezonings count as one place) and predicted "
+                        f"its effect from the average of the others. The typical miss is about {h['rms_miss']:,} extra homes "
+                        f"near stops over Years 1–5 in Wisconsin terms, and {ins['count']} of the {n} places land inside the "
+                        "90% range around their prediction. Each row shows what Wisconsin would get if it responded like "
+                        "that place; the tool's estimate is the average over all places, so single places miss by far more "
+                        f"than the average does. Small sample: {n} places."),
+               "rms_miss": h["rms_miss"], "unit": RANGE_UNIT, "inside": {"count": ins["count"], "total": ins["total"]},
+               "rows": rows, "source": f"{TOD_HOLDOUT_FILE} (set1)"}
+    return [holdout, fake]
 
 
 # ---- why ----------------------------------------------------------------------------------------

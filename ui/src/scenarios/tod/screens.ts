@@ -4,6 +4,7 @@ import { dec, esc, int, pill, small } from "../../format";
 import { estimateCardHTML } from "../../estimate";
 import { num, rangeCardHTML, sideLinesHTML, sideValue } from "../../range";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
+import { twoTestsHTML } from "../../checks";
 import { flatRange, type SummaryInput, type WiHomes } from "../../summary";
 import type { ShellEnv } from "../types";
 import { forecastYears, yearLabel, yearNumber } from "../../years";
@@ -426,6 +427,7 @@ export function howSure(b: TodBundle, _env: ShellEnv, main: HTMLElement): void {
   <h1>How sure are we?</h1>
   <p class="lede">The law's extra homes are one projected range (90%), ${num(s.range90.low)} to ${num(s.range90.high)} over Years 1–5. This page shows which model inputs move the projected range and how other ways to estimate it compare with that range, whether the results are believable for Milwaukee and Madison, and which parts rest on data and which on judgment. The tables further down still list the three former lines (lower, central, upper), which are now comparison scenarios. The range card, the comparison scenarios and the yearly table are under Details at the end.</p>
   ${tornadoCard}
+  ${twoTestsHTML("tod", H.checks, [{ id: "fake_stops", text: "In each study place, stops that got no reform were picked at random and treated as if rezoned. The projected range is built from the spread of those fakes.", range: { low: R.low, high: R.high, unit: R.unit } }])}
   <section class="card" data-testid="stop-types"><h2>Rail stops in the study, mostly bus rapid transit in Wisconsin</h2>
     <p>Every reform stop in the 11 study places is a rail stop: subway, light rail, commuter rail or streetcar. Most of Wisconsin's qualifying stops are bus rapid transit stops (Madison's Rapid Route A and Milwaukee's CONNECT 1); the rest are streetcar stops (The Hop and Kenosha's streetcar). The model assumes a district near a bus rapid transit stop draws as much building as one near a rail stop. No measured bus rapid transit case can check that yet.</p></section>
   ${H.groups.map(groupTable).join("")}
