@@ -58,3 +58,24 @@ Log misses: WA +0.221, OR +0.253, RI −0.030, MA +0.199, ME −0.102, UT −0.0
 - **Vacant-lot share, Ryan's choice (option 1 only).** The share uses data from 3 of the dropped cities (Portland,
   Denver, Minneapolis). Side by side for option 1: share 0.049 gives 13,076 (8,261 to 20,698); share 0 gives 13,601
   (8,674 to 21,328). Option 2 keeps those cities, so the question doesn't arise there.
+
+## Post hoc checks for the slides (2026-12-14, after the switch to the states-only main)
+
+**California held out (a check, not used by the tool).** California is predicted from the other states and set
+against its observed post-law rate. Unit: ADU permits per 1,000 single-family homes per year, 2020–2025.
+Run: `uv run python scripts/check_adu_california_holdout.py`; output
+`reference/adu_causal_a3_california_holdout_states_only.csv`.
+
+| Fit | Actual | Predicted | Actual ÷ predicted | Log miss |
+|---|---|---|---|---|
+| Main: 7 states only | 2.88 | 1.05 | 2.74 | −1.01 |
+| Sensitivity: 5 city series back in | 2.88 | 0.70 | 4.09 | −1.41 |
+
+Both misses are outside the hold-out range (RMS log miss 0.228, so a 90% range of about ±0.46 in log terms). The
+2026-12-02 figure (predicted 1.35, `reference/adu_causal_a3_california_holdout.csv`) came from the older fit, with
+Vermont and the cities still in.
+
+**The 98-variable test.** The result kept in the repo is the 2026-12-02 run (`reference/adu_place_variables_*.csv`,
+plan `docs/adu/PLACE_VARIABLES_PLAN.md`): no set of the 98 other place variables predicted better than the simple
+model. It was run on the fit of that date and has not been rerun on the states-only fit (owner, 2026-12-14: keep that
+result for the slides).
