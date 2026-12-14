@@ -101,7 +101,26 @@ OWN_TOD = {"Overlake Village": "yes: Redmond Overlake plan and zoning 2007-2011"
            "Judkins Park": "not checked"}
 
 
+WINDOWS_CSV = ROOT / "reference" / "tod_station_windows_north.csv"   # committed copy of _windows() (clean checkout)
+
+
+def write_windows_csv(path: Path = WINDOWS_CSV) -> Path:
+    """Save the windows read from the lot model's table, so a clean checkout (no data/) can still read them: the
+    rehosted fallback copies need each case's windows (missing_middleware/tod/rehosted_fallback.py writes this)."""
+    rows = [{"case": c, "eff": w["eff"], "before_first": w["before"][0], "before_last": w["before"][1],
+             "after_first": w["after"][0], "after_last": w["after"][1], "reform_city": w["reform_city"],
+             "lot_model_unit": w["lot_model_unit"]} for c, w in CASES.items()]
+    pd.DataFrame(rows).to_csv(path, index=False)
+    return path
+
+
 def _windows() -> dict:
+    if not LOTS.exists() and WINDOWS_CSV.exists():
+        # clean checkout: the lot model's table is not on disk; read the committed copy of the same windows
+        t = pd.read_csv(WINDOWS_CSV, keep_default_na=False)
+        return {r.case: {"eff": int(r.eff), "before": (int(r.before_first), int(r.before_last)),
+                         "after": (int(r.after_first), int(r.after_last)), "reform_city": r.reform_city,
+                         "lot_model_unit": r.lot_model_unit} for r in t.itertuples()}
     d = pd.read_parquet(LOTS, columns=["unit", "eff_year", "window_first", "window_last", "placebo"])
     d = d[d.placebo != 1].drop_duplicates("unit").set_index("unit")
     out = {}

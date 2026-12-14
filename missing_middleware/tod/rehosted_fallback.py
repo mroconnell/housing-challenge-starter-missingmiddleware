@@ -330,9 +330,20 @@ def inputs(case: str, src: Path, use_fallback: bool) -> tuple[pd.DataFrame, pd.D
     return out
 
 
+def write_windows() -> Path:
+    """Committed copy of the northern cluster's windows (reference/tod_station_windows_north.csv), read by
+    scripts/station_cases/cluster_north.py when the lot model's table is not on disk (clean checkout)."""
+    sys.path.insert(0, str(REFERENCE.parent / "scripts"))
+    from station_cases import cluster_north as CN
+    if not CN.LOTS.exists():
+        raise FallbackError("lot model table missing; windows can only be written where it exists")
+    return CN.write_windows_csv()
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--build" in sys.argv[1:]:
+        print(f"windows: {write_windows()}")
         for c in args or list(CASES):
             for name, h in build(c).items():
                 print(f"{name}  {h}")
