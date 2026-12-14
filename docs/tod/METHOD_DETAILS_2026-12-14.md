@@ -62,3 +62,30 @@
 - No fake draws.
 
 **(c) Reasons:** quote the plan's stated reason for each threshold.
+
+## Item 5 addition (owner): range from each place's own fake stops (locked before computing)
+
+Written 2026-12-14 at about 18:40 UTC, as a second locked commit. The first method commit was 0d80c42e.
+
+**The range, for each held-out place p:**
+- Centre it on p's prediction: the mean of the other places, as above.
+- **90% range** = prediction + p's own fake 5th percentile to prediction + p's own fake 95th percentile.
+  - The fakes come from the shared-draw main job, 10,000 sets, seed 20261207.
+  - The fake effect stands for the noise a real place would show with no reform effect.
+  - So a place's actual effect = its true effect + noise like its fakes.
+- **Inside:** low ≤ actual ≤ high. Report the count inside, for example "8 of 10".
+
+**Where each place's fake percentiles come from:**
+- **Set 1:** `reference/tod_run_2026-12-11_fake_stops_by_place.csv`, job `set1_shared_main`.
+- **Seattle as one place (set 1):** the per-set mean of the Mount Baker and Othello fakes from `run_2026-12-11/work/set1_shared_main.pkl`, read only, then its 5th and 95th percentiles.
+  - If the pickle holds no per-set place values, take the Mount Baker and Othello percentiles averaged instead, and say so.
+- **Post hoc set:** job `set3_shared_main`. Seattle (3 cases) and San Francisco (2) are already one place each there.
+
+**Units and labels:**
+- Give misses, ranges and RMS per 100 ac and in WI homes (× 299.00).
+- Label it "Post hoc check, not in the tool".
+
+**Tool-shape JSON:** `reference/tod_holdout_check_2026-12-14.json`, one object per version, in WI homes:
+`{id:"holdout", title:"Hold Out Prediction", rms_miss, unit, inside:{count,total}, rows:[{place, actual, predicted, low, high, miss, inside}]}`.
+
+The t-interval and min-max checks above stay as given.
