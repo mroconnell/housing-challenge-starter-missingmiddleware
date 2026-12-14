@@ -28,7 +28,7 @@
 | **Charlotte** Rezoning History | Charlotte place | CC BY-NC-SA 4.0 (layer licence field) | **Grant, but non-commercial and share-alike** |
 | **Mecklenburg County** permits and parcels | Charlotte place | One page says "You have the right to redistribute", and also "does not support secondary distribution" | **Unclear** |
 | **Saint Paul** Housing Production layer | Saint Paul place | Disclaimer only, under Minn. Stat. ch. 13; no reuse grant | **Fails** |
-| Saint Paul zoning layers | Saint Paul place | Licence field "Public Domain" | Yes |
+| Saint Paul zoning layers | Saint Paul place | Licence field "Public Domain" (as read 2026-12-10). **Correction (2026-12-14):** the zoning item (8cacff00…) licence field now reads only "My Use Limitations"; see `REHOST_TERMS_CHECK_2026-12-14.md` | Yes for live use; no rehost |
 | Seattle open data; King County GIS | Seattle places | Seattle Open Data Policy OD-1; King County GIS terms ("permitted … to copy, distribute") | Yes |
 | Denver open data | Denver place | CC BY 3.0 (whole portal) | Yes |
 | Portland layers; Metro RLIS taxlots | Portland place | Ordinance 188356 (open data); RLIS open database licence | Yes (Portland's terms page itself could not be read) |

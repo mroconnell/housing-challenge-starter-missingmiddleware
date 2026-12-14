@@ -8,6 +8,8 @@ King County: "you are hereby permitted by King County to copy, distribute, and o
 exception: no one is permitted to sell this information except in accordance with a written agreement with King County."
 So these files may be copied and shared, but not sold. King County's no-warranty terms apply.
 City of Seattle zoning: PDDL 1.0 (https://opendatacommons.org/licenses/pddl/1-0/).
+City of Seattle SDCI building permits (data.seattle.gov 76t5-zqzr; they set the matched permit years): public domain
+(portal licence "Public Domain"; Seattle Open Data Policy OD-1, section 1.D, no restrictions on use).
 These files are an adapted (derived, de-identified) version of that data.
 
 Not covered by the repository's Apache-2.0 licence.

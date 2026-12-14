@@ -10,14 +10,14 @@ A small, de-identified copy of the station-area lot tables for `seattle_mount_ba
 
 ## Credit
 
-Contains data from King County (Assessor, GIS) and the City of Seattle (OPCD, SDCI), adapted (derived and de-identified). Not for sale.
+Contains data from King County (Assessor, GIS) and the City of Seattle (OPCD, SDCI; SDCI permits public domain), adapted (derived and de-identified). Not for sale.
 
 | Dataset | Publisher | URL | Used for |
 |---|---|---|---|
 | Assessor extracts: residential buildings, apartment complexes, condo complexes and units | King County Department of Assessments | https://aqua.kingcounty.gov/extranet/assessor/ | `homes_existing`, new homes (events, windows) |
 | Parcels | King County GIS | https://services.arcgis.com/Ej0PsM5Aw677QF1W/arcgis/rest/services/PARCEL_ADDRESS_PUB_AREA_3069/FeatureServer/0 | lots, `acres_land` |
 | Current Land Use Zoning Detail (with zoning history) and Station Area Overlay | City of Seattle (OPCD, SDCI) | https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Current_Land_Use_Zoning_Detail_2/FeatureServer/0 | `in_reform_area` |
-| SDCI building permits (76t5-zqzr) | City of Seattle | https://data.seattle.gov/resource/76t5-zqzr.csv | permit year matched to King County records (`permit_year`) |
+| SDCI building permits (76t5-zqzr) | City of Seattle (SDCI), public domain | https://data.seattle.gov/resource/76t5-zqzr.csv | permit year matched to King County records (`permit_year`) |
 
 Access dates for each fetched file are in that source's `data/raw/.../manifest.json` (not committed).
 
@@ -40,7 +40,7 @@ The repository never commits raw data, parcel ids, owner names or addresses. So 
 ## Columns kept
 
 - **Lots** (`lots_<case>.parquet`): `row` (index), `group` (reform or comparison stop), `band` (0-1/4, 1/4-1/2, 1/2-1 mile), `in_reform_area`, `implausible`, `acres_land`, `homes_existing`, `homes_before_win`, `homes_after_win`, and the big-lot check's lot inputs: `r1_not_homes` (R1 flag) and, where R4 runs, `units_now` (property-file unit count).
-- **Events** (`events_<case>.parquet`): `lot_index` (the lot's `row`), `homes`, `permit_year`, `completed_year`, `preferred`, and `match` where the counted file has it.
+- **Events** (`events_<case>.parquet`): `lot_index` (the lot's `row`), `homes`, `permit_year`, `completed_year`, `preferred`, `match` where the counted file has it, and `r2_zeroed` where R2 runs (the events R2 zeroed on the counted table; R2 needs lot points, which the copy does not keep).
 - Rows, build date, SHA-256 and the source table of each file are in its `.meta.json`. The loader checks the SHA-256.
 
 ## How it is used
@@ -49,5 +49,5 @@ The repository never commits raw data, parcel ids, owner names or addresses. So 
 - Each use prints a `[FALLBACK]` line with this licence and writes a dated `saved copy` row to `reference/fetch_status.csv`.
 - Build and load code: `missing_middleware/tod/rehosted_fallback.py`. Rebuild: `uv run --all-extras python -m missing_middleware.tod.rehosted_fallback --build <case>`.
 - Checked by `tests/test_tod_rehosted_fallback.py`.
-- The fake-stops draw does not use this copy (it needs stop ids).
+- The copy gives the station model's central only. The fake-stops draw needs the counted tables (stop ids), so a run on copies keeps the last counted fake-stops range, with a dated flag.
 - Terms check: `docs/tod/REHOST_TERMS_CHECK_2026-12-14.md` (terms read 2026-12-14).

@@ -8,6 +8,8 @@ A small, de-identified copy of the station-area lot tables for `sf_balboa_park_2
 - **Owner request:** Ryan, 2026-12-14 (rehost the places whose terms allow it). Terms read 2026-12-14.
 - **Post hoc cases:** both are in the post hoc set only. They are small districts (104 and 55 reform-area lots), so their effects are noisy.
 
+- **Not read by the counted path:** these post hoc cases are built from candidate variant files, so `scripts/run_tod_station_model.py` does not read this copy. Load it with `missing_middleware.tod.rehosted_fallback.load(case)`.
+
 ## Credit
 
 Contains data from the City and County of San Francisco, DataSF (PDDL 1.0), adapted (derived and de-identified).
@@ -39,7 +41,7 @@ The repository never commits raw data, parcel ids, owner names or addresses. So 
 ## Columns kept
 
 - **Lots** (`lots_<case>.parquet`): `row` (index), `group` (reform or comparison stop), `band` (0-1/4, 1/4-1/2, 1/2-1 mile), `in_reform_area`, `implausible`, `acres_land`, `homes_existing`, `homes_before_win`, `homes_after_win`, and the big-lot check's lot inputs: `r1_not_homes` (R1 flag) and, where R4 runs, `units_now` (property-file unit count).
-- **Events** (`events_<case>.parquet`): `lot_index` (the lot's `row`), `homes`, `permit_year`, `completed_year`, `preferred`, and `match` where the counted file has it.
+- **Events** (`events_<case>.parquet`): `lot_index` (the lot's `row`), `homes`, `permit_year`, `completed_year`, `preferred`, `match` where the counted file has it, and `r2_zeroed` where R2 runs (the events R2 zeroed on the counted table; R2 needs lot points, which the copy does not keep).
 - Rows, build date, SHA-256 and the source table of each file are in its `.meta.json`. The loader checks the SHA-256.
 
 ## How it is used
@@ -48,5 +50,5 @@ The repository never commits raw data, parcel ids, owner names or addresses. So 
 - Each use prints a `[FALLBACK]` line with this licence and writes a dated `saved copy` row to `reference/fetch_status.csv`.
 - Build and load code: `missing_middleware/tod/rehosted_fallback.py`. Rebuild: `uv run --all-extras python -m missing_middleware.tod.rehosted_fallback --build <case>`.
 - Checked by `tests/test_tod_rehosted_fallback.py`.
-- The fake-stops draw does not use this copy (it needs stop ids).
+- The copy gives the station model's central only. The fake-stops draw needs the counted tables (stop ids), so a run on copies keeps the last counted fake-stops range, with a dated flag.
 - Terms check: `docs/tod/REHOST_TERMS_CHECK_2026-12-14.md` (terms read 2026-12-14).

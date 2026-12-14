@@ -23,15 +23,22 @@ What a copy holds (de-identified, as for Charlotte): the columns the station mod
 check's lot inputs, so R1-R4 run on the copy exactly as on the counted tables:
     lots:   row (index), group, band, in_reform_area, implausible, acres_land, homes_existing, homes_before_win,
             homes_after_win, r1_not_homes, and units_now where R4 has a property-file unit count (Denver, Portland)
-    events: lot_index (= row), homes, permit_year, completed_year, preferred, and match where the counted file has it.
+    events: lot_index (= row), homes, permit_year, completed_year, preferred, match where the counted file has it, and
+            r2_zeroed where R2 runs (Denver).
             King County cases (Seattle): permit_year carries the station model's matched city-permit year
             (run_tod_station_model.king_permit_years), computed at build time, because that step needs lot points.
 No parcel id, address, owner, coordinate, exact distance, stop id, stop name, land use or value is kept. Rows are
 re-sorted on the kept columns before numbering, so a row number says nothing about which parcel it is.
 
-R2 (same building, two records) needs lot points, which a copy does not carry. build() refuses a case where R2 runs on
-the counted table; none of the cases above does (checked by tests/test_tod_rehosted_fallback.py on a machine with the
-counted tables).
+R2 (same building, two records) needs lot points, which a copy does not carry. So build() runs R2 on the counted table
+and stores, per event, whether R2 zeroed it (events column r2_zeroed, count in the events .meta.json); the big-lot
+check applies that flag at R2's place in the rule order (audit 2026-12-14: R2 runs for Denver).
+
+What a fallback run gives: the station model's central only. The fake-stops range needs the counted tables (stop ids),
+so a run on copies keeps the last counted fake-stops range, with a dated flag.
+
+San Francisco copies: the SF cases are post hoc and live in candidates/ (suffixed variant files), so the station
+model's counted path does not read them; load them with load(case) (the study-set run would need wiring).
 
 Every use prints a [FALLBACK] line with the licence and writes a dated 'saved copy' row to reference/fetch_status.csv.
 
@@ -182,16 +189,21 @@ def _counted_traits(case: str, src: Path, sfx: str) -> dict:
     return BL.case_traits(case, tmp)
 
 
-def _counted_log(case: str, src: Path, sfx: str) -> tuple[pd.DataFrame, list]:
-    """Window totals and rule log on the counted table, as the station model computes them."""
+def _counted_log(case: str, src: Path, sfx: str, capture: bool = False):
+    """Window totals and rule log on the counted table, as the station model computes them; with capture, also the
+    events file's row labels that R2 zeroed."""
     sys.path.insert(0, str(REFERENCE.parent / "scripts"))
     import run_tod_station_model as M
     lf, ef = src / f"lots_{case}{sfx}.parquet", src / f"events_{case}{sfx}.parquet"
     D = pd.read_parquet(lf, columns=LOT_COLS)
     log: list = []
     E = pd.read_parquet(ef)
-    out = M.event_windows(case, D, "permit_est", src, E=E, traits=_counted_traits(case, src, sfx), log=log)
-    return out, log
+    traits = dict(_counted_traits(case, src, sfx))      # a copy: case_traits caches its dict
+    zeroed: list = []
+    if capture:
+        traits["r2_capture"] = zeroed
+    out = M.event_windows(case, D, "permit_est", src, E=E, traits=traits, log=log)
+    return (out, log, set(zeroed)) if capture else (out, log)
 
 
 def build(case: str) -> dict:
@@ -207,10 +219,10 @@ def build(case: str) -> dict:
     E = pd.read_parquet(ef)
     tr = _counted_traits(case, src, sfx)
 
-    # R2 needs lot points, which the copy does not carry: refuse a case where it runs on the counted table
-    _, log = _counted_log(case, src, sfx)
-    if any(r["rule"] == "R2" and r["ran"] for r in log):
-        raise FallbackError(f"{case}: R2 runs on the counted table; a copy without lot points cannot reproduce it")
+    # R2 needs lot points, which the copy does not carry: run it on the counted table now and store, per event, whether
+    # R2 zeroed it (events column r2_zeroed); big_lot_check.check applies that flag at R2's place in the rule order
+    _, log, zeroed = _counted_log(case, src, sfx, capture=True)
+    r2_ran = any(r["rule"] == "R2" and r["ran"] for r in log)
 
     flag = tr.get("r1_not_homes")
     L["r1_not_homes"] = flag.reindex(L.index).fillna(False).astype(bool) if flag is not None else False
@@ -221,6 +233,8 @@ def build(case: str) -> dict:
 
     ecols = EVENT_COLS + (["match"] if "match" in E else [])
     E = E[ecols].copy()
+    if r2_ran:
+        E["r2_zeroed"] = E.index.isin(zeroed)
     if M.county_of(case) == "king" and E.permit_year.isna().all():
         E["permit_year"] = M.king_permit_years(case, E, src) if not sfx else np.nan
         if E.permit_year.isna().all():
@@ -249,7 +263,7 @@ def build(case: str) -> dict:
     out = {}
     for f, what, n, derived in (
             (lo, "one row per lot within 1 mile of a kept stop, with the big-lot check's lot inputs", len(lots), lf),
-            (ev, "one row per new-home record placed on a lot", len(E), ef)):
+            (ev, "one row per new-home record placed on a lot (r2_zeroed: R2 zeroed it on the counted table)", len(E), ef)):
         out[f.name] = sha256(f)
         meta = {"title": f"{p['place']} TOD station-area inputs, de-identified ({f.name})", "case": case,
                 "contents": what, "rows": int(n), "built": COPY_DATE, "licence": p["licence"],
@@ -261,6 +275,8 @@ def build(case: str) -> dict:
         if f is lo:
             meta["check_columns"] = extra
             meta["r4_vintage"] = BL.r4_vintage(case) if "units_now" in extra else None
+        else:
+            meta["r2_zeroed_events"] = int(E["r2_zeroed"].sum()) if "r2_zeroed" in E else 0
         (d / f"{f.name}.meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     return out
 
