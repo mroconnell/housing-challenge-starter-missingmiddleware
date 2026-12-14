@@ -79,7 +79,11 @@
   {
    "id": "holdout",
    "title": "Hold Out Prediction",
-   "text": "We hid each law state in turn and predicted it from the other three. The typical miss is about 1,849 extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than predicted; California, Maine and Vermont gained less. Every state's actual and predicted effect is positive. Small sample: 4 states.",
+   "text": "We hid each law state in turn and predicted it from the other three, with a 90% range sized by how much single states without a law vary by chance. 4 of 4 states landed inside their range. The typical miss is about 1,849 extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than predicted; California, Maine and Vermont gained less. Small sample: 4 states are too few to confirm the 90%.",
+   "inside": {
+    "count": 4,
+    "total": 4
+   },
    "rms_miss": 1849,
    "unit": "extra homes in 2–4 unit buildings, Years 1–5",
    "rows": [
@@ -87,25 +91,37 @@
      "state": "Oregon",
      "actual": 3914,
      "predicted": 788,
-     "miss": 3126
+     "miss": 3126,
+     "low": -8111,
+     "high": 5509,
+     "inside": true
     },
     {
      "state": "California",
      "actual": 327,
      "predicted": 1984,
-     "miss": -1657
+     "miss": -1657,
+     "low": -3355,
+     "high": 7982,
+     "inside": true
     },
     {
      "state": "Maine",
      "actual": 867,
      "predicted": 1804,
-     "miss": -937
+     "miss": -937,
+     "low": -1750,
+     "high": 4946,
+     "inside": true
     },
     {
      "state": "Vermont",
      "actual": 1171,
      "predicted": 1703,
-     "miss": -532
+     "miss": -532,
+     "low": -4179,
+     "high": 5466,
+     "inside": true
     }
    ]
   }
