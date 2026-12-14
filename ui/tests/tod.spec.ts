@@ -307,7 +307,6 @@ for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/
     await expect(card.getByTestId("range-unit")).toContainText(rewriteForecastText(R.unit));
     await expect(card.getByTestId("range-method")).toContainText(rewriteForecastText(R.method));
     await expect(card.getByTestId("range-coverage")).toContainText(rewriteForecastText(R.coverage));
-    // the shared all-housing baseline, v6 Census only (PR 37): 118,148 homes, Years 1–5
     await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 118148 * 100).toFixed(1)}% of the 118,148`);
     await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 118148 * 100).toFixed(1)}% of the 118,148`);
     if (R.caveat) {

@@ -39,14 +39,14 @@
   ],
   "split": {
    "2_unit": {
-    "lower": -444,
-    "central": 1444,
-    "upper": 4154
+    "lower": -446,
+    "central": 1450,
+    "upper": 4171
    },
    "3_4_unit": {
-    "lower": -39,
-    "central": 125,
-    "upper": 361
+    "lower": -37,
+    "central": 120,
+    "upper": 344
    }
   },
   "rate_per_1000_sf_homes": {
@@ -68,122 +68,122 @@
  "side_measures": [
   {
    "id": "1_4",
-   "lower": -9844,
-   "central": 3943,
-   "upper": 16110,
+   "lower": -9654,
+   "central": 3867,
+   "upper": 15799,
    "by_year": [
     {
      "year": 2027,
-     "lower": 555.4,
-     "central": -222.5,
-     "upper": -909.0
+     "lower": 544.7,
+     "central": -218.2,
+     "upper": -891.5
     },
     {
      "year": 2028,
-     "lower": -2599.9,
-     "central": 1041.3,
-     "upper": 4254.6
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
     },
     {
      "year": 2029,
-     "lower": -2599.9,
-     "central": 1041.3,
-     "upper": 4254.6
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
     },
     {
      "year": 2030,
-     "lower": -2599.9,
-     "central": 1041.3,
-     "upper": 4254.6
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
     },
     {
      "year": 2031,
-     "lower": -2599.9,
-     "central": 1041.3,
-     "upper": 4254.6
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
     }
    ],
-   "label": "About +3,943 more homes over 5 years when we count all 1–4 unit buildings, including 1-unit homes on split lots and other single-unit types.",
+   "label": "About +3,867 more homes over 5 years when we count all 1–4 unit buildings, including 1-unit homes on split lots and other single-unit types.",
    "caveat": "Too noisy to include in predicted range because Census mixes these single units with conventional single-family homes."
   },
   {
    "id": "1_6",
-   "lower": -9943,
-   "central": 4264,
-   "upper": 17034,
+   "lower": -9753,
+   "central": 4188,
+   "upper": 16724,
    "by_year": [
     {
      "year": 2027,
-     "lower": 561.0,
-     "central": -240.6,
-     "upper": -961.1
+     "lower": 550.3,
+     "central": -236.3,
+     "upper": -943.6
     },
     {
      "year": 2028,
-     "lower": -2626.0,
-     "central": 1126.2,
-     "upper": 4498.9
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
     },
     {
      "year": 2029,
-     "lower": -2626.0,
-     "central": 1126.2,
-     "upper": 4498.9
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
     },
     {
      "year": 2030,
-     "lower": -2626.0,
-     "central": 1126.2,
-     "upper": 4498.9
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
     },
     {
      "year": 2031,
-     "lower": -2626.0,
-     "central": 1126.2,
-     "upper": 4498.9
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
     }
    ],
-   "label": "About +4,264 more homes over 5 years when we add our estimate for 5 and 6 unit buildings.",
+   "label": "About +4,188 more homes over 5 years when we add our estimate for 5 and 6 unit buildings.",
    "caveat": "Too noisy to include in predicted range because Census mixes 5 and 6 unit projects with all 5+ unit projects."
   },
   {
    "id": "all",
-   "lower": -13304,
-   "central": 7957,
-   "upper": 30078,
+   "lower": -12567,
+   "central": 7516,
+   "upper": 28411,
    "by_year": [
     {
      "year": 2027,
-     "lower": 750.7,
-     "central": -448.9,
-     "upper": -1697.1
+     "lower": 709.1,
+     "central": -424.1,
+     "upper": -1603.1
     },
     {
      "year": 2028,
-     "lower": -3513.8,
-     "central": 2101.4,
-     "upper": 7943.9
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
     },
     {
      "year": 2029,
-     "lower": -3513.8,
-     "central": 2101.4,
-     "upper": 7943.9
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
     },
     {
      "year": 2030,
-     "lower": -3513.8,
-     "central": 2101.4,
-     "upper": 7943.9
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
     },
     {
      "year": 2031,
-     "lower": -3513.8,
-     "central": 2101.4,
-     "upper": 7943.9
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
     }
    ],
-   "label": "About +7,957 more homes over 5 years. Counts every building size, so swings in house and apartment building swamp any change from this reform.",
+   "label": "About +7,516 more homes over 5 years. Counts every building size, so swings in house and apartment building swamp any change from this reform.",
    "caveat": "Too noisy to include in predicted range."
   }
  ],
@@ -212,10 +212,10 @@
   }
  ],
  "baseline": {
-  "version": "all-housing baseline v5",
-  "total": 125081,
-  "low_total": 56993,
-  "high_total": 220774
+  "version": "all-housing baseline v6",
+  "total": 118148,
+  "low_total": 53834,
+  "high_total": 208537
  },
  "years": [
   2027,
@@ -307,23 +307,23 @@
   {
    "id": "1_4",
    "label": "All 1–4 unit buildings",
-   "value": 3943,
+   "value": 3867,
    "where": "chart",
    "note": "Includes 1-unit homes on split lots and other single-unit types. Too noisy to include in predicted range because Census mixes these single units with conventional single-family homes."
   },
   {
    "id": "1_6",
    "label": "Adding 5 and 6 unit buildings",
-   "value": 4264,
+   "value": 4188,
    "where": "chart",
    "note": "Our estimate for 5 and 6 unit buildings added to all 1–4 unit buildings. Too noisy to include in predicted range because Census mixes 5 and 6 unit projects with all 5+ unit projects."
   },
   {
    "id": "all",
    "label": "All building sizes",
-   "value": 7957,
+   "value": 7516,
    "where": "chart",
-   "note": "Its own range is -13,304 to 30,078. Counts every building size, so swings in house and apartment building swamp any change from this reform. Too noisy to include in predicted range."
+   "note": "Its own range is -12,567 to 28,411. Counts every building size, so swings in house and apartment building swamp any change from this reform. Too noisy to include in predicted range."
   },
   {
    "id": "with_addons",
@@ -343,25 +343,25 @@
  ],
  "baseline_by_year": {
   "central": [
-   25016.2,
-   25016.2,
-   25016.2,
-   25016.2,
-   25016.2
+   23629.7,
+   23629.7,
+   23629.7,
+   23629.7,
+   23629.7
   ],
   "low": [
-   11398.6,
-   11398.6,
-   11398.6,
-   11398.6,
-   11398.6
+   10766.8,
+   10766.8,
+   10766.8,
+   10766.8,
+   10766.8
   ],
   "high": [
-   44154.7,
-   44154.7,
-   44154.7,
-   44154.7,
-   44154.7
+   41707.4,
+   41707.4,
+   41707.4,
+   41707.4,
+   41707.4
   ]
  },
  "evidence_scope": {
@@ -457,26 +457,26 @@
  },
  "baseline_2_4_by_year": {
   "central": [
-   1729.8,
-   1729.8,
-   1729.8,
-   1729.8,
-   1729.8
+   1684.3,
+   1684.3,
+   1684.3,
+   1684.3,
+   1684.3
   ],
   "low": [
-   788.2,
-   788.2,
-   788.2,
-   788.2,
-   788.2
+   767.5,
+   767.5,
+   767.5,
+   767.5,
+   767.5
   ],
   "high": [
-   3053.1,
-   3053.1,
-   3053.1,
-   3053.1,
-   3053.1
+   2972.9,
+   2972.9,
+   2972.9,
+   2972.9,
+   2972.9
   ]
  },
- "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v5."
+ "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v6."
 }

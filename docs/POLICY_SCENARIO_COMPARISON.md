@@ -52,9 +52,9 @@ Extra homes permitted over 2027–2031, compared with current law. Each reform s
 | ADUs | Like OR & RI (lowest statewide adoption) | 6,330 |
 | ADUs | Like CA (highest statewide adoption; outside the range) | 21,517 |
 | Middle housing | Four-state measured result | 1,570 |
-| Middle housing | All 1–4 unit buildings | 3,943 |
-| Middle housing | Adding 5 and 6 unit buildings | 4,264 |
-| Middle housing | All building sizes | 7,957 |
+| Middle housing | All 1–4 unit buildings | 3,867 |
+| Middle housing | Adding 5 and 6 unit buildings | 4,188 |
+| Middle housing | All building sizes | 7,516 |
 | TOD | Average district place, 11 places (the former central) | 10,230 |
 | TOD | Edge test, the rezoned lots' own gain (5 places) | 3,958 |
 | TOD | Average scaled to a 15% district (11 places) | 12,714 |
@@ -83,7 +83,7 @@ What the side lines mean:
 **Against each reform's own baseline:**
 - ADUs: 7,885 to 14,679 second homes on a baseline of 793. That is 9.9 to 18.5 times what current law would produce.
 - TOD: 3,830 to 16,745 homes on a baseline of 15,343 near stops. That is 25.0% to 109.1% more.
-- Middle housing: −482 to 4,515 homes on the 125,081-home all-housing baseline. That is −0.4% to +3.6%.
+- Middle housing: −482 to 4,515 homes on the 118,148-home all-housing baseline (v6). That is −0.4% to +3.8%.
 - Parking: −46,268 to +19,649 homes on a baseline of 125,081. That is −37.0% to +15.7%.
 
 **How confident we are.**
