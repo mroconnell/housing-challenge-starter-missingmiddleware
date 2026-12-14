@@ -1,0 +1,38 @@
+# ADU rerun: 7 law states only, no Wisconsin permits, no Wisconsin rules (results)
+
+Run 2026-12-14 under [SEVEN_STATES_RERUN_PLAN.md](SEVEN_STATES_RERUN_PLAN.md) (locked at commit 6ee465e1 before
+running). Outputs: `reference/adu_seven_states.csv`, `reference/adu_seven_states_by_state.csv`. Audit review of the
+method pending. Nothing in the tool has changed.
+
+Units: ADU permits in Wisconsin over Years 1–5 (2027–2031). Ranges: typical × exp(± t(5 df) × RMS log miss of the
+6 hidden states).
+
+| Case | Typical | 90% range | Hold-out RMS log miss | Inside (of 6) |
+| --- | ---: | --- | ---: | ---: |
+| Adopted (cities in the fit; extra ADUs over today) | 10,758 | 7,885 to 14,679 | 0.154 | 6 |
+| Step 2 only: version N on the adopted fit | 11,536 | 8,455 to 15,740 | 0.154 | 6 |
+| Step 1 only: cities dropped, Wisconsin side as adopted | 12,315 | 7,780 to 19,493 | 0.228 | 5 |
+| **Main: 7 states only + version N (all ADUs the law produces)** | **13,076** | **8,261 to 20,698** | **0.228** | **5** |
+| Sensitivity: main with no vacant-lot share | 13,601 | 8,674 to 21,328 | 0.223 | 5 |
+| Sensitivity: main minus today's ADUs (adopted current-law baseline, 793) | 12,283 | 7,760 to 19,443 | 0.228 | n/a |
+
+- **Dropping the 5 cities raises the typical figure by 1,557 (+14%) and worsens the hold-out test.** The typical
+  miss rises from about 15% to about 23%, and Oregon falls outside the range built from the other 5 states (predicted
+  1.37, observed 0.90 ADU permits per 1,000 single-family homes a year; log miss +0.42). Five of six misses are
+  over-predictions.
+- **Version N adds about 760 to 780** on either fit: today's ADUs are no longer subtracted.
+- **Overlap with the all-housing baseline:** roughly 0.42 × 793 ≈ 330 of today's ADUs are already in the Census
+  permit counts the baseline uses (assumption from California 2018–2025, not reviewed).
+
+## Each hidden state (main fit)
+
+| State | Observed | Predicted | Log miss | Wisconsin if missed like this | Range from the other 5 | Inside |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Washington | 0.77 | 1.00 | +0.265 | 10,033 | 8,185 to 20,891 | Yes |
+| Oregon | 0.90 | 1.37 | +0.419 | 8,597 | 9,203 to 18,580 | No |
+| Rhode Island | 1.13 | 1.09 | -0.028 | 13,452 | 7,685 to 22,250 | Yes |
+| Massachusetts | 0.92 | 1.17 | +0.235 | 10,341 | 8,068 to 21,194 | Yes |
+| Maine | 1.24 | 1.17 | -0.057 | 13,837 | 7,700 to 22,205 | Yes |
+| Utah | 1.29 | 1.39 | +0.081 | 12,061 | 7,722 to 22,141 | Yes |
+
+Rates are ADU permits per 1,000 single-family homes a year.
