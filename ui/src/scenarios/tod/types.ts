@@ -37,7 +37,7 @@ export interface Statewide {
 }
 export interface Muni {
   id: string; name: string; county: string; metro: string; coded: boolean; homes_near: number; share_near: number;
-  eligible_acres: number; quarter_acres: number; baseline: number; baseline_low: number; baseline_high: number; add: ByScen; add_years: Record<ScenId, number[]>;
+  quarter_acres: number; baseline: number; baseline_low: number; baseline_high: number; add: ByScen; add_years: Record<ScenId, number[]>;
   /** all homes the place is expected to permit under current law, Years 1–5 (shared all-housing baseline) */
   all_baseline: number;
 }
@@ -68,11 +68,9 @@ export interface SensRow {
 export interface HowSure {
   main_baseline: number;
   groups: { id: string; label: string; rows: SensRow[] }[];
-  per_acre: { add: ByScen; wisconsin_uncapped: number; wisconsin_capped: number };
   scale: { metro: string; name: string; own_max: number; own_max_year: number; baseline_per_1000: number;
     peak: Record<ScenId, { year: number; total_per_1000: number; exceeds_own_max: boolean }> }[];
   scale_benchmarks: { observed_max: number; observed_max_metro: string; observed_max_year: number; p95: number };
-  madison_share: { judged: { share: number; low: number; high: number; homes: number; stock: number }; main: { share: number }; scenarios: ByScen };
   trace: { part: string; status: string; text: string }[];
   cannot_tell: { title: string; text: string }[];
   tornado: { central: number; rows: { kind: "current" | "earlier"; id: string; label: string; extra: number; vs_central: number }[] };
@@ -82,13 +80,6 @@ export interface Why {
     note: string | null; dose_far: number | null; per_far: number | null; per_far_low: number | null; per_far_high: number | null; parking: string | null; mandate: string | null }[];
   classification: { city: string; year: string | null; strength: string; data: string; parking: string; mandate: string; use: string }[];
   strength_counts: Record<string, number>;
-  madison: {
-    prediction: { value: number; low: number; high: number }; measured: { value: number; low: number; high: number };
-    main: { value: number; low: number; high: number }; per_far: { measured: number; low: number; high: number; predicted: number };
-    confirmed: boolean;
-    years: { year: number; period: string; treatment: { units: number; rate: number; acres: number }; comparison: { units: number; rate: number; acres: number } }[];
-    ramp: { label: string; value: number }[];
-  };
   sources: { scenario: ScenId; study: string; citation: string; url: string; finding: string; status: string }[];
   /** The Why tab's "In and out of the model" card (scripts/build_tod_bundle.py, build_in_out). */
   in_out: {
