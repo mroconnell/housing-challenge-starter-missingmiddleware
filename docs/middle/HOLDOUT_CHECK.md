@@ -18,3 +18,21 @@ tool's 90% range or any line.
 - **Summary:** each state's miss, and the root-mean-square (RMS) miss over the four, in each unit.
 - **Label:** small sample (4 states; each prediction rests on 3). No reading rule: it reports size of misses only.
 - **Script:** `scripts/middle_holdout_check.py`; output `reference/middle_holdout_check.csv`.
+
+## Results (run 2026-12-14, after the method commit ea063576)
+
+Small sample: 4 states, each predicted from 3. Tool units = extra homes in 2–4 unit buildings in Wisconsin over Years 1–5.
+
+| Held-out state | Actual (per 1,000 SF homes/yr) | Predicted from other 3 | Miss | Miss, tool units (homes) | Miss, log ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Oregon | +0.56 | +0.11 | +0.45 | +3,126 | +0.34 |
+| California | +0.05 | +0.29 | −0.24 | −1,657 | −0.36 |
+| Maine | +0.12 | +0.26 | −0.13 | −937 | −0.05 |
+| Vermont | +0.17 | +0.24 | −0.08 | −532 | +0.08 |
+| **RMS miss** | | | **0.27** | **1,849** | **0.25** |
+
+- **Reading (descriptive only):** a single state's effect can miss the others' average by about 1,850 extra homes
+  over Years 1–5 in Wisconsin terms (RMS), against a 90% range 4,997 homes wide (−482 to +4,515).
+- **Oregon is the outlier:** it gained far more than the other three predict (+3,126 homes). California gained less.
+- Every prediction stays positive; the misses are about size, not direction.
+- Not a new range and no tool change.
