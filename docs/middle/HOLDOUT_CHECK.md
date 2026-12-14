@@ -36,3 +36,16 @@ Small sample: 4 states, each predicted from 3. Tool units = extra homes in 2–4
 - **Oregon is the outlier:** it gained far more than the other three predict (+3,126 homes). California gained less.
 - Every prediction stays positive; the misses are about size, not direction.
 - Not a new range and no tool change.
+
+## Hold-out 90% range (method fixed 2026-12-14 before running; Ryan asked for a range that should hold the right answer 90% of the time)
+
+- **For each held-out state:** prediction = mean of the other three states' rate differences (as above).
+- **Range around it:** the spread of single fake law states, one state at a time, run with that state's own windows
+  (`reference/middle_test1_fakestates.csv`, `mode = real`, M2, reported only, `windows_of` = the held-out state, about
+  33 fake states each). Range = prediction + [fake 5th percentile − fake median, fake 95th percentile − fake median].
+  This is the same chance spread the tool's range uses, at the size of one state instead of a set of four.
+- **Score:** how many of the 4 real states fall inside their own range (0 to 4). Reported in rate units and tool units
+  (extra homes in 2–4 unit buildings, Wisconsin, Years 1–5). Also reported with the log rate ratio.
+- **Limits:** 4 states cannot measure 90% coverage; 4 of 4 is expected about 66% of the time even when the range is
+  right. The range leaves out the uncertainty in the 3-state prediction itself, so it is if anything too narrow.
+- **Script:** `scripts/middle_holdout_check.py` (extended); output `reference/middle_holdout_range.csv`.
