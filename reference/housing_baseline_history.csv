@@ -11642,12 +11642,12 @@ muni:5507953000,Milwaukee city,55079,2016,35.0,6.0,0.0,1010.0,1051.0,assumed_spl
 muni:5507953000,Milwaukee city,55079,2017,7.0,4.0,0.0,704.0,715.0,assumed_split_by_homes
 muni:5507953000,Milwaukee city,55079,2018,39.0,0.0,0.0,717.0,756.0,assumed_split_by_homes
 muni:5507953000,Milwaukee city,55079,2019,15.0,4.0,0.0,174.0,193.0,assumed_split_by_homes
-muni:5507953000,Milwaukee city,55079,2020,34.0,78.0,,,,assumed_split_by_homes
+muni:5507953000,Milwaukee city,55079,2020,34.0,78.0,0.0,0.0,112.0,assumed_split_by_homes
 muni:5507953000,Milwaukee city,55079,2021,28.0,0.0,0.0,176.0,204.0,assumed_split_by_homes
 muni:5507953000,Milwaukee city,55079,2022,42.0,58.0,0.0,76.0,176.0,assumed_split_by_homes
-muni:5507953000,Milwaukee city,55079,2023,61.0,36.0,,,,assumed_split_by_homes
+muni:5507953000,Milwaukee city,55079,2023,61.0,36.0,0.0,0.0,97.0,assumed_split_by_homes
 muni:5507953000,Milwaukee city,55079,2024,72.0,12.0,0.0,152.0,236.0,assumed_split_by_homes
-muni:5507953000,Milwaukee city,55079,2025,63.0,8.0,,,,assumed_split_by_homes
+muni:5507953000,Milwaukee city,55079,2025,63.0,8.0,0.0,0.0,71.0,assumed_split_by_homes
 muni:5507958800,Oak Creek city,55079,2015,34.0,0.0,0.0,365.0,399.0,observed
 muni:5507958800,Oak Creek city,55079,2016,32.0,0.0,4.0,190.0,226.0,observed
 muni:5507958800,Oak Creek city,55079,2017,31.0,0.0,0.0,119.0,150.0,observed
@@ -19386,12 +19386,12 @@ muni:5513153000,Milwaukee city,55131,2016,0.0,0.0,0.0,0.0,0.0,assumed_split_by_h
 muni:5513153000,Milwaukee city,55131,2017,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513153000,Milwaukee city,55131,2018,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513153000,Milwaukee city,55131,2019,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
-muni:5513153000,Milwaukee city,55131,2020,0.0,0.0,,,,assumed_split_by_homes
+muni:5513153000,Milwaukee city,55131,2020,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513153000,Milwaukee city,55131,2021,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513153000,Milwaukee city,55131,2022,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
-muni:5513153000,Milwaukee city,55131,2023,0.0,0.0,,,,assumed_split_by_homes
+muni:5513153000,Milwaukee city,55131,2023,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513153000,Milwaukee city,55131,2024,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
-muni:5513153000,Milwaukee city,55131,2025,0.0,0.0,,,,assumed_split_by_homes
+muni:5513153000,Milwaukee city,55131,2025,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513156450,Newburg village,55131,2015,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513156450,Newburg village,55131,2016,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513156450,Newburg village,55131,2017,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
@@ -19694,12 +19694,12 @@ muni:5513353000,Milwaukee city,55133,2016,0.0,0.0,0.0,0.0,0.0,assumed_split_by_h
 muni:5513353000,Milwaukee city,55133,2017,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513353000,Milwaukee city,55133,2018,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513353000,Milwaukee city,55133,2019,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
-muni:5513353000,Milwaukee city,55133,2020,0.0,0.0,,,,assumed_split_by_homes
+muni:5513353000,Milwaukee city,55133,2020,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513353000,Milwaukee city,55133,2021,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513353000,Milwaukee city,55133,2022,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
-muni:5513353000,Milwaukee city,55133,2023,0.0,0.0,,,,assumed_split_by_homes
+muni:5513353000,Milwaukee city,55133,2023,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513353000,Milwaukee city,55133,2024,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
-muni:5513353000,Milwaukee city,55133,2025,0.0,0.0,,,,assumed_split_by_homes
+muni:5513353000,Milwaukee city,55133,2025,0.0,0.0,0.0,0.0,0.0,assumed_split_by_homes
 muni:5513355050,Mukwonago village,55133,2015,45.729,0.0,0.0,0.0,45.729,assumed_split_by_homes
 muni:5513355050,Mukwonago village,55133,2016,20.432,5.838,0.0,35.027,61.297,assumed_split_by_homes
 muni:5513355050,Mukwonago village,55133,2017,28.216,0.0,0.0,19.459,47.675,assumed_split_by_homes

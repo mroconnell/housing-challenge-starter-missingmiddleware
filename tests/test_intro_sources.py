@@ -79,9 +79,9 @@ class TestIntroSources(unittest.TestCase):
         y = pd.read_csv(REF / "housing_baseline_statewide_by_year.csv")
         y = y[(y.structure_type == "all") & (y.kind == "projected") & y.year.between(2027, 2031)]
         self.assertEqual(len(y), 5)
-        # the Introduction shows the sums of the stored yearly rows (docs/shared/HOUSING_BASELINE.md: 125,081, 56,993 to 220,774)
+        # the Introduction shows the sums of the stored yearly rows (docs/shared/HOUSING_BASELINE.md v6: 118,148, 53,834 to 208,537)
         tot = [round(float(y[k].sum()), 1) for k in ("central", "low", "high")]
-        self.assertEqual([int(v + 0.5) for v in tot], [125081, 56993, 220774])
+        self.assertEqual([int(v + 0.5) for v in tot], [118148, 53834, 208537])
 
     def test_intro_has_no_parking(self):
         src = INTRO.read_text()

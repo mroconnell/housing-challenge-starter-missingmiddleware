@@ -16,8 +16,10 @@ Outputs (committed):
     reference/housing_baseline_window_choice.csv    the test summary and the chosen candidate
     reference/housing_baseline_band.csv             low/high multipliers by structure type (long run)
     reference/housing_baseline_band_recent.csv      the recent-decade held-out band (sensitivity)
-    reference/housing_baseline_milwaukee_check.csv  Milwaukee BPS vs city property file (check)
     reference/housing_baseline_long_run_ratios.csv  1990-2025 five-year outcomes vs flat mean
+    reference/housing_baseline_sensitivity_published.csv  same as the baseline since v6 (kept for readers of v5)
+v6 (owner 2026-12-11): Census only. Every number comes from Census permit files as published; no city data, no
+hand-set gap years, no ACS adjustment. Places with no permit data get 0; places sum to the state total.
 Documented in docs/shared/HOUSING_BASELINE.md.
 """
 from __future__ import annotations
@@ -31,11 +33,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from missing_middleware import housing_baseline as hb  # noqa: E402
 from missing_middleware.foundation import parsers  # noqa: E402
-from missing_middleware.foundation.build import KNOWN_BPS_GAPS  # noqa: E402
 from missing_middleware.paths import PROCESSED, RAW, REFERENCE  # noqa: E402
 
 F = PROCESSED / "foundation"
-MILWAUKEE_AREA = "muni:5507953000"
 LONG_RUN_YEARS = tuple(range(1990, 2026))   # state files used only for the long-run band
 BPS_STATE_URL = "https://www2.census.gov/econ/bps/State/st{y}a.txt"
 
@@ -75,89 +75,6 @@ def read_state_long_run() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def milwaukee_check(hist: pd.DataFrame) -> pd.DataFrame | None:
-    """Milwaukee city: BPS permitted units vs units in buildings by year built from the city's
-    Master Property file (MPROP; only YR_BUILT and NR_UNITS are read). Year built is a
-    completion-side measure, so it lags permits by about one to two years; this is a check
-    of the BPS series, not a replacement."""
-    f = RAW / "milwaukee_mprop" / "mprop.csv"
-    if not f.exists():
-        return None
-    m = pd.read_csv(f, usecols=["YR_BUILT", "NR_UNITS"], low_memory=False)
-    m = m.apply(pd.to_numeric, errors="coerce").dropna()
-    m = m[(m["YR_BUILT"] >= 2015) & (m["YR_BUILT"] <= 2025) & (m["NR_UNITS"] > 0)]
-    m["structure_type"] = pd.cut(m["NR_UNITS"], [0, 1, 2, 4, 1e9], labels=list(hb.TYPES)).astype(str)
-    mp = m.groupby(["YR_BUILT", "structure_type"])["NR_UNITS"].sum().rename("mprop_units_by_year_built")
-    mp.index = mp.index.set_names(["year", "structure_type"])
-    b = hist[hist["area_id"] == MILWAUKEE_AREA].groupby(["year", "structure_type"])["units"].sum(min_count=1)
-    out = pd.concat([b.rename("bps_permitted_units"), mp], axis=1).reset_index()
-    out["year"] = out["year"].astype(int)
-    out["mprop_units_by_year_built"] = out["mprop_units_by_year_built"].fillna(0.0)
-    return out.sort_values(["structure_type", "year"])
-
-
-MKE_BPS_ID = "572000"
-MKE_ADJ_TYPES = ("3_4units", "5plus")
-MKE_ADJ_LABEL = "adjusted_milwaukee_mprop"
-
-
-def milwaukee_mprop_permits() -> pd.Series | None:
-    """Estimated Milwaukee city permits in 3-4 and 5+ unit buildings by permit year (owner
-    decision P8, AQ-048): units in buildings of that size in the city's property file (MPROP)
-    by year built, shifted one year earlier to approximate the permit year. Permit year 2025
-    would need complete 2026 completions, so it is left null. Condominium units are recorded
-    one per parcel in MPROP and so are not counted here, which makes the estimate conservative."""
-    f = RAW / "milwaukee_mprop" / "mprop.csv"
-    if not f.exists():
-        return None
-    m = pd.read_csv(f, usecols=["YR_BUILT", "NR_UNITS"], low_memory=False).apply(pd.to_numeric, errors="coerce").dropna()
-    m = m[(m["NR_UNITS"] >= 3)]
-    m["structure_type"] = pd.cut(m["NR_UNITS"], [2, 4, 1e9], labels=list(MKE_ADJ_TYPES)).astype(str)
-    m["year"] = m["YR_BUILT"].astype(int) - 1
-    s = m[m["year"].between(min(hb.HISTORY_YEARS), max(hb.HISTORY_YEARS) - 1)].groupby(["year", "structure_type"])["NR_UNITS"].sum()
-    idx = pd.MultiIndex.from_product([hb.HISTORY_YEARS, MKE_ADJ_TYPES], names=["year", "structure_type"])
-    s = s.reindex(idx).astype(float).fillna(0.0)
-    s.loc[(max(hb.HISTORY_YEARS), slice(None))] = float("nan")
-    return s
-
-
-def apply_milwaukee_adjustment(hist: pd.DataFrame, xw: pd.DataFrame, est: pd.Series) -> pd.DataFrame:
-    """Replace Milwaukee city's 3-4 and 5+ unit permits (every piece, split as the crosswalk
-    splits the city's BPS row) with the MPROP estimate. Returns the adjusted history with
-    the adjustment recorded in `allocation`."""
-    pieces = xw[(xw["bps_id"] == MKE_BPS_ID) & xw["area_id"].notna()][["area_id", "alloc_share"]]
-    h = hist.copy()
-    for r in pieces.itertuples():
-        for (y, t), v in est.items():
-            m = (h["area_id"] == r.area_id) & (h["year"] == y) & (h["structure_type"] == t)
-            h.loc[m, "units"] = v * r.alloc_share
-            h.loc[m, "allocation"] = MKE_ADJ_LABEL
-    return h
-
-
-def acs_screen(hist: pd.DataFrame) -> pd.DataFrame | None:
-    """Screen for permit under-reporting: homes built 2020 or later in ACS 2020-2024 (B25034_002)
-    against permits 2019-2023. ACS counts completions and lags, so it should normally be below the
-    permits; a place where ACS exceeds permits by more than its margin of error (and by 100+ homes)
-    is flagged as a likely Census permit gap. A flag is a prompt to check, not a correction."""
-    f = RAW / "census_acs5_2024_tbsf" / "acsdt5y2024-b25034.dat"
-    if not f.exists():
-        return None
-    a = parsers.read_acs_sf(f, state_fips="55", sumlevels=("060",))
-    a["area_id"] = "muni:" + a["geoid"]
-    acs = a.set_index("area_id")[["B25034_E002", "B25034_M002"]].rename(
-        columns={"B25034_E002": "acs_built_2020_or_later", "B25034_M002": "acs_moe"})
-    b = hist[hist["year"].between(2019, 2023)].groupby("area_id")["units"].sum(min_count=1).rename("permits_2019_2023")
-    x = acs.join(b, how="inner").reset_index()
-    x["gap"] = x["acs_built_2020_or_later"] - x["permits_2019_2023"]
-    x["flag_possible_permit_gap"] = (x["gap"] > x["acs_moe"]) & (x["acs_built_2020_or_later"] >= 100)
-    # under-reported (audit 2026-11-01): permits below the ACS lower 90% bound of homes built 2020 or later. The ACS
-    # also counts conversions and homes permitted before 2019, so a flag means a large gap, not a small one.
-    x["acs_lower_bound"] = x["acs_built_2020_or_later"] - x["acs_moe"]
-    x["flag_under_reported"] = x["permits_2019_2023"] < x["acs_lower_bound"]
-    return x.sort_values("gap", ascending=False)
-
-
 ALL_STATES_BASIS = ("v4: all 50 other states pooled, five-year all-sizes actual/predicted ratios for start years "
                     "1992-2020, quantile pair calibrated to 90% by leave-one-state-out (method A, "
                     "docs/shared/BASELINE_RANGE_R4_RESULTS.md); one multiplier pair for every size and area")
@@ -176,12 +93,6 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true", help="download the 1990-2014 state files if missing")
-    ap.add_argument("--published", action="store_true",
-                    help="sensitivity: Census as published, no under-reporting screen; writes only "
-                         "reference/housing_baseline_sensitivity_published.csv")
-    ap.add_argument("--mprop-sensitivity", action="store_true",
-                    help="sensitivity: re-apply the retired Milwaukee MPROP fix (v4); writes only "
-                         "reference/housing_baseline_sensitivity_mprop.csv")
     args = ap.parse_args()
     if args.fetch or not (RAW / "census_bps_state" / "st1990a.txt").exists():
         fetch_long_run_state()
@@ -193,7 +104,7 @@ def main() -> None:
     state = pd.concat([pd.DataFrame({"year": st["year"], "structure_type": t, "units": st[c].astype(float)})
                        for t, c in hb.BPS_UNIT_COLS.items()], ignore_index=True)
 
-    long = hb.long_bps(bps, KNOWN_BPS_GAPS)
+    long = hb.long_bps(bps, {})  # v6: Census as published, no hand-set gap years
     by_area = hb.reconcile(hb.allocate(long, xw, alloc), state)
     hist = hb.area_year_type(by_area)
 
@@ -213,23 +124,9 @@ def main() -> None:
         hist[hist["area_id"] == hb.UNALLOCATED][["year", "structure_type", "units"]].rename(columns={"units": "unallocated"}),
         on=["year", "structure_type"])
     rec["check_sum"] = rec["allocated_to_areas"] + rec["unallocated"]
-    gap_years = sorted({y for (_, y) in KNOWN_BPS_GAPS})
-    rec["note"] = ["state total contains Milwaukee city's unreported (zero) series" if (y in gap_years and t in hb.GAP_TYPES) else ""
-                   for y, t in zip(rec["year"], rec["structure_type"])]
-
-    # Milwaukee apartment adjustment (P8, AQ-048): retired in v5, kept only as --mprop-sensitivity
-    hist_published = hist.copy()
-    # v5 (owner 2026-12-09): no city property-file (MPROP) fix for Milwaukee. The fix needed city-only data and
-    # assumptions (lag, land-use filter) and over-counted non-homes (docs/shared/MILWAUKEE_MPROP_CHECK.md).
-    # Milwaukee is now caught by the general ACS under-reporting screen below, which works in any state.
-    # --mprop-sensitivity re-applies the old fix (AQ-048) for comparison only.
-    est = milwaukee_mprop_permits() if args.mprop_sensitivity else None
-    if est is not None:
-        hist = apply_milwaukee_adjustment(hist, xw, est)
-    adj = (hist.groupby(["year", "structure_type"])["units"].sum() -
-           hist_published.groupby(["year", "structure_type"])["units"].sum()).rename("milwaukee_adjustment")
-    rec = rec.merge(adj.reset_index(), on=["year", "structure_type"], how="left")
-    rec["state_adjusted"] = rec["state_published"] + rec["milwaukee_adjustment"]
+    rec["milwaukee_adjustment"] = 0.0      # v6: no Milwaukee adjustment; columns kept so readers of v5 still work
+    rec["state_adjusted"] = rec["state_published"]
+    rec["note"] = ""
 
     # held-out test, window choice, band, projection
     scores = hb.holdout_scores(hist)
@@ -242,29 +139,15 @@ def main() -> None:
     long_bands = hb.long_run_band(lr)   # v3's Wisconsin-only 10th-90th band: kept as a sensitivity (v4)
     bands = all_states_band()           # v4 (owner 2026-11-05 21:24 UTC): all-states 90% range, one multiplier pair
     proj = hb.project(hist, best, bands[bands["structure_type"] != "all"])
-    imp_meta = munis.rename(columns={"context_group": "context"})[["area_id", "context", "housing_units_acs"]]
-    scr0 = acs_screen(hist)  # audit 2026-11-01: under-reporting is a screen on every place, not a hand-written list
-    # the screen runs on every place, Milwaukee included (v5: no MPROP fix, so the screen flags Milwaukee)
-    under = scr0.loc[scr0["flag_under_reported"]].set_index("area_id")["acs_lower_bound"].to_dict() if scr0 is not None else {}
-    if args.published:  # "Census as published": no corrections; the Milwaukee fix and the screen are both corrections,
-        under = {}      # while filling places with no report is not
-    proj = hb.impute_missing(proj, imp_meta, bands[bands["structure_type"] != "all"], under)
-
-    if args.mprop_sensitivity:
-        p5 = proj[proj["in_five_year_total"]].groupby("structure_type")[["low", "central", "high"]].sum()
-        p5.loc["all"] = p5.sum()
-        p5.reset_index().assign(case="Milwaukee from the city property file (retired v4 fix)").round(1).to_csv(
-            REFERENCE / "housing_baseline_sensitivity_mprop.csv", index=False)
-        print(p5.round(0))
-        return
-
-    if args.published:
-        p5 = proj[proj["in_five_year_total"]].groupby("structure_type")[["low", "central", "high"]].sum()
-        p5.loc["all"] = p5.sum()
-        p5.reset_index().assign(case="Census as published (no under-reporting screen)").round(1).to_csv(
-            REFERENCE / "housing_baseline_sensitivity_published.csv", index=False)
-        print(p5.round(0))
-        return
+    # v6: no fill and no ACS screen. Places with no permit data in the window are 0. The statewide total is the Census
+    # state file's flat mean (same window) x 5; place rows are scaled per building size so they sum to it exactly
+    # (a place mean over fewer reported years would otherwise make the sum drift from the state file).
+    win = state[state["year"].between(int(hist["year"].max()) - k_best + 1, int(hist["year"].max()))]
+    target = win.groupby("structure_type")["units"].mean()
+    got = proj[proj["year"] == hb.FORECAST_YEARS[0]].groupby("structure_type")["central"].sum()
+    fac = proj["structure_type"].map(target / got)
+    for c in ("low", "central", "high"):
+        proj[c] = proj[c] * fac
 
     # outputs
     REFERENCE.mkdir(exist_ok=True)
@@ -301,7 +184,7 @@ def main() -> None:
     obs["low"] = obs["central"]
     obs["high"] = obs["central"]
     obs_adj = rec[["year", "structure_type", "state_adjusted"]].rename(columns={"state_adjusted": "central"}).assign(
-        kind="observed_adjusted_for_milwaukee")
+        kind="observed_adjusted_for_milwaukee")  # v6: equals the published total; kind kept for readers of v5
     obs_adj["low"] = obs_adj["central"]
     obs_adj["high"] = obs_adj["central"]
     obs = pd.concat([obs, obs_adj], ignore_index=True)
@@ -310,7 +193,7 @@ def main() -> None:
     sw = pd.concat([obs, p], ignore_index=True)[["year", "structure_type", "kind", "low", "central", "high"]]
     allt = sw.groupby(["year", "kind"])[["low", "central", "high"]].sum().reset_index().assign(structure_type="all")
     sw = pd.concat([sw, allt], ignore_index=True).sort_values(["year", "structure_type"])
-    sw.round(1).to_csv(REFERENCE / "housing_baseline_statewide_by_year.csv", index=False)
+    sw.round(3).to_csv(REFERENCE / "housing_baseline_statewide_by_year.csv", index=False)
 
     rec.round(3).to_csv(REFERENCE / "housing_baseline_reconciliation.csv", index=False)
     scores.round(4).to_csv(REFERENCE / "housing_baseline_holdout.csv", index=False)
@@ -320,12 +203,10 @@ def main() -> None:
                       "outcomes (sensitivity)").round(4).to_csv(REFERENCE / "housing_baseline_band_wisconsin_v3.csv", index=False)
     recent_band.assign(candidate=best, basis="held-out years 2019-2022 origins, min-max (sensitivity)").round(4).to_csv(
         REFERENCE / "housing_baseline_band_recent.csv", index=False)
-    scr = acs_screen(hist)
-    if scr is not None:
-        scr.round(1).to_csv(REFERENCE / "housing_baseline_acs_screen.csv", index=False)
-    mk = milwaukee_check(hist_published)
-    if mk is not None:
-        mk.to_csv(REFERENCE / "housing_baseline_milwaukee_check.csv", index=False)
+    p5 = proj[proj["in_five_year_total"]].groupby("structure_type")[["low", "central", "high"]].sum()
+    p5.loc["all"] = p5.sum()
+    p5.reset_index().assign(case="Census as published (same as the baseline since v6)").round(1).to_csv(
+        REFERENCE / "housing_baseline_sensitivity_published.csv", index=False)
     lr.round(4).to_csv(REFERENCE / "housing_baseline_long_run_ratios.csv", index=False)
 
     tot = sw[(sw["structure_type"] == "all") & sw["year"].isin(hb.FORECAST_YEARS)][["low", "central", "high"]].sum()
