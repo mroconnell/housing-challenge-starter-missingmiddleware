@@ -732,7 +732,8 @@ def build_checks(sw: dict) -> list[dict]:
     n_sets, n_at = h["fake_sets"], h["fake_sets_at_or_above"]
     R = sw["range90"]
     fake = {"id": "fake_stops", "title": "Fake stops",
-            "text": (f"In each of the 11 study places, we picked stops that got no reform at random and treated them as if "
+            "text": (f"In each of the 11 study places (Seattle's two rezonings counted separately), we picked stops that got no "
+                     "reform at random and treated them as if "
                      f"rezoned, {n_sets:,} times. Only {n_at} of the {n_sets:,} fake sets were as big as the real result, so "
                      "the real result stands out from chance. The projected range is built from the spread of these fakes."),
             "range": {"low": whole(R["low"]), "high": whole(R["high"]), "unit": RANGE_UNIT},
