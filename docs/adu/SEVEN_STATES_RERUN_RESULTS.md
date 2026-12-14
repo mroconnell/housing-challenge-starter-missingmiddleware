@@ -36,3 +36,15 @@ Units: ADU permits in Wisconsin over Years 1–5 (2027–2031). Ranges: typical 
 | Utah | 1.29 | 1.39 | +0.081 | 12,061 | 7,722 to 22,141 | Yes |
 
 Rates are ADU permits per 1,000 single-family homes a year.
+
+## Post hoc: Seattle only dropped (run after seeing the results above)
+
+Not in the locked plan. Keeps the 4 cities with open-licence permit data (Portland, Austin, Denver, Minneapolis) and
+drops Seattle (its OPCD report states no terms). Same code with `CITIES = ("seattle",)`.
+
+| Case | Typical | 90% range | Hold-out RMS log miss | Inside (of 6) |
+| --- | ---: | --- | ---: | ---: |
+| Seattle dropped, Wisconsin side as adopted | 11,246 | 8,060 to 15,690 | 0.165 | 6 |
+| Seattle dropped + version N | 12,018 | 8,614 to 16,767 | 0.165 | 6 |
+
+Log misses: WA +0.221, OR +0.253, RI −0.030, MA +0.199, ME −0.102, UT −0.002.
