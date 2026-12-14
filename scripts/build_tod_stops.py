@@ -78,6 +78,7 @@ def load_ntm():
     stops = pd.concat([pd.DataFrame(json.loads((D / "ntm" / "stops.json").read_text())),
                        pd.DataFrame(json.loads(LOC["stops"].read_text()))], ignore_index=True)
     stops["ntd_id"] = stops["ntd_id"].astype(str)
+    stops = stops.drop_duplicates(subset=["ntd_id", "stop_id"])   # the two NTM files share no stop today (checked 2026-12-14)
     # Boarding points only: location_type 0, blank or 'Null' (stations and entrances dropped).
     lt = stops["location_type"].fillna("").astype(str).str.strip()
     stops = stops[lt.isin(["0", "", "Null"]) & ~stops["ntd_id"].isin(excluded)].copy()

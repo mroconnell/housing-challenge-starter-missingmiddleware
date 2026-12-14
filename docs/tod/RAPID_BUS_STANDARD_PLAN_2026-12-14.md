@@ -263,11 +263,11 @@ as a long-name "Rapid" candidate. Under the locked rule no Wisconsin route passe
 
 | Route | Step 1 NTD RB | Step 2 match | Served-by (GTFS) | Peak 7–9 am weekday, longest gap by direction |
 |---|---|---|---|---|
-| Madison Route A | yes | check (not clean) | 84 of 138 line-rule stops (61%) | 16 and 15 min (2026-12-11), so it fails "15 or better" by one minute in one direction |
+| Madison Route A | yes | check (not clean) | 84 of 138 line-rule stops (61%) | 16 and 15 min (2026-12-11): just misses the NTD 15-minute line |
 | MCTS CONNECT 1 | **no** | not run | 33 of 77 line-rule stops (43%) | 10 and 10 min (MCTS feed, 2025-06-20) |
 
-**Verdict against amendment 2: the BRT rule does not pan out.** No Wisconsin bus route passes all three tests.
-Route A fails the clean match and misses the headway test by one minute. CONNECT 1 is not NTD RB. **The fallback is
+**Verdict against amendment 2: the BRT rule does not pan out.** No Wisconsin bus route passes all three tests. (Amendment 2 was written after the name-match table was seen.)
+Route A fails the clean match and just misses the NTD 15-minute line (16 minutes in one direction). CONNECT 1 is not NTD RB. **The fallback is
 rail and streetcar only.**
 
 **Tiers (stations merged at 75 m; central = 34.2136 × acres ÷ 100 × 5; range = run ends × acres ÷ 299.0):**
