@@ -1,0 +1,15 @@
+{
+  "title": "Portland TOD station-area inputs, de-identified (events_portland_2020.parquet)",
+  "case": "portland_2020",
+  "contents": "one row per new-home record placed on a lot (r2_zeroed: R2 zeroed it on the counted table)",
+  "rows": 9567,
+  "built": "2026-12-14",
+  "licence": "ODC PDDL 1.0",
+  "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "credit": "City of Portland, PortlandMaps Open Data (PDDL 1.0); adapted (derived and de-identified)",
+  "apache_note": "Not covered by the repository's Apache-2.0 licence",
+  "derived_from": "data/processed/tod_station_area/events_portland_2020.parquet",
+  "rehost_basis": "Source terms read 2026-12-14 (docs/tod/REHOST_TERMS_CHECK_2026-12-14.md); owner request 2026-12-14",
+  "sha256": "8b92a8ef157ac33cf62eb3a9db41cbaba2030de7e9062ee18bd64e9f6d88a505",
+  "r2_zeroed_events": 0
+}
