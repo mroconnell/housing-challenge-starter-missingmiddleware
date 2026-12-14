@@ -64,5 +64,50 @@
  "notes": [
   "Trend-adjusted view (post hoc): projecting each state's pre-law trend forward, the after-law years fall below it.",
   "Weakest point: the West comparison group is thin (85 places reporting every year) and lumpy."
+ ],
+ "checks": [
+  {
+   "id": "fake_law",
+   "title": "Fake law test",
+   "text": "We ran the same comparison on 10,000 sets of 4 states that passed no law. The real four states' result sits inside the spread of those fakes, so the evidence can't tell yet whether the law adds homes.",
+   "range": {
+    "low": -482,
+    "high": 4515,
+    "unit": "extra homes in 2–4 unit buildings, Years 1–5"
+   }
+  },
+  {
+   "id": "holdout",
+   "title": "Hold Out Prediction",
+   "text": "We hid each law state in turn and predicted it from the other three. The typical miss is about 1,849 extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than predicted; California, Maine and Vermont gained less. Every state's actual and predicted effect is positive. Small sample: 4 states.",
+   "rms_miss": 1849,
+   "unit": "extra homes in 2–4 unit buildings, Years 1–5",
+   "rows": [
+    {
+     "state": "Oregon",
+     "actual": 3914,
+     "predicted": 788,
+     "miss": 3126
+    },
+    {
+     "state": "California",
+     "actual": 327,
+     "predicted": 1984,
+     "miss": -1657
+    },
+    {
+     "state": "Maine",
+     "actual": 867,
+     "predicted": 1804,
+     "miss": -937
+    },
+    {
+     "state": "Vermont",
+     "actual": 1171,
+     "predicted": 1703,
+     "miss": -532
+    }
+   ]
+  }
  ]
 }

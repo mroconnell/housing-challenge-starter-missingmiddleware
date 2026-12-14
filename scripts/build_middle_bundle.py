@@ -30,7 +30,7 @@ INPUTS = [
     "reference/middle_model_statewide_by_year.csv", "reference/middle_model_lines_2027_2031.csv",
     "reference/middle_model_stronger_band.csv", "reference/middle_model_by_area.csv",
     "reference/middle_test1_summary.csv", "reference/housing_baseline_statewide_by_year.csv",
-    "reference/middle_in_out.csv", "reference/middle_test1_states.csv",
+    "reference/middle_in_out.csv", "reference/middle_test1_states.csv", "reference/middle_holdout_check.csv",
 ]
 
 
@@ -210,6 +210,24 @@ def build() -> Path:
         "Weakest point: the West comparison group is thin (85 places reporting every year) and lumpy.",
     ]}
     howsure["bars"] = howsure["bars"] + inputs
+    # Two checks side by side (Ryan, 2026-12-14): the fake-law test behind the range, and the hold-out prediction.
+    ho = pd.read_csv(REF / "middle_holdout_check.csv")
+    rms = ho[ho["state"].str.startswith("RMS")].iloc[0]
+    st_rows = ho[~ho["state"].str.startswith("RMS")]
+    howsure["checks"] = [
+        {"id": "fake_law", "title": "Fake law test",
+         "text": ("We ran the same comparison on 10,000 sets of 4 states that passed no law. The real four states' result "
+                  "sits inside the spread of those fakes, so the evidence can't tell yet whether the law adds homes."),
+         "range": {"low": core["lower"], "high": core["upper"], "unit": "extra homes in 2–4 unit buildings, Years 1–5"}},
+        {"id": "holdout", "title": "Hold Out Prediction",
+         "text": (f"We hid each law state in turn and predicted it from the other three. The typical miss is about "
+                  f"{whole(rms['miss_tool']):,} extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than "
+                  "predicted; California, Maine and Vermont gained less. Every state's actual and predicted effect is "
+                  "positive. Small sample: 4 states."),
+         "rms_miss": whole(rms["miss_tool"]), "unit": "extra homes in 2–4 unit buildings, Years 1–5",
+         "rows": [{"state": r.state, "actual": whole(r.actual_tool), "predicted": whole(r.predicted_tool),
+                   "miss": whole(r.miss_tool)} for r in st_rows.itertuples()]},
+    ]
     why = {"evidence": [
         doc("docs/middle/TEST_PLAN_LOCKED.md", "Locked test plan"),
         doc("docs/middle/TEST1_RESULTS.md", "Test 1: four law states vs similar places"),
