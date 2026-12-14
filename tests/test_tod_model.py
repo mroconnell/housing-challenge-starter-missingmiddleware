@@ -165,7 +165,7 @@ class TestNetSizing(unittest.TestCase):
             for name in ("tod_model_by_county.csv", "tod_model_by_assembly_district.csv", "tod_model_by_senate_district.csv"):
                 d = read(name)
                 self.assertAlmostEqual(d[d.scenario == sid].add_2027_2031.sum(), r.addition, delta=1.0, msg=name)
-                self.assertAlmostEqual(d[d.scenario == sid].baseline_near_central_2027_2031.sum(), 15_342.82, delta=1.0, msg=name)
+                self.assertAlmostEqual(d[d.scenario == sid].baseline_near_central_2027_2031.sum(), 11_525.50, delta=1.0, msg=name)  # baseline v6 (was 15,342.82 on v5)
         yrs = st[st.year != "2027-2031"].groupby("scenario").addition.sum()
         for sid, v in yrs.items():
             self.assertAlmostEqual(v, net.loc[sid, "addition"], delta=0.01)
