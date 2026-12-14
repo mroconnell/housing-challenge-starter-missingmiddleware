@@ -27,7 +27,7 @@ if terms allow, replaced by a scripted source, or used for development only. Che
 ## 4. Tool shell
 
 - No hand-typed data. Every number on the screens comes from a bundle or a reference file.
-- One typed constant, `ALL_HOUSING_BASELINE_2027_2031 = 125081` in `ui/src/range.ts`. It is checked by tests against the shared baseline file.
+- One typed constant, `ALL_HOUSING_BASELINE_2027_2031 = 118148` in `ui/src/range.ts`. It is checked by tests against the shared baseline file.
 
 ## 5. Audit's two checks
 

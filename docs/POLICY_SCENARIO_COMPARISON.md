@@ -19,25 +19,25 @@ Development fee reduction is not modelled. Middle housing follows its locked pla
 
 **Comparing them fairly.** The three finished reforms count different things against different baselines:
 - the ADU baseline is 793 second homes on single-family lots statewide over 2027–2031;
-- the parking baseline is 125,081 new homes of all kinds statewide over 2027–2031; its range is 56,993 to 220,774 homes (aims at 90%; shared baseline v5, 2026-12-09). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested.
-- the TOD baseline is 15,343 new homes of all kinds near major transit stops over 2027–2031.
+- the all-housing baseline (parking's) is 118,148 new homes of all kinds statewide over 2027–2031; its range is 53,834 to 208,537 homes (aims at 90%; shared baseline v6, Census only, 2026-12-14; v5 was 125,081). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested.
+- the TOD baseline is 11,525 new homes of all kinds near major transit stops over 2027–2031 (on v6; 15,343 on v5).
 
 So this comparison puts every reform on two common footings:
-- **as a share of the all-housing baseline**: additional permits ÷ the 125,081 homes Wisconsin is expected to permit over 2027–2031 under current law;
+- **as a share of the all-housing baseline**: additional permits ÷ the 118,148 homes Wisconsin is expected to permit over 2027–2031 under current law;
 - **per 1,000 existing homes**: additional permits over 2027–2031 ÷ Wisconsin's 2,778,572 housing units (ACS 2020–2024, table B25002) × 1,000.
 
-The ADU share is an approximate size comparison, not a strict share: the Census permit count behind the 125,081 misses many ADUs, especially those built inside or attached to an existing house.
+The ADU share is an approximate size comparison, not a strict share: the Census permit count behind the 118,148 misses many ADUs, especially those built inside or attached to an existing house.
 
 # Results: 90% Ranges
 
 Extra homes permitted over 2027–2031, compared with current law. Each reform shows only its 90% range (uniform display, owner 2026-11-05; all four reforms on main since 2026-11-11; [UNIFORM_DISPLAY_SPEC.md](UNIFORM_DISPLAY_SPEC.md)). The reforms are listed in a fixed order, not ranked. No single number stands for a reform's result. The side lines below the table give context.
 
-| Reform | 90% range, extra homes, 2027–2031 | Low and high as a share of the 125,081-home all-housing baseline | Low and high per 1,000 existing homes (five-year total) | How the range is built | Coverage |
+| Reform | 90% range, extra homes, 2027–2031 | Low and high as a share of the 118,148-home all-housing baseline | Low and high per 1,000 existing homes (five-year total) | How the range is built | Coverage |
 | --- | --- | ---: | ---: | --- | --- |
-| **ADUs** (ADU permits: second homes on single-family lots) | 7,885 to 14,679 | 6.3% to 11.8% of the 125,081 all-housing baseline (not of the 793 ADU baseline) | 2.8 to 5.3 | Held-out prediction error: how far the model missed each of 6 statewide-law states it had not seen (root mean square log error 0.155 × t at 5 degrees of freedom, 2.015). Vermont is out per the owner rule (2026-12-10; [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)) | Checked on 6 states: 6 of 6 inside; too few to measure a factor, so not widened |
-| **Middle housing** (extra homes in 2–4 unit buildings) | −482 to 4,515 | −0.4% to 3.6% | −0.2 to 1.6 | The real four-state result (Oregon, California, Maine, Vermont against similar places) placed against 10,000 sets of 4 fake law states from 34 comparison states, times Wisconsin's 1,839,569 single-family homes | Built from fake-law estimates; not widened |
-| **TOD** | 3,830 to 16,745 | 3.1% to 13.4% | 1.4 to 6.0 | The real 11-place result (study-set run of 2026-12-11, set 1) placed against 10,000 sets of fake reform stops (stops that got no reform, treated as if rezoned) | Built from fake-law estimates, so not widened; 35 of 10,000 fake sets as big as the real result |
-| **Parking** | −46,268 to +19,649 | −37.0% to +15.7% | −16.7 to +7.1 | Measured average of 74 repeal places (−1.15 per 1,000 existing homes a year) plus the spread of 20,000 placebo sets, times Wisconsin's eligible homes | Not checked against real outcomes |
+| **ADUs** (ADU permits: second homes on single-family lots) | 7,885 to 14,679 | 6.7% to 12.4% of the 118,148 all-housing baseline (not of the 793 ADU baseline) | 2.8 to 5.3 | Held-out prediction error: how far the model missed each of 6 statewide-law states it had not seen (root mean square log error 0.155 × t at 5 degrees of freedom, 2.015). Vermont is out per the owner rule (2026-12-10; [VERMONT_OUT_RESULTS.md](adu/VERMONT_OUT_RESULTS.md)) | Checked on 6 states: 6 of 6 inside; too few to measure a factor, so not widened |
+| **Middle housing** (extra homes in 2–4 unit buildings) | −482 to 4,515 | −0.4% to 3.8% | −0.2 to 1.6 | The real four-state result (Oregon, California, Maine, Vermont against similar places) placed against 10,000 sets of 4 fake law states from 34 comparison states, times Wisconsin's 1,839,569 single-family homes | Built from fake-law estimates; not widened |
+| **TOD** | 3,830 to 16,745 | 3.2% to 14.2% | 1.4 to 6.0 | The real 11-place result (study-set run of 2026-12-11, set 1) placed against 10,000 sets of fake reform stops (stops that got no reform, treated as if rezoned) | Built from fake-law estimates, so not widened; 35 of 10,000 fake sets as big as the real result |
+| **Parking** | −46,268 to +19,649 | −39.2% to +16.6% | −16.7 to +7.1 | Measured average of 74 repeal places (−1.15 per 1,000 existing homes a year) plus the spread of 20,000 placebo sets, times Wisconsin's eligible homes | Not checked against real outcomes |
 
 - **ADUs: law-side error only.** The range leaves out Wisconsin-side inputs:
   - today's rates where they are assumed. 72% of the addition is in such places; the codings tested move the result from 9,592 to 11,085.
@@ -84,7 +84,7 @@ What the side lines mean:
 - ADUs: 7,885 to 14,679 second homes on a baseline of 793. That is 9.9 to 18.5 times what current law would produce.
 - TOD: 3,830 to 16,745 homes on a baseline of 15,343 near stops. That is 25.0% to 109.1% more.
 - Middle housing: −482 to 4,515 homes on the 118,148-home all-housing baseline (v6). That is −0.4% to +3.8%.
-- Parking: −46,268 to +19,649 homes on a baseline of 125,081. That is −37.0% to +15.7%.
+- Parking: −46,268 to +19,649 homes on a baseline of 118,148. That is −39.2% to +16.6%.
 
 **How confident we are.**
 
@@ -167,15 +167,15 @@ Each scenario's answer is "with the reform minus without it". This table lines u
 | Scenario | What the baseline counts | In the tool | Tested alternative | Status |
 | --- | --- | ---: | ---: | --- |
 | ADUs | ADU permits on single-family lots | 793 | 793 (same pace plus the trend of no-law places; was 535 at today's pace) | Adopted 2026-10-31 (AQ-065). The trend model scored better; it lowers the law's addition by about 233 ([NO_REFORM_R1_RESULTS.md](adu/NO_REFORM_R1_RESULTS.md)) |
-| TOD | Homes permitted in station areas | 15,343; range 6,991 to 27,081 (v5 statewide pair applied to this area; aims at 90% for the state total, not tested for this area) | 18,558 (re-based on v4; not adopted) | On shared baseline v5 |
-| Parking | All permitted homes, statewide | 125,081 | 119,750 (boosted trees; owner-approved side case) | Same pace kept as the main rule. It ran 22% low in Wisconsin's 2021–2025; the trees expect some of the recent pace to fade ([NO_REFORM_MODEL_RESULTS.md](parking/NO_REFORM_MODEL_RESULTS.md)) |
+| TOD | Homes permitted in station areas | 11,525; range 5,251 to 20,342 (statewide pair applied to this area; aims at 90% for the state total, not tested for this area) | 18,558 (re-based on v4; not adopted) | On shared baseline v6 (15,343 on v5) |
+| Parking | All permitted homes, statewide | 118,148 (v6; 125,081 on v5) | 119,750 (boosted trees, on v5; owner-approved side case) | Same pace kept as the main rule. It ran 22% low in Wisconsin's 2021–2025; the trees expect some of the recent pace to fade ([NO_REFORM_MODEL_RESULTS.md](parking/NO_REFORM_MODEL_RESULTS.md)) |
 
-- **Nesting checks.** TOD's station-area baseline (15,343) is below the statewide total (125,081): about 12% of it. ADU's 793 is under 1% of the statewide total (0.6%).
+- **Nesting checks.** TOD's station-area baseline (11,525) is below the statewide total (118,148): about 10% of it. ADU's 793 is under 1% of the statewide total (0.7%).
 - **ADUs need a place-by-place baseline.** A statewide no-law level from other states' cities would give 4,390 ADU permits, about 5.5 times the tool's 793. Those cities are much more active than typical Wisconsin places.
 
 # Net Added Homes, Statewide (in progress)
 
-Owner ask (2026-10-31): permits after each reform minus permits with no reform, Wisconsin, 2027–2031, on the shared all-housing baseline (125,081 homes; 119,379 as published).
+Owner ask (2026-10-31): permits after each reform minus permits with no reform, Wisconsin, 2027–2031, on the shared all-housing baseline (118,148 homes, Census as published; v6).
 
 | Scenario | 90% range | Former lines (lower, central, upper) | Source |
 | --- | --- | --- | --- |

@@ -34,9 +34,9 @@ All three reforms count **housing units in issued building permits**, at the dat
 | Reform | Outcome counted | Current-law baseline, 2027–2031 | Rate denominator used inside the reform |
 | --- | --- | --- | --- |
 | ADUs | **Second homes on single-family lots**: ADUs plus single-family-to-duplex conversions on a lot that already has a home (AQ-032, AQ-039) | 793 permits statewide (today's rates, rising 7.3% a year; AQ-065) | Per 1,000 single-family (one-unit detached) homes: 1,839,569 homes (ACS 2020–2024, table B25024) |
-| Middle housing | **Extra homes in 2–4 unit buildings** (the range); other building sizes as side lines | 125,081 permits statewide (the shared all-housing baseline) | Per 1,000 single-family homes (1,839,569) |
+| Middle housing | **Extra homes in 2–4 unit buildings** (the range); other building sizes as side lines | 118,148 permits statewide (the shared all-housing baseline, v6) | Per 1,000 single-family homes (1,839,569) |
 | TOD | **All new housing units near major transit stops** | 15,343 permits in the station areas | Share of the 313,564 homes (2020 census) in the station areas |
-| Parking | **All new housing units**, every building size | 125,081 permits statewide, range 56,993 to 220,774 (aims at 90%; shared all-housing baseline v5, 2026-12-09). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested. | Per 1,000 existing homes of all types (ACS 2020–2024, table B25002) |
+| Parking | **All new housing units**, every building size | 118,148 permits statewide, range 53,834 to 208,537 (aims at 90%; shared baseline v6, Census only, 2026-12-14). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested. | Per 1,000 existing homes of all types (ACS 2020–2024, table B25002) |
 
 The parking and TOD baselines come from one shared all-housing baseline built from the Census Building Permits Survey ([HOUSING_BASELINE.md](shared/HOUSING_BASELINE.md)). The ADU baseline comes from local permit records and coded local rules, because the Census survey does not say whether a new home was added to a lot that already had one. The [Policy Scenario Comparison](POLICY_SCENARIO_COMPARISON.md) puts all three on a common footing: additional permits over 2027–2031, as a share of the 125,081-permit all-housing baseline and per 1,000 existing Wisconsin homes.
 
@@ -549,11 +549,11 @@ The tool estimates how many more homes would be permitted in Wisconsin over 2027
 
 **Shared reporting units (AQ-054).** For comparison across reforms, the TOD scenarios are restated against the statewide all-housing baseline and on Wisconsin's ACS 2020–2024 home count. These figures are not stacked or added to the other reforms.
 
-| Scenario | Extra homes permitted a year, statewide | As a share of the statewide all-housing baseline (125,081 homes over 2027–2031; shared baseline v5) | As a share of Wisconsin's 2,778,572 homes (ACS 2020–2024) |
+| Scenario | Extra homes permitted a year, statewide | As a share of the statewide all-housing baseline (118,148 homes over 2027–2031; shared baseline v6) | As a share of Wisconsin's 2,778,572 homes (ACS 2020–2024) |
 | --- | --- | --- | --- |
-| Lower: the rezoned parcels' own gain only (3,958 over five years) | about 792 | 3.2% | 0.14% |
-| Central: the average district place, across about 12% of lots within ¼ mile of transit (10,230) | about 2,046 | 8.2% | 0.37% |
-| Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit (12,714) | about 2,543 | 10.2% | 0.46% |
+| Lower: the rezoned parcels' own gain only (3,958 over five years) | about 792 | 3.4% | 0.14% |
+| Central: the average district place, across about 12% of lots within ¼ mile of transit (10,230) | about 2,046 | 8.7% | 0.37% |
+| Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit (12,714) | about 2,543 | 10.8% | 0.46% |
 
 The station-area shares (1.3%, 3.2% and 4.0% of the 313,564 homes near stops) stay on the 2020 census count, because the station areas are built from census blocks.
 
