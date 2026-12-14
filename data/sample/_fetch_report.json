@@ -155,12 +155,6 @@
     "fetched_at": "2026-12-09T23:46:50+00:00",
     "error": "URLError: <urlopen error timed out>"
   },
-  "pleasant_prairie_permits": {
-    "status": "error",
-    "rows": 0,
-    "fetched_at": "2026-12-09T23:51:47+00:00",
-    "error": "HTTPError: HTTP Error 500: Internal Server Error"
-  },
   "ri_rigis": {
     "status": "ok",
     "rows": 5,

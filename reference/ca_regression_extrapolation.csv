@@ -1,7 +1,7 @@
 extrapolation,areas,homes,central_additional
-ca_tail,1108,1120880,863.6
-ca_tail+size_below_ca_min,75,2577,1.5
-inside,278,514493,1344.5
+ca_tail,1108,1120880,821.4
+ca_tail+size_below_ca_min,75,2577,1.3
+inside,278,514493,1299.4
 inside+size_below_ca_min,6,187,0.4
-outside_ca_range,407,198809,126.0
-outside_ca_range+size_below_ca_min,51,2623,1.3
+outside_ca_range,407,198809,116.3
+outside_ca_range+size_below_ca_min,51,2623,1.2

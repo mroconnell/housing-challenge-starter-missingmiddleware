@@ -1,10 +1,11 @@
 """Green Bay city: monthly "Detail Summary of Projects Issued" building reports (2022-2025).
 
 The city posts one PDF per month in its Archive Center ("Building Reports", AMID=46,
-https://www.greenbaywi.gov/625/Building-Reports). The live site sits behind a Cloudflare
-browser challenge, so plain HTTP gets 403; the files are fetched from the Internet Archive's
-copies of the same Archive Center URLs (public GETs, original bytes via the `id_` form).
-The Archive holds every month from January 2022 to June 2024, August-December 2024 and
+https://www.greenbaywi.gov/625/Building-Reports). Since 2026-12-11 the files are fetched from
+the city's own Archive Center (/ArchiveCenter/ViewFile/Item/<ADID>), which now answers plain
+HTTP; robots.txt does not bar that path. Earlier builds used Internet Archive copies, because the
+site then sat behind a browser challenge; all 39 city files are byte-identical to those copies.
+The file list is the one the Archive held: every month from January 2022 to June 2024, August-December 2024 and
 February 2025, plus the full-year detail reports for 2022, 2023 and 2024 (same layout, every
 project of the year). July 2024 records are taken from the 2024 yearly report (dated 2024-07-01).
 January 2025 and March-December 2025 were never captured, so 2025 holds February only.
@@ -35,15 +36,17 @@ META = {
     "geoids": ["5500931000"],
     "source_url": "https://www.greenbaywi.gov/625/Building-Reports",
     "source_desc": "monthly and yearly 'Detail Summary of Projects Issued' building report PDFs from the "
-                   "city Archive Center, fetched from Internet Archive captures (live site blocks non-browser clients)",
+                   "city Archive Center, fetched from the city's site (switched from Internet Archive captures "
+                   "2026-12-11, owner; all 39 files byte-identical to the earlier captures)",
     "stage": "issued",
-    "license": "public record (no stated licence); copies from web.archive.org",
+    "license": "public record (no stated licence); fetched live from www.greenbaywi.gov, not rehosted",
     "method": "ADU/sf-to-duplex text rules on every issued project, plus manual review of every new "
               "1-2 family dwelling (lot checked against 2019 tax-roll improvements and raze permits) and every "
               "'unit'/'apartment'/'duplex'/'kitchen'/conversion record.",
 }
 
-# (month key, Archive Center ADID, Internet Archive timestamp, original URL)
+# (month key, Archive Center ADID, Internet Archive timestamp of the earlier capture (record only), original URL)
+CITY_FILE_URL = "https://www.greenbaywi.gov/ArchiveCenter/ViewFile/Item/{adid}"
 FILES = [
     ("2022-01", 622, "20221218153305", "https://greenbaywi.gov/Archive.aspx?ADID=622"),
     ("2022-02", 624, "20221218153302", "https://greenbaywi.gov/Archive.aspx?ADID=624"),
@@ -102,11 +105,11 @@ def fetch(raw_dir: Path, log=print) -> dict:
     for key, adid, ts, orig in FILES:
         name = f"gb_building_report_{key}.pdf"
         path = raw_dir / name
-        url = f"https://web.archive.org/web/{ts}id_/{orig}"
+        url = CITY_FILE_URL.format(adid=adid)
         if not path.exists():
             log(f"fetch {key} {url}")
             data = b""
-            for attempt in range(6):  # the Archive refuses connections when hit quickly
+            for attempt in range(6):  # the host sometimes times out; retry with a pause
                 try:
                     data = fu.get(url, tries=2)
                     break

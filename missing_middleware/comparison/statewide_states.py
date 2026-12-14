@@ -373,22 +373,20 @@ SERIES: dict[str, dict] = {
         denominator=("places_c1_excluding", ("53", ("5363000",))),
         source="OFM ofm_april1_postcensal_permits_1990-present.xlsx, column 'Permitted Accessory Dwelling units'",
         status="observed",
-        counts={2011: 101, 2012: 91, 2013: 91, 2014: 169, 2015: 140, 2016: 156, 2017: 243, 2018: 256,
-                2019: 306, 2020: 368, 2021: 379, 2022: 416, 2023: 617, 2024: 717, 2025: 861, 2026: 888}),
+        counts={}),
     "WA_statewide": dict(
         state="WA", geography="Washington, all jurisdictions",
         measure="ADU permits", year_basis="OFM estimate year (Apr 2 of prior year to Apr 1)",
         denominator=("state", "53"),
         source="OFM permits workbook; unincorporated areas report ADUs only from EY2021, so only 2021+ is used",
         status="observed",
-        counts={2021: 1253, 2022: 1604, 2023: 2110, 2024: 2169, 2025: 2216, 2026: 2133}),
+        counts={}),
     "WA_spokane": dict(
         state="WA", geography="Spokane city, WA", measure="ADU permits",
         year_basis="OFM estimate year (Apr 2 of prior year to Apr 1)",
         denominator=("place", "5367000"),
         source="OFM permits workbook, City Name = Spokane", status="observed",
-        counts={2011: 4, 2012: 2, 2013: 3, 2014: 5, 2015: 0, 2016: 6, 2017: 6, 2018: 9, 2019: 12,
-                2020: 6, 2021: 5, 2022: 18, 2023: 46, 2024: 24, 2025: 28, 2026: 40}),
+        counts={}),
     "OR_panel32_exPortland": dict(
         state="OR", geography="32 Oregon cities over 10,000 reporting every year 2018-2022, excluding Portland",
         measure="ADU permits", year_basis="calendar year",
@@ -428,25 +426,25 @@ SERIES: dict[str, dict] = {
         ))),
         source="DLCD HB 4006 annual summaries 2018-2022 (ADU permitted column), city rows parsed from PDF; state totals 795, 657, 544, 605, 640",
         status="observed",
-        counts={2018: 166, 2019: 289, 2020: 357, 2021: 333, 2022: 335}),
+        counts={}),
     "RI_statewide": dict(
         state="RI", geography="Rhode Island, reporting municipalities", measure="ADU permits",
         year_basis="calendar year", denominator=("state", "44"),
         source="RI EOH 4th annual ADU report (2026), Attachment 3; 2025: 32 of 39 municipalities reported",
         status="observed",
-        counts={2021: 62, 2022: 53, 2023: 71, 2024: 163, 2025: 262}),
+        counts={}),
     "MA_statewide": dict(
         state="MA", geography="Massachusetts, responding municipalities (294 of 351 for 2025)",
         measure="ADU building permits issued", year_basis="calendar year",
         denominator=("state", "25"),
         source="EOHLC ADU Tracker municipality file (ADUSurvey2026Midyear_DownloadableComposite.csv, Approved_25 "
                "summed over the 294 responding towns; the one-year report's 1,224 predates late responses)",
-        status="observed", counts={2025: 1230}),
+        status="observed", counts={}),
     "ME_statewide": dict(
         state="ME", geography="Maine, 182 reporting municipalities (~73% of population)",
         measure="ADUs permitted", year_basis="calendar year", denominator=("state", "23"),
         source="MOCA 2025 Statewide Housing Data Collection Results Summary", status="observed",
-        counts={2025: 516}),
+        counts={}),
     "ME_portland": dict(
         state="ME", geography="Portland city, ME", measure="ADUs permitted", year_basis="calendar year",
         denominator=("place", "2360545"),
@@ -457,7 +455,7 @@ SERIES: dict[str, dict] = {
         measure="ADU building permits (self-reported)",
         year_basis="MIH report year (about Aug 1 of prior year to Jul 31)", denominator=("state", "49"),
         source="DWS MIH compiled reports 2023-2025, ADU building-permit answers summed (Cedar Hills 2025 excluded)",
-        status="observed", counts={2023: 903, 2024: 836, 2025: 1013}),
+        status="observed", counts={}),
     "NH_conversions": dict(
         state="NH", geography="New Hampshire, all municipalities",
         measure="net units from conversions (ADU proxy, not ADU-specific)", year_basis="calendar year",
@@ -503,6 +501,20 @@ SERIES: dict[str, dict] = {
         denominator=("place", "0816000"), source="KOAA citing city figures", status="source_lead",
         counts={2024: 10}),
 }
+
+# Counts read by script from the fetched sources (owner rule 2026-12-11: the model cannot depend on data that is not
+# fetched programmatically). Written by scripts/build_state_series.py; the series above keep only their metadata.
+SCRIPTED_SERIES_CSV = Path(__file__).resolve().parents[2] / "reference" / "statewide_series_counts.csv"
+
+
+def _load_scripted_counts(path: Path = SCRIPTED_SERIES_CSV) -> None:
+    if not path.exists():
+        return
+    for r in pd.read_csv(path).itertuples():
+        SERIES[r.series]["counts"][int(r.year)] = int(r.count)
+
+
+_load_scripted_counts()
 
 # California: rates are taken from the CA study (non-holdout grouped jurisdictions), not
 # recomputed here. docs/gate3/CA_STUDY_RESULTS.md section 8, column "A per 1,000 homes".

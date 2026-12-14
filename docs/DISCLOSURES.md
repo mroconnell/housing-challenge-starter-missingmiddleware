@@ -14,6 +14,13 @@ Anthropic's terms assign to the user Anthropic's rights in the outputs and place
 
 No AI model runs inside the tool or the pipeline: the tool reads a precomputed JSON bundle, and every number comes from deterministic Python code in this repository.
 
+**AI-coded law tables (stated, cited assumptions).** The law dates and rules the model uses were coded by Claude Code sessions reading statutes, session laws and local ordinances, not by a script, because law text can't be parsed reliably by code. These tables are published in the repository:
+- `reference/wi_adu_rules.csv`: 37 Wisconsin places;
+- `missing_middleware/comparison/statewide_states.py` and `other_cities.py`: state and city law dates;
+- the other reforms' rule tables.
+
+Every row links the law text it came from and records how it was checked ("verified" against the text, "source_lead", or "unknown"). Some rows are not yet verified: for ADUs, 53 Wisconsin rows are "source_lead" and 20 are "unknown". These are being checked against the law text, and any that can't be confirmed will be treated as unknown. Following the owner's ruling (2026-12-10), they are treated as stated, cited assumptions and listed in the Model & Assumptions Overview. Published research that names the same laws is cited beside them where it exists (for ADUs, Mercatus 2025, Table A1): [docs/adu/LAW_DATE_SOURCES.md](adu/LAW_DATE_SOURCES.md).
+
 TODO (owner): confirm whether any other AI tools were used in a material way (for example to produce the early design mockups, `adu-mockup-*.png` and `adu-map-*.png`, which were used as design references only; see [gate1/INTERFACE_WORKFLOW.md](gate1/INTERFACE_WORKFLOW.md)), and add them here with their terms.
 
 # Pretrained Models, Weights, and Embeddings

@@ -44,7 +44,7 @@ Units throughout: ADU permits in Wisconsin over Years 1–5 (2027–2031).
   - the Model & Assumptions Overview reform table;
   - the slide deck's comparison slide.
 - **Places already building above the statewide level lose the "never below today" rule.** Madison and any place at benchmark would be forecast at the statewide level even where they build more today. The run reports these places.
-- **The hand-coded Wisconsin rules (37 places) would leave the main numbers too.** Their only role in the model is through x. Under N, they and the "rules not known" split by area move to the How sure page as context on today's rules. They would not be used in any number.
+- **The coded Wisconsin rules (37 places) would leave the main numbers too.** Their only role in the model is through x. Under N, they and the "rules not known" split by area move to the How sure page as context on today's rules. They would not be used in any number.
 
 ## Why consider it
 

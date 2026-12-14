@@ -30,7 +30,7 @@ Units throughout: ADU permits in Wisconsin over Years 1–5 (2027–2031). Every
 ## The two framings (Ryan's choice; the screen must say which it shows)
 
 1. **All ADUs the law produces (version N): 8,647 to 14,670.**
-   - No Wisconsin permit data is used, and the 37 hand-coded Wisconsin rules leave the main numbers.
+   - No Wisconsin permit data is used, and the 37 coded Wisconsin rules leave the main numbers.
    - The ADUs Wisconsin builds anyway (786) are left out of the subtraction, partly because some of them are already in the all-housing baseline.
    - **How many are already in it (an assumption, not reviewed).** In California, 2018–2025, 2,958 place-years, each HCD ADU adds 0.27 to the Census Building Permits Survey's 1-unit count and 0.15 to its 2–4 unit count. That is about 0.42 per ADU in total (regression of Census counts on HCD counts; [DATA_RULES_CHECK.md](DATA_RULES_CHECK.md) section 2). Assuming the same 42% for Wisconsin, about 330 of the 786 are already in the all-housing baseline.
    - If version N is added to the all-housing baseline, about 330 ADUs would be counted twice.

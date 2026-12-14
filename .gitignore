@@ -68,6 +68,7 @@ __pycache__/
 # Small committed reference tables and test fixtures may be CSV
 !reference/*.csv
 !reference/rehosted/**/*.csv
+!reference/rehosted/**/*.pdf
 !reference/rehosted/**/*.json
 !reference/rehosted/tod_charlotte/*.parquet
 !reference/rehosted/tod_denver/*.parquet

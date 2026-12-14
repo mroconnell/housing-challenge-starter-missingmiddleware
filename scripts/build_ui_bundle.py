@@ -8,7 +8,7 @@ bundle is built only from the adopted outputs:
 - reference/wi_baseline_*.csv, wi_measured_permits_2022_2025.csv (current-law baseline);
 - reference/pooled_revision_*.csv, eligible_basis_g3f2.csv (scenarios, robustness checks);
 - reference/wi_adu_rules.csv, wi_rights_exposure.csv, wi_town_zoning_status.csv (rules, coverage);
-- reference/madison_adu_permits_by_year.csv, pleasant_prairie_/sun_prairie_adu_equivalent_by_year.csv (pilots);
+- reference/madison_adu_permits_by_year.csv, sun_prairie_adu_equivalent_by_year.csv (pilots);
 - reference/statewide_states_annual.csv, pooled_adoption_points.csv, madison_like_*.csv (charts);
 - reference/adu_model_baseline_only_effects.csv (scripts/run_baseline_only_effects.py), pooled_convergence.csv (text);
 - data/processed/foundation/state_conditions.parquet, areas.parquet, geo/*.parquet (context, area list);
@@ -56,7 +56,7 @@ INPUTS = [
     "reference/wi_baseline_statewide.csv", "reference/wi_baseline_by_municipality.csv",
     "reference/wi_baseline_sensitivities.csv", "reference/wi_measured_permits_2022_2025.csv",
     "reference/wi_adu_rules.csv", "reference/wi_rights_exposure.csv", "reference/wi_town_zoning_status.csv",
-    "reference/madison_adu_permits_by_year.csv", "reference/pleasant_prairie_adu_equivalent_by_year.csv",
+    "reference/madison_adu_permits_by_year.csv",
     "reference/sun_prairie_adu_equivalent_by_year.csv", "reference/statewide_states_annual.csv",
     "reference/adu_model_baseline_only_effects.csv", "reference/pooled_convergence.csv", "reference/madison_like_cities.csv",
     "reference/pooled_adoption_points.csv", "reference/statewide_adoption_curve.csv",
@@ -104,8 +104,6 @@ CB_URL = "https://www2.census.gov/geo/tiger/GENZ2024/shp/"
 PILOTS = {
     "madison": {"area_ids": ["muni:5502548000"], "jurisdiction_id": "5502548000", "role": "pilot",
                 "permit_file": "reference/madison_adu_permits_by_year.csv", "stage": "issued"},
-    "pleasant-prairie": {"area_ids": ["muni:5505963300"], "jurisdiction_id": "5505963300", "role": "pilot",
-                         "permit_file": "reference/pleasant_prairie_adu_equivalent_by_year.csv", "stage": "issued"},
     "sun-prairie": {"area_ids": ["muni:5502578600"], "jurisdiction_id": "5502578600", "role": "same_market_check",
                     "permit_file": "reference/sun_prairie_adu_equivalent_by_year.csv", "stage": "application"},
 }
@@ -150,7 +148,7 @@ def _adopted_fit_value(col: str) -> float:
 
 COMMON_LEVEL = _adopted_fit_value("common_level_k4")
 SPREAD = _adopted_fit_value("factor80")
-# Reference line (owner decision 2026-10-26): median across all 8 statewide-law states, California included, observed
+# Reference line (owner decision 2026-10-26): median across all 7 statewide-law states (8 before Vermont left, 2026-12-10), California included, observed
 # through 2030, 2031 carried forward (dashed). Series: REFERENCE_FILE rows with line == REFERENCE_LINE.
 REFERENCE_FILE = "reference/adu_model_reference_line_by_year.csv"
 REFERENCE_LINE = "8_state_median"
@@ -226,7 +224,7 @@ def basis_text(status: str, basis: str) -> str:
     if b == "benchmark_group_rate":
         return "the rate of places with partial reform (Madison's observed rate)"
     if b == "prohibited_group_rate":
-        return "the prohibited-group rate (Pleasant Prairie and Sun Prairie before reform, pooled)"
+        return "the prohibited-group rate (Sun Prairie before reform and measured places that prohibit ADUs, pooled)"
     if b.startswith("restricted group rate, ramping from its observed"):
         return f"the restricted-group rate, ramping up from its own observed prohibited-period rate since {since}"
     if b.startswith("restricted group rate, ramping"):
@@ -308,9 +306,9 @@ def scenario_defs(p: dict) -> list[dict]:
         # Owner decision 2026-10-26 (AQ-043): lower = the average of the two slowest states, Rhode Island and Oregon.
         "lower": (f"Wisconsin performs like the slowest statewide reforms so far, Rhode Island and Oregon (average about "
                   f"{(lv['RI'] + lv['OR']) / 2:.2f} {unit} once the law is fully in force)."),
-        "central": (f"Wisconsin performs like most of the eight states with a statewide ADU law: about {COMMON_LEVEL:.2f} "
+        "central": (f"Wisconsin performs like most of the seven states with a statewide ADU law: about {COMMON_LEVEL:.2f} "
                     f"permits per 1,000 single-family homes per year once the law has been in force 4 years ({typical}). "
-                    f"California is one of the eight and counts toward this typical level, yet the level sits far below "
+                    f"California is one of the seven and counts toward this typical level, yet the level sits far below "
                     f"California's own {lv['CA']:.2f}."),
         "upper": (f"Wisconsin does better than every statewide-law state except California: about {up:.2f} {unit} once "
                   f"the law has been in force 4 years. Only California has gone higher ({lv['CA']:.2f}), and its laws "
@@ -326,11 +324,11 @@ def scenario_defs(p: dict) -> list[dict]:
                   "the same. Rhode Island has only one year of data after its law (2025), so its level rests on one year. "
                   f"At Gate 3 the lower was the 10th percentile of the states' spread (central ÷ {SPREAD:.2f}); that is now a "
                   "sensitivity case."),
-        "central": (f"The common level of the eight statewide-law states (California included), about {COMMON_LEVEL:.2f} "
+        "central": (f"The common level of the seven statewide-law states (California included), about {COMMON_LEVEL:.2f} "
                     f"{unit} at a typical place once the law has been in force 4 years. Wisconsin's statewide rate comes "
                     "from that level and Wisconsin's mix of home values, incomes and sizes; it is then spread across places "
-                    "by home value alone, as places differ within the eight states."),
-        "upper": (f"The central level times {SPREAD:.2f}: the 90th percentile of how much the eight states differ, "
+                    "by home value alone, as places differ within the seven states."),
+        "upper": (f"The central level times {SPREAD:.2f}: the 90th percentile of how much the seven states differ, "
                   f"about {up:.2f} {unit} at a typical place."),
     }
     out = []
@@ -444,7 +442,7 @@ def build_state(p: dict) -> dict:
                 "why_central_differs": (f"Typical adoption, the former central ({st_tot.loc['central', 'additional_units']:,.0f} added permits), "
                                         f"and this line ({al.additional.sum():,.0f}) are built differently. The line applies "
                                         "one median state rate to every Wisconsin home. Typical adoption gives each place "
-                                        "the level that similar places reached in the eight states (by home values, incomes "
+                                        "the level that similar places reached in the seven states (by home values, incomes "
                                         "and size), with a ramp-up in the first three years, and no place below a minimum rate "
                                         "set from Madison's permits."),
                 "rate_by_year": [r(v, 4) for v in al.median_rate], "additional_by_year": [r(v, 2) for v in al.additional],
@@ -452,7 +450,7 @@ def build_state(p: dict) -> dict:
                 "with_law_by_year": [r(v, 2) for v in al.with_law_total],
                 "source": f"{REFERENCE_FILE} ({REFERENCE_LINE}), reference/adu_model_reference_lines.csv"}
     # Uniform display (owner 2026-11-05: ADUs and TOD as 90% ranges): A3 held-out range and side lines
-    a3 = pd.read_csv(REF / "adu_causal_a3_range.csv").set_index("version").loc["t 6 df x RMS"]
+    a3 = pd.read_csv(REF / "adu_causal_a3_range.csv").set_index("version").filter(regex=r"^t \d+ df x RMS$", axis=0).iloc[0]
     lca = pd.read_csv(REF / "adu_model_like_california.csv", dtype={"year": str})
     a3_lo, a3_hi = float(a3.low), float(a3.high)
     cen_tot = float(st_tot.loc["central", "additional_units"])
@@ -461,16 +459,23 @@ def build_state(p: dict) -> dict:
         return float(sens[sens.change.str.startswith(prefix)].iloc[0].central_additional_5yr)
     a3e = pd.read_csv(REF / "adu_causal_a3_by_state.csv").log_error
     bias, sd = float(a3e.mean()), float(a3e.std(ddof=1)) * math.sqrt(1 + 1 / len(a3e))   # prediction interval for a new state, bias removed
+    # Caveat figures read from the outputs so they follow a rerun: the share of the central addition in places whose
+    # current rate is assumed (gate5_trace.csv, as the Uncertainty trace) and the central addition across the
+    # unknown-rules codings (adu_model_unknown_rules_statewide.csv).
+    tr = {x["status"]: x["additional_central"] for x in build_trace()}
+    assumed_pct = round(100 * tr["assumed"] / sum(tr.values()))
+    unk_c = pd.read_csv(REF / "adu_model_unknown_rules_statewide.csv").query("path == 'central'").additional_units
     range90 = {
         "low": r(a3_lo, 0), "high": r(a3_hi, 0), "unit": "ADU permits, Wisconsin, 2027–2031",
-        "method": ("Held-out prediction error: each of the 7 non-California statewide-law states was hidden in turn and "
-                   f"predicted from the others; root mean square log miss {float(a3.rms):.3f} × t at 6 degrees of "
-                   "freedom (1.943), around typical adoption. A fake-law range, as the other reforms use, was planned "
+        "method": (f"Held-out prediction error: each of the {len(a3e)} non-California statewide-law states was hidden in turn and "
+                   f"predicted from the others; root mean square log miss {float(a3.rms):.3f} × t at {len(a3e) - 1} degrees of "
+                   f"freedom ({float(a3.multiplier):.3f}), around typical adoption. A fake-law range, as the other reforms use, was planned "
                    "but can't be run: too few places without a new state law count ADUs (18 series in 5 states; the "
                    "plan needed 24, and no weak-law or no-law state publishes a statewide ADU count)."),
-        "coverage": "Checked on 7 states: 7 of 7 inside ranges built from the other 6; too few to measure a factor, so not widened.",
+        "coverage": "Checked on 6 states: 6 of 6 inside ranges built from the other 5; too few to measure a factor, so not widened.",  # recomputed in howsure_checks()
         "caveat": ("Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed "
-                   "(74% of the addition is in such places; the codings tested move the result from 9,319 to 10,734), "
+                   f"({assumed_pct}% of the addition is in such places; the codings tested move the result from "
+                   f"{unk_c.min():,.0f} to {unk_c.max():,.0f}), "
                    "and how the with-law level is spread across places."),
         "years": [{"year": y, "low": r(a * a3_lo / cen_tot, 2), "high": r(a * a3_hi / cen_tot, 2)}
                   for y, a in zip(YEARS, cen.additional_units)],
@@ -478,8 +483,8 @@ def build_state(p: dict) -> dict:
     side_lines = [
         {"id": "typical", "label": "Typical adoption (the former central)", "value": r(cen_tot, 0), "where": "chart",
          "note": "Each place rises to the level similar places reached in a typical statewide-law state."},
-        {"id": "median8", "label": "Median path of the 8 statewide-law states", "value": r(al.additional.sum(), 0),
-         "where": "chart", "note": "The median rate the 8 statewide-law states actually reached each year, applied to Wisconsin's single-family homes."},
+        {"id": "median8", "label": "Median path of the 7 statewide-law states", "value": r(al.additional.sum(), 0),
+         "where": "chart", "note": "The median rate the 7 statewide-law states actually reached each year, applied to Wisconsin's single-family homes."},
         {"id": "slow2", "label": "Like OR & RI (lowest statewide adoption)",
          "value": r(float(st_tot.loc["lower", "additional_units"]), 0), "where": "chart",
          "note": "Wisconsin adopts as slowly as the average of the two slowest statewide-law states."},
@@ -490,9 +495,9 @@ def build_state(p: dict) -> dict:
                   f"{float(lca.factor.iloc[0]):.2f} times the common level, with the ramp recomputed for it; built the "
                   "way the Rhode Island and Oregon line is."),
          "source": "reference/adu_model_like_california.csv (scripts/run_adu_like_california.py)"},
-        {"id": "ca_high", "label": "High end of the spread between the 8 statewide-law states (a 90th-percentile state)",
+        {"id": "ca_high", "label": "High end of the spread between the 7 statewide-law states (a 90th-percentile state)",
          "value": r(float(st_tot.loc["upper", "additional_units"]), 0), "where": "howsure",
-         "note": "The upper end of an 80% prediction interval for a new state's level, from the spread of all 8 states (California included); only California has gone higher."},
+         "note": "The upper end of an 80% prediction interval for a new state's level, from the spread of all 7 states (California included); only California has gone higher."},
         {"id": "whatif_791", "label": "If the law only multiplies today's rates",
          "value": r(_sens("multiplicative"), 0), "where": "howsure",
          "note": "Places that permit almost nothing today stay near zero; before-and-after counts in other states contradict this."},
@@ -500,7 +505,7 @@ def build_state(p: dict) -> dict:
          "value": r(_sens("California-only market regression"), 0), "where": "howsure",
          "note": "California cities like Madison responded weakly; a downside case."},
         {"id": "bias_corrected", "label": "Range corrected for the model's average miss",
-         "low": r(cen_tot * math.exp(-bias - 1.943180 * sd), 0), "high": r(cen_tot * math.exp(-bias + 1.943180 * sd), 0),
+         "low": r(cen_tot * math.exp(-bias - float(a3.multiplier) * sd), 0), "high": r(cen_tot * math.exp(-bias + float(a3.multiplier) * sd), 0),
          "where": "howsure",
          "note": f"The model predicted hidden states about {math.expm1(bias) * 100:.0f}% too high on average; this range takes that out."},
     ]
@@ -534,8 +539,7 @@ def build_state(p: dict) -> dict:
             {"name": "Rhode Island", "kind": "state", "area": "statewide, reporting towns (state ADU report)", "role": SL},
             {"name": "Massachusetts", "kind": "state", "area": "statewide, reporting towns (EOHLC tracker)", "role": SL},
             {"name": "Maine", "kind": "state", "area": "reporting towns (2025 state housing data)", "role": SL},
-            {"name": "Utah", "kind": "state", "area": "about 90 cities and counties (Moderate Income Housing reports; internal ADUs)", "role": SL},
-            {"name": "Vermont", "kind": "state", "area": "Chittenden County (regional planning inventory)", "role": SL},
+            {"name": "Utah", "kind": "state", "area": "about 90 cities and counties (Moderate Income Housing reports; all ADU types, building permits, August to July)", "role": SL},
             {"name": "Seattle", "kind": "city", "area": "city permits (in Washington's series)", "role": LL},
             {"name": "Portland", "kind": "city", "area": "city permits (in Oregon's series; fee-waiver years dropped)", "role": LL},
             {"name": "Austin", "kind": "city", "area": "city permits", "role": LL},
@@ -816,7 +820,7 @@ def build_districts(out: Path) -> dict:
         assert unalloc is not None, f"{f}: the unallocated row must stay in the table"
         levels[level] = {"rows": rows_, "unallocated": unalloc}
         # uniform display: each district's 90% range = its typical-adoption five-year addition x the statewide ends
-        st_r = pd.read_csv(REF / "adu_causal_a3_range.csv").set_index("version").loc["t 6 df x RMS"]
+        st_r = pd.read_csv(REF / "adu_causal_a3_range.csv").set_index("version").filter(regex=r"^t \d+ df x RMS$", axis=0).iloc[0]
         lo_f, hi_f = float(st_r.low) / float(st_r.central), float(st_r.high) / float(st_r.central)
         for row in rows_ + [unalloc]:
             t = sum(row["add"]["central"])
@@ -944,8 +948,6 @@ def build_uncertainty(areas: list) -> dict:
              ("no reporting-share", "Do not scale up states' counts for towns that did not report"),
              ("reporting-share correction for Maine", "Scale up for non-reporting towns in Maine, Massachusetts, Rhode Island only"),
              ("Washington's law years", "Count Washington's law years from enactment, not local compliance"),
-             ("Vermont 2024 dropped", "Leave out Vermont's 2024 count (changed source)"),
-             ("Vermont dropped", "Leave Vermont out of the comparison states"),
              ("all three AQ-061", "Comparison-state counts and coding as at Gate 4"),
              ("no top-code", "Let small high-value villages keep their extrapolated rates")]
     cases = []
@@ -1028,11 +1030,11 @@ def build_uncertainty(areas: list) -> dict:
                                        for x in bsens.itertuples()],
             "challenges": [
                 {"title": "No Midwest state has data after a statewide law",
-                 "text": f"Under current law the model expects Wisconsin to permit {F['base_rate']:.2f} per 1,000 single-family homes per year in 2027–2031 ({F['base']:,.0f} permits ÷ 1,839.569 thousand homes ÷ 5 years); there is no observed statewide ADU series. States with before-and-after data (California, Rhode Island, Washington, Vermont) reached similar first-year levels however low they started, but they are coastal or New England markets. Iowa's first full year (2026) will be the first Midwest test."},
+                 "text": f"Under current law the model expects Wisconsin to permit {F['base_rate']:.2f} per 1,000 single-family homes per year in 2027–2031 ({F['base']:,.0f} permits ÷ 1,839.569 thousand homes ÷ 5 years); there is no observed statewide ADU series. States with before-and-after data (California, Rhode Island, Washington) reached similar first-year levels however low they started, but they are coastal or New England markets. Iowa's first full year (2026) will be the first Midwest test."},
                 {"title": "Cities like Madison grew at a little over half the typical-adoption rate in their first three years",
                  "text": "Medians of 0.45, 0.54 and 0.60 permits per 1,000 single-family homes per year in 9 Washington and Oregon cities similar to Madison, against the statewide rate at typical adoption " + ", ".join(f"{v:.2f}" for v in F["cen_rate_y"][:3]) + ". Since AQ-066 Madison follows the statewide estimate like every other place. If Wisconsin's mid-size cities behave like those cities, typical adoption is too high in its first three years; on that path Madison would add 111 permits instead of 372 (a sensitivity case)."},
-                {"title": "The hold-out test rests on 7 states",
-                 "text": f"Keeping California in the eight states' typical level predicts the 7 other states better in {win * 100:.0f}% of resamples of those 7 states, which is within noise. The 90% range rests on those 7 misses, and the slow and strong side lines on how 8 states differ, one of them California."},
+                {"title": "The hold-out test rests on 6 states",
+                 "text": f"Keeping California in the seven states' typical level predicts the 6 other states better in {win * 100:.0f}% of resamples of those 6 states, which is within noise. The 90% range rests on those 6 misses, and the slow and strong side lines on how 7 states differ, one of them California."},
             ]}
 
 
@@ -1069,9 +1071,6 @@ def build_pilots(areas: list) -> list:
         "madison": ("Madison already allows ADUs, but not at the benchmark: parking rules and excluded neighbourhoods remain "
                     "(its rules are below). In California, cities that already allowed ADUs before the state law still "
                     "rose several-fold once it passed. So Madison follows the statewide estimate like every other place."),
-        "pleasant-prairie": ("Pleasant Prairie, a village in Kenosha County, prohibits ADUs today: its own permit records show "
-                             "{n} second homes on single-family lots in 2014–2025. The law would allow one ADU on every lot "
-                             "with a single-family home, so here it starts from almost nothing."),
         "sun-prairie": ("Madison's neighbour, used as a check from the same housing market. It began allowing ADUs in May "
                         "2026, so even without the law its permits are expected to rise for a few years. Its records are "
                         "applications, not issued permits."),
@@ -1193,7 +1192,7 @@ def build_evidence(p: dict) -> dict:
     A = "assumption"
     cards = [
         {"kind": E, "title": "What statewide ADU laws did elsewhere", "type": "transferred", "status": "calculated",
-         "text": "Eight states with statewide ADU laws were measured. At a typical place with the law in force 4 or more years, their levels range from Rhode Island to California (permits per 1,000 single-family homes per year). Typical adoption (the former central) sits near the typical state. The 90% range comes from how far the model missed each state it had not seen; the slowest states and the high end near California are shown as side lines.",
+         "text": "Seven states with statewide ADU laws were measured. At a typical place with the law in force 4 or more years, their levels range from Rhode Island to California (permits per 1,000 single-family homes per year). Typical adoption (the former central) sits near the typical state. The 90% range comes from how far the model missed each state it had not seen; the slowest states and the high end near California are shown as side lines.",
          "table": states, "table_units": "permits per 1,000 single-family homes per year, typical place, law in force 4+ years",
          "links": [doc("docs/gate3/POOLED_REVISION.md", "Pooled model revision"), doc("docs/gate3/STATEWIDE_STATES.md", "Statewide-law states"),
                    doc("reference/pooled_revision_stage2_levels.csv", "State levels (CSV)")]},
@@ -1215,7 +1214,7 @@ def build_evidence(p: dict) -> dict:
          "challenge": "Is a rural town under county zoning really like a city with restricted ADU rules?",
          "links": [doc("docs/ASSUMPTIONS_AND_QUESTIONS.md", "AQ-023 and AQ-027"), doc("docs/gate3/WI_BASELINE.md", "Wisconsin baseline")]},
         {"kind": A, "title": "Wisconsin will respond like the statewide-law states", "type": "transferred", "status": "assumed",
-         "text": "No Midwest state has post-law data yet. The model assumes Wisconsin's places respond like comparable places in the eight states, after adjusting for home value, income and size within each state.",
+         "text": "No Midwest state has post-law data yet. The model assumes Wisconsin's places respond like comparable places in the seven states, after adjusting for home value, income and size within each state.",
          "challenge": "Iowa's first full year (2026) will be the first Midwest test.",
          "links": [doc("docs/gate3/README.md", "Gate 3 packet")]},
         {"kind": A, "title": "The law takes effect on 1 January 2027 and ramps up", "type": "judgment", "status": "assumed",
@@ -1418,10 +1417,15 @@ def validate(state: dict, counties: list, munis: list, unc: dict, unk: dict | No
     check("single-family homes sum to the state", homes == WI_HOMES, f"{homes:,} vs {WI_HOMES:,}")
     if unk is not None:
         # unknown-rules variants: adopted = the adopted run; each variant's areas and counties sum to its statewide row
-        ad = next(v for v in unk["variants"] if v["adopted"])
-        gap = max([abs(ad["additional_total"][k] - sc["additional_total"]) for sc in state["scenarios"] for k in [sc["id"]]]
-                  + [abs(ad["baseline_total"] - state["baseline"]["total"])])
-        check("unknown rules: adopted variant equals the adopted run", gap < 0.01, f"largest difference {gap:.4f} permits")
+        # Compared before rounding for display: the variant run's adopted rows (adu_model_unknown_rules_statewide.csv,
+        # stored to 3 decimals) against the adopted run (adu_model_statewide.csv). Comparing the 2-decimal bundle values
+        # could differ by exactly 0.01 through double rounding (6330.625 vs 6330.625018, 2026-12-11).
+        uv = pd.read_csv(REF / "adu_model_unknown_rules_statewide.csv")
+        uv = uv[uv.adopted.astype(str).eq("True")].set_index("path")
+        st_ad = pd.read_csv(REF / "adu_model_statewide.csv").set_index("path")
+        gap = max([abs(float(uv.loc[p, "additional_units"]) - float(st_ad.loc[p, "additional_units"])) for p in PATHS]
+                  + [abs(float(uv.loc[p, "baseline_units"]) - float(st_ad.loc[p, "baseline_units"])) for p in PATHS])
+        check("unknown rules: adopted variant equals the adopted run", gap < 0.001, f"largest difference {gap:.5f} permits (unrounded)")
         worst = 0.0
         for v in unk["variants"]:
             if v["adopted"]:
@@ -1483,6 +1487,49 @@ def validate(state: dict, counties: list, munis: list, unc: dict, unk: dict | No
     return {"passed": len(checks), "failed": 0, "checks": checks}
 
 
+def howsure_checks() -> dict:
+    """The two checks every reform shows side by side on How sure (owner 2026-12-14; shared shape set by TOD):
+    the hold-out prediction, in Wisconsin terms, and the fake place test, which ADUs can't run."""
+    st = pd.read_csv(REF / "adu_causal_a3_by_state.csv")
+    rng = pd.read_csv(REF / "adu_causal_a3_range.csv").iloc[0]
+    central = float(rng["central"]) if "central" in rng else float(
+        pd.read_csv(REF / "adu_model_statewide.csv").set_index("path").loc["central", "additional_units"])
+    names = {"WA": "Washington", "OR": "Oregon", "RI": "Rhode Island", "MA": "Massachusetts", "ME": "Maine", "UT": "Utah"}
+    from scipy import stats
+    rows = []
+    for i, r in enumerate(st.itertuples()):
+        actual = float(r.central_if_wi_missed_like_this)   # Wisconsin's addition if the model erred as it did here
+        # this state's range is built from the other states only: t (one-sided 95%, n-2 df) x their RMS log miss
+        others = st.log_error.drop(st.index[i])
+        h = float(stats.t.ppf(0.95, len(others) - 1)) * math.sqrt(float((others ** 2).mean()))
+        rows.append({"state": names.get(r.state, r.state), "actual": round(actual), "predicted": round(central),
+                     "miss": round(central - actual), "low": round(central * math.exp(-h)),
+                     "high": round(central * math.exp(h)), "inside": bool(abs(float(r.log_error)) <= h),
+                     "actual_rate": round(float(r.obs_rate), 2),
+                     "predicted_rate": round(float(r.pred_rate), 2), "log_miss": round(float(r.log_error), 3)})
+    rms_log = math.sqrt(float((st.log_error ** 2).mean()))
+    rms_wi = round(math.sqrt(sum(x["miss"] ** 2 for x in rows) / len(rows)))
+    over = [x["state"] for x in rows if x["log_miss"] > 0]
+    under = [x["state"] for x in rows if x["log_miss"] < 0]
+    join = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs)
+    return {"checks": [
+        {"id": "holdout", "title": "Hold Out Prediction",
+         "text": (f"We hid each of the {len(rows)} statewide-law states in turn and predicted it from the others. "
+                  f"The typical miss is about {round(rms_log * 100)}%, or about {rms_wi:,} extra ADU permits over "
+                  f"Years 1–5 in Wisconsin terms. The model predicted too many in {join(over)}, and too few in "
+                  f"{join(under)}. {sum(x['inside'] for x in rows)} of {len(rows)} landed inside ranges built from the "
+                  "other states. "
+                  "This test sets the projected range."),
+         "rms_miss": rms_wi, "rms_log_miss": round(rms_log, 3), "unit": "extra ADU permits, Years 1–5",
+         "inside": {"count": sum(x["inside"] for x in rows), "total": len(rows)},
+         "rows": rows},
+        {"id": "fake_place", "title": "Fake place test", "available": False,
+         "reason": ("Non-reform states have no ADU-specific data sets, so there is no like-for-like comparison. "
+                    "The Census permit survey doesn't count ADUs. We found 18 usable places in 5 states; "
+                    "the rule, set before counting, needed 24.")},
+    ]}
+
+
 def main():
     hashes, run_id = load_inputs()
     p = params()
@@ -1527,7 +1574,7 @@ def main():
             {"what": "Legislative districts", "vintage": "Wisconsin State Assembly and Senate districts, 2024 plan (2023 Wisconsin Act 94), LTSB; homes split with 2020 census blocks"},
             {"what": "Local ADU rules", "vintage": f"Ordinances retrieved {rules.retrieved.min()} to {rules.retrieved.max()}"},
             {"what": "Town zoning status", "vintage": "Wisconsin DOA land-regulation inventory, 2025-01-30"},
-            {"what": "Wisconsin permit records", "vintage": "Madison and Pleasant Prairie issued permits, Sun Prairie applications, through 2025 (2026 provisional)"},
+            {"what": "Wisconsin permit records", "vintage": "Madison issued permits, Sun Prairie applications, through 2025 (2026 provisional)"},
             {"what": "Comparison states and cities", "vintage": "State and city permit series through 2025 (see Gate 3 packet)"},
         ],
         "terms": {
@@ -1545,10 +1592,10 @@ def main():
         "pilot_intro": {
             "title": "What is a pilot page?",
             "text": ("This pilot page allows you to see a few of the steps we took on the way to building the statewide "
-                     "model. The work started here: real permit records from Wisconsin places, above all these three "
-                     "(Madison, Pleasant Prairie and Sun Prairie), measure how many second homes places permit today under their current "
+                     "model. The work started here: real permit records from Wisconsin places, above all these two "
+                     "(Madison and Sun Prairie), measure how many second homes places permit today under their current "
                      "rules, and Madison's level sets the minimum rate every Wisconsin place reaches with the law."),
-            "how": ("The statewide estimate itself is built top-down, from how eight other states responded to their "
+            "how": ("The statewide estimate itself is built top-down, from how seven other states responded to their "
                     "statewide ADU laws. Each pilot page then shows how that statewide result is shared out to one real "
                     "place, and acts as a spot check on it. The pilots are not a separate, bottom-up model: their figures "
                     "are already inside the Wisconsin total and are never added to it."),
@@ -1560,7 +1607,7 @@ def main():
         },
         "limitations": [
             "Permits, not completed homes; some permitted ADUs are never built.",
-            "No Midwest state has data after a statewide law; Wisconsin's response is transferred from eight other states.",
+            "No Midwest state has data after a statewide law; Wisconsin's response is transferred from seven other states.",
             "69% of single-family homes are in places whose ADU rules are not coded; they are treated as restricted.",
             "Town and village figures are rough shares of the statewide result, not local forecasts.",
             "Results are associations observed after other states' laws, not proven causal effects.",
@@ -1570,11 +1617,14 @@ def main():
         "repo_url": REPO_URL,
         "files": ["manifest.json", "state.json", "areas.json", "uncertainty.json", "pilots.json", "evidence.json",
                   "geo_counties.json", "geo_munis.json", "geo_labels.json", "unknown_rules.json", "districts.json",
-                  "geo_assembly.json", "geo_senate.json", "geo_district_labels.json", "where_forest.json"],
+                  "geo_assembly.json", "geo_senate.json", "geo_district_labels.json", "where_forest.json",
+                  "howsure.json"],
     }
 
     def dump(name, obj):
         (out / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+
+    dump("howsure.json", howsure_checks())
 
     dump("manifest.json", manifest)
     dump("state.json", state)

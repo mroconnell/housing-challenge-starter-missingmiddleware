@@ -193,11 +193,11 @@ def reference_lines(by_year: pd.DataFrame, homes: float) -> tuple[pd.DataFrame, 
                          "additional": tot - base[k - 1]})
     ly = pd.DataFrame(rows)
     labels = {
-        "8_state_median": ("statewide adoption: median observed path of all 8 statewide-law states incl. California "
+        "8_state_median": ("statewide adoption: median observed path of all 7 statewide-law states incl. California (Vermont out, owner 2026-12-10; the id keeps its old name) "
                            "(California cap+A2, 2020 = year 1; others x0.951 for vacant-lot ADUs); 2031 carried forward "
                            "from 2030", True),
-        "7_state_median": ("statewide adoption, 7 states without California (Gate 3 line; vacant-lot rule x0.951)", False),
-        "7_state_median_as_reported": ("statewide adoption, 7 states without California, as reported (no vacant-lot "
+        "7_state_median": ("statewide adoption, 6 states without California (Gate 3 line; vacant-lot rule x0.951; id keeps its old name)", False),
+        "7_state_median_as_reported": ("statewide adoption, 6 states without California, as reported (no vacant-lot "
                                        "rule)", False),
     }
     summ = []
@@ -300,7 +300,7 @@ def main():
     f80 = float(ref["factor80"])
     add(f"Lower as a statistical 10th percentile of the between-state spread (the Gate 3 lower: central levels / {f80:.3f})",
         "statewide addition",
-        "The lower scenario is set at the 10th percentile of how much the eight statewide-law states' levels differ "
+        "The lower scenario is set at the 10th percentile of how much the seven statewide-law states' levels differ "
         f"(every place's central level divided by {f80:.3f}), as at Gate 3, instead of the average of the two slowest "
         "states, Rhode Island and Oregon. That level is below every statewide-law state's. Only the lower changes.",
         "engine", "statewide model", {"lower": t10["lower"], "central": main_t["central"], "upper": main_t["upper"]},
@@ -316,7 +316,7 @@ def main():
         "engine", "Madison-like path", tm, "engine with the retired area path (params area_paths_retired)")
     for lab, opt, cfg, what in (
             ("California out of the common level (configuration B)", "cap_a2", "B_ca_out_of_common_level",
-             "The eight states' typical level is set without California. The central falls, and Strong adoption falls "
+             "The seven states' typical level is set without California. The central falls, and Strong adoption falls "
              "most, because California is the state that stretches the range upward. This alternative predicted the "
              "held-out states less well."),
             ("LA-calibrated multifamily correction (option iii, configuration A)", "cap_la_calibrated",
@@ -328,20 +328,7 @@ def main():
         t, _ = run_t(sc=load_scenario(**rr), lv=load_area_levels(opt, cfg))
         add(lab, "statewide addition", what + " The lower is the same Rhode Island and Oregon average, taken from this fit.",
             "engine", "statewide model", t, f"reference/pooled_revision_wi_y_by_area.csv ({opt} x {cfg})")
-    # AQ-062 Vermont options (scripts/run_adu_vermont_options.py, docs/adu/VERMONT_OPTIONS.md): refit with Vermont 2024
-    # dropped (B) and with Vermont dropped entirely (C), each through the adopted engine step including the 8-state
-    # reference line. B's totals must match the cap_a2|vt_2024_dropped row below (built from run_pooled_revision.py).
-    import sys
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import run_adu_vermont_options as vto
-    vctx = vto.context()
-    vt = {}
-    with vto.temp_reference() as ref_dir:
-        for opt in ("B_drop_vt_2024", "C_drop_vt"):
-            o = vto.engine_option(opt, vctx, ref_dir)
-            vt[opt] = {**o["totals"], "ref_line": float(o["ref_line"].additional_5yr), "baseline": o["baseline_5yr"]}
-    ref_line_adopted = float(reference_lines(by_year, float(areas["homes"].sum()))[0]
-                             .query("line_id == '8_state_median'").additional_5yr.iloc[0])
+    # AQ-062 Vermont options removed 2026-12-10: Vermont is out of the adopted fit (owner), so both are the central.
     # AQ-061 measurement and coding choices, each switched back alone (and all together), refitted
     for opt, lab, what in (
             ("cap_a2|no_coverage", "no reporting-share correction (counts divided by every home in the state)",
@@ -356,12 +343,6 @@ def main():
             ("cap_a2|wa_from_enactment", "Washington's law years counted from enactment (July 2023), not local compliance",
              "Washington's cities had to adopt compliant rules only from mid-2025. This case counts its law years from "
              "the 2023 enactment instead, as at Gate 4, so two years under old local rules count as law years."),
-            ("cap_a2|vt_2024_dropped", "Vermont 2024 dropped (57 ADUs from the state housing layer, counted by year built)",
-             "Vermont's 2024 count comes from the state's new-housing layer, not the regional planning commission's own "
-             "series (which ends at 2023), and every Vermont count is by year built or first occupied, not permit year. "
-             "Not adopted (AQ-062): it makes Vermont's own held-out miss worse. "
-             f"Refitted without that point, the 8-state reference line is {vt['B_drop_vt_2024']['ref_line']:,.0f} "
-             f"permits (adopted {ref_line_adopted:,.0f})."),
             ("cap_a2|gate4_coding", "all three AQ-061 comparison-state changes undone (no coverage correction, Washington "
              "from enactment; Massachusetts a full year)",
              "The comparison-state counts and coding as at Gate 4, on today's current-law rates."),
@@ -382,21 +363,6 @@ def main():
         t, _ = run_t(sc=load_scenario(**rr), lv=load_area_levels(opt, cfg0))
         add(lab, "statewide addition", what + " The lower is the Rhode Island and Oregon average from this fit.",
             "engine", "statewide model", t, f"reference/pooled_revision_wi_y_by_area.csv ({opt} x {cfg0})")
-    b_row = next(x for x in sens if x["change"].startswith("Vermont 2024 dropped"))
-    for pth in ("lower", "central", "upper"):
-        if abs(b_row[f"{pth}_additional_5yr"] - vt["B_drop_vt_2024"][pth]) > 0.5:
-            raise SystemExit(f"Vermont 2024 dropped {pth}: options refit {vt['B_drop_vt_2024'][pth]:.1f} != "
-                             f"pooled revision row {b_row[f'{pth}_additional_5yr']:.1f}")
-    c = vt["C_drop_vt"]
-    if abs(c["baseline"] - base5) > 0.05:
-        raise SystemExit(f"Vermont dropped: baseline {c['baseline']:.1f} != adopted {base5:.1f}")
-    add("Vermont dropped (left out of the comparison states)", "statewide addition",
-        "Vermont is left out of the comparison states, because its counts are by year built or first occupied, not "
-        "permit year. It is out of the typical level, the lower and upper spread and the reference line; seven states "
-        "remain, California included. Not adopted (AQ-062): the other six states are predicted less well without it. "
-        f"The 8-state reference line becomes a 7-state line of {c['ref_line']:,.0f} permits (adopted "
-        f"{ref_line_adopted:,.0f}). The lower is the Rhode Island and Oregon average from this fit.",
-        "engine", "statewide model", c, "scripts/run_adu_vermont_options.py engine_option(C_drop_vt) (docs/adu/VERMONT_OPTIONS.md)")
     t, _ = run_t(lv=load_area_levels("cap_a2|no_value_cap", cfg0))
     add("no top-code on the value gap (small high-value villages keep their extrapolated levels)",
         "local distribution only",
@@ -439,7 +405,7 @@ def main():
     add("multiplicative: the law only multiplies each place's current rate by the pooled statewide-law factor",
         "statewide addition",
         "Each place's current rate is multiplied by one statewide factor, instead of rising to the level that similar "
-        "places reached in the eight statewide-law states. Places that permit almost nothing today would stay near "
+        "places reached in the seven statewide-law states. Places that permit almost nothing today would stay near "
         "zero. Before-and-after counts in other states contradict this, but no Midwest state has data after a "
         "statewide law yet.", "model", "multiplicative like every place",
         {"central": refit["adopted"]["multiplicative"]},
