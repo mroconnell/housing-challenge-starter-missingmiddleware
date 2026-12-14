@@ -236,3 +236,36 @@ The TOD central is `e × A / 100 × 5 × s`:
 **One knock-on**
 - The upper line's busiest Madison-metro year (2029) is now 25.84 apartment homes permitted per 1,000 homes. The highest peer-metro year is 25.74. Before, it was 25.57.
 - The How sure note said "No scenario reaches it" as fixed text. It now names the line that passes, from the data.
+
+## Stop layer fix (plan, 2026-12-14, committed before building)
+
+Owner ruling (Ryan, 2026-12-14 21:10 UTC): "we should be basing it on stops in WI jurisdictions." Built on branch `tod-wi-stop-layer`, its own PR stacked on the land-scale PR.
+
+**Findings that shape the fix (from data on disk)**
+
+| Question | Answer |
+|---|---|
+| Which NTM stops does the WI layer read now? | `data/raw/tod_transit/ntm/stops.json`: only the 27 agencies whose home state is WI (`fetch_tod_transit.py`, `State='WI'`) |
+| Non-WI agencies' stops on disk inside Wisconsin | One: Metra (NTM 50118) "Kenosha", in `data/raw/tod_census_cases/ntm_rail_stops.json` (rail stops of 13 states' agencies; `stop_type` 2, Rail) |
+| Amtrak stops on disk | None. Amtrak's home state is not in either fetch. A "with Amtrak" run needs a new NTM fetch |
+| Flagged stops not served by the rapid route | MCTS: 77 flagged, 33 served by CN1 trips in MCTS GTFS (44 not). Kenosha: 22 flagged, 17 on the streetcar (5 not). Hop: 29 flagged, 26 in Hop GTFS (3 not) |
+| Madison | No Madison GTFS on disk (AQ-045 uses NTM route descriptions). Cannot tell which of the 138 flagged stops Route A serves |
+
+**Method**
+1. **Stops in Wisconsin, any agency.** Boarding stops whose point lies inside Wisconsin's county subdivisions (Census 2024, on disk), from every NTM stop file on disk, whatever the agency's home state.
+   - Rail and rapid judged as now (`transit.is_rapid`: NTM rail route types, The Hop, CN1, SC, Route A).
+   - A stop with no route line on disk (Metra Kenosha) is rail when its NTM `stop_type` is rail (2).
+   - Amtrak stays excluded (`EXCLUDED_AGENCY_PATTERN`; no intercity rail in the training places).
+2. **Served-by rule.** Where the agency's GTFS is on disk (MCTS, Kenosha, The Hop), a stop keeps its rapid flag only if trips of the rapid route stop there. Madison is unchanged.
+3. **Rebuild:**
+   - `scripts/build_tod_stops.py`, which writes `tod_stops.csv`, the near-stop homes and the definition summary. Its rerun on the old rule reproduces the committed files exactly (checked).
+   - Then `build_tod_statewide_land_scale.py`, with new output names: A and the state acres on the new stops.
+   - The option D line takes A from that table (`acres_part1`; equal to the versions file today, 4,874.093).
+   - Then `run_tod_model.py` and both bundles.
+4. **Not rebuilt:** `wi_lots_station.parquet` and what reads it (the option D lower, a lot model what-if); it keeps the old stops, and its label says so.
+
+**Sensitivities (report only, not in the tool)**
+- With Amtrak: needs a fetch. I ask first.
+- Rail only: (a) The Hop + Kenosha streetcar; (b) (a) + Metra Kenosha. Formula: central = 34.2136 × rail acres ÷ 100 × 5; range = each run range end × rail acres ÷ 100 × 5 ÷ 299.0 (the run's factor).
+
+**Flag for the owner:** Madison's 138 flagged stops (57 stations) against about 30 to 35 Route A stations. The size cannot be told from data on disk.
