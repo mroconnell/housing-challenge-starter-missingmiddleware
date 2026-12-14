@@ -83,6 +83,15 @@ h3 { font-size: 1.05rem; margin: 18px 0 6px; }
 .pair-item { border-left: 3px solid var(--line); padding-left: 12px; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-2 > .card { margin: 0; }
+.two-tests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+.two-test { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+.two-test p { overflow-wrap: anywhere; }
+.two-test table th[scope="row"] { min-width: 8em; }
+.two-test h3 { margin: 2px 0 8px; }
+.two-test-off { border-style: dashed; }
+.two-test-kind { margin: 0; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.two-test-flag { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1.5px dashed var(--muted); border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--muted); vertical-align: middle; }
+.two-test-num { margin: 8px 0; }
 .button { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 16px; min-height: 44px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .button:hover { background: var(--accent-ink); color: #fff; }
 .linkish { background: none; border: 0; padding: 4px 2px; min-height: 32px; font: inherit; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
@@ -235,7 +244,7 @@ dialog::backdrop { background: #0006; }
 }
 @media (max-width: 640px) {
   h1 { font-size: 1.5rem; }
-  .tiles-2, .tiles-3, .tiles-4, .pair, .grid-2, .scen-picker { grid-template-columns: minmax(0, 1fr); }
+  .tiles-2, .tiles-3, .tiles-4, .pair, .grid-2, .scen-picker, .two-tests { grid-template-columns: minmax(0, 1fr); }
   .scen-picker.compact { grid-template-columns: minmax(0, 1fr); }
   .controls > * { max-width: 100%; min-width: 0; }
   .year-ctl { min-width: 0; width: 100%; }
