@@ -18,7 +18,7 @@ export interface Statewide {
   ladder: { id: string; label: string; stops: number; homes: number; share_of_state: number; main: boolean; context: boolean }[];
   law: { band: string; label: string; height_ft: number; homes_per_acre: number; far: number }[];
   /** The modelled law (option D, AQ-071): a by-right district on a share of the land within ¼ mile of rail and rapid stops */
-  district: { share: number; radius: string; min_homes_per_acre: number; text: string; places: number; places_mean_share: number;
+  district: { share: number; radius: string; height_ft: number; stories: number; parking: string; law: string; qualifying: string; parking_method: string; text: string; places: number; places_mean_share: number;
     effect_per_100_acres: number; wi_acres_two_cities: number; statewide_scale: number; linear_fit_15: number };
   /** Scenario-years in which a metro's apartment permitting (current law plus the law) passes its own record year */
   record_years: { scenario: ScenId; metro: string; years: number[] }[];

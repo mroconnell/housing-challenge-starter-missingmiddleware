@@ -142,9 +142,22 @@ def trend_adjusted_text() -> str:
             f"acres a year before any reform (90% range {fk.lo90:.1f} to {fk.hi90:.1f}). Taking that out leaves {ta.value:.1f} a year: "
             f"about {n(ta.wisconsin)} homes over Years 1–5 (90% range {n(ta.wisconsin_lo90)} to {n(ta.wisconsin_hi90)}; "
             f"leaving out one place at a time, {n(ta.wisconsin_loo_low)} to {n(ta.wisconsin_loo_high)}).")
-# The modelled law (AQ-071), for the screens.
-DISTRICT = {"share": 0.15, "radius": "¼ mile", "min_homes_per_acre": 15,
-            "text": "Every Wisconsin city with rail or rapid transit stops must zone a district where apartment buildings are allowed by right, at least 15 homes per acre, covering 15% of the land within ¼ mile of rail and rapid stops. The city picks the land. The model treats the district as spread at random over that land."}
+# The modelled law (AQ-071; wording by the owner 2026-12-14: "let's call it 85 feet (7 storeys) and remove parking
+# minimums"), for the screens. Wording only: the lines and the 15% share are unchanged.
+LAW_TEXT = ("By-right apartment districts on 15% of the lot acres within ¼ mile of qualifying rail and rapid-bus stations. "
+            "The district allows up to 85 ft (7 stories) and has no parking minimums.")
+# "Qualifying", defined where it first appears, from missing_middleware/tod/transit.py (RAPID_ROUTES, is_rapid).
+QUALIFYING = ("Qualifying means rail and streetcar stops (The Hop, Kenosha streetcar) and stops on Wisconsin's rapid-bus "
+              "routes (Madison Metro Route A, MCTS CONNECT 1); Amtrak is left out.")
+# How the studied rezonings handled parking (docs/tod/STUDY_PLACES_PARKING_2026-12-14.md).
+PARKING_METHOD = ("Most of the studied rezonings paired added height with parking cuts. 7 of the 11 places cut parking "
+                  "minimums in the district at the same time (5 fully, 2 partly), and 2 more already had none near "
+                  "stations. Their median height after the rezoning was about 80 ft. So the measured effect is rezoning "
+                  "together with parking relief. Removing minimums goes a bit beyond the typical studied place, since "
+                  "5 of the 11 fully removed them.")
+DISTRICT = {"share": 0.15, "radius": "¼ mile", "height_ft": 85, "stories": 7, "parking": "no parking minimums",
+            "law": LAW_TEXT, "qualifying": QUALIFYING, "parking_method": PARKING_METHOD,
+            "text": LAW_TEXT + " " + QUALIFYING + " The city picks the land. The model treats the district as spread at random over that land."}
 # AQ-054: one median-line rule for every reform. A median line of real cases is shown only with at least
 # MEDIAN_MIN_CASES comparable cases; TOD's scenarios rest on one whole-city study each.
 MEDIAN_MIN_CASES = 4
@@ -697,7 +710,7 @@ def build_howsure(sw: dict, areas: dict) -> dict:
                   "so they cannot rule a small shift in or out. At district edges, the lots just outside showed no drop in "
                   "building (the bunching check), which is where a shift would show first.")},
         {"title": "Transit-oriented density alone versus with parking reform",
-         "text": "The cases cannot separate the two. The parking reform has its own scenario in this tool."},
+         "text": "The cases cannot separate the two. " + PARKING_METHOD},
         {"title": "Rents, displacement and transit ridership", "text": "These are not modelled."},
         {"title": "Lot-by-lot predictions", "text": "The model works by place. Nothing here says what will be built on any one lot."},
     ]
