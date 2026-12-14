@@ -83,7 +83,9 @@ def _cases() -> dict:
     return out
 
 
-CASES = _cases()
+# On a clean checkout (no data/) the lot model's table is absent; New York and Philadelphia have no rehosted copy
+# (terms: docs/tod/REHOST_TERMS_CHECK_2026-12-14.md), so no case is listed and other modules still import.
+CASES = _cases() if LOT_MODEL.exists() else {}
 
 # Shared-station rule (audit, 2026-12-11, set before any effect): "A station within 1/2 mile of the upzoned lots of two
 # cases in the same city, whose reform years fall in each other's windows, is left out of both cases (lots nearest it
