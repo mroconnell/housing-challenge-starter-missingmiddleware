@@ -100,6 +100,20 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
     pivot: w.pivot, pivotName: "as used", pivotLabel: `The number the projected range is built on: ${int(w.pivot)} (typical adoption)`, inputs: w.inputs, others: w.others,
     inputsNote: "Each figure is at typical adoption." }); })()}
 
+  ${(() => {
+    // The two checks side by side (owner 2026-12-14), from howsure.json.
+    const ck = ctx.b.howsure.checks, ho = ck.find((c) => c.id === "holdout"), fk = ck.find((c) => c.id === "fake_place");
+    const tile = (c: typeof ho, body: string) => c ? `<section class="tile" data-testid="check-${esc(c.id)}"><h3 class="tile-label">${esc(c.title)}</h3>${body}</section>` : "";
+    return `<section class="card" aria-labelledby="h-checks" data-testid="adu-checks">
+    <h2 id="h-checks">Two tests of the method</h2>
+    <div class="tiles tiles-2">
+      ${tile(ho, ho ? `<p>${esc(ho.text ?? "")}</p><p><strong>Projected range: ${int(R.low)} to ${int(R.high)}</strong> ${esc(ho.unit ?? "")}.</p>
+        ${details("Show each state", `<div class="table-wrap"><table class="data" data-testid="holdout-table"><caption>Hold Out Prediction in Wisconsin terms: ${esc(ho.unit ?? "")} if the model missed Wisconsin as it missed each hidden state</caption>
+        <thead><tr><th scope="col">Hidden state</th><th scope="col">Actual</th><th scope="col">Predicted</th><th scope="col">Miss (predicted − actual)</th><th scope="col">Range from the other states</th><th scope="col">Inside?</th></tr></thead>
+        <tbody>${(ho.rows ?? []).map((r) => `<tr><th scope="row">${esc(r.state)}</th><td>${int(r.actual)}</td><td>${int(r.predicted)}</td><td>${r.miss > 0 ? "+" : ""}${int(r.miss)}</td><td>${r.low != null ? `${int(r.low)} to ${int(r.high!)}` : ""}</td><td>${r.inside == null ? "" : r.inside ? "Yes" : "No"}</td></tr>`).join("")}</tbody></table></div>`)}` : "")}
+      ${tile(fk, fk ? `<p><strong>${fk.available === false ? "Not possible for ADUs." : ""}</strong></p><p>${esc(fk.reason ?? fk.text ?? "")}</p>` : "")}
+    </div></section>`; })()}
+
   <section class="card" aria-labelledby="h-trace">
     <h2 id="h-trace">What the law's addition rests on</h2>
     <p class="summary" data-testid="trace-summary">Of the <strong>${rng(trAdd)}</strong> permits the law adds over Years 1–5 (projected range), <strong>${share("observed")}</strong> (${rng(tr.observed.additional_central)} permits) are in places whose current rate comes from their <strong>own permit records</strong>, <strong>${share("estimated")}</strong> (${rng(tr.estimated.additional_central)}) in places whose rate is <strong>calculated</strong> from places with the same coded rules, and <strong>${share("assumed")}</strong> (${rng(tr.assumed.additional_central)}) in places whose local rules we have <strong>not coded</strong>, so their rate is assumed.</p>

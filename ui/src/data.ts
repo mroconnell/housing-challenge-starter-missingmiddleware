@@ -173,9 +173,16 @@ export interface Evidence {
   docs: DocLink[];
 }
 
+/** howsure.json: the two checks every reform shows side by side (owner 2026-12-14; shape shared with TOD and middle). */
+export interface HowSureCheck {
+  id: string; title: string; text?: string; available?: boolean; reason?: string;
+  rms_miss?: number; rms_log_miss?: number; unit?: string; inside?: { count: number; total: number };
+  rows?: { state: string; actual: number; predicted: number; miss: number; low?: number; high?: number; inside?: boolean; actual_rate?: number; predicted_rate?: number; log_miss?: number }[];
+}
+
 export interface Bundle {
   manifest: Manifest; state: StateData; areas: AreasData; uncertainty: Uncertainty; pilots: Pilot[]; evidence: Evidence;
-  unknown: UnknownRules; districts: Districts; forest: ForestWhere;
+  unknown: UnknownRules; districts: Districts; forest: ForestWhere; howsure: { checks: HowSureCheck[] };
   base: string;
 }
 
@@ -188,13 +195,13 @@ async function getJSON<T>(url: string): Promise<T> {
 export async function loadBundle(): Promise<Bundle> {
   const { run_id } = await getJSON<{ run_id: string }>("runs/latest.json");
   const base = `runs/${run_id}/`;
-  const [manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest] = await Promise.all([
+  const [manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest, howsure] = await Promise.all([
     getJSON<Manifest>(base + "manifest.json"), getJSON<StateData>(base + "state.json"), getJSON<AreasData>(base + "areas.json"),
     getJSON<Uncertainty>(base + "uncertainty.json"), getJSON<Pilot[]>(base + "pilots.json"), getJSON<Evidence>(base + "evidence.json"),
     getJSON<UnknownRules>(base + "unknown_rules.json"), getJSON<Districts>(base + "districts.json"),
-    getJSON<ForestWhere>(base + "where_forest.json"),
+    getJSON<ForestWhere>(base + "where_forest.json"), getJSON<{ checks: HowSureCheck[] }>(base + "howsure.json"),
   ]);
-  return { manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest, base };
+  return { manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest, howsure, base };
 }
 
 export const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);

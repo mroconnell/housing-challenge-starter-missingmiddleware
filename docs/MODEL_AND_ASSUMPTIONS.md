@@ -335,6 +335,8 @@ Percentages are of the adopted central total with the law, 11,557.5 permits.
 
 #### Held-out test: predicting a state the model never saw
 
+**On How sure (owner 2026-12-14).** The page shows two tests side by side, as every reform does. The **Hold Out Prediction** is this test, in Wisconsin terms: each hidden state's miss applied to Wisconsin's typical-adoption addition. Each state's range is built from the other 5 only (t at 4 degrees of freedom, one-sided 95%, times their root mean square log miss); 6 of 6 land inside. The **fake place test** is shown as not possible for ADUs: too few places with no new law have ADU counts ([FAKE_LAW_RANGE_PLAN.md](adu/FAKE_LAW_RANGE_PLAN.md); 18 usable places in 5 states, the rule set before counting needed 24). Source: `howsure.json` in the ADU bundle (`scripts/build_ui_bundle.py`, `howsure_checks`).
+
 Each of the 6 non-California statewide-law states is left out in turn. The model is refitted on the rest and predicts the left-out state's ADU permits per 1,000 single-family homes per year over its law years. Log error = log(predicted ÷ observed); +0.10 is about 10% too high. Source: [`pooled_revision_loso.csv`](../reference/pooled_revision_loso.csv) (adopted model, AQ-065 coding, Massachusetts 2025 as a full year since AQ-067, Vermont out since 2026-12-10; values as in [`adu_causal_a3_by_state.csv`](../reference/adu_causal_a3_by_state.csv)). Details: [IMPROVE_R1_RESULTS.md](adu/IMPROVE_R1_RESULTS.md), [IMPROVE_R2_RESULTS.md](adu/IMPROVE_R2_RESULTS.md).
 
 | State | Years | Observed rate | Predicted rate | Log error |
