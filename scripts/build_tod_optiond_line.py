@@ -3,7 +3,8 @@ other places' average on hidden places within 1/4 mile (rounds 1-3 and the all-m
 central line is the average rule: the 11 district places' mean measured effect within 1/4 mile (extra new homes per
 100 lot acres a year) x Wisconsin's lot acres within 1/4 mile of rail and rapid stops (Milwaukee and Madison) x 5 years
 x the statewide scale (owner 2026-11-02 14:54: lot acres within 1/4 mile of rail and rapid stops, state / cities of
-Milwaukee and Madison, from reference/tod_station_areas.csv; was homes within 1/2 mile, 1.1062). Range: each
+Milwaukee and Madison; was homes within 1/2 mile, 1.1062; since 2026-12-14 from reference/tod_statewide_land_scale.csv,
+the same lot method as the Wisconsin acres). Range: each
 place left out in turn. Beyond 1/4 mile: zero (no rule beat zero there in the 1/4-1/2 band; locked rule).
 
 Also written: the same scaled to a 15% district by the places' pooled ratio of effect to coverage (sum of effects /
@@ -45,11 +46,15 @@ TWO_CITIES = ["Milwaukee city", "Madison city"]
 
 def statewide_scale() -> tuple[float, float, float]:
     """Owner 2026-11-02 14:54 ("You can switch."): the statewide scale is the 1/4-mile land ratio, all Wisconsin lot
-    acres within 1/4 mile of rail and rapid stops / those in the cities of Milwaukee and Madison (the same land the
-    placement step uses; reference/tod_station_areas.csv, band rapid_quarter). Returns (scale, state acres, two cities)."""
-    sa = pd.read_csv(REFERENCE / "tod_station_areas.csv")
-    q = sa[sa.band == "rapid_quarter"]
-    state, two = float(q.acres.sum()), float(q[q.city.isin(TWO_CITIES)].acres.sum())
+    acres within 1/4 mile of rail and rapid stops / those in the cities of Milwaukee and Madison.
+
+    Since 2026-12-14 (owner Ryan, decision card; docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md) both acres come
+    from the same lot method as the Wisconsin acres A (scripts/build_tod_statewide_land_scale.py ->
+    reference/tod_statewide_land_scale.csv); before, from reference/tod_station_areas.csv (band rapid_quarter, 1.2269).
+    Returns (scale, state acres, two cities = A)."""
+    t = pd.read_csv(REFERENCE / "tod_statewide_land_scale.csv")
+    w = t[t.place == "Wisconsin (all places)"].iloc[0]
+    state, two = float(w.acres), float(w.acres_part1)
     return state / two, state, two
 
 

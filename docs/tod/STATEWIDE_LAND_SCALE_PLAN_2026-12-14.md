@@ -176,6 +176,63 @@ The TOD central is `e × A / 100 × 5 × s`:
 - After the land run, I send: s_new; parts 1–3 by place; the duplicate count; any "(unknown)" place lots.
 - No scaled output is built until the coordinator says go.
 
-## Results
+## Results (2026-12-14, after the audit's go)
 
-Not yet computed.
+**The scale**
+- A rebuilt: 4,874.093 acres (matches).
+- Statewide: 6,019.573 lot acres within 402 m of a rail or rapid station, 11,716 lots.
+- **s_new = 6,019.573 ÷ 4,874.093 = 1.2350** (was 1.2269). Ratio 1.0066.
+- Duplicates dropped: 0.
+
+**Acres by place** (lot acres within 402 m; part 1 = A, part 2 = city lots near outside stations only, part 3 = other places)
+
+| Place | Lots | Part 1 | Part 2 | Part 3 | Total |
+|---|---:|---:|---:|---:|---:|
+| Madison city | 5,964 | 3,462.9 | 12.4 | 0 | 3,475.3 |
+| Milwaukee city | 3,557 | 1,411.2 | 59.0 | 0 | 1,470.2 |
+| Wauwatosa city | 1,233 | 0 | 0 | 526.4 | 526.4 |
+| Kenosha city | 549 | 0 | 0 | 246.6 | 246.6 |
+| Shorewood Hills village | 302 | 0 | 0 | 159.1 | 159.1 |
+| Sun Prairie city | 84 | 0 | 0 | 92.3 | 92.3 |
+| Burke town | 11 | 0 | 0 | 46.6 | 46.6 |
+| Blooming Grove town | 14 | 0 | 0 | 2.1 | 2.1 |
+| (unknown), Kenosha County | 2 | 0 | 0 | 0.9 | 0.9 |
+| **Wisconsin** | **11,716** | **4,874.1** | **71.4** | **1,074.1** | **6,019.6** |
+
+**Two causes apart** (audit addition 1)
+
+| Version | State acres | Two cities | s |
+|---|---:|---:|---:|
+| Old: station-areas lots, raw stops | 6,394.4 | 5,211.6 | 1.2269 |
+| New lots, old stop set (266 raw stops) | 6,391.8 | 5,209.5 | 1.2270 |
+| New lots, merged stations (this fix) | 6,019.6 | 4,874.1 | 1.2350 |
+
+- The lot method alone moves s by 0.0001. The 75 m station merge causes the change.
+- Stations after the merge: 104 (Madison 53, Milwaukee 31, Wauwatosa 11, Kenosha 5, Shorewood Hills 3, Sun Prairie 1), from 266 stops.
+
+**Lines** (extra homes near stops, Wisconsin, Years 1–5)
+
+| Line | Old | New |
+|---|---:|---:|
+| Central | 10,230 | 10,298 (10,297.5) |
+| Range (fake stops) | 3,830 to 16,745 | 3,855 to 16,855 |
+| Leave one place out | 7,545 to 12,232 | 7,595 to 12,313 |
+| Upper (15% district) | 12,714 (9,004 to 16,985) | 12,798 (9,063 to 17,097) |
+| Lower (edge test, 2026-12-07 data) | 3,958 (2,280 to 5,791) | 3,984 (2,295 to 5,829) |
+| District 10% / 25% | 8,476 / 21,190 | 8,532 / 21,330 |
+
+**Placement** (central, share of the state's extra homes)
+
+| Place | Old share | New share |
+|---|---:|---:|
+| Madison city | 57.1% | 57.7% |
+| Milwaukee city | 24.5% | 24.4% |
+| Wauwatosa city | 9.6% | 8.7% |
+| Kenosha city | 4.1% | 4.1% |
+| Shorewood Hills village | 2.5% | 2.6% |
+| Sun Prairie city | 1.5% | 1.5% |
+| Burke town | 0.7% | 0.8% |
+
+**One knock-on**
+- The upper line's busiest Madison-metro year (2029) is now 25.84 apartment homes permitted per 1,000 homes. The highest peer-metro year is 25.74. Before, it was 25.57.
+- The How sure note said "No scenario reaches it" as fixed text. It now names the line that passes, from the data.

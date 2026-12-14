@@ -6,7 +6,7 @@ docs/tod/MODEL.md and docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md).
 
 In:  reference/tod_near_stop_homes_by_muni.csv, housing_baseline_by_area.csv, housing_baseline_sensitivity_published.csv,
      adu_model_district_crosswalk.csv, tod_case_estimates.csv, tod_case_rates_by_year.csv, tod_first_year_check.csv,
-     tod_optiond_line.csv (central row from tod_run_2026-12-11_headline.csv, set 1), tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
+     tod_optiond_line.csv (central row from tod_run_2026-12-11_headline.csv, set 1), tod_statewide_land_scale.csv (placement), tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
      raw (git-ignored): the station-area parcel outlines (V12, Milwaukee MPROP, Madison parcels) and 2020 census blocks,
      read through scripts/build_tod_station_areas.py's loaders; only lot land area, place and distance band are used.
 Out: Main sizing, citywide net effect (AQ-050; docs/tod/MODEL.md section 11):
@@ -268,9 +268,14 @@ def auckland_effect(reading: str = "per_upzoned_home") -> M.NetEffect:
 
 def quarter_mile_acres(L: pd.DataFrame, muni: pd.DataFrame) -> pd.Series:
     """Option D placement weights (AQ-071): each municipality's lot acres within 1/4 mile of rail and rapid stops
-    (band rapid_quarter of the lot layer, every lot, eligible or not). The district is spread at random over that land
-    (owner 2026-11-02: no site picking), so each place's share of the statewide homes is its share of these acres."""
-    a = L[L.band == "rapid_quarter"].groupby(["city", "county"], as_index=False).acres.sum()
+    (every lot, eligible or not). The district is spread at random over that land (owner 2026-11-02: no site picking), so
+    each place's share of the statewide homes is its share of these acres.
+
+    Since 2026-12-14 (owner Ryan, decision 2 of docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md) the acres come from
+    reference/tod_statewide_land_scale.csv, the same lot method as the statewide land scale; before, from the lot
+    layer's band rapid_quarter (the station-areas method). L is no longer read here."""
+    t = pd.read_csv(REFERENCE / "tod_statewide_land_scale.csv")
+    a = t[t.place != "Wisconsin (all places)"].rename(columns={"place": "city"})[["city", "county", "acres"]]
     k = a.merge(muni[["area_id", "name", "county"]], left_on=["city", "county"], right_on=["name", "county"], how="left")
     lost = float(k.loc[k.area_id.isna(), "acres"].sum())
     if lost > 0.01 * float(k.acres.sum()):

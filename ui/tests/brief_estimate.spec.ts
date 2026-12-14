@@ -23,7 +23,7 @@ const CASES: { id: string; pre: string; root: string; file: string; unit: string
 ];
 // the owner-approved numbers the cards must show (five-year totals, Years 1–5)
 const EXPECTED: Record<string, [string, string]> = {
-  adu: ["8,261", "20,698"], middle: ["−482", "+4,515"], tod: ["3,830", "16,745"],
+  adu: ["8,261", "20,698"], middle: ["−482", "+4,515"], tod: ["3,855", "16,855"],
 };
 
 // Parking is off the tool (owner, 2026-11-12; git tag parking-ui-before-removal-2026-11-12): its line stays in the

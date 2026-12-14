@@ -6,7 +6,11 @@ same numbers; tests/test_tod_study_run.py checks that they agree.
 
 Nothing here re-estimates an effect: it reads the run's committed outputs.
 - central: the 11-place average effect within 1/4 mile, extra homes per 100 lot acres a year, and its Wisconsin
-  homes over Years 1-5 (34.2136 x 299.01 = 10,230)
+  homes over Years 1-5 (effect x the Wisconsin factor; the run used 299.01 = 4,874.1 / 100 x 5 x 1.2269 -> 10,230)
+- statewide land scale (owner Ryan, 2026-12-14; docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md): the run's Wisconsin
+  numbers (central, range, leave one out) are rescaled from the run's land scale (1.2269) to the current one, read from
+  reference/tod_optiond_line.csv (statewide_scale, from reference/tod_statewide_land_scale.csv). Effects and counts are
+  unchanged.
 - range: the real result minus the 95th and the 5th percentile of 10,000 shared-draw fake stop sets (3,830 to 16,745)
 - leave one place out: 7,545 to 12,232
 - the upper line and the district-size what-ifs, by the same formula as before (scripts/build_tod_optiond_line.py): the
@@ -28,7 +32,10 @@ PLACE_FILE = "tod_run_2026-12-11_place_effects.csv"
 SHARE_FILE = "tod_run_2026-12-11_lot_vs_acre_share.csv"
 SCRIPTED_FILE = "tod_run_2026-12-14_scripted_headline.csv"
 SET = "set1"
-INPUTS = [f"reference/{HEADLINE_FILE}", f"reference/{PLACE_FILE}", f"reference/{SHARE_FILE}"]
+INPUTS = [f"reference/{HEADLINE_FILE}", f"reference/{PLACE_FILE}", f"reference/{SHARE_FILE}",
+          "reference/tod_optiond_line.csv", "reference/tod_statewide_land_scale.csv"]
+RUN_SCALE = 1.2269          # the land scale inside the run's Wisconsin numbers (its factor 4,874.1 / 100 x 5 x 1.2269)
+RUN_ACRES = 4874.1
 # place in the place-effects file -> city in the share file (Austin: its primary source; owner-locked before the run)
 SHARE_CITY = {"New York (23 rezonings)": "New York", "Philadelphia (83 rezonings)": "Philadelphia",
               "austin_2009": "austin_2009 (city land-use swap, primary)"}
@@ -37,8 +44,30 @@ RUN_LABEL = "study-set run of 2026-12-11, set 1 (11 original places)"
 
 
 @lru_cache(maxsize=None)
+def land_factor() -> float:
+    """Wisconsin homes over Years 1-5 per unit of effect at the current land scale: A / 100 x 5 x s."""
+    od = pd.read_csv(REFERENCE / "tod_optiond_line.csv").set_index("line").loc["optiond_average"]
+    return float(od.wi_acres_quarter) / 100 * 5 * float(od.statewide_scale)
+
+
+def land_ratio() -> float:
+    """Current land factor / the run's (s_new / 1.2269 while A stays 4,874.1)."""
+    return land_factor() / (RUN_ACRES / 100 * 5 * RUN_SCALE)
+
+
+@lru_cache(maxsize=None)
 def headline() -> dict:
-    """Set 1's headline row: central, range, fake-sets count and leave-one-place-out ends."""
+    """Set 1's headline row at the current land scale: central, range, fake-sets count and leave-one-place-out ends."""
+    h = dict(headline_as_run())
+    k = land_ratio()
+    for c in ("central", "range_low", "range_high", "loo_low", "loo_high"):
+        h[c] = h[c] * k
+    return h
+
+
+@lru_cache(maxsize=None)
+def headline_as_run() -> dict:
+    """Set 1's headline row as the run wrote it (land scale 1.2269)."""
     h = pd.read_csv(REFERENCE / HEADLINE_FILE)
     row = h[h["set"] == SET]
     if len(row) != 1 or str(row["post_hoc"].iloc[0]) not in ("", "nan"):
@@ -73,6 +102,12 @@ def lot_shares() -> dict:
 def factor() -> float:
     """Wisconsin homes over Years 1-5 per unit of effect (extra homes per 100 lot acres a year): about 299.0."""
     h = headline()
+    return h["central"] / h["effect_per_100_acres"]
+
+
+def run_factor() -> float:
+    """The run's own factor (about 299.0), for checks against its committed files."""
+    h = headline_as_run()
     return h["central"] / h["effect_per_100_acres"]
 
 
