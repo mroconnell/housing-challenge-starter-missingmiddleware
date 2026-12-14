@@ -27,7 +27,7 @@ const COPY = [
 ];
 const STEPS = [
   "Pick a state. Wisconsin",
-  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 125,081 homes over Years 1–5 (projected range, 90%: 56,993 to 220,774). Wisconsin Today",
+  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 118,148 homes over Years 1–5 (projected range, 90%: 53,834 to 208,537). Wisconsin Today",
   "Define the proposed policies. ADU reform: the modelled law and what it adds Middle housing reform: what the modelled law adds TOD reform: the modelled law and the homes near transit today",
   "Look at cities and states outside Wisconsin to measure the effect of each proposed policy. Compare places where the reforms passed, and places that did not reform.",
   "Carry the effect to Wisconsin. We apply each measured effect to Wisconsin, producing a range of new permits we expect to see from each policy.",
@@ -82,7 +82,7 @@ test("the baseline equals its sources (no reform ranges on the Introduction)", a
   const central = sum("central"), lowSum = sum("low"), highSum = sum("high");
   await expect(page.getByTestId("intro-baseline")).toHaveText(fmt(central));
   await expect(page.getByTestId("intro-baseline-range")).toHaveText(`${fmt(lowSum)} to ${fmt(highSum)}`);
-  expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([125081, 56993, 220774]);
+  expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([118148, 53834, 208537]);
   expect(Math.round(central)).toBe(Math.round(tod.state_baseline_total));
   for (const id of ["adu", "middle", "tod", "parking"]) await expect(page.getByTestId(`intro-${id}-low`)).toHaveCount(0);
 });
