@@ -16,6 +16,12 @@ No team-coded zoning table is read. Nothing is fetched.
 
     uv run --all-extras python scripts/build_tod_statewide_land_scale.py [--tag NAME]
 
+--flag COL selects the stops (default flag_a_rapid, rail and rapid). Since 2026-12-14 (owner Ryan, 22:07 UTC;
+docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md) the tool's table is built with --flag flag_rail --tag rail: rail,
+streetcar and commuter rail stations only. Then Madison has no station, part 1 is Milwaukee's Hop land only, and the
+total row's statewide_acres is what the lines use (statewide_scale is reported, nothing divides by it). The check that
+part 1 rebuilds to the locked 4,874.093 acres applies only to flag_a_rapid.
+
 --tag NAME writes the lot table as wi_lots_statewide_quarter_NAME.parquet (a new file; none is overwritten). Since the
 stop layer fix of 2026-12-14 (stops located in Wisconsin, any agency) the tool's table is built with --tag wi_location.
 
@@ -56,10 +62,10 @@ def _load(name: str):
 SW = _load("build_tod_station_wisconsin")   # A's loaders and stations (its import of the station-areas module reads no rules)
 
 
-def station_sets() -> tuple[pd.DataFrame, pd.DataFrame]:
+def station_sets(flag: str = "flag_a_rapid") -> tuple[pd.DataFrame, pd.DataFrame]:
     """(in-city stations exactly as A, outside stations merged the same way), EPSG:3071."""
     cs = X.read_vector(SW.COUSUB, dst=SW.CRS_M).reset_index(drop=True)
-    st, allstops = SW.stations(cs)
+    st, allstops = SW.stations(cs, flag)
     out = allstops[~allstops.muni.isin([SW.MILWAUKEE_CITY, SW.MADISON_CITY])]
     cx, cy, i = X.merge_stops(out.x.values, out.y.values, 75.0)
     so = pd.DataFrame({"x": cx, "y": cy, "agency": out.agency.values[i]})
@@ -110,10 +116,12 @@ def main() -> None:
     global OUT_LOTS
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="")
-    tag = ap.parse_args().tag
+    ap.add_argument("--flag", default="flag_a_rapid")
+    args = ap.parse_args()
+    tag, flag = args.tag, args.flag
     if tag:
         OUT_LOTS = OUT_LOTS.with_name(f"{OUT_LOTS.stem}_{tag}.parquet")
-    st, so, raw = station_sets()
+    st, so, raw = station_sets(flag)
     C = city_lots()
     O = other_lots()
     # duplicate check: a V12 lot whose point is within 1 m of a city lot's point
@@ -141,7 +149,7 @@ def main() -> None:
     D["dist_m"] = np.minimum(D.d_in, D.d_out)
     a = float(D.acres[D.part == 1].sum())
     print(f"A rebuilt: {a:,.3f} acres (locked {A_LOCKED:,.3f})", flush=True)
-    if abs(a - A_LOCKED) > 0.1:
+    if flag == "flag_a_rapid" and abs(a - A_LOCKED) > 0.1:
         raise SystemExit(f"A differs from the locked 4,874.1 acres: {a:.3f}")
     OUT_LOTS.parent.mkdir(parents=True, exist_ok=True)
     if OUT_LOTS.exists():
@@ -153,22 +161,26 @@ def main() -> None:
                      **{f"acres_part{k}": round(g.acres[g.part == k].sum(), 3) for k in (1, 2, 3)}})
     R = pd.DataFrame(rows).sort_values("acres", ascending=False)
     tot = float(D.acres.sum())
-    s = tot / a
+    s = tot / a if a else float("nan")
     R["statewide_scale"] = np.nan
     R = pd.concat([R, pd.DataFrame([{"place": "Wisconsin (all places)", "county": "", "lots": len(D), "acres": round(tot, 3),
                                      **{f"acres_part{k}": round(D.acres[D.part == k].sum(), 3) for k in (1, 2, 3)},
-                                     "statewide_scale": round(s, 4)}])], ignore_index=True)
+                                     "statewide_scale": round(s, 4) if a else np.nan}])], ignore_index=True)
+    R["statewide_acres"] = np.nan
+    R.loc[R.index[-1], "statewide_acres"] = round(tot, 3)
+    R["stop_flag"] = flag
     R["acres_old_stop_set"] = np.nan
     R.loc[R.index[-1], "acres_old_stop_set"] = round(all_raw, 3)
     R["statewide_scale_old_stop_set"] = np.nan
     R.loc[R.index[-1], "statewide_scale_old_stop_set"] = round(all_raw / two_raw, 4)
     R["note"] = ""
-    R.loc[R.index[-1], "note"] = (f"statewide_scale = all Wisconsin lot acres within 402 m of a rail or rapid station / "
-                                  f"A ({a:,.1f}, part 1); lot method of build_tod_station_wisconsin.py")
+    R.loc[R.index[-1], "note"] = (f"stations: {flag}; statewide_acres = all Wisconsin lot acres within 402 m of a station "
+                                  f"(the lines use it); statewide_scale = that / part 1 ({a:,.1f}, the two cities' in-city "
+                                  f"stations); lot method of build_tod_station_wisconsin.py")
     R.to_csv(OUT_REF, index=False, lineterminator="\n")
     pd.set_option("display.width", 200)
     print(R.to_string(index=False))
-    print(f"s = {tot:,.3f} / {a:,.3f} = {s:.6f}")
+    print(f"statewide acres {tot:,.3f}; s = {tot:,.3f} / {a:,.3f} = {s:.6f}")
 
 
 if __name__ == "__main__":

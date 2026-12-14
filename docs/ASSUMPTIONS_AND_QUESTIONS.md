@@ -989,6 +989,22 @@ The tool's "benchmark group" label for places with Madison-type rules is to be r
 
 Held-out RMS 0.130 → 0.136; the audit agreed that is no reason to keep a counting error. Washington's partial law year was also tested in the same round and left unchanged (round 4 results).
 
+## AQ-083 TOD: qualifying stations are rail, streetcar and commuter rail only; bus rapid transit as a labelled sensitivity
+
+**Status:** Adopted (owner Ryan, 2026-12-14). **Related:** AQ-071, AQ-082, [docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md](tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md), [docs/tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md](tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md).
+
+**Owner's words:** 21:37 UTC, "we should hold bus stops to a very high standard in order to qualify"; 21:49, "if this pans out, great. but if it doesn't then we may need to drop back to rail and street car only"; 22:07, "Let's do A in the scenario and a sensitivity for B if we added those routes with the same uptake as rail."
+
+**What we do:**
+- The national BRT rule did not pan out (rapid-bus plan, amendment 2), so the main line uses rail, streetcar and commuter rail stations only, within ¼ mile. Those are The Hop, the Kenosha streetcar and Metra's Kenosha station; commuter rail is counted at the rail rate.
+- ¼ mile applies everywhere: land, every line, placement, the near-stop baseline and the station-area homes. ½ mile stays only in the former stop-definition rows, which are kept for the record.
+- **B (sensitivity, labelled):** Route A and CONNECT 1 stops served by their own trips, at the rail rate. It is 82 stations, 5,693.1 acres, about 9,739 homes (3,646 to 15,941). Its labels:
+  - "effect measured at rail stations, applied to bus rapid transit";
+  - post hoc: the rule was chosen after the numbers were seen;
+  - the owner's reason: bus stops are held to a very high standard, and no studied place had bus rapid transit.
+
+  It is shown on How sure, on the compare screen and on the Madison pilot, never in the lines.
+
 ## AQ-082 TOD: Madison Metro's GTFS used read-only (updates AQ-045 and question 24)
 
 **Status:** Adopted (owner Ryan, 2026-12-14). **Related:** AQ-045, office-hours question 24, [docs/tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md](tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md) (amendments 1 and 2).
@@ -1323,3 +1339,4 @@ All entries below were added on 2026-10-23 and remain **Open**.
 | 2026-11-11 | AQ-080 | TOD timing: the yearly split of every line and of the 90% range follows the build-up measured across the same 11 district places behind the range (place-equal yearly effects 25.6 / −5.2 / 85.9 / 42.3 / 19.1 extra homes per 100 lot acres a year in years 1–5, `reference/tod_first_year_check.csv`), i.e. shares 15.3% / −3.1% / 51.2% / 25.2% / 11.4% for 2027–2031, instead of the New York rezonings' build-up (9.8% / 9.3% / 26.4% / 47.9% / 6.6%). Owner "yeah", 2026-11-11 00:07. Year 2's small negative is used as measured (no zero floor). Five-year totals unchanged (range 3,922 to 16,335; side lines 10,028 / 3,958 / 12,521 / 13,451 / 5,624). New York timing kept as a What-if; the smoothed-2031 What-if stays. Peak year moves from 2030 to 2029. |
 | 2026-11-12 | AQ-081 | Parking reform taken off the tool (owner, 21:57:25 UTC, "Let’s take parking reform off the tool"; 21:58:35 UTC, "I like the idea of A so preserve a copy somewhere. But B for now"). Option B: no parking tab, intro row or "TOD and parking together" screen. Option A, a "studied, not modelled" page, is kept as a draft at docs/parking/PARKING_STUDIED_NOT_MODELLED.md. The tool with parking is preserved at git tag parking-ui-before-removal-2026-11-12. Reason: every parking test reads "we can't tell" (74 repeals; small projects; dose pooling of 98 places; trait models). The tool keeps three benchmark reforms (ADUs, middle housing, TOD). The shell edits are made by the TOD thread. Parking results stay in the docs for the record. |
 | 2026-12-14 | AQ-082 | TOD: Madison Metro GTFS used read-only (owner 21:48 "we are promoting public transportation. - I think we can do read only use"; 21:49 "yes"); licence re-read 2026-12-14; fetched at run time, no copy or derived stop list committed, counts only (updates AQ-045, question 24) |
+| 2026-12-14 | AQ-083 | TOD: qualifying stations rail, streetcar and commuter rail only, ¼ mile (owner 22:07 "Let's do A in the scenario and a sensitivity for B..."); central 10,302 → 1,318 (493–2,157); BRT served-by at the rail rate as a labelled post hoc sensitivity, about 9,739 |

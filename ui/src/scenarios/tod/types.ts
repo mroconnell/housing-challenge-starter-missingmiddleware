@@ -15,6 +15,8 @@ export interface Scenario {
 export interface Statewide {
   state_homes: number; stock_homes: number;
   homes_two_cities: { milwaukee: number; madison: number; share: number };
+  /** B sensitivity (2026-12-14): bus rapid transit's served stops at the rail rate; counts only. */
+  brt_at_rail_rate: { central: number; range_low: number; range_high: number; stations: number; label: string; post_hoc: string; reason: string; credit: string };
   ladder: { id: string; label: string; stops: number; homes: number; share_of_state: number; main: boolean; context: boolean }[];
   law: { band: string; label: string; height_ft: number; homes_per_acre: number; far: number }[];
   /** The modelled law (option D, AQ-071): a by-right district on a share of the land within ¼ mile of rail and rapid stops */
@@ -57,10 +59,10 @@ export interface Areas {
 export interface MapData {
   agencies: string[];
   /** [lon, lat, kind, agency index]; kind r = rail or rapid, b = 15-minute bus, c = 20-minute bus only */
-  stops: [number, number, "r" | "b" | "c", number][];
+  stops: [number, number, "r" | "x" | "b" | "c", number][];
   views: { id: string; label: string; agencies: number[]; bounds: [number, number, number, number] }[];
   outlines: { id: string; name: string | null; tod: boolean; views: string[]; rings: [number, number][][] }[];
-  radius_mi: Record<"r" | "b" | "c", number>;
+  radius_mi: Record<"r" | "x" | "b" | "c", number>;
 }
 export interface SensRow {
   id: string; label: string; text: string; baseline: number; add: Partial<Record<string, number>>;

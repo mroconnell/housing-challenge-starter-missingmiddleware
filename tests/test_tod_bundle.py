@@ -165,7 +165,8 @@ class TestTodBundle(unittest.TestCase):
         # AQ-075 (owner 2026-11-03 11:52): upper = the average district place scaled to 15%; the 2x2 lines are what-ifs
         self.assertTrue(lab["strong"].startswith("Upper: the average district place, scaled up to 15%"))
         tot = {s["id"]: s["additional_total"] for s in self.sw["scenarios"]}
-        for k, v in (("little", 3986.1), ("typical", 10302.5), ("strong", 12804.3)):  # land scale 1.2350 (2026-12-14)
+        # rail main line (2026-12-14): was 3,986.1 / 10,302.5 / 12,804.3 on rail and rapid stops with land scale 1.2350
+        for k, v in (("little", 509.8), ("typical", 1317.6), ("strong", 1637.6)):
             self.assertAlmostEqual(tot[k], v, delta=0.05)
 
     def test_eau_claire_pilot_adds_nothing(self):
@@ -200,12 +201,13 @@ class TestTodBundle(unittest.TestCase):
         rows = hs["tornado"]["rows"]
         # owner 2026-12-14 ("TOD can drop them"): the three earlier-method rows that used the team-coded zoning tables
         # (former central at 71% coverage, former little station-area model, drift rule) are gone
-        self.assertEqual(len(rows), 17)
+        # 2026-12-14 rail main line: + the labelled B row (bus rapid transit at the rail rate), so 18
+        self.assertEqual(len(rows), 18)
         # AQ-075: the upper bar is the scaled average (12,714 on set 1 since 2026-12-14; was 12,521); the 2x2 readings are current what-ifs
         byid = {x["id"]: x for x in rows}
-        self.assertAlmostEqual(byid["main:strong"]["extra"], 12804.3, delta=0.1)  # land scale 1.2350 (was 12,714.2)
-        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 9067.3, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 17105.1, delta=0.1)
+        self.assertAlmostEqual(byid["main:strong"]["extra"], 1637.6, delta=0.1)  # rail main line (was 12,804.3; before 12,714.2)
+        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 1159.6, delta=0.1)   # rail main line (was 9,067.3)
+        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 2187.6, delta=0.1)  # (was 17,105.1)
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)

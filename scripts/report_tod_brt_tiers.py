@@ -29,6 +29,8 @@ def tier(mask, label):
     d = X.nearest_lowest(L.px.values, L.py.values, np.array(xs), np.array(ys), B.MILE)[1]
     a = L.acres[d <= Q].sum(); k = a / 100 * 5 / H["fac"]
     print(f"{label}: stops {len(s)}, stations {len(xs)}, acres {a:,.1f}, central {H['e']*a/100*5:,.0f}, range {H['lo']*k:,.0f}-{H['hi']*k:,.0f}")
+    return {"tier": label, "stops": len(s), "stations": len(xs), "acres_quarter": round(a, 3),
+            "central": round(H["e"] * a / 100 * 5, 1), "range_low": round(H["lo"] * k, 1), "range_high": round(H["hi"] * k, 1)}
 rail = g.agency.isin(["City of Milwaukee", "City of Kenosha", "Northeast Illinois Regional Commuter Railroad Corporation"])
 mad = g.agency.eq("City of Madison"); cn1 = g.agency.eq("Milwaukee County")
 tier(np.ones(len(g), bool), "All qualifying today (location layer)")
@@ -91,7 +93,14 @@ ms = mad.values & g.stop_id.astype(str).str.strip().isin(mserved).values
 print("Route A GTFS: routes", mnr, "busiest weekday", mday, "peak max gap by direction (min)", mhw)
 print(f"Route A line rule {int(mad.sum())} stops; served by Route A trips {int(ms.sum())} ({ms.sum()/mad.sum():.0%})")
 tier(rail.values | ms, "Rail + Route A served-by (Madison GTFS)")
-tier(rail.values | ms | cs1, "Rail + Route A served-by + CN1 served-by")
+B = tier(rail.values | ms | cs1, "Rail + Route A served-by + CN1 served-by")
+# The B sensitivity of the rail main line (docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md section 5): counts only
+pd.DataFrame([B | {"label": "effect measured at rail stations, applied to bus rapid transit",
+                   "post_hoc": "post hoc: this rule was chosen after the numbers were seen",
+                   "reason": "the owner holds bus stops to a very high standard, and no studied place had bus rapid transit",
+                   "credit": "Madison counts: Data provided under license granted by City of Madison, WI, Metro Transit."}]
+             ).to_csv(SW.REFERENCE / "tod_sensitivity_brt_at_rail_rate.csv", index=False, lineterminator="\n")
+print("wrote reference/tod_sensitivity_brt_at_rail_rate.csv")
 
 out = g[mad | cn1][["agency", "stop_id"]].copy()
 out["served_by_route"] = np.where(out.agency.eq("City of Madison"), ms[(mad | cn1).values], cs1[(mad | cn1).values])

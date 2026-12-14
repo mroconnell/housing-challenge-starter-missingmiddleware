@@ -131,3 +131,8 @@ current-law baseline near stops and the station-area home stock use ¼ mile (402
 stop-definition rows that are kept for the record (`main_rapid_bus_2026-12-14` and the other earlier rows of
 `tod_definition_summary.csv`). The "½ mile" in sections 1 and 3 of the locked text was an error and is corrected to
 ¼ mile above.
+
+## Note 2 (audit, 2026-12-14): definition wording
+
+The qualifying definition reads: within ¼ mile of a rail, streetcar or commuter rail station, **commuter rail counted at
+the rail rate** (Metra's Kenosha station gets the effect measured at the studied places' rail stations).
