@@ -29,9 +29,9 @@ order to qualify". No studied place had BRT, and the national BRT rule did not p
 - `flag_a_rapid` is kept unchanged as the old definition, for the "today" screen's history and for B.
 - A constant `MAIN_STOP_FLAG = "flag_rail"` in `missing_middleware/tod/transit.py` says which flag qualifies. Every
   reader below takes it from there.
-- **The law's "qualifying" definition** becomes: within ½ mile of a rail, streetcar or commuter rail stop. The
+- **The law's "qualifying" definition** becomes: within ¼ mile of a rail, streetcar or commuter rail station. The
   "15-minute bus within ¼ mile" part leaves the main case. `tod_definition_summary.csv` gets a `main` row on
-  `flag_rail` (½ mile). The old rows stay, renamed `main_rapid_bus_2026-12-14`, so the earlier figures can still be
+  `flag_rail` (¼ mile). The old rows stay, renamed `main_rapid_bus_2026-12-14`, so the earlier figures can still be
   traced.
 
 ## 2. Land scale
@@ -54,7 +54,7 @@ order to qualify". No studied place had BRT, and the national BRT rule did not p
   Kenosha city (streetcar and Metra), and any neighbour whose lots fall within ¼ mile. Madison, Wauwatosa, Shorewood
   Hills, Sun Prairie, Burke and Blooming Grove get 0.
 - **The current-law baseline near stops, and the station-area home stock** (`run_tod_model.py`) switch to the new
-  `main` definition (rail ½ mile). They are recomputed from the blocks, as now.
+  `main` definition (rail ¼ mile). They are recomputed from the blocks, as now.
 - **Pilots** (`build_tod_bundle.build_pilots`):
   - Milwaukee becomes "The Hop corridor". Its corridor acres and homes come from the rail lot table and from blocks
     within ¼ mile of Hop stations, instead of the station-area table that could not split the Hop from CONNECT 1.
@@ -123,3 +123,11 @@ All of these use the rail acres, through the same scripts. None is hand-edited:
 - Python tests, the UI type check and build, and Playwright all pass, with test values updated to the new figures
   and the old ones noted in comments.
 - No Madison feed copy and no per-stop list is committed.
+
+## Note (2026-12-14, after the plan was locked; correction from the coordinator)
+
+The law is **¼ mile of qualifying stations**. All land, the central, the range, every line, the placement, the
+current-law baseline near stops and the station-area home stock use ¼ mile (402 m). ½ mile appears only in the old
+stop-definition rows that are kept for the record (`main_rapid_bus_2026-12-14` and the other earlier rows of
+`tod_definition_summary.csv`). The "½ mile" in sections 1 and 3 of the locked text was an error and is corrected to
+¼ mile above.
