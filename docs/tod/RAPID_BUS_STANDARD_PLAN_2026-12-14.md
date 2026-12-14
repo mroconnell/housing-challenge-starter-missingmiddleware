@@ -1,0 +1,154 @@
+# Strict rapid-bus stop standard: locked plan (2026-12-14)
+
+Status: plan only, locked before computing. Nothing here is computed or applied until the audit clears it and the
+owner picks a tier. Builds on the stop layer of `docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md` ("Stop layer fix":
+NTM stops located in Wisconsin, any agency).
+
+Owner's words (2026-12-14, 21:37 UTC): "we should hold bus stops to a very high standard in order to qualify."
+
+## 1. What counts today
+
+| System | Kind | Today's test | Stations (75 m merge) |
+|---|---|---|---:|
+| The Hop (Milwaukee) | streetcar, rail | NTM route type, rail | 11 |
+| Kenosha streetcar | streetcar, rail | NTM route type, rail | 5 |
+| Metra UP-North, Kenosha station | commuter rail | NTM stop type, rail (added with the location layer) | merges into a streetcar station |
+| MCTS CONNECT 1 (CN1) | bus | NTM stop within 30 m of a CN1 route line | 31 |
+| Madison Metro Rapid Route A | bus | NTM stop within 30 m of a Route A line | 57 |
+
+Rail and streetcars need no bus test in any tier below. Only the two bus systems change.
+
+## 2. The federal sources: what they do and don't say
+
+Checked from the sources' own documents (read only; no data fetched).
+
+- **NTD has a Bus Rapid Transit mode, "RB".** NTD Policy Manual 2024 (Full Reporting), "Modes and Types of Service
+  (Form P-20)". RB is a fixed-route bus system that meets all five of these:
+  1. over 50% of its route in a separated right-of-way dedicated to transit at peak;
+  2. defined stations that are accessible, sheltered and give schedule information;
+  3. active signal priority (or queue-jump lanes);
+  4. short-headway two-way service: weekdays at most 15 minutes all day (or 10 at peak and 20 otherwise) over at
+     least 14 hours; weekends at most 30 minutes over at least 10 hours;
+  5. a separate brand for stations and vehicles.
+  The NTD glossary adds that agencies "typically" use off-board fares. That is not a test.
+- **NTD reports by agency and mode, not by route.** Service data (Agency Mode Service) is one row per agency, mode
+  and type of service. So "reports RB" tells us that an agency runs some BRT. It does not say which routes or stops.
+- **NTD Reportable Segments (Form P-40)** is segment-level. Each row is one fixed-guideway or high-intensity busway
+  segment, with mode, segment type (for bus modes: exclusive lanes, HOV, mixed traffic, ...), a "Statutory BRT" field
+  for RB, length, and begin and end points. Source: data.transportation.gov "2025 NTD Annual Data - Reportable
+  Segments" (depa-z348), public domain. **The begin and end points are text** (cross streets or mileposts), not
+  geometry. Turning them into lines on a map would mean geocoding free text, which is not a clean scripted step.
+- **The NTM marks BRT routes as plain bus.** In our NTM routes layer both CN1 and Route A are `route_type` 3, "Bus"
+  (checked on disk). The NTM has no BRT flag, no stop-to-route table and no stop times. Its stops carry `ntd_id`,
+  `location_type` and `parent_station` only.
+
+The deck's unchecked answer is therefore right on both points, with one correction: the NTD's own-lane miles are
+reported per segment (P-40), not only as an agency total, but the segments have no geometry.
+
+**A rule that works for any state**, from federal sources only:
+
+> A bus stop qualifies if (a) its agency reports mode RB in the NTD, and (b) the stop is a boarding point of the
+> agency's route that the NTD RB service runs on.
+
+Part (a) is a clean scripted join on `ntd_id`. Part (b) has no federal route link. The plan proposes the only
+any-state bridge that does not need hand coding: the route with the agency's RB service is the agency's NTM route
+whose stops have NTM `parent_station` stations (BRT stations are usually coded as stations with platforms). This works
+only where the agency codes stations in its GTFS, so it must be checked per agency, and it is reported, not trusted
+blind. Where (b) can't be met, the agency's stops don't qualify, or qualify as a labelled exception (section 4).
+
+### Can the NTM flag BRT? Is (A) testable from national data?
+
+- **The NTM can't flag BRT.** Its route type follows GTFS, where BRT is plain bus (3). There is no BRT field. So, on
+  the NTM alone, the "BRT cannot be identified" reading of a rival repo (Permit Horizon, rail, streetcar and ferry
+  only; unverified survey of Dec 14) is right.
+- **Rail-only is common in peer work.** In the same unverified survey, Hawaii and Turnout are rail-only. Stateframe
+  counts BRT stations plus any bus every 15 minutes or better. Headroom (RI) uses the state law's own frequent stops.
+  None of them requires own lanes.
+- **BRT can be flagged nationally only by joining the NTD** (mode RB, agency level) to the NTM on `ntd_id`. Route
+  and stop still need the part (b) bridge.
+- **Own lanes (A) can't be tested at stop level from allowed, scripted national data.**
+  - The NTD P-40 segments say how many miles are exclusive lanes, but not where they are on a map.
+  - A route-level share needs the segment miles matched to a route, which is text matching. That is not clean.
+  - So, plainly: **(A) is not testable from allowed, scripted national data today.** It either collapses to (C)
+    (rail and streetcar only), or keeps bus systems only as a labelled exception based on the NTD's "Statutory BRT"
+    field at agency level.
+
+## 3. The tests and their sources
+
+| Test | Data source | Allowed and scripted? |
+|---|---|---|
+| T1 Served by the rapid route (trips of that route stop there) | MCTS GTFS on disk (Mobility Database copy, MCTS terms); Hop and Kenosha GTFS on disk | Yes for CN1. Streetcars need no test. |
+| T1 for Madison Route A | Madison Metro GTFS | **No: barred (AQ-045).** See section 4. |
+| T2 Agency reports RB mode | NTD Agency Mode Service (FTA, public domain) | Allowed; needs a new scripted fetch (owner's OK). Not yet checked whether MCTS (50008) or Madison (50005) report RB. |
+| T3 Defined stations | NTM `location_type` 1 / `parent_station` | Allowed, on disk. Madison: 19 stations with 38 child stops in NTM. MCTS: none coded (0 of 3,696). So this test fails CN1 by coding, not by fact. |
+| T4 Short headway, NTD definition (15 min all day over 14 h weekdays; 30 min over 10 h weekends) | CN1: MCTS GTFS on disk. Route A: NTM `route_desc` text | CN1: yes. Route A: the text says at least every 15 min Monday to Saturday daytime and every 30 min evenings and Sundays. It does not state the span, so the 14-hour test can't be confirmed from it. |
+| T5 Own lanes (over 50% separated right-of-way) | NTD Reportable Segments, segment type and "Statutory BRT" | Allowed (public domain), but needs a fetch, and the segments are text without geometry. It works at route level (sum the agency's RB exclusive-lane miles against the route length); it can't say which stops sit on own lanes. |
+| T6 Off-board fares | none | **No allowed data.** GTFS fares don't state where fares are paid; the NTD has no field. Not hand coded. |
+| T7 Signal priority, branding | NTD RB definition only | No stop or route data. Covered only by (a), "agency reports RB". |
+
+## 4. Madison Route A without its GTFS
+
+Options checked for a scripted, allowed "served by Route A" test:
+
+1. **NTM route-stop links:** none exist (section 2).
+2. **Mobility Database copy of Madison's feed:** it is the same agency file, so the AQ-045 licence question applies to
+   it unchanged. Not used.
+3. **City of Madison open GIS (maps.cityofmadison.com, Public/OPEN_DATA_TRANS):**
+   - layer 63, "Metro Ridership by Route Stop" (fall 2023), gives one point per route and stop with a `Route` field;
+   - MPO/Metro_Transit_Service has stops and route patterns "developed from GTFS".
+   Both are derived from the same GTFS. The open-data portal shows a "Custom License" that has not been read. So their
+   terms do not pass yet. This needs the owner or office hours, like AQ-045 itself.
+
+None passes today. The two options for the owner:
+
+- **M1 (recommended): Route A doesn't qualify as bus rapid transit until it can be checked.** It stays out of every
+  bus tier. This is the strict reading of "a very high standard". The text says that Madison's stations are out for
+  lack of an allowed check, not because they fail it.
+- **M2: Route A qualifies as a labelled exception.** It is kept on today's test (near the line), plus T3 where NTM
+  codes stations. It is labelled "not checked: Madison's schedule file is barred" everywhere it is shown.
+
+M1 is recommended because a labelled exception sits in the central line. The owner asked for a high bar, and M2 would
+give Madison, the largest share of the acres, a lower one than Milwaukee.
+
+## 5. The owner's three choices
+
+- **(A) Own-lane BRT stations only.** Not testable from allowed national data (section 2). As defined below, it
+  either becomes (C) or needs a labelled agency-level exception.
+  A bus stop qualifies if T1, T2 and T5 all pass: served by the route; the agency
+  reports RB; and the NTD segments show more than half of the route in separated right-of-way.
+  - CN1: T1 from GTFS. T2 and T5 need the NTD fetch.
+  - Route A: fails T1 under M1. Under M2 it needs T2 and T5 from the NTD fetch.
+  - Stops can't be checked one by one for lanes (no segment geometry), so the test is per route.
+- **(B) Federal BRT station standard.** A bus stop qualifies if T1, T2, T3 and T4 all pass: served by the route; the
+  agency reports RB; it is a coded station; and it meets the NTD headway test. Off-board fares (T6) have no allowed
+  data, so they are not part of the test, and the text says so.
+  - CN1: T3 fails as coded (MCTS codes no stations in GTFS). So under (B) CN1 qualifies only if the owner accepts
+    "agency reports RB" (T2) in place of T3 for agencies that code no stations. That is a choice for the owner;
+    without it, CN1 is out.
+  - Route A: fails T1 under M1. Under M2 it is checked on T2, T3 (19 coded stations) and T4 (span unconfirmed).
+- **(C) Rail and streetcar only.** No bus stops. Earlier estimate: 1,313 homes; 1,318 with Metra.
+
+## 6. What will be reported (after the audit OK)
+
+Stations, statewide ¼-mile acres and the central line for each tier, all on the NTM location layer:
+
+| Tier | Built from | Earlier estimate (not final) |
+|---|---|---:|
+| All qualifying today (location layer) | build_tod_stops.py as of this branch | 10,302 |
+| Served-by only (T1 for CN1; Route A per M1 or M2) | GTFS on disk | 10,007 with Route A kept (M2-like); M1 not yet run |
+| (A) Own-lane BRT | T1 + T2 + T5 | needs the NTD fetch |
+| (B) Federal BRT station standard | T1 + T2 + T3 + T4 | needs the NTD fetch for T2 |
+| (C) Rail and streetcar only | no bus | 1,313 (1,318 with Metra) |
+
+- Central = e × acres / 100 × 5, with e = 34.2136. This is the same formula as today; only the stop set changes.
+- The range scales as in the rail-only sensitivity.
+- Tiers that need T2 or T5 are costed after the owner approves a scripted fetch of the two public-domain NTD tables.
+  That fetch would add to `scripts/fetch_tod_transit.py`, with a manifest entry.
+- If no fetch is approved, (A) is reported as "can't be built from allowed data". (B) is then reported without T2:
+  served by the route, coded stations and headway only.
+
+## 7. Not done
+
+- No stop-by-stop hand coding of lanes, fares or stations.
+- No Madison GTFS, nor any copy of it.
+- Nothing here changes the PRs now open until the owner picks.
