@@ -27,7 +27,8 @@ Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not 
 | Portland, Denver, Minneapolis demolition and permit data | `comparison/city_demolitions_fetch.py` | Vacant-lot share unchanged (0.049) |
 
 - **Massachusetts.** mass.gov still answers HTTP 403 to scripts. The build tries the official URL first. On a refusal it reads the rehosted copy in `reference/rehosted/ma/`, checked against its recorded SHA-256 (owner decision 2026-12-10).
-- **Maine and Utah.** They are fetched live from the official hosts. The rehosted copies are byte-identical and are no longer read by the model.
+- **Maine and Utah.** They are fetched live from the official hosts. The stop-gap rehosted copies were removed from the repo (owner, 2026-12-11: no permission to redistribute). Only their SHA-256 checksums stay, in `reference/source_checksums/`, and each download and the Utah extracts are checked against them.
+- **Massachusetts decision.** Ryan, 2026-12-11: keep Massachusetts on the rehosted copy. The terms that allow redistribution still need quoting (audit follow-up).
 
 ## Two inputs moved
 
@@ -61,6 +62,13 @@ Ryan's rule (2026-12-11): "The model and tool cannot depend on data that is not 
 
 - Each build compares the fetched values with the committed tables before writing them.
 - New values are taken, never silently: every difference goes to `reference/statewide_series_fetch_status.csv` (previous, current, status) and is printed as a warning. Today all 63 values are unchanged.
+
+## When a file can't be fetched or read (audit, 2026-12-11)
+
+- **Download fails (network or HTTP error):** the build warns and reads the copy already on disk. Massachusetts falls back to its rehosted copy. A clean checkout with no copy on disk then fails that state's checks.
+- **A state fails its checks:** the build stops and names the state and the check that failed.
+- **`--omit-failed-states`:** the build leaves that state out of the model instead. It prints the omission and records it in `reference/statewide_series_omitted.csv`.
+- This differs from the fallback order Ryan approved earlier (fetch, then rehost, then development only). Stopping is the default because leaving out a test state changes what the model is tested on.
 
 ## Tests
 

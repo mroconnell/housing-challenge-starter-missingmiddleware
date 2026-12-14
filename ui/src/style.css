@@ -70,6 +70,7 @@ h3 { font-size: 1.05rem; margin: 18px 0 6px; }
 .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .tiles { display: grid; gap: 12px; margin: 16px 0; }
+.tiles-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tiles-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .tile { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
@@ -234,7 +235,7 @@ dialog::backdrop { background: #0006; }
 }
 @media (max-width: 640px) {
   h1 { font-size: 1.5rem; }
-  .tiles-3, .tiles-4, .pair, .grid-2, .scen-picker { grid-template-columns: minmax(0, 1fr); }
+  .tiles-2, .tiles-3, .tiles-4, .pair, .grid-2, .scen-picker { grid-template-columns: minmax(0, 1fr); }
   .scen-picker.compact { grid-template-columns: minmax(0, 1fr); }
   .controls > * { max-width: 100%; min-width: 0; }
   .year-ctl { min-width: 0; width: 100%; }

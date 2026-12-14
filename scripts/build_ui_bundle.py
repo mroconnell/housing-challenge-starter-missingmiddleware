@@ -472,7 +472,7 @@ def build_state(p: dict) -> dict:
                    f"freedom ({float(a3.multiplier):.3f}), around typical adoption. A fake-law range, as the other reforms use, was planned "
                    "but can't be run: too few places without a new state law count ADUs (18 series in 5 states; the "
                    "plan needed 24, and no weak-law or no-law state publishes a statewide ADU count)."),
-        "coverage": "Checked on 6 states: 6 of 6 inside ranges built from the other 5; too few to measure a factor, so not widened.",
+        "coverage": "Checked on 6 states: 6 of 6 inside ranges built from the other 5; too few to measure a factor, so not widened.",  # recomputed in howsure_checks()
         "caveat": ("Covers law-side error only. It leaves out Wisconsin-side inputs: today's rates where they are assumed "
                    f"({assumed_pct}% of the addition is in such places; the codings tested move the result from "
                    f"{unk_c.min():,.0f} to {unk_c.max():,.0f}), "
@@ -1487,6 +1487,49 @@ def validate(state: dict, counties: list, munis: list, unc: dict, unk: dict | No
     return {"passed": len(checks), "failed": 0, "checks": checks}
 
 
+def howsure_checks() -> dict:
+    """The two checks every reform shows side by side on How sure (owner 2026-12-14; shared shape set by TOD):
+    the hold-out prediction, in Wisconsin terms, and the fake place test, which ADUs can't run."""
+    st = pd.read_csv(REF / "adu_causal_a3_by_state.csv")
+    rng = pd.read_csv(REF / "adu_causal_a3_range.csv").iloc[0]
+    central = float(rng["central"]) if "central" in rng else float(
+        pd.read_csv(REF / "adu_model_statewide.csv").set_index("path").loc["central", "additional_units"])
+    names = {"WA": "Washington", "OR": "Oregon", "RI": "Rhode Island", "MA": "Massachusetts", "ME": "Maine", "UT": "Utah"}
+    from scipy import stats
+    rows = []
+    for i, r in enumerate(st.itertuples()):
+        actual = float(r.central_if_wi_missed_like_this)   # Wisconsin's addition if the model erred as it did here
+        # this state's range is built from the other states only: t (one-sided 95%, n-2 df) x their RMS log miss
+        others = st.log_error.drop(st.index[i])
+        h = float(stats.t.ppf(0.95, len(others) - 1)) * math.sqrt(float((others ** 2).mean()))
+        rows.append({"state": names.get(r.state, r.state), "actual": round(actual), "predicted": round(central),
+                     "miss": round(central - actual), "low": round(central * math.exp(-h)),
+                     "high": round(central * math.exp(h)), "inside": bool(abs(float(r.log_error)) <= h),
+                     "actual_rate": round(float(r.obs_rate), 2),
+                     "predicted_rate": round(float(r.pred_rate), 2), "log_miss": round(float(r.log_error), 3)})
+    rms_log = math.sqrt(float((st.log_error ** 2).mean()))
+    rms_wi = round(math.sqrt(sum(x["miss"] ** 2 for x in rows) / len(rows)))
+    over = [x["state"] for x in rows if x["log_miss"] > 0]
+    under = [x["state"] for x in rows if x["log_miss"] < 0]
+    join = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs)
+    return {"checks": [
+        {"id": "holdout", "title": "Hold Out Prediction",
+         "text": (f"We hid each of the {len(rows)} statewide-law states in turn and predicted it from the others. "
+                  f"The typical miss is about {round(rms_log * 100)}%, or about {rms_wi:,} extra ADU permits over "
+                  f"Years 1–5 in Wisconsin terms. The model predicted too many in {join(over)}, and too few in "
+                  f"{join(under)}. {sum(x['inside'] for x in rows)} of {len(rows)} landed inside ranges built from the "
+                  "other states. "
+                  "This test sets the projected range."),
+         "rms_miss": rms_wi, "rms_log_miss": round(rms_log, 3), "unit": "extra ADU permits, Years 1–5",
+         "inside": {"count": sum(x["inside"] for x in rows), "total": len(rows)},
+         "rows": rows},
+        {"id": "fake_place", "title": "Fake place test", "available": False,
+         "reason": ("Non-reform states have no ADU-specific data sets, so there is no like-for-like comparison. "
+                    "The Census permit survey doesn't count ADUs. We found 18 usable places in 5 states; "
+                    "the rule, set before counting, needed 24.")},
+    ]}
+
+
 def main():
     hashes, run_id = load_inputs()
     p = params()
@@ -1574,11 +1617,14 @@ def main():
         "repo_url": REPO_URL,
         "files": ["manifest.json", "state.json", "areas.json", "uncertainty.json", "pilots.json", "evidence.json",
                   "geo_counties.json", "geo_munis.json", "geo_labels.json", "unknown_rules.json", "districts.json",
-                  "geo_assembly.json", "geo_senate.json", "geo_district_labels.json", "where_forest.json"],
+                  "geo_assembly.json", "geo_senate.json", "geo_district_labels.json", "where_forest.json",
+                  "howsure.json"],
     }
 
     def dump(name, obj):
         (out / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+
+    dump("howsure.json", howsure_checks())
 
     dump("manifest.json", manifest)
     dump("state.json", state)
