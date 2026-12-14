@@ -133,3 +133,9 @@ The rule is the option D group rule (`docs/tod/OPTION_D_CANDIDATES.md`, owner re
 - **Why no fallback:** a rehosted copy would have to carry the NC and share-alike terms, which clash with the repo's open licence.
 - **Correction (18:20 UTC):** the handbook does not require data to allow commercial reuse. The OSI licence rule covers code only, and the handbook says "The code license does not cover data. Each dataset keeps its own terms" (CHALLENGE_HANDBOOK.md line 116). A separately labelled CC BY-NC-SA fallback copy may therefore be allowed. The audit has been asked; until it answers, live fetch only.
 - **Update (owner, 2026-12-11 18:29 UTC, "yes"):** a fallback copy is added, after the audit confirmed the handbook allows it. Location: `reference/rehosted/tod_charlotte/`, with its own LICENSE (CC BY-NC-SA 4.0), a credit README, and a note that Apache-2.0 does not cover it. It holds de-identified derived tables only: no parcel ids, coordinates, owners or addresses. Live fetch stays the default; the copy is used on `--use-fallback` or when the counted files are missing.
+
+## Owner reading of "non-commercial" (Ryan, 2026-12-14, slides thread)
+
+- **Reading:** entering an academic challenge with a nonprofit is not commercial use. Commercial use would mean selling the data.
+- **Effect on Charlotte:** the tool's use of the CC BY-NC-SA data, and its NC-SA fallback copy, are read as non-commercial. This is recorded as the owner's reading, not legal advice.
+- **The with- and without-Charlotte results stay reported.**
