@@ -20,7 +20,7 @@ The challenge asks for a baseline and at least three of five benchmark reforms. 
 
 | Reform | What the modelled state law does | Part |
 | --- | --- | --- |
-| **Accessory dwelling units (ADUs)** | Allows one ADU on every lot with a single-family home, detached or attached, of at least 600 square feet, with no extra parking required. | A |
+| **Accessory dwelling units (ADUs)** | Allows one ADU on every lot with a single-family home, detached or attached; cities must allow ADUs up to at least 600 square feet, with no extra parking required. | A |
 | **Middle housing** | Allows 2–6 homes on every parcel now limited to one house, up to 3 stories, statewide. | Its locked plan ([WISCONSIN_PLAN_LOCKED.md](middle/WISCONSIN_PLAN_LOCKED.md)) |
 | **Transit-oriented density (TOD)** | By-right apartment districts on 15% of the lot acres within ¼ mile of qualifying rail and rapid-bus stations. The district allows up to 85 ft (7 stories) and has no parking minimums (option D, AQ-071; wording 2026-12-14). Qualifying means rail and streetcar stops (The Hop, Kenosha streetcar) and stops on Wisconsin's rapid-bus routes (Madison Metro Route A, MCTS CONNECT 1); Amtrak is left out. | C |
 | **Parking requirement reduction** | Removes every minimum off-street parking requirement for housing, statewide. | B |
@@ -542,7 +542,7 @@ The tool estimates how many more homes would be permitted in Wisconsin over 2027
 
 - **Outcome:** housing units in issued building permits, compared with current law in the same places. Not completed homes.
 - **Law start:** a stylized 1 January 2027.
-- **Scope of the reform:** the reform is modelled on its own. The district has no parking minimums, because the studied rezonings mostly cut parking at the same time. Most of the studied rezonings paired added height with parking cuts: 7 of the 11 places cut parking minimums in the district at the same time (5 fully, 2 partly), and 2 more already had none near stations. Their median height after the rezoning was about 80 ft. So the measured effect is rezoning together with parking relief. Removing minimums goes a bit beyond the typical studied place, since 5 of the 11 fully removed them ([STUDY_PLACES_PARKING_2026-12-14.md](tod/STUDY_PLACES_PARKING_2026-12-14.md)).
+- **Scope of the reform:** the reform is modelled on its own. The district has no parking minimums. 7 of the 11 studied places cut parking minimums in the district at the same time (5 fully, 2 partly), and 2 more already had none near stations; their median height after rezoning was about 80 ft. So the measured effect is rezoning together with parking relief, and full removal goes a bit beyond the typical studied place.
 - **Where it applies:** the district is within ¼ mile of streetcar and rapid bus stations (6,394 lot acres: Madison 3,647, Milwaukee 1,564, Wauwatosa 614, Kenosha 265, Shorewood Hills 161, Sun Prairie 93, Burke 47, Blooming Grove 2). Results are counted, against current law, in the station areas: within ½ mile of streetcar and rapid bus stations, and within ¼ mile of bus routes with service every 15 minutes or better at the morning peak.
   - That covers 313,564 of Wisconsin's 2,727,726 homes in the 2020 census (11.5%).
   - 98.7% of those homes are in Milwaukee County and Dane County.
