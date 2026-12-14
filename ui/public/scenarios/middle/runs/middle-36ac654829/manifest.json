@@ -1,5 +1,5 @@
 {
- "run_id": "middle-870b6e3508",
+ "run_id": "middle-36ac654829",
  "scenario_id": "middle",
  "title": "Middle housing (2–6 homes per lot)",
  "outcome": {
@@ -22,7 +22,7 @@
  "vintages": {
   "census_permits": "2012–2025",
   "acs": "2020–2024",
-  "baseline": "all-housing baseline v5"
+  "baseline": "all-housing baseline v6"
  },
  "validation": {
   "core_five_year_central": 1570
@@ -31,19 +31,19 @@
  "inputs": [
   {
    "path": "scripts/build_middle_bundle.py",
-   "sha256": "0f1d8a1bb9568021e83a683e7748c7862f47e3d58ee5c189f95abc5193bedaf8"
+   "sha256": "20f115d75878e5c5c6f16fb3e9cac375bab958ed27d70f5d668301a2c8d44e28"
   },
   {
    "path": "scripts/run_middle_wisconsin.py",
-   "sha256": "2c5eaa52b84752d2f543baf27b24788a08426fee033d9730ca4abd55d3e327fc"
+   "sha256": "18693c33bf4b30bc5e7892e1fc8f4bc32c04d15fcef8043cb731ea61409c2f46"
   },
   {
    "path": "reference/middle_model_statewide_by_year.csv",
-   "sha256": "bfb1253d51586966a7d0db9d3ddb7023c5d47af0c9d648239a3ff3fb8a0014ca"
+   "sha256": "d8a93166e0042a852303ce8fc962e888a0e2ce065c38e307cc277ed0c2f554c1"
   },
   {
    "path": "reference/middle_model_lines_2027_2031.csv",
-   "sha256": "3af1b8fecb955ed60cd81772665f79286acabd25b1f1f63b5bd894ecde75a273"
+   "sha256": "459a672f2eafe0fcb12e3669c31fc96698d580772a7687a36faf5e5fed9f2f3d"
   },
   {
    "path": "reference/middle_model_stronger_band.csv",
@@ -59,7 +59,7 @@
   },
   {
    "path": "reference/housing_baseline_statewide_by_year.csv",
-   "sha256": "315de24c546146628217b56797f5c2b4c6e76b880ea7071165eede732d469185"
+   "sha256": "1d7c64e2db6ad0df2d65cb4112fdac31277dbc2c65ddfd82d2d53af580b4d671"
   },
   {
    "path": "reference/middle_in_out.csv",
@@ -78,7 +78,7 @@
    "sha256": "8add5d6f5b0c7ae42f96a81be7da1ce411c116f79b9e322450a60971c7b3a97f"
   }
  ],
- "baseline_version": "all-housing baseline v5",
+ "baseline_version": "all-housing baseline v6",
  "files": [
   "statewide.json",
   "areas.json",
