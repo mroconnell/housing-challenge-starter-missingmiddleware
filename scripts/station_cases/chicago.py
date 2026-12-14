@@ -59,9 +59,13 @@ def _lot_model_windows() -> dict:
 
 
 CASES = {
-    "chicago_2015": _lot_model_windows(),
     "chicago_2022": {"eff": 2022, "before": (2016, 2021), "after": (2023, 2025)},
 }
+# chicago_2015's windows come from the lot model's table. On a clean checkout (no data/) that table is absent and
+# Chicago has no rehosted copy (terms: docs/tod/REHOST_TERMS_CHECK_2026-12-14.md), so the case is simply not listed;
+# other modules (and the rehosted copies of other places) still import.
+if (ROOT / "data" / "processed" / "tod_lot_model" / "lots_rebuilt_halfmile.parquet").exists():
+    CASES = {"chicago_2015": _lot_model_windows(), **CASES}
 
 # Comparison cities: CTA (Evanston, Skokie, Oak Park, Forest Park, Cicero) plus Metra in inner Cook County suburbs
 # (places touching or near Chicago). Own TOD rezoning in the window is listed in OWN_TOD.
