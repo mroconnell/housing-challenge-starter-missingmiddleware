@@ -1,7 +1,7 @@
 line,extra_homes_2027_2031,range_low,range_high,places,mean_effect_per_100_acres,mean_district_share,wi_acres_quarter,statewide_scale,note
-optiond_average,10094.0,7629.6,12089.4,11,33.54,0.12,4874.1,1.235,average rule (central by the pre-set rule)
-optiond_average_scaled_15,12603.2,9149.0,16881.4,11,33.54,0.12,4874.1,1.235,average scaled to a 15% district by the pooled ratio
-optiond_scaled_10,8402.1,6099.3,11254.3,11,33.54,0.12,4874.1,1.235,what-if: district 10% (pooled ratio x 0.10)
-optiond_scaled_25,21005.3,15248.3,28135.7,11,33.54,0.12,4874.1,1.235,what-if: district 25% (pooled ratio x 0.25)
-optiond_linear_fit_15,8196.2,6442.0,10588.0,11,33.54,0.12,4874.1,1.235,"check: straight line of effect on district share through the 11 places, at 15%"
-optiond_little,829.3,-90.7,1012.2,11,,,4874.1,1.235,"best lot model (lot + place traits, 5 averaged fits), tod_optiond_wisconsin_lot_place_fix_equal_fill_k5_s1.csv x 1.2350 / 1.1062 (file used the 1/2-mile homes scale); range = each place left out"
+optiond_average,10098.4,7633.0,12094.6,11,33.54,0.12,4874.1,1.2356,average rule (central by the pre-set rule)
+optiond_average_scaled_15,12608.7,9153.0,16888.8,11,33.54,0.12,4874.1,1.2356,average scaled to a 15% district by the pooled ratio
+optiond_scaled_10,8405.8,6102.0,11259.2,11,33.54,0.12,4874.1,1.2356,what-if: district 10% (pooled ratio x 0.10)
+optiond_scaled_25,21014.5,15255.0,28148.0,11,33.54,0.12,4874.1,1.2356,what-if: district 25% (pooled ratio x 0.25)
+optiond_linear_fit_15,8199.8,6444.9,10592.6,11,33.54,0.12,4874.1,1.2356,"check: straight line of effect on district share through the 11 places, at 15%"
+optiond_little,829.6,-90.7,1012.7,11,,,4874.1,1.2356,"best lot model (lot + place traits, 5 averaged fits), tod_optiond_wisconsin_lot_place_fix_equal_fill_k5_s1.csv x 1.2356 / 1.1062 (file used the 1/2-mile homes scale); range = each place left out"

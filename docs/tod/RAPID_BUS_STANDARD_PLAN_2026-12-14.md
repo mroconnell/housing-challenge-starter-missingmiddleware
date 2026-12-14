@@ -234,3 +234,67 @@ published.
 
 **The rail-and-streetcar tier is costed in full as a ready main line:** central, range, upper and lower, each scaled
 by its ¼-mile lot acres ÷ the statewide acres of the location layer (the lines are linear in acres).
+
+## Results (2026-12-14; report only, no tool change)
+
+Script: `scripts/report_tod_brt_tiers.py`. Inputs:
+- the NTD 2025 RB rows and NTM route attributes (`fetch_tod_transit.py --only ntd_rb`);
+- MCTS GTFS on disk;
+- Madison GTFS, read-only (AQ-082; counts only; "Data provided under license granted by City of Madison, WI, Metro
+  Transit.").
+
+**Step 1, NTD RB agencies.** 27 agency rows report mode RB; 26 are still in service (Kansas City's RB ended
+2025-10-14). In Wisconsin only Madison (50005) reports RB, from 2024-09-22, with 58 P-40 segments, all "Statutory BRT".
+**MCTS (50008) does not report RB**, so CONNECT 1 fails step 1.
+
+**Step 2, name match, nationally (26 agencies):**
+
+| Flag | Agencies |
+|---|---:|
+| clean | 0 |
+| check | 16 |
+| none | 10 |
+
+P-40 segment names are street or segment names, such as "E Washington EB 700", not route names. So route numbers
+match by accident: Madison's words match its Route 60, not Route A. Madison is flagged **check**; Route A appears only
+as a long-name "Rapid" candidate. Under the locked rule no Wisconsin route passes step 2.
+
+**Step 3 and the tests, Wisconsin routes:**
+
+| Route | Step 1 NTD RB | Step 2 match | Served-by (GTFS) | Peak 7–9 am weekday, longest gap by direction |
+|---|---|---|---|---|
+| Madison Route A | yes | check (not clean) | 84 of 138 line-rule stops (61%) | 16 and 15 min (2026-12-11), so it fails "15 or better" by one minute in one direction |
+| MCTS CONNECT 1 | **no** | not run | 33 of 77 line-rule stops (43%) | 10 and 10 min (MCTS feed, 2025-06-20) |
+
+**Verdict against amendment 2: the BRT rule does not pan out.** No Wisconsin bus route passes all three tests.
+Route A fails the clean match and misses the headway test by one minute. CONNECT 1 is not NTD RB. **The fallback is
+rail and streetcar only.**
+
+**Tiers (stations merged at 75 m; central = 34.2136 × acres ÷ 100 × 5; range = run ends × acres ÷ 299.0):**
+
+| Tier | Stops | Stations | ¼-mile acres | Central | Range |
+|---|---:|---:|---:|---:|---:|
+| All qualifying today (location layer) | 267 | 104 | 6,022.2 | 10,302 | 3,857–16,863 |
+| Served-by estimate (earlier, before location layer) | — | 95 | 5,852.9 | 10,012 | — |
+| **BRT rule as locked = fallback: rail, streetcar and Metra** | 52 | 17 | 770.2 | **1,318** | 493–2,157 |
+| Rail and streetcar, no Metra | 51 | 17 | 767.6 | 1,313 | 492–2,149 |
+| Labelled: + Route A, 30 m of NTM line (M2) | 190 | 74 | 4,545.7 | 7,776 | 2,911–12,728 |
+| Labelled: + Route A, 15 m of NTM line (check) | 178 | 75 | 4,556.2 | 7,794 | 2,918–12,758 |
+| Labelled: + Route A served-by (Madison GTFS) | 136 | 63 | 4,395.6 | 7,519 | 2,815–12,308 |
+| Labelled: + Route A served-by + CN1 served-by | 169 | 82 | 5,693.1 | 9,739 | 3,646–15,941 |
+| Labelled: + Route A 30 m + CN1 served-by | 223 | 93 | 5,843.2 | 9,996 | 3,742–16,361 |
+
+**Rail and streetcar, ready to build as the tool's main line.** Every line is linear in acres, so each is scaled by
+770.2 ÷ 6,022.2 = 0.12789 (0.12746 without Metra):
+
+| Line | All qualifying today | Rail, streetcar and Metra | Without Metra |
+|---|---:|---:|---:|
+| Central | 10,302 | 1,318 | 1,313 |
+| Range | 3,857–16,863 | 493–2,157 | 492–2,149 |
+| Leave one place out | 7,598–12,319 | 972–1,576 | 969–1,570 |
+| Lower | 3,986 (2,296–5,832) | 510 (294–746) | 508 (293–743) |
+| Upper | 12,804 (9,067–17,105) | 1,638 (1,160–2,188) | 1,632 (1,156–2,180) |
+
+Building it in the tool means changing the stop flag (rail only) and rerunning the land scale, the model and the
+bundles. Those runs give the final figures. Placement would shift to Milwaukee (The Hop) and Kenosha only, and Madison
+would get no homes.

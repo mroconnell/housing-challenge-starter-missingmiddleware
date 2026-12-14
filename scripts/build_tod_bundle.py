@@ -169,6 +169,7 @@ AGENCY_LINES = {
     "City of Milwaukee": "The Hop streetcar (rail)",
     "City of Madison": "Madison Metro: Rapid Route A (rapid transit), plus Routes B, C, D and 80, which like Route A run at least every 15 minutes on weekdays",
     "City of Kenosha": "Kenosha streetcar (rail)",
+    "Northeast Illinois Regional Commuter Railroad Corporation": "Metra commuter rail: the UP-North line's Kenosha station (rail; stops located in Wisconsin since 2026-12-14)",
     "City of Eau Claire": "Eau Claire Transit: Routes 9 and 19 run every 20 minutes, so they count only in the wider definitions",
 }
 
@@ -557,7 +558,7 @@ def build_map(areas: dict) -> dict:
     views = []
     for vid, label, agencies in [("milwaukee", "Milwaukee area", ["Milwaukee County", "City of Milwaukee"]),
                                  ("madison", "Madison area", ["City of Madison"]),
-                                 ("kenosha", "Kenosha", ["City of Kenosha"]),
+                                 ("kenosha", "Kenosha", ["City of Kenosha", "Northeast Illinois Regional Commuter Railroad Corporation"]),
                                  ("eau-claire", "Eau Claire", ["City of Eau Claire"])]:
         g = stops[stops["agency"].isin(agencies)]
         pad = 0.02
@@ -1066,7 +1067,7 @@ def build_pilots(areas: dict, sw: dict) -> list:
 # scripts/build_tod_today_density.py groups them).
 TODAY_SYSTEMS = [("Milwaukee (BRT and streetcar)", "Milwaukee", "CONNECT 1 bus rapid transit and The Hop streetcar", ["Milwaukee County", "City of Milwaukee"]),
                  ("Madison (BRT)", "Madison", "Rapid Route A bus rapid transit", ["City of Madison"]),
-                 ("Kenosha (streetcar)", "Kenosha", "Kenosha streetcar", ["City of Kenosha"])]
+                 ("Kenosha (streetcar and Metra)", "Kenosha", "Kenosha streetcar and the Metra UP-North station", ["City of Kenosha", "Northeast Illinois Regional Commuter Railroad Corporation"])]
 # The older reforms: case id -> plain place name, the area the reform covered, the year it was adopted, and whether it
 # was an industrial rezone. BelRed (a former light-industrial district whose stops sat on industrial land) stays in the
 # CSV but is left off the today screen (owner 2026-11-02): the comparison is the five non-industrial reforms.

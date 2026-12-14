@@ -269,3 +269,54 @@ Owner ruling (Ryan, 2026-12-14 21:10 UTC): "we should be basing it on stops in W
 - Rail only: (a) The Hop + Kenosha streetcar; (b) (a) + Metra Kenosha. Formula: central = 34.2136 × rail acres ÷ 100 × 5; range = each run range end × rail acres ÷ 100 × 5 ÷ 299.0 (the run's factor).
 
 **Flag for the owner:** Madison's 138 flagged stops (57 stations) against about 30 to 35 Route A stations. The size cannot be told from data on disk.
+
+### Changes to this plan after it was locked (coordinator, 2026-12-14)
+
+- **The served-by rule (method step 2) is not applied.** It rests on agency GTFS, and Madison's can't be checked
+  (its GTFS is barred, AQ-045). It stays a proposal for the owner, to be weighed with the strict rapid-bus standard
+  (`docs/tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md`). Its estimated effect (not in the tool):
+
+  | Version | Stations | A (acres) | State (acres) | s | Central (homes) |
+  |---|---:|---:|---:|---:|---:|
+  | Location layer (built) | 104 | 4,874.1 | 6,022.2 | 1.2356 | 10,302 |
+  | Plus served-by rule (MCTS, Kenosha, Hop; Madison unchanged) | 95 | 4,722.7 | 5,852.9 | 1.2393 | 10,012 |
+
+- **Stops by location come from the NTM itself** (owner, 21:33 UTC: "use the national transit data for identifying
+  stops geographically located in WI"). `fetch_tod_transit.py --only ntm_wi_location` queries the NTM stops layer by
+  the Wisconsin bounding box. It keeps the stops of agencies outside the WI agency table, those agencies' rows and
+  their route shapes. These are new files with their own manifest (`data/raw/tod_transit/manifest_wi_location.json`).
+  The stop builder clips them to the Census county subdivisions (within 100 m). The rail and rapid rule is unchanged.
+  So Metra Kenosha comes from this layer, not from the study-place rail file.
+- **Amtrak:** Amtrak's stations are not in the NTM stops layer; the NTAD has a separate Amtrak Stations layer, which
+  is not fetched. So "with Amtrak" is **not computed**. Intercity rail is not in the training places, and a download
+  needs the owner's explicit OK.
+
+### Results (stop layer by location, built)
+
+- The box query found 3,441 stops of 16 agencies outside WI's agency table. Only 2 of those agencies have stops
+  inside Wisconsin:
+  - Duluth Transit Authority: 156 bus stops in Superior, none of them rail or rapid;
+  - Metra (NTM 50118): the Kenosha station, which is rail.
+- 23 stops of WI agencies lie outside Wisconsin and drop out. None is rail or rapid (La Crosse MTU 16 in Minnesota;
+  Beloit 1 and Sheboygan 1). Other agencies' stops outside Wisconsin also drop out, such as Metra Antioch and Winthrop Harbor in Illinois.
+- Rail and rapid stops: 266 → 267 (Metra Kenosha). Stations after the 75 m merge: 104 → 104, because Metra joins a
+  streetcar station 74 m away.
+
+| Measure | Before (land-scale PR) | After (location layer) |
+|---|---:|---:|
+| Stations | 104 | 104 |
+| A, the two coded cities (acres) | 4,874.1 | 4,874.1 |
+| Statewide ¼-mile lot acres | 6,019.6 | 6,022.2 |
+| Kenosha city acres | 246.6 | 249.2 |
+| s | 1.2350 | 1.2356 |
+| Central, 2027–2031 (homes) | 10,298 | 10,302 |
+| Range (fake-law) | 3,855–16,855 | 3,857–16,863 |
+| Leave one place out | 7,595–12,313 | 7,598–12,319 |
+| Lower line | 3,984 | 3,986 |
+| Upper line | 12,798 | 12,804 |
+| Rail only: Hop + Kenosha streetcar (sensitivity) | 1,313 | 1,313 |
+| Rail only: plus Metra (sensitivity) | 1,318 | 1,318 |
+| Rail only: plus Amtrak | not computed | not computed |
+
+- Homes near stops (main definition): 313,303 → 313,627 (Kenosha city 3,776 → 3,839).
+- The "today" page groups Metra with Kenosha ("Kenosha (streetcar and Metra)").

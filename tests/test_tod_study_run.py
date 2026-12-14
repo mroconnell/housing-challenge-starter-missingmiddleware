@@ -20,13 +20,13 @@ class TestTodStudyRun(unittest.TestCase):
         self.assertEqual(h["places"], 11)
         # land scale 1.2350 since 2026-12-14 (docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md); the run's own numbers
         # (1.2269): 10,230; 3,830 to 16,745; 7,545 to 12,232
-        self.assertEqual(round(h["central"]), 10297)
+        self.assertEqual(round(h["central"]), 10302)
         self.assertAlmostEqual(h["effect_per_100_acres"], 34.2136, places=4)
         self.assertAlmostEqual(SR.run_factor(), 299.0, delta=0.05)
-        self.assertAlmostEqual(h["central"] / h["effect_per_100_acres"], 4874.1 / 100 * 5 * 1.2350, delta=0.05)
-        self.assertEqual((round(h["range_low"]), round(h["range_high"])), (3855, 16855))
+        self.assertAlmostEqual(h["central"] / h["effect_per_100_acres"], 6022.196 / 100 * 5, delta=0.05)
+        self.assertEqual((round(h["range_low"]), round(h["range_high"])), (3857, 16863))
         self.assertEqual((h["fake_sets_at_or_above"], h["fake_sets"]), (35, 10000))
-        self.assertEqual((round(h["loo_low"]), round(h["loo_high"])), (7595, 12313))
+        self.assertEqual((round(h["loo_low"]), round(h["loo_high"])), (7598, 12319))
         r = SR.headline_as_run()
         self.assertEqual((round(r["central"]), round(r["range_low"]), round(r["range_high"])), (10230, 3830, 16745))
 
@@ -47,10 +47,10 @@ class TestTodStudyRun(unittest.TestCase):
 
     def test_set1_rows(self):
         od, raw = SR.optiond_table(), pd.read_csv(REF / "tod_optiond_line.csv").set_index("line")
-        self.assertAlmostEqual(od.loc["optiond_average", "extra_homes_2027_2031"], 10297.5, delta=0.05)  # land scale 1.2350 (was 10,229.9)
+        self.assertAlmostEqual(od.loc["optiond_average", "extra_homes_2027_2031"], 10302.5, delta=0.05)  # land scale 1.2350 (was 10,229.9)
         # upper: pooled effect per lot share x 15% x the same factor, as scripts/build_tod_optiond_line.py (was 12,520.8)
         up = od.loc["optiond_average_scaled_15"]
-        self.assertEqual((round(up.extra_homes_2027_2031), round(up.range_low), round(up.range_high)), (12798, 9063, 17097))  # land scale 1.2350 (was 12,714, 9,004, 16,985)
+        self.assertEqual((round(up.extra_homes_2027_2031), round(up.range_low), round(up.range_high)), (12804, 9067, 17105))  # land scale 1.2350 (was 12,714, 9,004, 16,985)
         e, sh = SR.place_effects(), SR.lot_shares()
         self.assertAlmostEqual(sum(e.values()) / sum(sh.values()) * 0.15 * SR.factor(), up.extra_homes_2027_2031, delta=0.06)
         self.assertAlmostEqual(od.loc["optiond_scaled_10", "extra_homes_2027_2031"] * 15 / 10, up.extra_homes_2027_2031, delta=0.2)

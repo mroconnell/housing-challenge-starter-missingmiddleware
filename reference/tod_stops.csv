@@ -3207,6 +3207,7 @@ ntd_id,agency,stop_id,lat,lon,flag_a_rapid,flag_b_15min,flag_c_20min,frequency_s
 50099,City of Eau Claire,0:577,44.78658,-91.51455,0,0,1,agency GTFS; service day 2026-10-27; feed valid 2026-10-26 to 2026-11-25
 50099,City of Eau Claire,0:578,44.78917,-91.51379,0,0,1,agency GTFS; service day 2026-10-27; feed valid 2026-10-26 to 2026-11-25
 50099,City of Eau Claire,0:584,44.80078,-91.52284,0,0,1,agency GTFS; service day 2026-10-27; feed valid 2026-10-26 to 2026-11-25
+50118,Northeast Illinois Regional Commuter Railroad Corporation,KENOSHA,42.58583,-87.82583,1,1,1,none: no official feed used (small system with no frequent service in the research pass)
 55312,City of Milwaukee,TL-10,43.03725,-87.89977,1,1,1,agency GTFS; service day 2026-10-27; feed valid 2026-09-01 to 2031-01-01
 55312,City of Milwaukee,TL-11,43.03643,-87.90453,1,1,1,agency GTFS; service day 2026-10-27; feed valid 2026-09-01 to 2031-01-01
 55312,City of Milwaukee,TL-19,43.03761,-87.9042,1,1,1,agency GTFS; service day 2026-10-27; feed valid 2026-09-01 to 2031-01-01
