@@ -302,8 +302,8 @@ for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/
     await expect(card.getByTestId("range-unit")).toContainText(rewriteForecastText(R.unit));
     await expect(card.getByTestId("range-method")).toContainText(rewriteForecastText(R.method));
     await expect(card.getByTestId("range-coverage")).toContainText(rewriteForecastText(R.coverage));
-    await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 125081 * 100).toFixed(1)}% of the 125,081`);
-    await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 125081 * 100).toFixed(1)}% of the 125,081`);
+    await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 118148 * 100).toFixed(1)}% of the 118,148`);
+    await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 118148 * 100).toFixed(1)}% of the 118,148`);
     if (R.caveat) {
       // the Wisconsin-side caveat sits with the side lines, not in the range card (owner, 2026-11-10)
       await expect(card.getByTestId("range-caveat")).toHaveCount(0);
