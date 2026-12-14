@@ -553,7 +553,7 @@ def build_state(p: dict) -> dict:
             {"name": "Minneapolis", "kind": "city", "reason": "sensitivity only since 2026-12-14 (states only in the main fit)"},
             {"name": "Montana", "kind": "state", "reason": "no statewide ADU count; city proxies only"},
             {"name": "Arizona", "kind": "state", "reason": "no statewide ADU count; news fragments only"},
-            {"name": "Colorado", "kind": "state", "reason": "no statewide ADU count (Denver is used as a city)"},
+            {"name": "Colorado", "kind": "state", "reason": "no statewide ADU count (Denver is a sensitivity only)"},
             {"name": "Arkansas", "kind": "state", "reason": "no ADU count; law too new"},
             {"name": "Iowa", "kind": "state", "reason": "no ADU count; law too new"},
             {"name": "New Hampshire", "kind": "state", "reason": "its survey counts all conversions, not ADUs"},
@@ -1127,7 +1127,9 @@ def build_pilots(areas: list) -> list:
                     "provisional_through": MADISON_PROVISIONAL_THROUGH if slug == "madison" else None,
                     # docs/gate2/MADISON_PERMITS.md: 29 of the 42 provisional 2026 units are one templated builder programme
                     "provisional_detail": (f"{PROGRAMME['units_2026']} of them from one builder's programme" if slug == "madison" else None),
-                    "permits": permits_series(slug), "measured": mrow, "rules": rl})
+                    "permits": permits_series(slug),
+                    # no Wisconsin permit window or coded rules in the main (owner, 2026-12-14)
+                    "measured": None, "rules": []})
     return out
 
 

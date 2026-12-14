@@ -12,8 +12,11 @@ test("ADU How sure shows the Hold Out Prediction and the fake place test side by
   const fk = hs.checks.find((c: { id: string }) => c.id === "fake_place");
   expect(ho.rows.length).toBe(6);
   expect(fk.available).toBe(false);
-  expect(ho.inside).toEqual({ count: 6, total: 6 });
-  for (const r of ho.rows) expect(r.low).toBeLessThanOrEqual(r.actual), expect(r.actual).toBeLessThanOrEqual(r.high);
+  // states-only main (owner, 2026-12-14): 5 of 6 inside; Oregon is outside
+  expect(ho.inside).toEqual({ count: 5, total: 6 });
+  expect(ho.inside.count).toBe(ho.rows.filter((r: { inside: boolean }) => r.inside).length);
+  expect(ho.rows.find((r: { state: string }) => /Oregon/.test(r.state)).inside).toBe(false);
+  for (const r of ho.rows) expect(r.inside).toBe(r.low <= r.actual && r.actual <= r.high);
 
   await page.goto("#/how-sure");
   const card = page.getByTestId("adu-checks");

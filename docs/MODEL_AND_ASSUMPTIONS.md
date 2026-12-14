@@ -75,6 +75,22 @@ It does not forecast rents, prices, displacement, parking supply, traffic or tra
 
 Written for this document from the final ADU packets: [Gate 3](gate3/README.md) (including its revision of 2026-10-26), [Gate 4](gate4/README.md), [Gate 5](gate5/README.md) and [Gate 5 model checks](gate5/MODEL_CHECKS.md). Adopted decisions: AQ-024 to AQ-043, AQ-058, AQ-061 (the ask-why fixes of 2026-10-28), AQ-064 (the audit fixes of 2026-10-29), AQ-065 (one law-year rule and a no-reform trend, 2026-10-31), AQ-066 (Madison on the statewide model, 2026-11-01) and AQ-067 (Massachusetts 2025 counted as a full year, 2026-11-01). Engine outputs: [`reference/adu_model_statewide.csv`](../reference/adu_model_statewide.csv), [`adu_model_sensitivities.csv`](../reference/adu_model_sensitivities.csv) and [`adu_model_reference_lines.csv`](../reference/adu_model_reference_lines.csv).
 
+> **Current main (owner decision, 2026-12-14): states only, no Wisconsin permit data or rules.** This note overrides
+> anything below that says otherwise.
+>
+> - **Fit.** The rate with a statewide law is learned from the 7 statewide-law states only (CA, WA, OR, RI, MA, ME, UT).
+>   The 5 city series (Seattle, Portland, Austin, Denver, Minneapolis) are a sensitivity line, not the main.
+> - **Wisconsin.** No Wisconsin permit counts and no coded local ADU rules feed the main. Today's rate is set to 0 in
+>   every place, so the result counts every ADU the law produces; nothing is subtracted for ADUs Wisconsin would get anyway.
+> - **Result.** 13,076 ADU permits over Years 1–5 at typical adoption; 90% projected range 8,261 to 20,698.
+>   Hold-out test: 5 of the 6 hidden states inside their range (Oregon outside); a small sample.
+> - **Sensitivities.** States and cities: 11,536. No vacant-lot share: 13,601. Minus today's ADUs (uses the Wisconsin
+>   permit data and coded rules removed from the main): 12,403, with about 793 ADUs under today's rules; about 330 of
+>   those are already inside the all-housing baseline.
+> - **Removed from the tool.** The unknown-rules switch, the rate-basis trace, the baseline-only cases and the pilot
+>   pages' rules and current-law rate. Plan and results: [SEVEN_STATES_RERUN_PLAN.md](adu/SEVEN_STATES_RERUN_PLAN.md),
+>   [SEVEN_STATES_RERUN_RESULTS.md](adu/SEVEN_STATES_RERUN_RESULTS.md).
+
 ### Purpose and Scope
 
 **The question.** If Wisconsin passed the benchmark ADU law, in force from 1 January 2027, how many more second homes would be permitted on single-family lots over 2027–2031 than under current law?

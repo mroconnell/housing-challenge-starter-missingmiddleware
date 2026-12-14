@@ -53,7 +53,7 @@ function inOutHTML(sc: Scope): string {
     id: ADU_IN_OUT_ID,
     intro: "Where the ADU rate with a statewide law is learned from, and the places we looked at but left out.",
     groups: [{ heading: `In the model: ${states.length} states`, testid: "in-states", items: states.map(item) },
-      { heading: `In the model: ${cities.length} cities`, testid: "in-cities", items: cities.map(item) }],
+      ...(cities.length ? [{ heading: `In the model: ${cities.length} cities`, testid: "in-cities", items: cities.map(item) }] : [])],
     afterGroups: `<p class="small muted" data-testid="madison-like-check">A check, not used for the rate: 11 cities like Madison in Washington, Oregon and Rhode Island, shown on the chart above.</p>`,
     outHeading: `Left out: ${sc.out.length} places`, out: sc.out.map((x) => ({ name: x.name, text: x.reason })),
     source: sc.source,

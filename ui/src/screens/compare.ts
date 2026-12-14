@@ -99,7 +99,7 @@ export function aduDetailsHTML(ctx: Ctx): string {
 /** The ADU Summary chart's own labels for the side lines, keyed by side-line id (owner, 2026-11-11). Display only: the
  *  bundle and its builder keep their labels, and the popups keep the bundle's notes. */
 const ADU_SUMMARY_LABELS: Record<string, string> = {
-  median8: "Median path of the 8 statewide-law states",
+  median8: "Median path of the 7 statewide-law states",
   slow2: "Like OR & RI (lowest statewide adoption)",
   like_california: "Like CA (highest statewide adoption)",
 };
