@@ -79,7 +79,7 @@
   {
    "id": "holdout",
    "title": "Hold Out Prediction",
-   "text": "We hid each law state in turn and predicted it from the other three, with a 90% range sized by how much single states without a law vary by chance. 4 of 4 states landed inside their range. The typical miss is about 1,849 extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than predicted; California, Maine and Vermont gained less. Small sample: 4 states are too few to confirm the 90%.",
+   "text": "We hid each law state in turn and predicted it from the other three, with a 90% range sized by how much single states without a law vary by chance. 4 of 4 states landed inside their range: each state's miss is within the chance noise of one state. This is a weak check, not proof the range is right. One state's chance noise is wide, so landing inside is easy, and with 4 states all 4 land inside about 2 times in 3 even when a range is exactly right. The typical miss is about 1,849 extra homes over Years 1–5 in Wisconsin terms. Oregon gained more than predicted; California, Maine and Vermont gained less.",
    "inside": {
     "count": 4,
     "total": 4

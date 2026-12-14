@@ -224,10 +224,12 @@ def build() -> Path:
          "range": {"low": core["lower"], "high": core["upper"], "unit": "extra homes in 2–4 unit buildings, Years 1–5"}},
         {"id": "holdout", "title": "Hold Out Prediction",
          "text": (f"We hid each law state in turn and predicted it from the other three, with a 90% range sized by how "
-                  f"much single states without a law vary by chance. {n_in} of {len(hr)} states landed inside their range. "
+                  f"much single states without a law vary by chance. {n_in} of {len(hr)} states landed inside their range: "
+                  "each state's miss is within the chance noise of one state. This is a weak check, not proof the range "
+                  "is right. One state's chance noise is wide, so landing inside is easy, and with 4 states all 4 land "
+                  "inside about 2 times in 3 even when a range is exactly right. "
                   f"The typical miss is about {whole(rms['miss_tool']):,} extra homes over Years 1–5 in Wisconsin terms. "
-                  "Oregon gained more than predicted; California, Maine and Vermont gained less. Small sample: 4 states "
-                  "are too few to confirm the 90%."),
+                  "Oregon gained more than predicted; California, Maine and Vermont gained less."),
          "inside": {"count": n_in, "total": int(len(hr))},
          "rms_miss": whole(rms["miss_tool"]), "unit": "extra homes in 2–4 unit buildings, Years 1–5",
          "rows": [{"state": r.state, "actual": whole(r.actual_tool), "predicted": whole(r.predicted_tool),

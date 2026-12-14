@@ -1,5 +1,5 @@
 {
- "run_id": "middle-6d6db374b8",
+ "run_id": "middle-870b6e3508",
  "scenario_id": "middle",
  "title": "Middle housing (2–6 homes per lot)",
  "outcome": {
@@ -31,7 +31,7 @@
  "inputs": [
   {
    "path": "scripts/build_middle_bundle.py",
-   "sha256": "debd2eef3e0fe93e485398baf6b99a264cc4c3258543b0265cef1c335ed7aad1"
+   "sha256": "0f1d8a1bb9568021e83a683e7748c7862f47e3d58ee5c189f95abc5193bedaf8"
   },
   {
    "path": "scripts/run_middle_wisconsin.py",

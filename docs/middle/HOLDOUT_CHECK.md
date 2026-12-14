@@ -64,3 +64,7 @@ All 4 states fall inside their own range, in both units. Tool units: extra homes
 - One state's range is wide (about 6,700 to 13,600 homes): a single state varies far more by chance than the four-state
   average behind the tool's range (4,997 homes wide).
 - 4 of 4 inside is what a correct 90% range gives about 66% of the time; four states cannot confirm 90%.
+
+- **Reading (audit, 2026-12-14):** a weak check. Fair: each state's miss is within the chance noise of one state.
+  Not fair: the range is shown to be right. The ranges (about 6,700 to 13,600 homes wide) are much wider than the misses
+  (532 to 3,126), so landing inside is easy.
