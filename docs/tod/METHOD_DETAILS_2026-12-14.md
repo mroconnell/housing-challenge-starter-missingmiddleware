@@ -6,7 +6,7 @@
   - "per 100 ac" = extra homes permitted per 100 lot acres a year, ¼-mile band.
   - "WI homes" = extra homes near stops, Wisconsin, Years 1–5 = per 100 ac × 299.00.
 - **Locked methods:**
-  - The item 5 and item 7 methods were committed alone in 0d80c42e (2026-12-14, about 18:10 UTC), before computing.
+  - The item 5 and item 7 methods were committed alone in 0d80c42e (2026-12-14, 18:05:51 UTC), before computing.
   - They are kept word for word in "Locked methods" at the end.
 - **Scratch scripts** (not tool code), in the session scratchpad:
   - `m4/counts.py`
@@ -565,7 +565,7 @@ Source: `reference/tod_run_2026-12-11_no_check_by_place.csv`.
 
 ### Item 5 addition (owner): range from each place's own fake stops (locked before computing)
 
-Written 2026-12-14 at about 18:40 UTC, as a second locked commit. The first method commit was 0d80c42e.
+Written 2026-12-14 and committed in 9214c862 at 18:12:10 UTC, as a second locked commit. The first method commit was 0d80c42e.
 
 **The range, for each held-out place p:**
 - Centre it on p's prediction: the mean of the other places, as above.
@@ -589,3 +589,16 @@ Written 2026-12-14 at about 18:40 UTC, as a second locked commit. The first meth
 `{id:"holdout", title:"Hold Out Prediction", rms_miss, unit, inside:{count,total}, rows:[{place, actual, predicted, low, high, miss, inside}]}`.
 
 The t-interval and min-max checks above stay as given.
+
+## Timing note (audit, 2026-12-14)
+
+- **Commit times (UTC):**
+  - 0d80c42e at 18:05:51 locked the t-interval method;
+  - 9214c862 at 18:12:10 locked the owner's fake-range addition;
+  - bd9a2a35 at 18:14:28 holds the results.
+- **The result files** (`tod_prediction_check`, `tod_holdout_fake_range`) were both written at 18:12:33, after both locks. On the file record, the t-interval result was not seen before the fake-range addition. The fake-range version is still labelled as added after the first lock.
+- **Reading:**
+  - The fake-stops spread measures chance within one place. It misses real differences between places.
+  - One new place can miss the average by about 12,700 homes, wider than the tool range's half-width (about 6,450).
+- **For scale only (not locked, not a new range):** a t(0.95, 9) interval for the 10-place mean gives 2,818–16,784 WI homes. The fake-stops range is 3,830–16,745.
+- **Post hoc set (5 of 11):** the misses there are driven by Roosevelt and San Francisco.
