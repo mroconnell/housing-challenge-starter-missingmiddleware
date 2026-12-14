@@ -136,13 +136,14 @@ All data are fetched by script, with the source, date, size and checksum recorde
   - Superior and Metra's Kenosha station are missing.
   - Milwaukee's schedule is from 2025.
 - **Not modelled:** rents, displacement, transit ridership and completions.
+- **Open item:** Wire run_tod_causal_edge.py to the counted path after the deadline, if Ryan wants the lower line updated.
 
 ## 6. Sensitivity notes (extra homes 2027–2031, central unless stated)
 
 - **The law's addition:**
   - Lower at the ends of its range: 2,280 to 5,791 (90%). Central: 7,545 to 12,232 (each place left out). Upper: 9,004 to 16,985 (each place left out).
   - Upzoning with new transit lines (the 2×2): 13,451; minus the growth already under way before the reforms: 5,624 (AQ-075). Former option D lower 824 (best lot model). Line-age matched: 6,932.
-  - District of 10%: 8,476; of 25%: 21,190 (the upper line's method). Straight line through the places at 15%: 8,353.
+  - District of 10%: 8,476; of 25%: 21,190 (the upper line's method). Straight line through the places at 15%: 8,353. The fitted slope is negative (a = 60.06, b = −214.19, from 11 points), so this line is a what-if, not a model of how district share drives the effect.
   - Former line for the broader law: strong 17,148 (Auckland, its own yearly pattern). Earlier: Los Angeles TOC 171, Stacy et al. 2,509. (The former central, former little and drift rule were dropped on 2026-12-14.)
   - Final year smoothed: same totals, with 2,248 homes in 2031 instead of 664 (central).
 - **Where homes land (totals unchanged):**
