@@ -70,6 +70,12 @@ __pycache__/
 !reference/rehosted/**/*.csv
 !reference/rehosted/**/*.json
 !reference/rehosted/tod_charlotte/*.parquet
+!reference/rehosted/tod_denver/*.parquet
+!reference/rehosted/tod_portland/*.parquet
+!reference/rehosted/tod_saltlake/*.parquet
+!reference/rehosted/tod_austin/*.parquet
+!reference/rehosted/tod_seattle/*.parquet
+!reference/rehosted/tod_sanfrancisco/*.parquet
 !tests/fixtures/**/*.csv
 # Small synthetic test-fixture workbooks (public-record samples, no personal data)
 !tests/fixtures/ca_ordinances/hcd_received_small.xlsx

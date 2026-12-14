@@ -182,24 +182,41 @@ def charlotte_inputs(src: Path, use_fallback: bool) -> tuple[pd.DataFrame, pd.Da
 
 def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None, use_fallback: bool = False) -> pd.DataFrame:
     """Effects of every case in src (default: the training cases); only = one case of src. Charlotte 2019 may come
-    from its licensed fallback copy (charlotte_inputs)."""
+    from its licensed fallback copy (charlotte_inputs); the places in rehosted_fallback.CASES from theirs
+    (rehosted_fallback.inputs), on --use-fallback or when their counted tables are missing or unreadable."""
+    from missing_middleware.tod import rehosted_fallback as RF
     from missing_middleware.tod.charlotte_fallback import CASE as CLT
     rows = []
+    copies = {}       # case -> (lots, events, traits) from a rehosted fallback copy
     clt = charlotte_inputs(src, use_fallback) if not only or only == CLT else None
+    if clt is not None:
+        copies[CLT] = clt
     files = {f.stem.removeprefix("lots_"): f for f in src.glob("lots_*.parquet")}
     if AUSTIN_SRC is not None and src == OUT and "austin_2009" in files:
         files["austin_2009"] = Path(AUSTIN_SRC) / "lots_austin_2009.parquet"
-    if clt is not None:
-        files[CLT] = None
+    if src == OUT:
+        # other places' rehosted copies (reference/rehosted/tod_<place>/, each under its source's own licence);
+        # Austin's copy is of the city land-use swap, so it stands in only when that swap is the Austin source
+        for case, (_, csrc, sfx) in RF.CASES.items():
+            if sfx or (only and case != only):
+                continue
+            if csrc != OUT and not (case == "austin_2009" and AUSTIN_SRC is not None and Path(AUSTIN_SRC) == csrc):
+                continue
+            got = RF.inputs(case, csrc, use_fallback)
+            if got is not None:
+                copies[case] = got
+    for case in copies:
+        files[case] = None
     for case in sorted(files):
         f = files[case]
         if only and case != only:
             continue
         cols = ["group", "band", "homes_existing", "homes_before_win", "homes_after_win", "in_reform_area", "implausible", "acres_land"]
-        if case == CLT and clt is not None:
-            D = clt[0][cols]
+        if case in copies:
+            c = copies[case]
+            D = c[0][cols]
             if mode != "stored":
-                D = event_windows(case, D, mode, src, E=clt[1], traits=clt[2])
+                D = event_windows(case, D, mode, src, E=c[1], traits=c[2])
         else:
             D = pd.read_parquet(f, columns=cols)
             if mode != "stored" and (f.parent / f"events_{case}.parquet").exists():
@@ -279,8 +296,9 @@ def main() -> None:
     ap.add_argument("--candidate", help="measure one case from data/processed/tod_station_area/candidates/ only")
     ap.add_argument("--write", help="with --candidate: file name in reference/ for its effects (same columns as by_city)")
     ap.add_argument("--use-fallback", action="store_true",
-                    help="read Charlotte 2019 from its licensed fallback copy (reference/rehosted/tod_charlotte/, "
-                         "CC BY-NC-SA 4.0) instead of the counted tables; used anyway when those are missing")
+                    help="read every place that has a rehosted fallback copy (reference/rehosted/tod_<place>/, each "
+                         "under its source's own licence; Charlotte CC BY-NC-SA 4.0) from that copy instead of the "
+                         "counted tables; a copy is used anyway when its counted tables are missing")
     ap.add_argument("--austin-lots-dir", nargs="?", const=str(AUSTIN_SWAP), default=None,
                     help="read Austin 2009 from this folder's lots_/events_austin_2009.parquet (the city land-use swap: "
                          f"{AUSTIN_SWAP}, the default when the flag is given bare) instead of the counted folder's file")

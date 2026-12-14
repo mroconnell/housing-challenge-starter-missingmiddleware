@@ -1,0 +1,15 @@
+{
+  "title": "Seattle TOD station-area inputs, de-identified (events_seattle_mount_baker_2014.parquet)",
+  "case": "seattle_mount_baker_2014",
+  "contents": "one row per new-home record placed on a lot (r2_zeroed: R2 zeroed it on the counted table)",
+  "rows": 5684,
+  "built": "2026-12-14",
+  "licence": "King County terms of use (copy, distribute and use; no sale without a written agreement) and ODC PDDL 1.0 (City of Seattle)",
+  "licence_url": "https://kingcounty.gov/services/gis/Maps/terms-of-use.aspx",
+  "credit": "King County Assessor and King County GIS; City of Seattle (OPCD, SDCI); adapted (derived and de-identified)",
+  "apache_note": "Not covered by the repository's Apache-2.0 licence",
+  "derived_from": "data/processed/tod_station_area/events_seattle_mount_baker_2014.parquet",
+  "rehost_basis": "Source terms read 2026-12-14 (docs/tod/REHOST_TERMS_CHECK_2026-12-14.md); owner request 2026-12-14",
+  "sha256": "a2a818600e3616a1b3217670fe6bc0045bd3d52c761c918cb715b35cb26bfa88",
+  "r2_zeroed_events": 0
+}

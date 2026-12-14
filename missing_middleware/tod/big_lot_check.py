@@ -192,6 +192,7 @@ def check(case: str, E: pd.DataFrame, yr: pd.Series, cfg: dict, traits: dict, la
     """Apply R1-R4 to the case's events (E, already filtered as the station model filters them; yr = the year used for
     windows). Returns (rows, log): rows = one per lot and window whose total changed (lot_index, window, class,
     homes_recorded, homes_corrected, rule), in the shape of the hand-check rows; log = one dict per rule and window."""
+    orig = E.index.to_numpy()                 # the events file's own row labels (for traits["r2_capture"])
     E = E.reset_index(drop=True)
     E["_yr"] = np.asarray(yr, dtype=float)
     E["_w"] = _window_of(E["_yr"], cfg).values
@@ -235,6 +236,11 @@ def check(case: str, E: pd.DataFrame, yr: pd.Series, cfg: dict, traits: dict, la
     xy = traits.get("xy")
     if not (permit_only.any() and compl_only.any()):
         note("R2", False, "no permit-only and completion-only records side by side (one record type counted)", None, h0)
+    elif "r2_zeroed" in E:
+        # rehosted fallback copy (missing_middleware/tod/rehosted_fallback.py): the events R2 zeroed on the counted
+        # table, stored at build time because the copy carries no lot points; applied at R2's place in the rule order
+        E.loc[E["r2_zeroed"].fillna(False).astype(bool).values, "_h"] = 0.0
+        note("R2", True, "ok", None, h0)
     elif xy is None:
         note("R2", False, "lot points not available", None, h0)
     else:
@@ -259,11 +265,14 @@ def check(case: str, E: pd.DataFrame, yr: pd.Series, cfg: dict, traits: dict, la
                     continue
                 cand.append((float(np.hypot(*(pxy[i] - cxy[j]))), abs(cy[c] - py[p]), p, c, later))
         used = set()
+        cap = traits.get("r2_capture")
         for d, _, p, c, later in sorted(cand):
             if p in used or c in used:
                 continue
             used |= {p, c}
             E.at[later, "_h"] = 0.0
+            if cap is not None:
+                cap.append(orig[later])
         note("R2", True, "ok", None, h0)
 
     # R3 re-issued permit, same lot (parcel)
