@@ -203,3 +203,34 @@ layer has shapes but no stop list. There are no stop times. So step 3 uses the r
 - range = the run's range ends × statewide acres ÷ (4,874.1 × 1.2269);
 - results are reported beside 10,302, 10,007 and 1,313, each with its range.
 - Nationally, the report counts RB agencies with clean, check or no match.
+
+## Amendment 2 (2026-12-14): pass/fail test and Madison GTFS, stated before the verdict
+
+Owner, 21:49 UTC: "if this pans out, great. but if it doesn't then we may need to drop back to rail and street car
+only". Madison GTFS fetch approved (21:48 "we are promoting public transportation. - I think we can do read only
+use"; 21:49 "yes").
+
+Written after amendment 1's national match table was seen, before any verdict was reported.
+
+**The BRT rule "pans out" only if every Wisconsin bus route that the tier counts passes all three tests:**
+1. a **clean** NTD-to-NTM name match by amendment 1, step 2, for an agency reporting mode RB in the NTD 2025 list;
+2. a **served-by** stop list from allowed GTFS (trips of that route stop there);
+3. **peak headways of 15 minutes or better.** Weekday 7–9 am, the longest gap between departures in each direction
+   at the route's busiest stop, from the same GTFS. A gap counts only if both trips are on the busiest weekday's
+   service.
+
+**If no route passes**, the bus part of the tier is empty, and the fallback is **rail and streetcar only**: The Hop,
+the Kenosha streetcar and Metra's Kenosha station, all from the NTM location layer.
+
+**Also reported, labelled, beside the verdict (not counted):**
+- **Route A from Madison GTFS:** served stops (by step 2's GTFS rule) and headways, as amendment 1 sets out, even if
+  its name match is not clean;
+- **Route A within 30 m of the NTM line;**
+- **CONNECT 1, served-by and line rule** (MCTS does not report mode RB in the NTD 2025 list).
+
+**Madison GTFS:** fetched by script at run time into `data/raw/tod_transit/gtfs/50005_madison.zip`, with a manifest
+entry. No feed copy and no per-stop list is committed. Served-by flags go to `data/processed/`. Only counts are
+published.
+
+**The rail-and-streetcar tier is costed in full as a ready main line:** central, range, upper and lower, each scaled
+by its ¼-mile lot acres ÷ the statewide acres of the location layer (the lines are linear in acres).
