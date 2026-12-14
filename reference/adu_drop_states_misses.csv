@@ -1,86 +1,86 @@
 dropped,series,log_error
-none (adopted),WA_inc_exSeattle,0.2212
-none (adopted),OR_panel32_exPortland,0.2173
-none (adopted),RI_statewide,-0.0621
-none (adopted),MA_statewide,0.1738
-none (adopted),ME_statewide,-0.099
-none (adopted),UT_mih,-0.0514
-"no scriptable source: Massachusetts, Vermont",WA_inc_exSeattle,0.259
-"no scriptable source: Massachusetts, Vermont",OR_panel32_exPortland,0.235
-"no scriptable source: Massachusetts, Vermont",RI_statewide,-0.0348
-"no scriptable source: Massachusetts, Vermont",ME_statewide,-0.072
-"no scriptable source: Massachusetts, Vermont",UT_mih,-0.0234
-"hand-copied or blocked: Maine, Massachusetts, Rhode Island",WA_inc_exSeattle,0.3156
-"hand-copied or blocked: Maine, Massachusetts, Rhode Island",OR_panel32_exPortland,0.1409
-"hand-copied or blocked: Maine, Massachusetts, Rhode Island",UT_mih,-0.0736
-"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont",WA_inc_exSeattle,0.3156
-"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont",OR_panel32_exPortland,0.1409
-"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont",UT_mih,-0.0736
-"all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah",WA_inc_exSeattle,0.3676
-"all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah",OR_panel32_exPortland,0.1985
-"all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont",WA_inc_exSeattle,0.3676
-"all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont",OR_panel32_exPortland,0.1985
-"weaker laws (Mercatus): Rhode Island, Utah, Vermont",WA_inc_exSeattle,0.2629
-"weaker laws (Mercatus): Rhode Island, Utah, Vermont",OR_panel32_exPortland,0.2216
-"weaker laws (Mercatus): Rhode Island, Utah, Vermont",MA_statewide,0.1527
-"weaker laws (Mercatus): Rhode Island, Utah, Vermont",ME_statewide,-0.1478
-"blocked to scripts (rehost needed): Massachusetts, Rhode Island",WA_inc_exSeattle,0.3087
-"blocked to scripts (rehost needed): Massachusetts, Rhode Island",OR_panel32_exPortland,0.2015
-"blocked to scripts (rehost needed): Massachusetts, Rhode Island",ME_statewide,-0.0962
-"blocked to scripts (rehost needed): Massachusetts, Rhode Island",UT_mih,-0.0444
-Massachusetts only (rehost terms weak; RI kept),WA_inc_exSeattle,0.259
-Massachusetts only (rehost terms weak; RI kept),OR_panel32_exPortland,0.235
-Massachusetts only (rehost terms weak; RI kept),RI_statewide,-0.0348
-Massachusetts only (rehost terms weak; RI kept),ME_statewide,-0.072
-Massachusetts only (rehost terms weak; RI kept),UT_mih,-0.0234
-single source fails: Washington,OR_panel32_exPortland,0.2695
-single source fails: Washington,RI_statewide,0.0352
-single source fails: Washington,MA_statewide,0.2267
-single source fails: Washington,ME_statewide,-0.0819
-single source fails: Washington,UT_mih,0.0226
-single source fails: Oregon,WA_inc_exSeattle,0.154
-single source fails: Oregon,RI_statewide,-0.1699
-single source fails: Oregon,MA_statewide,0.106
-single source fails: Oregon,ME_statewide,-0.1714
-single source fails: Oregon,UT_mih,0.2896
-single source fails: Utah,WA_inc_exSeattle,0.225
-single source fails: Utah,OR_panel32_exPortland,0.2487
-single source fails: Utah,RI_statewide,-0.0762
-single source fails: Utah,MA_statewide,0.1686
-single source fails: Utah,ME_statewide,-0.112
-single source fails: Maine,WA_inc_exSeattle,0.2076
-single source fails: Maine,OR_panel32_exPortland,0.1888
-single source fails: Maine,RI_statewide,-0.0829
-single source fails: Maine,MA_statewide,0.1618
-single source fails: Maine,UT_mih,-0.0701
-single source fails: Vermont,WA_inc_exSeattle,0.2212
-single source fails: Vermont,OR_panel32_exPortland,0.2173
-single source fails: Vermont,RI_statewide,-0.0621
-single source fails: Vermont,MA_statewide,0.1738
-single source fails: Vermont,ME_statewide,-0.099
-single source fails: Vermont,UT_mih,-0.0514
-single source fails: Rhode Island,WA_inc_exSeattle,0.2526
-single source fails: Rhode Island,OR_panel32_exPortland,0.1898
-single source fails: Rhode Island,MA_statewide,0.1634
-single source fails: Rhode Island,ME_statewide,-0.1251
-single source fails: Rhode Island,UT_mih,-0.075
-"definition option 2, Vermont kept: Rhode Island, Maine, Utah",WA_inc_exSeattle,0.2544
-"definition option 2, Vermont kept: Rhode Island, Maine, Utah",OR_panel32_exPortland,0.1739
-"definition option 2, Vermont kept: Rhode Island, Maine, Utah",MA_statewide,0.1235
-"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",WA_inc_exSeattle,0.2544
-"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",OR_panel32_exPortland,0.1739
-"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",MA_statewide,0.1235
-"terms rule: Maine, Utah",WA_inc_exSeattle,0.2089
-"terms rule: Maine, Utah",OR_panel32_exPortland,0.2254
-"terms rule: Maine, Utah",RI_statewide,-0.1057
-"terms rule: Maine, Utah",MA_statewide,0.1522
-"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",WA_inc_exSeattle,0.2677
-"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",OR_panel32_exPortland,0.2637
-"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",RI_statewide,-0.0749
-"terms rule: Maine, Utah, Vermont",WA_inc_exSeattle,0.2089
-"terms rule: Maine, Utah, Vermont",OR_panel32_exPortland,0.2254
-"terms rule: Maine, Utah, Vermont",RI_statewide,-0.1057
-"terms rule: Maine, Utah, Vermont",MA_statewide,0.1522
-"terms rule: Maine, Utah, Vermont, Massachusetts",WA_inc_exSeattle,0.2677
-"terms rule: Maine, Utah, Vermont, Massachusetts",OR_panel32_exPortland,0.2637
-"terms rule: Maine, Utah, Vermont, Massachusetts",RI_statewide,-0.0749
+none (adopted),WA_inc_exSeattle,0.2649
+none (adopted),OR_panel32_exPortland,0.4194
+none (adopted),RI_statewide,-0.0283
+none (adopted),MA_statewide,0.2347
+none (adopted),ME_statewide,-0.0566
+none (adopted),UT_mih,0.0808
+"no scriptable source: Massachusetts, Vermont",WA_inc_exSeattle,0.3093
+"no scriptable source: Massachusetts, Vermont",OR_panel32_exPortland,0.4503
+"no scriptable source: Massachusetts, Vermont",RI_statewide,0.0077
+"no scriptable source: Massachusetts, Vermont",ME_statewide,-0.0179
+"no scriptable source: Massachusetts, Vermont",UT_mih,0.1235
+"hand-copied or blocked: Maine, Massachusetts, Rhode Island",WA_inc_exSeattle,0.3341
+"hand-copied or blocked: Maine, Massachusetts, Rhode Island",OR_panel32_exPortland,0.3814
+"hand-copied or blocked: Maine, Massachusetts, Rhode Island",UT_mih,0.1015
+"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont",WA_inc_exSeattle,0.3341
+"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont",OR_panel32_exPortland,0.3814
+"all but CA, WA, OR, UT: Maine, Massachusetts, Rhode Island, Vermont",UT_mih,0.1015
+"all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah",WA_inc_exSeattle,0.4157
+"all but CA, WA, OR, VT: Maine, Massachusetts, Rhode Island, Utah",OR_panel32_exPortland,0.4949
+"all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont",WA_inc_exSeattle,0.4157
+"all but CA, WA, OR: Maine, Massachusetts, Rhode Island, Utah, Vermont",OR_panel32_exPortland,0.4949
+"weaker laws (Mercatus): Rhode Island, Utah, Vermont",WA_inc_exSeattle,0.2917
+"weaker laws (Mercatus): Rhode Island, Utah, Vermont",OR_panel32_exPortland,0.433
+"weaker laws (Mercatus): Rhode Island, Utah, Vermont",MA_statewide,0.238
+"weaker laws (Mercatus): Rhode Island, Utah, Vermont",ME_statewide,-0.0741
+"blocked to scripts (rehost needed): Massachusetts, Rhode Island",WA_inc_exSeattle,0.3237
+"blocked to scripts (rehost needed): Massachusetts, Rhode Island",OR_panel32_exPortland,0.4147
+"blocked to scripts (rehost needed): Massachusetts, Rhode Island",ME_statewide,-0.0421
+"blocked to scripts (rehost needed): Massachusetts, Rhode Island",UT_mih,0.1054
+Massachusetts only (rehost terms weak; RI kept),WA_inc_exSeattle,0.3093
+Massachusetts only (rehost terms weak; RI kept),OR_panel32_exPortland,0.4503
+Massachusetts only (rehost terms weak; RI kept),RI_statewide,0.0077
+Massachusetts only (rehost terms weak; RI kept),ME_statewide,-0.0179
+Massachusetts only (rehost terms weak; RI kept),UT_mih,0.1235
+single source fails: Washington,OR_panel32_exPortland,0.4349
+single source fails: Washington,RI_statewide,0.0163
+single source fails: Washington,MA_statewide,0.2663
+single source fails: Washington,ME_statewide,-0.0333
+single source fails: Washington,UT_mih,0.1081
+single source fails: Oregon,WA_inc_exSeattle,0.2132
+single source fails: Oregon,RI_statewide,-0.0883
+single source fails: Oregon,MA_statewide,0.1856
+single source fails: Oregon,ME_statewide,-0.114
+single source fails: Oregon,UT_mih,0.3528
+single source fails: Utah,WA_inc_exSeattle,0.2837
+single source fails: Utah,OR_panel32_exPortland,0.4613
+single source fails: Utah,RI_statewide,-0.0179
+single source fails: Utah,MA_statewide,0.2561
+single source fails: Utah,ME_statewide,-0.0435
+single source fails: Maine,WA_inc_exSeattle,0.2593
+single source fails: Maine,OR_panel32_exPortland,0.4004
+single source fails: Maine,RI_statewide,-0.0423
+single source fails: Maine,MA_statewide,0.2317
+single source fails: Maine,UT_mih,0.0735
+single source fails: Vermont,WA_inc_exSeattle,0.2649
+single source fails: Vermont,OR_panel32_exPortland,0.4194
+single source fails: Vermont,RI_statewide,-0.0283
+single source fails: Vermont,MA_statewide,0.2347
+single source fails: Vermont,ME_statewide,-0.0566
+single source fails: Vermont,UT_mih,0.0808
+single source fails: Rhode Island,WA_inc_exSeattle,0.2676
+single source fails: Rhode Island,OR_panel32_exPortland,0.3847
+single source fails: Rhode Island,MA_statewide,0.216
+single source fails: Rhode Island,ME_statewide,-0.0836
+single source fails: Rhode Island,UT_mih,0.0578
+"definition option 2, Vermont kept: Rhode Island, Maine, Utah",WA_inc_exSeattle,0.2914
+"definition option 2, Vermont kept: Rhode Island, Maine, Utah",OR_panel32_exPortland,0.412
+"definition option 2, Vermont kept: Rhode Island, Maine, Utah",MA_statewide,0.2341
+"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",WA_inc_exSeattle,0.2914
+"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",OR_panel32_exPortland,0.412
+"definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont",MA_statewide,0.2341
+"terms rule: Maine, Utah",WA_inc_exSeattle,0.2814
+"terms rule: Maine, Utah",OR_panel32_exPortland,0.4526
+"terms rule: Maine, Utah",RI_statewide,-0.0328
+"terms rule: Maine, Utah",MA_statewide,0.2577
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",WA_inc_exSeattle,0.3609
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",OR_panel32_exPortland,0.5214
+"terms rule: Maine, Utah, Massachusetts (rehost basis not cited)",RI_statewide,0.0258
+"terms rule: Maine, Utah, Vermont",WA_inc_exSeattle,0.2814
+"terms rule: Maine, Utah, Vermont",OR_panel32_exPortland,0.4526
+"terms rule: Maine, Utah, Vermont",RI_statewide,-0.0328
+"terms rule: Maine, Utah, Vermont",MA_statewide,0.2577
+"terms rule: Maine, Utah, Vermont, Massachusetts",WA_inc_exSeattle,0.3609
+"terms rule: Maine, Utah, Vermont, Massachusetts",OR_panel32_exPortland,0.5214
+"terms rule: Maine, Utah, Vermont, Massachusetts",RI_statewide,0.0258

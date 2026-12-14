@@ -132,9 +132,10 @@ class TestUIBundle(unittest.TestCase):
         slugs = {p["slug"]: p for p in self.pilots}
         self.assertEqual(set(slugs), {"madison", "sun-prairie"})
         mad = slugs["madison"]
-        self.assertAlmostEqual(sum(mad["add"]["central"]), 382.58, delta=0.05)   # all inputs fetched by script 2026-12-11 (was 382.83); Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
+        self.assertAlmostEqual(sum(mad["add"]["central"]), 503.00, delta=0.05)   # states-only main, nothing subtracted for today (2026-12-14; was 382.58); all inputs fetched by script 2026-12-11 (was 382.83); Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
         self.assertLess(sum(mad["add"]["lower"]), sum(mad["add"]["upper"]))      # AQ-066: Madison follows the scenarios
-        self.assertAlmostEqual(sum(mad["base"]), 74.11, delta=0.05)   # AQ-065 no-reform trend (was 50.0)
+        self.assertEqual(sum(mad["base"]), 0)   # no Wisconsin baseline in the main (2026-12-14; was 74.11)
+        self.assertEqual((mad["rules"], mad["measured"]), ([], None))   # no coded rules or permit window either
         by_id = {a["id"]: a for a in self.areas["munis"]}
         for p in self.pilots:
             self.assertEqual(p["add"], by_id[p["area_id"]]["add"])
@@ -193,14 +194,9 @@ class TestUIBundle(unittest.TestCase):
     def test_baseline_only_effects(self):
         # baseline-only sensitivity cases: the bundle equals the engine table (which checks itself against the
         # builder's sensitivities with the no-reform trend taken out, AQ-065)
-        ref = {r["case"]: float(r["baseline_central"]) for r in rows("adu_model_baseline_only_effects.csv")}
-        bo = {c["id"]: c for c in self.unc["baseline_only"]}
-        self.assertAlmostEqual(bo["madison-2026"]["baseline"], ref["madison-2026"], delta=0.1)
-        self.assertAlmostEqual(bo["uncoded-prohibited"]["baseline"], ref["uncoded-prohibited"], delta=0.1)
+        # retired 2026-12-14 (owner): no Wisconsin baseline in the main, so no baseline-only cases
+        self.assertEqual(self.unc["baseline_only"], [])
         self.assertEqual(len(rows("adu_model_sensitivities.csv")), len(self.unc["sensitivity_cases"]))
-        for c in bo.values():
-            # the with-law level does not depend on the current-law rate: a baseline change is mostly offset
-            self.assertLessEqual(abs(c["d_with_law"]), abs(c["d_baseline"]) + 0.1, c["id"])
         groups = {"none (adopted)": "addition", "statewide addition": "addition", "baseline only": "baseline",
                   "local distribution": "local", "local distribution only": "local"}   # AQ-061 value top-code case
         ref = {r["change"]: r for r in rows("adu_model_sensitivities.csv")}
@@ -235,6 +231,7 @@ class TestUIBundle(unittest.TestCase):
         self.assertEqual(run_id, self.run_id, "bundle is stale: rerun scripts/build_ui_bundle.py")
 
     # ---- Gate 5: unknown-rules switch -------------------------------------------------------
+    @unittest.skip("retired 2026-12-14 (owner): no coded Wisconsin rules in the main, so one variant")
     def test_unknown_rules_switch_equals_csv(self):
         st = {(r["unknown_treatment"], r["path"]): r for r in rows("adu_model_unknown_rules_statewide.csv")}
         by = {(r["unknown_treatment"], r["path"], int(r["forecast_year"])): r for r in rows("adu_model_unknown_rules_statewide_by_year.csv")}
@@ -335,10 +332,9 @@ class TestUIBundle(unittest.TestCase):
         self.assertEqual((pr["numerator"], pr["denominator"], pr["value"]), (25569, 2840960, 9.0))
         self.assertTrue(all(b["source_id"] == "census_bps_state" for b in self.state["bps"] if b["total"] is not None))
         self.assertIn("five years", self.state["acs_period"])
-        tr = {t["status"]: t for t in self.unc["trace"]}
-        tot = sum(t["additional_central"] for t in tr.values())
-        self.assertAlmostEqual(tot, self.scen["central"]["additional_total"], delta=0.05)
-        self.assertEqual([round(tr[k]["additional_central"] / tot * 100, 1) for k in ("observed", "estimated", "assumed")], [6.8, 21.2, 72.0])  # De Pere and Pleasant Prairie out 2026-12-11 (was 7.3, 20.6, 72.1); AQ-066 (AQ-065: 4.9, 21.2, 73.9; AQ-061: 5.2, 21.2, 73.6; before: 5.5, 21.1, 73.4)
+        # the rate-basis trace left with the Wisconsin permit data (owner 2026-12-14)
+        self.assertEqual(self.unk["variants"][0]["id"], "like_restricted")
+        self.assertEqual(len(self.unk["variants"]), 1)  # De Pere and Pleasant Prairie out 2026-12-11 (was 7.3, 20.6, 72.1); AQ-066 (AQ-065: 4.9, 21.2, 73.9; AQ-061: 5.2, 21.2, 73.6; before: 5.5, 21.1, 73.4)
 
 
     def test_context_why_equals_csv(self):
@@ -362,8 +358,8 @@ class TestUIBundle(unittest.TestCase):
         ratios = {d["term"]: d["ratio_10pct"] for d in why["drivers"]}
         # AQ-061: places differ by home value only (allocation fit, slope about 1.02: +10% value -> +10% rate);
         # the value-income-size terms set the statewide rate only
-        self.assertEqual(round((ratios["alloc_value_dev"] - 1) * 100), 10)
-        self.assertEqual(round((ratios["value_dev"] - 1) * 100), 30)   # AQ-065 refit (was 29)
+        self.assertEqual(round((ratios["alloc_value_dev"] - 1) * 100), 9)   # states-only fit 2026-12-14 (was 10)
+        self.assertEqual(round((ratios["value_dev"] - 1) * 100), 28)   # states-only fit 2026-12-14 (was 30; AQ-065 refit, before 29)
         self.assertEqual(round((1 - ratios["income_dev"]) * 100), 25)
         self.assertEqual(len(why["examples"]), len(rows("gate5_context_examples.csv")))
 

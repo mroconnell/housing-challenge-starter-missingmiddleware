@@ -1,4 +1,4 @@
 path,baseline_no_reform,with_law,net_added,net_share_of_all_homes_central,net_share_of_all_homes_as_published,held_out_rms_log_error,flags
-central,792.6034,11550.6088,10758.0054,0.0877,0.0905,0.1542,none
-lower,792.6034,7122.5731,6329.9697,0.0516,0.0533,0.1542,none
-upper,792.6034,22308.1936,21515.5902,0.1755,0.1811,0.1542,none
+central,0.0,13076.069,13076.069,0.1066,0.11,0.2279,none
+lower,0.0,10647.3691,10647.3691,0.0868,0.0896,0.2279,none
+upper,0.0,20138.3721,20138.3721,0.1642,0.1695,0.2279,none

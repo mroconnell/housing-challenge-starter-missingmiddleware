@@ -44,6 +44,7 @@ class TestUnknownRulesFunctions(unittest.TestCase):
         self.assertTrue({"all_prohibited", "all_compliant"} <= enums)
 
 
+@unittest.skip("retired 2026-12-14 (owner): no Wisconsin permit data, coded rules or baseline in the main; see docs/adu/SEVEN_STATES_RERUN_RESULTS.md")
 class TestUnknownRulesOutputs(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

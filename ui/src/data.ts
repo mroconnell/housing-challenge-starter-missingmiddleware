@@ -53,6 +53,8 @@ export interface StateData {
   baseline: {
     by_year: number[]; total: number; low_total: number; high_total: number; low_by_year: number[]; high_by_year: number[];
     bridge_2026: { low: number; central: number; high: number }; rate_per_1000_per_year: number; source: string;
+    /** false since 2026-12-14: no Wisconsin permit data, so no current-law baseline is subtracted (all zero). */
+    counted?: boolean;
   };
   scenarios: Scenario[];
   /** The Why tab's "In and out of the model" list: places the ADU rate is learned from, and those left out. */

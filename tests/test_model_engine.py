@@ -162,7 +162,7 @@ class TestAdoptedParams(unittest.TestCase):
         common = pd.read_csv(ref / "pooled_revision_wi.csv").query(
             "option == 'cap_a2' and config == 'A_ca_in_common_level'")["common_level_k4"].iloc[0]
         # Vermont out (owner 2026-12-10): Rhode Island 0.7504, Oregon 0.6447; AQ-065 refit: 0.7545, 0.6450; AQ-064: 0.8358, 0.7086
-        self.assertAlmostEqual((st2["RI"] + st2["OR"]) / 2, 0.6976, places=3)
+        self.assertAlmostEqual((st2["RI"] + st2["OR"]) / 2, 1.1657, places=3)  # states-only fit 2026-12-14 (was 0.6976)
         self.assertAlmostEqual(rule["factor"], (st2["RI"] + st2["OR"]) / 2 / common, places=4)
         # the lower sits between the two states at a typical place (Oregon now the lower of the two)
         self.assertTrue(min(st2["RI"], st2["OR"]) < rule["factor"] * common < max(st2["RI"], st2["OR"]))
@@ -204,36 +204,24 @@ class TestAdoptedOutputs(unittest.TestCase):
         self.assertFalse(s.description.isna().any())
         self.assertEqual((s.moves == "none (adopted)").sum(), 1)
         self.assertTrue(s.change.str.startswith("Lower as a statistical 10th percentile").any())
-        self.assertTrue(s.change.str.startswith("Milwaukee rises to Madison's rate").any())
+        self.assertTrue(s.change.str.startswith("minus today's ADUs").any())
         # a baseline-only case leaves the with-law level alone, so the addition moves against the baseline
         adopted = s[s.moves.eq("none (adopted)")].iloc[0]
         for r in s[s.moves.eq("baseline only")].itertuples():
             db, da = r.baseline_5yr - adopted.baseline_5yr, r.difference_central
             self.assertLessEqual(db * da, 1e-9, r.change)
 
-    def test_rising_baseline_like_nolaw_case(self):
-        # AQ-058: baseline-only case from the placebo test; adopted numbers unchanged
+    def test_states_only_main_and_minus_today_case(self):
+        # owner 2026-12-14: 7 states only, no Wisconsin permit data or rules, so nothing is subtracted for today
         s = pd.read_csv(self.ref / "adu_model_sensitivities.csv")
-        r = s[s.change.str.startswith("Wisconsin's baseline rises like no-law places")]
-        self.assertEqual(len(r), 1)
-        r = r.iloc[0]
-        self.assertEqual(r.moves, "baseline only")
-        self.assertIn("\u00d71.11 a year", r.change)
-        # values after AQ-067 (2026-11-01: Massachusetts a full year); AQ-066: rise 10460.2, adopted 6320.6 / 10615.1 / 19925.1; AQ-065: rise 10193.3 / 6067.4 / 19137.8, adopted 6222.9 / 10349.0 / 19293.7; values after the AQ-065 refit (2026-10-31: law-year rule, no-reform trend); AQ-064: rise 10295.4 / 6421.1 / 19150.5, adopted 6804.0 / 10679.2 / 19534.9, with-law 11245.1; AQ-061 (2026-10-28): central 10406.7, lower 6354.3, upper 19675.8,
-        # adopted 6734.3 / 10787.6 / 20057.4, with-law 11356.4; before AQ-061: baseline 1083.3, central 8324.3
-        self.assertAlmostEqual(r.baseline_5yr, 964.8, delta=0.05)  # De Pere and Pleasant Prairie out 2026-12-11 (was 949.7)
-        # Vermont out (owner 2026-12-10); before: 10337.1 / 6166.2 / 19629.4, with-law 11286.8
-        self.assertAlmostEqual(r.central_additional_5yr, 10594.9, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 10601.8; before the WI drops 10616.5)
-        self.assertAlmostEqual(r.lower_additional_5yr, 6167.1, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 6167.5)
-        self.assertAlmostEqual(r.upper_additional_5yr, 21352.3, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 21370.0)
         a = s[s.moves.eq("none (adopted)")].iloc[0]
-        self.assertAlmostEqual(a.baseline_5yr, 792.6, delta=0.05)   # De Pere and Pleasant Prairie out 2026-12-11 (was 785.9; before AQ-065: 530.1)
-        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (6330.0, 10758.0, 21515.6))  # all inputs fetched by script 2026-12-11 (was 6330.3, 10764.9, 21533.4); De Pere and Pleasant Prairie out 2026-12-11 (was 6336.8, 10771.6, 21540.1)
-        bo = pd.read_csv(self.ref / "adu_model_baseline_only_effects.csv").set_index("case")
-        self.assertAlmostEqual(bo.loc["wi-rising-like-nolaw", "with_law_central"], 11559.62, delta=0.05)  # all inputs fetched by script 2026-12-11 (was 11566.55)  # De Pere and Pleasant Prairie out 2026-12-11 (was 11566.15)
-        pw = pd.read_csv(self.ref / "adu_placebo_wi.csv")
-        pw = pw[pw.case.eq("rising baseline, proportional, C median ratio") & pw.path.eq("central")].iloc[0]
-        self.assertAlmostEqual(pw.additional_5yr, r.central_additional_5yr, delta=0.06)
+        self.assertEqual(a.baseline_5yr, 0.0)
+        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (10647.4, 13076.1, 20138.4))
+        r = s[s.change.str.startswith("minus today's ADUs")].iloc[0]
+        self.assertAlmostEqual(r.baseline_5yr, 792.6, delta=0.05)
+        self.assertAlmostEqual(r.central_additional_5yr, 12403.1, delta=0.05)
+        r = s[s.change.str.startswith("states and cities")].iloc[0]
+        self.assertAlmostEqual(r.central_additional_5yr, 11536.1, delta=0.05)
 
     def test_vermont_out_of_adopted_fit(self):
         # Owner 2026-12-10: Vermont (one county, no licensed statewide source) is out of the fit and the test states;

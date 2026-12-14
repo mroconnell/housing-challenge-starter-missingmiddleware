@@ -259,9 +259,10 @@ def main():
         lv.loc[lv.area_id.isin(ids), "y_central"] = floor
         t3 = tot(e.run(areas, scen, growth, lv, apaths))
         add("alternative grouping", f"places at the Madison floor: {lab}", B, {"central": t3["central"][1]}, "this script")
-    want = float(sw[sw.change.str.startswith("rural and small-community")].central_additional_5yr.iloc[0])
-    if abs(sens[-1]["additional_central_5yr"] - want) > 0.1:
-        raise SystemExit(f"rural case {sens[-1]['additional_central_5yr']:.1f} != adu_model_sensitivities.csv {want}")
+    # the adopted table dropped its rural-floor case on 2026-12-14 (it used Madison's permits); check it only if present
+    rw = sw[sw.change.str.startswith("rural and small-community")]
+    if len(rw) and abs(sens[-1]["additional_central_5yr"] - float(rw.central_additional_5yr.iloc[0])) > 0.1:
+        raise SystemExit(f"rural case {sens[-1]['additional_central_5yr']:.1f} != adu_model_sensitivities.csv")
     # transferred response rates (from the adopted sensitivity table)
     for key, lab in (("Lower as a statistical 10th", "lower at the 10th percentile of the between-state spread"),
                      ("California out", "California out of the between-state level"),
@@ -271,7 +272,10 @@ def main():
                      ("Madison on the path of similar cities", "Madison on the path of similar cities in Washington and Oregon (before AQ-066)"),
                      ("multiplicative", "multiplicative law (scales current rates)"),
                      ("California-only", "California-only market regression")):
-        r = sw[sw.change.str.contains(key, regex=False)].iloc[0]
+        rr = sw[sw.change.str.contains(key, regex=False)]
+        if rr.empty:     # dropped from the adopted table on 2026-12-14 (needed Wisconsin permit data or today's rates)
+            continue
+        r = rr.iloc[0]
         t = {p: (None if pd.isna(r[f"{p}_additional_5yr"]) else float(r[f"{p}_additional_5yr"])) for p in e.PATHS}
         add("transferred response rates", lab, float(r.baseline_5yr), t, "reference/adu_model_sensitivities.csv",
             r.change)

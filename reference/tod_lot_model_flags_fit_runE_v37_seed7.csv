@@ -1,0 +1,58 @@
+kind,city,item,detail
+units,Milwaukee placebo,acres,1 lots outside 0 to 500 (acres)
+units,Milwaukee placebo,width_m,1 lots outside 0 to 2000 (metres)
+units,Madison,dist_station_m,485 lots outside 0 to 5000 (metres to nearest rail or rapid-bus stop)
+units,Madison placebo,dist_station_m,3870 lots outside 0 to 5000 (metres to nearest rail or rapid-bus stop)
+units,Milwaukee placebo,dist_station_m,61894 lots outside 0 to 5000 (metres to nearest rail or rapid-bus stop)
+policy,Bellevue,dist_station_m,24% of upzoned lots beyond 805 m of a qualifying stop
+policy,Charlotte,dist_station_m,2% of upzoned lots beyond 805 m of a qualifying stop
+policy,Los Angeles,dist_station_m,32% of upzoned lots beyond 805 m of a qualifying stop
+policy,Madison,dist_station_m,25% of upzoned lots beyond 805 m of a qualifying stop
+policy,New York,dist_station_m,5% of upzoned lots beyond 805 m of a qualifying stop
+policy,Philadelphia,dist_station_m,23% of upzoned lots beyond 805 m of a qualifying stop
+out of range,New York,far_now,37% of lots outside other cities' 1st to 99th percentile (-1 to 2.25); city median 0.9
+out of range,New York,log_value,44% of lots outside other cities' 1st to 99th percentile (10.8 to 13.6); city median 13.5
+out of range,New York,rent_to_cost,53% of lots outside other cities' 1st to 99th percentile (0.657 to 3.33); city median 3.39
+out of range,New York,pays_room,26% of lots outside other cities' 1st to 99th percentile (0 to 4.26); city median 1.88
+out of range,Philadelphia,log_width,31% of lots outside other cities' 1st to 99th percentile (1.54 to 4.56); city median 1.6
+out of range,Chicago,reform_share_reform_already_allowed,100% of lots outside other cities' 1st to 99th percentile (0 to 0.149); city median 0.285
+out of range,Seattle,reform_share_upzoned,100% of lots outside other cities' 1st to 99th percentile (0 to 0.972); city median 0.974
+out of range,Los Angeles,share_upzoned_half_mile,39% of lots outside other cities' 1st to 99th percentile (0 to 0.388); city median 0.351
+out of range,Madison,reform_share_rare,100% of lots outside other cities' 1st to 99th percentile (0 to 0.0438); city median 0.464
+out of range,Bellevue,share_upzoned_half_mile,48% of lots outside other cities' 1st to 99th percentile (0 to 0.408); city median 0.403
+out of range,Milwaukee placebo,log_dist_station,48% of lots outside other cities' 1st to 99th percentile (4.08 to 8.47); city median 8.43
+level source,Bellevue,far_before,1331 lots: in/out flag
+level source,Charlotte,far_before,11835 lots: height
+level source,Chicago,far_before,94477 lots: printed FAR
+level source,Los Angeles,far_before,5170 lots: district order
+level source,Madison,far_before,18650 lots: height
+level source,Madison placebo,far_before,25806 lots: homes per acre
+level source,Milwaukee placebo,far_before,136862 lots: homes per acre
+level source,New York,far_before,62135 lots: printed FAR
+level source,Philadelphia,far_before,333216 lots: district order
+level source,Saint Paul,far_before,6391 lots: printed FAR
+level source,Seattle,far_before,4351 lots: printed FAR
+level source,Seattle,far_before,11 lots: level changed with zone unchanged
+filled,Chicago,far_before,"7% of lots missing, filled from training medians"
+filled,Madison,far_before,"6% of lots missing, filled from training medians"
+dollar ratio,Bellevue,home_value,"median 802,730 vs other cities 319,163"
+dollar ratio,Milwaukee placebo,home_value,"median 124,423 vs other cities 372,688"
+dollar ratio,New York,home_value,"median 753,893 vs other cities 319,163"
+dollar ratio,Philadelphia,home_value,"median 177,752 vs other cities 372,688"
+dollar ratio,Bellevue,income,"median 123,066 vs other cities 61,468"
+out of range,Los Angeles,dist_station_m,"6% of lots beyond the training 95th percentile (1,705 m)"
+out of range,Madison,dist_station_m,"27% of lots beyond the training 95th percentile (1,705 m)"
+out of range,Madison placebo,dist_station_m,"68% of lots beyond the training 95th percentile (1,705 m)"
+out of range,Milwaukee placebo,dist_station_m,"88% of lots beyond the training 95th percentile (1,705 m)"
+out of range,Philadelphia,dist_station_m,"6% of lots beyond the training 95th percentile (1,705 m)"
+source year,Bellevue,years,reform years 2009–2009; ACS ending 2009–2009; cost median over the 5 years around year before
+source year,Charlotte,years,reform years 2019–2019; ACS ending 2018–2018; cost median over the 5 years around year before
+source year,Chicago,years,reform years 2015–2015; ACS ending 2014–2014; cost median over the 5 years around year before
+source year,Los Angeles,years,reform years 2013–2013; ACS ending 2012–2012; cost median over the 5 years around year before
+source year,Madison,years,reform years 2023–2023; ACS ending 2022–2022; cost median over the 5 years around year before
+source year,Madison placebo,years,reform years 2017–2017; ACS ending 2016–2016; cost median over the 5 years around year before
+source year,Milwaukee placebo,years,reform years 2019–2019; ACS ending 2018–2018; cost median over the 5 years around year before
+source year,New York,years,reform years 2003–2013; ACS ending 2009–2012; cost median over the 5 years around year before
+source year,Philadelphia,years,reform years 2013–2019; ACS ending 2012–2018; cost median over the 5 years around year before
+source year,Saint Paul,years,reform years 2011–2011; ACS ending 2010–2010; cost median over the 5 years around year before
+source year,Seattle,years,reform years 2012–2014; ACS ending 2011–2013; cost median over the 5 years around year before
