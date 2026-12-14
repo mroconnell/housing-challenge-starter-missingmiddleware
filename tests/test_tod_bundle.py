@@ -11,6 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from missing_middleware.tod import study_run as SR  # noqa: E402
 REF = ROOT / "reference"
 RUNS = ROOT / "ui" / "public" / "scenarios" / "tod" / "runs"
 
@@ -163,7 +165,7 @@ class TestTodBundle(unittest.TestCase):
         # AQ-075 (owner 2026-11-03 11:52): upper = the average district place scaled to 15%; the 2x2 lines are what-ifs
         self.assertTrue(lab["strong"].startswith("Upper: the average district place, scaled up to 15%"))
         tot = {s["id"]: s["additional_total"] for s in self.sw["scenarios"]}
-        for k, v in (("little", 3958.0), ("typical", 10028.1), ("strong", 12520.8)):
+        for k, v in (("little", 3958.0), ("typical", 10229.9), ("strong", 12714.2)):
             self.assertAlmostEqual(tot[k], v, delta=0.05)
 
     def test_eau_claire_pilot_adds_nothing(self):
@@ -199,11 +201,11 @@ class TestTodBundle(unittest.TestCase):
         # owner 2026-12-14 ("TOD can drop them"): the three earlier-method rows that used the team-coded zoning tables
         # (former central at 71% coverage, former little station-area model, drift rule) are gone
         self.assertEqual(len(rows), 17)
-        # AQ-075: the upper bar is the scaled average (12,521); the 2x2 readings are current what-ifs
+        # AQ-075: the upper bar is the scaled average (12,714 on set 1 since 2026-12-14; was 12,521); the 2x2 readings are current what-ifs
         byid = {x["id"]: x for x in rows}
-        self.assertAlmostEqual(byid["main:strong"]["extra"], 12520.8, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 9089.2, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 16771.1, delta=0.1)
+        self.assertAlmostEqual(byid["main:strong"]["extra"], 12714.2, delta=0.1)
+        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 9003.5, delta=0.1)
+        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 16984.7, delta=0.1)
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)
@@ -240,7 +242,8 @@ class TestTodBundle(unittest.TestCase):
             self.assertNotIn('tod_zoning_rules_{', src, f)
 
     def test_in_out_card(self):
-        """Why's "In and out of the model": the 11 D-11 places average 33.54 (the central's per-acre effect), their
+        """Why's "In and out of the model": the 11 places average 34.21 (the central's per-acre effect, study-set run of
+        2026-12-11, set 1), their
         shares match the candidate table, and the edge check names the 5 balance-passing places."""
         io = json.loads((self.d / "why.json").read_text())["in_out"]
         names = [p["name"] for p in io["places"]]
@@ -249,15 +252,13 @@ class TestTodBundle(unittest.TestCase):
                   "Seattle Mount Baker 2014", "Seattle Othello 2012", "Salt Lake City 2010", "Saint Paul 2011"):
             self.assertEqual(sum(x.startswith(n) for x in names), 1, n)
         mean = sum(p["effect"] for p in io["places"]) / 11
-        self.assertAlmostEqual(mean, 33.54, places=2)
+        self.assertAlmostEqual(mean, 34.21, places=2)
         self.assertAlmostEqual(mean, io["mean_effect"], places=3)
-        od = pd.read_csv(REF / "tod_optiond_line.csv").set_index("line")
-        self.assertAlmostEqual(round(mean, 2), od.loc["optiond_average", "mean_effect_per_100_acres"], places=2)
+        self.assertAlmostEqual(mean, SR.headline()["effect_per_100_acres"], places=3)
+        self.assertAlmostEqual(round(mean, 2), round(SR.optiond_table().loc["optiond_average", "mean_effect_per_100_acres"], 2), places=2)
         meta = json.loads((REF / "tod_line_draws_meta.json").read_text())
-        self.assertAlmostEqual(mean, meta["point_values_per100ac"]["central"], places=3)
-        pt = pd.read_csv(REF / "tod_causal_central_pretrend.csv")
-        real = pt[pt["row"] == "place"].set_index("name")["real"]
-        self.assertEqual(sorted(round(v, 4) for v in real), sorted(p["effect"] for p in io["places"]))
+        real = SR.place_effects()
+        self.assertEqual(sorted(round(v, 4) for v in real.values()), sorted(p["effect"] for p in io["places"]))
         edge = [p["name"] for p in io["edge"]["places"]]
         self.assertEqual(edge, ["Philadelphia", "Austin 2009", "Chicago 2015", "Denver 2018", "Saint Paul 2011"])
         self.assertIn("5 places Philadelphia; Austin 2009; Chicago 2015; Denver 2018; Saint Paul 2011", meta["methods"]["lower"])

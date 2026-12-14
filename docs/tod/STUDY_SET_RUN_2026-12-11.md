@@ -1,6 +1,7 @@
 # TOD study-set counted run (2026-12-11)
 
-- **Status:** research outputs only. Nothing in the tool changes. Tool number changes need Ryan's OK.
+- **Status (2026-12-14):** set 1 is in the tool. Ryan approved (2026-12-14 19:44 UTC: "the new TOD run is great ... so merge it all"). The post hoc set 3 stays out of the tool.
+- **Status before 2026-12-14:** research outputs only.
 - **Code:** `scripts/run_tod_study_set_2026_12_11.py` (subcommands `prep`, `sens`, `fakes JOB`, `report`).
 - **Austin swap wired by an explicit option:** `--austin-lots-dir` in `scripts/run_tod_station_model.py` and `scripts/run_tod_fake_stops.py`. The old Austin file is untouched.
 - **Fake stops:** 10,000 sets, seed 20261207. The shared city draw is primary.
@@ -52,7 +53,7 @@
 | 2 | −0.43 | −24.09 to 24.07 | 10,540 |
 | 3 | 1.08 | −17.28 to 15.56 | 12,599 |
 
-- **Beside it:** today's tool shows 10,028 (4,184 to 16,288). This run gives 10,230 (3,830 to 16,745). The tool does not change until Ryan approves.
+- **Beside it:** until 2026-12-14 the tool showed 10,028 (4,184 to 16,288). This run gives 10,230 (3,830 to 16,745), which the tool shows since 2026-12-14.
 
 ## 2. Place effects (per 100 ac)
 
