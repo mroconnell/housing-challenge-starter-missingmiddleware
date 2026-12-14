@@ -136,6 +136,53 @@ All on set 1 (the 11 original slots), counted path (R1 to R4, New York and Phila
 - **Effect:** extra homes per 100 lot acres a year within ¼ mile (reform stops minus comparison stops, after minus before).
 - **Tool unit:** extra homes near stops, Wisconsin, Years 1–5 = effect × 299.00.
 
-## Results
+## Results (run 2026-12-14, after the lock in commit 75acdaec)
 
-Not yet run. Added below after the run.
+**Nothing changed.** Every figure equals the 2026-12-11 counted run.
+
+- Sanity check passed: with Chicago's list on, 34.2136 per 100 lot acres a year (10,230 homes).
+- The audit hook never fired: neither zoning rule table was opened.
+- Tool factor from rule-free land: 299.01 (299.00 with the scale rounded to 1.2269, as used).
+
+**Headline, set 1 (11 slots)**
+
+| Figure | Unit | 2026-12-11 | Scripted only | Change |
+|---|---|---:|---:|---:|
+| Central | homes, WI, Years 1–5 | 10,230 | 10,230 | 0 |
+| Central | per 100 lot acres a year | 34.21 | 34.21 | 0 |
+| Fake-stops 90% range | homes, WI, Years 1–5 | 3,830 to 16,745 | 3,830 to 16,745 | 0 |
+| Smallest detectable | homes, WI, Years 1–5 | 9,832 | 9,832 | 0 |
+| Fake sets at or above real | count of 10,000 | 35 | 35 | 0 |
+| Rank of real result | from top, of 10,001 | 36 | 36 | 0 |
+| Leave-one-out (Seattle one unit) | homes, WI, Years 1–5 | 7,545 to 12,232 | 7,545 to 12,232 | 0 |
+
+**Hold Out Prediction, set 1 (10 places, Seattle one place; post hoc check, not in the tool)**
+
+| Figure | Unit | 2026-12-11 | Scripted only |
+|---|---|---:|---:|
+| RMS miss | homes, WI, Years 1–5 | 12,698 | 12,698 |
+| RMS miss | per 100 lot acres a year | 42.47 | 42.47 |
+| Inside own fake-stops 90% range | places, of 10 | 7 | 7 |
+| Inside 90% t-interval | places, of 10 | 8 | 8 |
+| Inside the others' min–max | places, of 10 | 8 | 8 |
+
+- Outside their own fake range, as before: Chicago, Portland, Saint Paul.
+
+**Why Chicago did not move**
+
+- 286 Chicago lots within ¼ mile carry a listed Cook class (269 reform, 17 comparison).
+- R1 acts only in a lot-window with 100+ raw new homes. None of these lots has one.
+- So the Cook list zeroed no homes in the 2026-12-11 run either. Removing it changes nothing.
+
+**Files**
+
+- `reference/tod_run_2026-12-14_scripted_headline.csv`
+- `reference/tod_run_2026-12-14_scripted_leave_one_out.csv`
+- `reference/tod_run_2026-12-14_scripted_place_effects.csv` (with the 2026-12-11 effects beside, and each place's fake percentiles)
+- `reference/tod_run_2026-12-14_scripted_holdout.csv` and `_holdout_summary.json`
+- Driver: `scripts/run_tod_scripted_only_2026_12_14.py`
+
+**Left for the owner**
+
+- The tool outputs in section 2 that rest on the zoning tables (old-law placement, per-acre paragraph, Madison test card and share, three earlier-method tornado rows). Remove them, or pick a scripted replacement.
+- MODEL_AND_ASSUMPTIONS_TOD section 3 text (coded zoning, 0.719) would need the same change.
