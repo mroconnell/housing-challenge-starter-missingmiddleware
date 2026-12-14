@@ -12,7 +12,7 @@ import { mapKey, rapidMapKey, stationMap } from "./map";
 import { SCEN_IDS, type AggRow, type DensityBands, type Muni, type Pilot, type ScenId, type TodBundle } from "./types";
 
 /** The rail and rapid lines whose stops count as major transit stops in the modelled law. */
-const RAPID_LINES = "Rail and rapid transit means The Hop and Kenosha streetcars, CONNECT 1 and Madison's Rapid Route A.";
+const RAPID_LINES = "Rail and rapid transit means The Hop and Kenosha streetcars, Metra's Kenosha station, CONNECT 1 and Madison's Rapid Route A.";
 
 /** A share: three significant figures from 1% (11.5%, 5.47%), two below (0.055%, 0.8%). */
 export function sharePct(v: number): string {
@@ -109,7 +109,7 @@ function densityToday(b: TodBundle, view: string): string {
     <section class="tile" aria-labelledby="t-rapid-stops"><h3 id="t-rapid-stops" class="tile-label">Rail and rapid transit stops</h3>
       <p class="tile-num" data-testid="rapid-stops">${int(t.stops_total)}</p>
       <p class="tile-sub">Milwaukee ${int(sysByName("Milwaukee"))} · Madison ${int(sysByName("Madison"))} · Kenosha ${int(sysByName("Kenosha"))} ${pill("observed")}</p>
-      <p class="tile-note">Bus rapid transit and streetcar stops. Each direction of a street counts once.</p></section>
+      <p class="tile-note">Bus rapid transit, streetcar and commuter rail stops located in Wisconsin (Kenosha includes the Metra station). Each direction of a street counts once.</p></section>
     <section class="tile tile-accent" aria-labelledby="t-hpa-half"><h3 id="t-hpa-half" class="tile-label">Homes per acre within ½ mile</h3>
       <p class="tile-num" data-testid="hpa-half">${hpa(t.state.half.homes_per_acre)}</p>
       <p class="tile-sub">Five older reform places: <strong data-testid="hpa-half-five">${hpa(t.five_places.half.homes_per_acre)}</strong> ${pill("calculated")}</p>
