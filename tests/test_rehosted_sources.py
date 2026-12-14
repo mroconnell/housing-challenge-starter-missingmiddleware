@@ -26,7 +26,9 @@ class RehostedSourcesTest(unittest.TestCase):
                 self.assertTrue(data.exists(), f"rehosted file missing: {data}")
                 meta = json.loads(meta_path.read_text())
                 self.assertEqual(hashlib.sha256(data.read_bytes()).hexdigest(), meta["sha256"])
-                self.assertTrue(meta.get("source_url"))
+                # a copy of a source file names its URL; a derived, de-identified table (TOD fallbacks, PR 39) names the
+                # file it was built from and the source's terms instead
+                self.assertTrue(meta.get("source_url") or (meta.get("derived_from") and meta.get("licence_url")))
 
 
 if __name__ == "__main__":

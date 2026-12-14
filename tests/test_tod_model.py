@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from missing_middleware.tod import model as M  # noqa: E402
+from missing_middleware.tod import study_run as SR  # noqa: E402
 
 REF = ROOT / "reference"
 GAPS = [0.33, 0.31, 0.89, 1.61, 0.22]
@@ -177,7 +178,7 @@ class TestNetSizing(unittest.TestCase):
         self.assertAlmostEqual(float(net.stock_homes_station_areas.iloc[0]), 313_564, delta=0.5)
         # option D (AQ-071, owner 2026-11-02): little = best lot model, central = the 11 district places' average,
         # strong = that average scaled to a 15% district; totals and ranges straight from reference/tod_optiond_line.csv
-        od = read("tod_optiond_line.csv").set_index("line")
+        od = SR.optiond_table()  # central row from the study-set run of 2026-12-11, set 1 (owner 2026-12-14)
         # statewide scale (owner 2026-11-02 14:54): 1/4-mile rail and rapid lot acres, state / Milwaukee + Madison cities
         sa = read("tod_station_areas.csv")
         q = sa[sa.band == "rapid_quarter"]
@@ -186,7 +187,7 @@ class TestNetSizing(unittest.TestCase):
         self.assertTrue((od.statewide_scale.round(4) == round(scale, 4)).all())
         lf = read("tod_optiond_wisconsin_lot_place_fix_equal_fill_k5_s1.csv").drop_duplicates("band").set_index("band").loc["0-1/4"]
         self.assertAlmostEqual(od.loc["optiond_little", "extra_homes_2027_2031"], lf.central * scale / (89_528 / 80_930), delta=0.06)
-        for share, tot in ((10, 8347.2), (25, 20868.1)):
+        for share, tot in ((10, 8476.1), (25, 21190.3)):  # set 1 (was 8,347.2 and 20,868.1)
             self.assertAlmostEqual(od.loc[f"optiond_scaled_{share}", "extra_homes_2027_2031"], tot, delta=0.05)
             d = read("tod_model_sensitivities.csv")
             d = d[(d.sizing == "net_effect") & (d.sensitivity == f"district_{share}")].addition_2027_2031.iloc[0]
@@ -199,7 +200,7 @@ class TestNetSizing(unittest.TestCase):
         self.assertAlmostEqual(bc.loc["median", "miss_zero"], 10.58, delta=0.05)
         # AQ-072 (owner 2026-11-03 00:17): lower = edge-test floor, central = D-11 average; the 2x2 near new lines was the
         # upper until AQ-075 and is kept in the file as a what-if
-        cl = read("tod_causal_lines.csv").set_index("line")
+        cl = SR.causal_table()  # upper row from set 1 (owner 2026-12-14)
         self.assertAlmostEqual(cl.loc["causal_lower_edge", "extra_homes_2027_2031"], 3958.0, delta=0.5)
         self.assertAlmostEqual(cl.loc["causal_upper_2x2", "extra_homes_2027_2031"], 13450.6, delta=0.5)
         self.assertAlmostEqual(cl.loc["causal_upper_2x2", "effect_per_100_acres"], 44.985, delta=0.002)
@@ -212,7 +213,7 @@ class TestNetSizing(unittest.TestCase):
         up = cl.loc["upper_average_scaled_15"]
         for c in ("extra_homes_2027_2031", "range_low", "range_high"):
             self.assertEqual(up[c], od.loc["optiond_average_scaled_15", c], c)
-        self.assertAlmostEqual(up.extra_homes_2027_2031, 12520.8, delta=0.05)
+        self.assertAlmostEqual(up.extra_homes_2027_2031, 12714.2, delta=0.05)  # set 1 (was 12,520.8)
         pt = read("tod_causal_line_age_pretrend.csv")
         ta = pt[(pt.version == "trend-adjusted") & (pt["row"] == "upper")].iloc[0]
         tw = cl.loc["whatif_2x2_trend_adjusted"]
@@ -225,8 +226,8 @@ class TestNetSizing(unittest.TestCase):
                             ("optiond_lower", "little", 823.8), ("line_age_matched", "typical", 6931.8)):
             self.assertAlmostEqual(se0[(se0.sensitivity == sens) & (se0.scenario == sc)].addition_2027_2031.iloc[0], v, delta=0.1, msg=sens)
         for sid, line, tot, lo, hi in (("little", "causal_lower_edge", 3958.0, 2279.5, 5791.0),
-                                       ("typical", "optiond_average", 10028.1, 7579.8, 12010.4),
-                                       ("strong", "upper_average_scaled_15", 12520.8, 9089.2, 16771.1)):
+                                       ("typical", "optiond_average", 10229.9, 7544.9, 12232.4),
+                                       ("strong", "upper_average_scaled_15", 12714.2, 9003.5, 16984.7)):
             src = cl if line in cl.index else od
             self.assertAlmostEqual(src.loc[line, "extra_homes_2027_2031"], tot, delta=0.05)
             self.assertAlmostEqual(net.loc[sid, "addition"], tot, delta=0.05)

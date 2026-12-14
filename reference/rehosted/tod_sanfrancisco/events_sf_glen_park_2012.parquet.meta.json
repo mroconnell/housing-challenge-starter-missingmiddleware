@@ -1,0 +1,15 @@
+{
+  "title": "San Francisco TOD station-area inputs, de-identified (events_sf_glen_park_2012.parquet)",
+  "case": "sf_glen_park_2012",
+  "contents": "one row per new-home record placed on a lot (r2_zeroed: R2 zeroed it on the counted table)",
+  "rows": 206,
+  "built": "2026-12-14",
+  "licence": "ODC PDDL 1.0",
+  "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "credit": "City and County of San Francisco, DataSF (PDDL 1.0); adapted (derived and de-identified)",
+  "apache_note": "Not covered by the repository's Apache-2.0 licence",
+  "derived_from": "data/processed/tod_station_area/candidates/variants/events_sf_glen_park_2012__santarosa_in.parquet",
+  "rehost_basis": "Source terms read 2026-12-14 (docs/tod/REHOST_TERMS_CHECK_2026-12-14.md); owner request 2026-12-14",
+  "sha256": "9fe634ec596291f6638dfb4aa829d2c6d19beb61629041f87e004e4bfa808248",
+  "r2_zeroed_events": 0
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Salt Lake City TOD station-area inputs, de-identified (lots_slc_2010.parquet)",
+  "case": "slc_2010",
+  "contents": "one row per lot within 1 mile of a kept stop, with the big-lot check's lot inputs",
+  "rows": 38993,
+  "built": "2026-12-14",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "credit": "Derived from the UGRC SGID under the CC BY 4.0 licence (Housing Unit Inventory: WFRC, MAG, UGRC; Salt Lake County LIR parcels); adapted (derived and de-identified)",
+  "apache_note": "Not covered by the repository's Apache-2.0 licence",
+  "derived_from": "data/processed/tod_station_area/lots_slc_2010.parquet",
+  "rehost_basis": "Source terms read 2026-12-14 (docs/tod/REHOST_TERMS_CHECK_2026-12-14.md); owner request 2026-12-14",
+  "sha256": "975dc310a80977654e907d02c48bd1d818182e43ac76e6537e804067bd72b327",
+  "check_columns": [
+    "r1_not_homes"
+  ],
+  "r4_vintage": null
+}

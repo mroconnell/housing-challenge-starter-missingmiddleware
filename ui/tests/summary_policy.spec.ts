@@ -163,9 +163,9 @@ test("ADU Summary link opens Why at the in/out list", async ({ page }) => {
   await expect(page.locator("#adu-in-out")).toBeInViewport();
 });
 
-// The TOD Why card: the 11 D-11 places (effects average 33.54 extra homes per 100 lot acres a year, the central's
+// The TOD Why card: the 11 D-11 places (effects average 34.21 extra homes per 100 lot acres a year, the central's
 // per-acre effect), the 5 edge-check places, and the places left out with a reason each.
-test("TOD Why: In and out of the model lists 11 places averaging 33.54, 5 edge places, and the places left out", async ({ page }) => {
+test("TOD Why: In and out of the model lists 11 places averaging 34.21, 5 edge places, and the places left out", async ({ page }) => {
   await page.goto("#/tod/why");
   const box = page.locator("#tod-in-out");
   await expect(box).toBeVisible();
@@ -173,9 +173,9 @@ test("TOD Why: In and out of the model lists 11 places averaging 33.54, 5 edge p
   const why = await json(page, "scenarios/tod/runs/", "why.json");
   const effects = (why.in_out.places as { effect: number }[]).map((p) => p.effect);
   expect(effects).toHaveLength(11);
-  expect((effects.reduce((a, b) => a + b, 0) / 11).toFixed(2)).toBe("33.54");
+  expect((effects.reduce((a, b) => a + b, 0) / 11).toFixed(2)).toBe("34.21");
   await expect(box.getByTestId("tod-in-places").locator("tbody tr")).toHaveCount(11);
-  await expect(box.getByTestId("tod-in-mean")).toHaveText("+33.54");
+  await expect(box.getByTestId("tod-in-mean")).toHaveText("+34.21");
   for (const n of ["New York", "Philadelphia", "Austin 2009", "Charlotte 2019", "Chicago 2015", "Denver 2018", "Portland 2020", "Seattle Mount Baker 2014", "Seattle Othello 2012", "Salt Lake City 2010", "Saint Paul 2011"])
     await expect(box.getByTestId("tod-in-places")).toContainText(n);
   const edge = box.getByTestId("tod-edge-places").locator("li");

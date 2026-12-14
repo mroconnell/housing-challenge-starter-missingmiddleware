@@ -6,7 +6,7 @@ docs/tod/MODEL.md and docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md).
 
 In:  reference/tod_near_stop_homes_by_muni.csv, housing_baseline_by_area.csv, housing_baseline_sensitivity_published.csv,
      adu_model_district_crosswalk.csv, tod_case_estimates.csv, tod_case_rates_by_year.csv, tod_first_year_check.csv,
-     tod_optiond_line.csv, tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
+     tod_optiond_line.csv (central row from tod_run_2026-12-11_headline.csv, set 1), tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
      raw (git-ignored): the station-area parcel outlines (V12, Milwaukee MPROP, Madison parcels) and 2020 census blocks,
      read through scripts/build_tod_station_areas.py's loaders; only lot land area, place and distance band are used.
 Out: Main sizing, citywide net effect (AQ-050; docs/tod/MODEL.md section 11):
@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 from missing_middleware.paths import REFERENCE  # noqa: E402
 from missing_middleware.tod import capacity as C  # noqa: E402
 from missing_middleware.tod import model as M  # noqa: E402
+from missing_middleware.tod import study_run as SR  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("build_tod_station_areas", ROOT / "scripts" / "build_tod_station_areas.py")
 B = importlib.util.module_from_spec(_spec)
@@ -211,12 +212,12 @@ def net_effects(cp: dict, reading: str = "per_upzoned_home") -> dict:
         "typical": (M.NetEffect(mid["central"] / stock, t11,
                                 f"Average of the 11 district places' measured effect within 1/4 mile: {mid['central']:,.1f} "
                                 f"extra homes over 2027-2031 (range {mid['low']:,.1f} to {mid['high']:,.1f}), "
-                                f"reference/tod_optiond_line.csv; 11-place build-up"),
+                                f"reference/tod_run_2026-12-11_headline.csv (set 1); 11-place build-up"),
                     "Central: the average district place, across about 12% of lots within 1/4 mile of transit"),
         "strong": (M.NetEffect(hi["central"] / stock, t11,
                                f"Average district place scaled to a 15% district by the pooled ratio: {hi['central']:,.1f} extra homes over "
-                               f"2027-2031 (leave one place out {hi['low']:,.1f} to {hi['high']:,.1f}), reference/tod_causal_lines.csv "
-                               f"(from reference/tod_optiond_line.csv); 11-place build-up"),
+                               f"2027-2031 (leave one place out {hi['low']:,.1f} to {hi['high']:,.1f}), reference/tod_run_2026-12-11_place_effects.csv and "
+                               f"_lot_vs_acre_share.csv (set 1, pooled ratio); 11-place build-up"),
                    "Upper: the average district place, scaled to 15% of lots within 1/4 mile of transit"),
     }
     # Reference line: the median of the three studies' net-effect values (each study counted once).
@@ -233,14 +234,15 @@ def stacy_effect(cp: dict) -> M.NetEffect:
 
 def optiond_line(line: str) -> dict:
     """An option D line (scripts/build_tod_optiond_line.py; AQ-071) and the main-case stock."""
-    t = pd.read_csv(REFERENCE / "tod_optiond_line.csv").set_index("line").loc[line]
+    # The central row (optiond_average) comes from the counted study-set run, set 1 (missing_middleware/tod/study_run.py).
+    t = SR.optiond_table().loc[line]
     stock = float(pd.read_csv(REFERENCE / "tod_definition_summary.csv").set_index("definition").loc["main", "homes"])
     return {"central": float(t.extra_homes_2027_2031), "low": float(t.range_low), "high": float(t.range_high), "stock": stock}
 
 
 def causal_range_text(line: str) -> str:
     """The line's range and, when different, its leave-one-place-out range, as text (reference/tod_causal_lines.csv)."""
-    t = pd.read_csv(REFERENCE / "tod_causal_lines.csv").set_index("line").loc[line]
+    t = SR.causal_table().loc[line]
     kind = "leave one place out" if str(t.range_kind).startswith("leave one place out") else (
         "paired bootstrap 90%" if "paired" in str(t.range_kind) else "90% interval")
     out = f"{kind} {t.range_low:,.0f} to {t.range_high:,.0f}"
@@ -251,7 +253,7 @@ def causal_range_text(line: str) -> str:
 
 def causal_line(line: str) -> dict:
     """A causal-framework line (scripts/build_tod_causal_lines.py; AQ-072) and the main-case stock."""
-    t = pd.read_csv(REFERENCE / "tod_causal_lines.csv").set_index("line").loc[line]
+    t = SR.causal_table().loc[line]
     stock = float(pd.read_csv(REFERENCE / "tod_definition_summary.csv").set_index("definition").loc["main", "homes"])
     return {"central": float(t.extra_homes_2027_2031), "low": float(t.range_low), "high": float(t.range_high), "stock": stock}
 
