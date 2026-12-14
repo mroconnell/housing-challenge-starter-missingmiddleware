@@ -152,3 +152,54 @@ Stations, statewide ¼-mile acres and the central line for each tier, all on the
 - No stop-by-stop hand coding of lanes, fares or stations.
 - No Madison GTFS, nor any copy of it.
 - Nothing here changes the PRs now open until the owner picks.
+
+## Amendment 1 (2026-12-14): national BRT-stop tier, locked before compute
+
+**Chosen after the 10,302 / 10,007 / 1,313 numbers were seen** (location layer / served-by estimate / rail only).
+The owner approved this at 21:46 UTC: "have TOD try to do those 3 steps". It is a proposal tier and does not change
+the tool's numbers until the owner picks.
+
+**Does the NTM alone link routes to stops?** No, for any agency. The NTM stops layer has no route or trip field (its
+fields are `ntd_id`, `stop_id`, names, coordinates, `location_type`, `parent_station`, `stop_type`). The routes
+layer has shapes but no stop list. There are no stop times. So step 3 uses the route line, as the owner asked at
+21:47 UTC. It is applied the same way to every agency, CONNECT 1 and Route A included, and needs no agency GTFS.
+
+**The three steps**
+1. **NTD RB agencies.** A script (`fetch_tod_transit.py --only ntd_rb`; public domain; its own manifest
+   `manifest_ntd_rb.json`) fetches two tables from data.transportation.gov:
+   - the 2025 Agency/Mode/Type of Service list (d4rg-zyxh), rows with mode RB;
+   - the 2025 Reportable Segments (depa-z348), rows with mode RB.
+   It also fetches the NTM route attributes (no shapes) of every RB agency, for the national match count.
+   An agency qualifies if it reports mode RB with a service end date that is blank or in the future.
+2. **Match the RB service to NTM routes by name.**
+   - The agency's RB names are the words in its P-40 `segment_name` values: lowercase, 2 or more characters, minus
+     the generic words (busway, exclusive, lane, lanes, bus, brt, rapid, transit, segment, street, st, avenue, ave,
+     road, rd, blvd, drive, dr, north, south, east, west, nb, sb, eb, wb, and, the, of, to, from, at). The P-40
+     table has no route field.
+   - An NTM route of the same `ntd_id` with `route_type` 3 matches if its `route_short_name`, or a word of its
+     `route_long_name` after the same filter, is one of those words.
+   - Flags:
+     - **clean**: exactly one route short name matches;
+     - **check**: two or more match, or a match only through a long-name word;
+     - **none**: no route matches. Then a route whose long name contains "BRT" or "Rapid" is listed as a candidate,
+       still flagged "none".
+   - Only **clean** matches qualify in the tier. **check** matches are reported, not counted, unless the owner says so.
+3. **Stops on the route.** A stop qualifies if it is a boarding point of the same NTD agency within **X = 30 m** of
+   that route's NTM line.
+   - 30 m is today's `stops_near_routes` distance (`missing_middleware/tod/transit.py`), so the tier is
+     like-for-like with today's rapid flag.
+   - A tighter X wouldn't fix the known over-count. Local-route stops on the same street sit on the BRT line as
+     closely as BRT stops do (CN1 runs along Wisconsin Avenue). So X stays 30 m. **X = 15 m** is reported beside it as
+     a check, not used.
+   - **Over-count check (report only):** for CONNECT 1, the share of line-rule stops that CN1 trips serve in the
+     MCTS GTFS on disk (earlier: 33 of 77). That share is also applied to Route A as a labelled estimate, since
+     Route A's own share can't be checked.
+
+**Then, as now:**
+- rail and streetcar stops are added;
+- stations are merged at 75 m;
+- the ¼-mile lot acres and s come from the same lot method;
+- central = 34.2136 × statewide acres ÷ 100 × 5;
+- range = the run's range ends × statewide acres ÷ (4,874.1 × 1.2269);
+- results are reported beside 10,302, 10,007 and 1,313, each with its range.
+- Nationally, the report counts RB agencies with clean, check or no match.
