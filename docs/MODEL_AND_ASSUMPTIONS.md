@@ -514,11 +514,11 @@ Wisconsin legislators and staff asking whether a statewide parking repeal would 
 
 ## Part C. Transit-oriented density (TOD)
 
-> **Maintained by the TOD session.** This part is a word-for-word copy of [docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md](tod/MODEL_AND_ASSUMPTIONS_TOD.md) at commit 935edaf (2026-10-27), with only its heading levels changed. Edit the master copy, not this one. Its links are rewritten to resolve from `docs/` by `scripts/sync_model_doc.py`. Two changes made after the TOD Gate 3 check await the owner's confirmation; neither changes the statewide totals: keeping the measured New York build-up unsmoothed, and scaling the suburbs' share of the placement by 0.719.
+> **Maintained by the TOD session.** This part is a word-for-word copy of [docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md](tod/MODEL_AND_ASSUMPTIONS_TOD.md) at commit 935edaf (2026-10-27), with only its heading levels changed. Edit the master copy, not this one. Its links are rewritten to resolve from `docs/` by `scripts/sync_model_doc.py`. One change made after the TOD Gate 3 check awaits the owner's confirmation; it does not change the statewide totals: keeping the measured New York build-up unsmoothed. The 0.719 suburb scaling was dropped on 2026-12-14 with the team-coded zoning tables.
 
 ### Transit-oriented density (TOD): model and assumptions
 
-Master copy for the TOD section of [MODEL_AND_ASSUMPTIONS.md](MODEL_AND_ASSUMPTIONS.md). Last updated 2026-11-03 (AQ-075, upper back to the average scaled to 15%, the 2×2 readings as what-ifs; AQ-072, lines from the causal framework; AQ-071, option D; earlier AQ-068 to AQ-070, AQ-053, AQ-054, AQ-057). Option D plan and log: [OPTION_D_PLAN.md](tod/OPTION_D_PLAN.md); causal framework: [CAUSAL_FRAMEWORK_PLAN.md](tod/CAUSAL_FRAMEWORK_PLAN.md). Decisions: AQ-044 to AQ-051 in [ASSUMPTIONS_AND_QUESTIONS.md](ASSUMPTIONS_AND_QUESTIONS.md). Detail: [GATE3_PACKET.md](tod/GATE3_PACKET.md), [MODEL.md](tod/MODEL.md).
+Master copy for the TOD section of [MODEL_AND_ASSUMPTIONS.md](MODEL_AND_ASSUMPTIONS.md). Last updated 2026-12-14 (team-coded zoning tables dropped, owner 2026-12-14; AQ-075, upper back to the average scaled to 15%, the 2×2 readings as what-ifs; AQ-072, lines from the causal framework; AQ-071, option D; earlier AQ-068 to AQ-070, AQ-053, AQ-054, AQ-057). Option D plan and log: [OPTION_D_PLAN.md](tod/OPTION_D_PLAN.md); causal framework: [CAUSAL_FRAMEWORK_PLAN.md](tod/CAUSAL_FRAMEWORK_PLAN.md). Decisions: AQ-044 to AQ-051 in [ASSUMPTIONS_AND_QUESTIONS.md](ASSUMPTIONS_AND_QUESTIONS.md). Detail: [GATE3_PACKET.md](tod/GATE3_PACKET.md), [MODEL.md](tod/MODEL.md).
 
 #### 1. Purpose and scope
 
@@ -564,10 +564,10 @@ The station-area shares (1.3%, 3.2% and 4.0% of the 313,564 homes near stops) st
   - **The 2×2 readings, now what-ifs (AQ-075).** Upzoning with new transit lines (T2b; the upper under AQ-072): near lines 0–3 years old at the reform, rezoned stops gained 44.99 extra homes per 100 lot acres a year more than new-line stops not rezoned: 13,451 (leave one place out 10,431 to 15,049). Its before-reform check (T2b-PT) failed: rezoned stops on new lines were already gaining 30.2 per 100 lot acres a year before any reform (90% 12.0 to 50.7). Upzoning with new transit lines, minus the growth already under way before the reforms (fake-years check): 18.8 per 100 lot acres a year, 5,624 homes (paired place bootstrap 90% −2,776 to 13,666; leave one place out 2,340 to 9,684), read from `reference/tod_causal_line_age_pretrend.csv`.
   - **Beside the central:** line-age matched 6,932 (90% 2,717 to 14,147); Massachusetts MBTA Communities, first year: no rise; Los Angeles TOC tier cutoffs: a bigger bonus did not add building. Transit alone (new lines, no rezoning): +17.8 per 100 lot acres a year, about 5,315 homes, which belongs in the baseline, not the law.
   - Former option D lower (AQ-071), now a what-if: 824 (best lot model, −90 to 1,006). The option D upper (12,521) is the upper line again (AQ-075).
-  - Former lines (broader law), now what-ifs: central 13,229 as shown then, 13,686 recomputed with the corrected lot data (average reform city at 71% coverage, AQ-070); strong 17,148 (Auckland); little 43 as shown then, −70 recomputed (station-area model, AQ-069).
+  - Former lines (broader law), now what-ifs: strong 17,148 (Auckland). The former central (average reform city at 71% coverage, AQ-070), the former little (station-area model, AQ-069) and the drift rule (AQ-068) were dropped on 2026-12-14: they used the team-coded zoning tables.
   - **Labels (owner 2026-11-02 22:29):** "approve the TOD lines. I think Central should say (average, across 12% of lots within .25 miles of transit) and Upper should say (scaled to 15% of lots within .25 miles of transit)". The tool now reads "Central: the average district place, across about 12% of lots within ¼ mile of transit" and "Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit".
   - **Data fixes behind these lines (2026-11-02).** Lot land counted once; missing lot sizes filled from each city's own Census land share; New York hotel, condo-hotel, care-home and superseded-job rule rows and Philadelphia double counts removed (3,929 rule rows plus 45 hand rows); Seattle corrections. Before the fixes the lines were 499 / 9,822 / 12,264.
-- **Where homes land (AQ-071).** Each place's share of the statewide total = its share of the lot acres within ¼ mile of rail and rapid stops (central: Madison 5,721, Milwaukee 2,453, Wauwatosa 964, Kenosha 416, Shorewood Hills 252, Sun Prairie 145, Burke 73, Blooming Grove 4). The former placement by the old law's added floor area (AQ-051) is a what-if.
+- **Where homes land (AQ-071).** Each place's share of the statewide total = its share of the lot acres within ¼ mile of rail and rapid stops (central: Madison 5,721, Milwaukee 2,453, Wauwatosa 964, Kenosha 416, Shorewood Hills 252, Sun Prairie 145, Burke 73, Blooming Grove 4). The former placement by the old law's added floor area (AQ-051) was dropped on 2026-12-14: it used the team-coded zoning tables.
 - **No floor at zero.** Places already at or above the law get no addition, but a measured line may be below zero where the evidence says so (owner rule against evidence-free floors).
 - **Timing (AQ-080, owner 2026-11-11 00:07).**
   - Every line, and the range's two ends, follow the yearly build-up measured across the same 11 district places behind the range: their average effect in each of the first five years after reform, each place weighted equally (`reference/tod_first_year_check.csv`, rows "by year (place-equal weight)", from `scripts/run_tod_first_year_check.py`).
@@ -577,7 +577,6 @@ The station-area shares (1.3%, 3.2% and 4.0% of the 313,564 homes near stops) st
   - Central line (10,028) by year, 2027–2031: 1,530, −312, 5,138, 2,532, 1,141. Range low end: 598, −122, 2,010, 990, 446. Range high end: 2,492, −509, 8,369, 4,125, 1,858.
   - Before AQ-080 the lines followed the build-up after 17 New York City rezonings in 2003–2013 (shares 9.8%, 9.3%, 26.4%, 47.9%, 6.6%). It is kept as the What-if "Timing: New York rezonings' build-up (the former ramp)", beside the existing smoothed-2031 what-if.
   - The former strong line (Auckland) keeps Auckland's own yearly pattern in its what-if.
-  - The per-acre method A (a sensitivity) still uses the New York ramp, because its *r* is New York's per-FAR rate.
 
 #### 3. Data sources and cleaning steps
 
@@ -588,12 +587,15 @@ All data are fetched by script, with the source, date, size and checksum recorde
   - Madison's frequency comes from its route descriptions in the National Transit Map. Madison Metro's own file is not used while its licence is an open question for office hours (AQ-045).
   - Amtrak stations come from the BTS Amtrak Stations layer.
 - **Homes near stops:** 2020 census blocks (housing units), with a block counted when its internal point lies within the distance.
-- **Land and zoning:**
+- **Land:**
   - Wisconsin statewide parcels (V12) for the six counties with qualifying stops.
-  - Milwaukee zoning: 52 districts, including the 2025 RT5 district.
-  - Madison zoning: 44 districts, plus the 2023 TOD overlay.
   - Existing homes: Milwaukee's property file and Madison's assessor data.
-  - Suburbs' zoning is not coded. Their room to build is estimated from existing density, then scaled by 0.719, the ratio of coded to estimated capacity measured in Milwaukee and Madison.
+  - Homes are placed by lot acres within ¼ mile of rail and rapid stops. That needs no zoning rules.
+- **No coded zoning (owner, 2026-12-14: "TOD can drop them").**
+  - The team-coded zoning tables (`reference/tod_zoning_rules_milwaukee.csv`, `reference/tod_zoning_rules_madison.csv`) were not fetched by script.
+  - The tool no longer uses them. They stay in the repository, unused by `scripts/run_tod_model.py` and `scripts/build_tod_bundle.py`.
+  - Dropped with them: the 0.719 suburb scaling (coded ÷ estimated capacity), the per-acre sizing, the Madison test card, the Madison share check, the old-law placement what-if and three earlier-method what-ifs.
+  - No headline number changed: the counted lines use only lot land area.
 - **Floor area per home:** measured from permits for new buildings of 5 or more homes, 2018–2025:
   - Madison: 1,512 sq ft;
   - Milwaukee: 1,192 sq ft;
@@ -602,6 +604,10 @@ All data are fetched by script, with the source, date, size and checksum recorde
 - **Comparison cases:** city permit files with unit counts and dates, matched to parcels and zoning before and after the reform.
   - Cases: Charlotte, New York (Park Slope, Downtown Brooklyn and 17 rezonings pooled), Philadelphia, Chicago, Saint Paul and Madison.
   - Cleaning: duplicate and staged permits are removed, and the per-year counts are checked against the Census survey.
+  - Not-homes code list (rule R1): a big lot's new homes are zeroed when its use code is on its place's list (hotels, dorms, care homes).
+    - Chicago, Charlotte and Salt Lake City have no not-homes code list (rule R1), so any hotel, dorm or care-home records there stay counted.
+    - Chicago's Cook County codes were removed because their only source refuses scripts (the Assessor's class definitions, HTTP 403).
+    - Removing them changed no number: no listed Chicago lot within ¼ mile had 100 or more new homes (`docs/tod/SCRIPTED_ONLY_RERUN_PLAN_2026-12-14.md` on branch `tod-scripted-check`).
   - Privacy: no parcel or permit numbers are committed.
 
 #### 4. Methodological approach
@@ -615,14 +621,14 @@ All data are fetched by script, with the source, date, size and checksum recorde
      - the New York pooled set 0.67;
      - Chicago, held out, 0.24.
    - Charlotte and Philadelphia are small or have no floor-area measure.
-3. **A held-out Wisconsin test** ([MADISON_TEST_PREREG.md](tod/MADISON_TEST_PREREG.md)). The per-acre method predicted, in advance, that Madison's 2023 overlay would add 0.25 homes per acre per year. The measured effect was 0.08 (90% interval −0.17 to +0.31): it passed, but only weakly.
-4. **A scale check.** Spread over all land near Wisconsin stops, per-acre rates gave 14,212 to 151,973 extra homes. That would take Madison's apartment permitting beyond its own record. A block-level gain partly moves building from neighbouring blocks.
+3. **Earlier checks, dropped (2026-12-14).** The held-out Madison test of the per-acre method ([MADISON_TEST_PREREG.md](tod/MADISON_TEST_PREREG.md)) and the per-acre scale check both used the team-coded zoning tables. They are no longer in the tool. Their records stay in [MADISON_TEST_RESULTS.md](tod/MADISON_TEST_RESULTS.md) and [MODEL.md](tod/MODEL.md).
+4. **Why per-acre rates were set aside.** A block-level gain partly moves building from neighbouring blocks, so per-acre rates overstate a city's net gain.
 5. **Sizing.** Since AQ-071 the statewide total comes from the 11 district places' measured station-area effects (section 2), and homes are placed across places in proportion to lot acres within ¼ mile of rail and rapid stops. The per-acre response from the cases above no longer sizes or places the line.
 6. **Aggregation.** Station areas add up to municipalities, counties, Assembly and Senate districts, and the state.
 
 #### 5. Limitations and known edge cases
 
-- **No Wisconsin test of the adopted sizing.** The Madison test checked the per-acre method, which no longer sizes or places homes.
+- **No Wisconsin test of the adopted sizing.** The Madison test checked the earlier per-acre method. It used the team-coded zoning tables and is no longer shown.
 - **Chosen land versus a mandate.** The 11 places chose their district land, often land builders already wanted (old industrial land, low-value lots). A state mandate makes every city act, on land it may pick less well, so it may do less; the random placement does not capture this. Near Milwaukee's new streetcar, building rose by a similar amount with no rezoning, so part of the measured gain may come from new transit or booming neighbourhoods.
 - **District size.** The places averaged 12% districts; the law asks for 15%. The upper line (12,521) assumes the effect grows in proportion; the central does not scale it.
 - **No model beat the average.** Lot, stop-level, place, tract and affordability-rule models were all tried (OPTION_D_PLAN.md log); none beat the plain average on hidden places, so the lines carry no Wisconsin-specific trait adjustment.
@@ -650,10 +656,9 @@ All data are fetched by script, with the source, date, size and checksum recorde
   - Lower at the ends of its range: 2,280 to 5,791 (90%). Central: 7,580 to 12,010 (each place left out). Upper: 9,089 to 16,771 (each place left out).
   - Upzoning with new transit lines (the 2×2): 13,451; minus the growth already under way before the reforms: 5,624 (AQ-075). Former option D lower 824 (best lot model). Line-age matched: 6,932.
   - District of 10%: 8,347; of 25%: 20,868 (the upper line's method). Straight line through the places at 15%: 8,143.
-  - Former lines for the broader law, recomputed with the corrected lot data: central 13,686 (shown as 13,229, AQ-070), strong 17,148 (Auckland, its own yearly pattern), little −70 (shown as 43, AQ-069). Earlier: Los Angeles TOC 171, drift rule 1,196 (AQ-068), Stacy et al. 2,509.
+  - Former line for the broader law: strong 17,148 (Auckland, its own yearly pattern). Earlier: Los Angeles TOC 171, Stacy et al. 2,509. (The former central, former little and drift rule were dropped on 2026-12-14.)
   - Final year smoothed: same totals, with 2,248 homes in 2031 instead of 664 (central).
 - **Where homes land (totals unchanged):**
-  - Placed by the broader law's added floor area (AQ-051): Milwaukee metro 6,542 and Madison metro 3,305 (main: 3,417 and 6,195).
   - Only Milwaukee and Madison cities get homes: Milwaukee metro 3,010 and Madison metro 7,018.
   - Stop definitions change only current law near stops: rail and rapid only 6,343; 20-minute buses 16,760; all 15-minute stops within ½ mile 19,528 (main 15,343; shared baseline v5). The law's addition is the same.
 - **Baseline only:** 6,677 to 25,865 (v4 statewide pair applied to this area; aims at 90% for the state total, not tested for this area; the pair is built from all states' past five-year outcomes), or 11,503 with Milwaukee's apartments as the Census published them. The addition is unchanged.
