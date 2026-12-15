@@ -1,10 +1,10 @@
-// The Data credits page ("#/credits", owner 2026-12-10): every outside source behind the tool, in three groups, and the
+// The Data credits page ("#/credits", owner 2026-12-10): every outside source behind the tool, in five groups, and the
 // credit lines the sources' licences ask for. Built from ui/public/credits.json, which scripts/build_credits.py writes
 // from reference/data_credits.csv and checks against docs/DATA_PROVENANCE.md. No number or name is typed here.
 import { esc } from "../format";
 
 export interface CreditItem {
-  publisher: string; used_for: string; use: "model" | "development" | "read"; reforms: string[];
+  publisher: string; used_for: string; use: "model" | "sensitivity" | "development" | "dropped" | "read"; reforms: string[];
   licence: string; url: string | null; credit: string[];
 }
 export interface Credits { counts: Record<string, number>; credit_lines: string[]; items: CreditItem[]; provenance: string }
@@ -17,8 +17,12 @@ const ORDER = ["all", "baseline", "adu", "middle", "tod", "parking"];
 const GROUPS: { use: CreditItem["use"]; id: string; title: string; lede: string }[] = [
   { use: "model", id: "credits-model", title: "Data in the model",
     lede: "These feed the numbers the tool shows." },
+  { use: "sensitivity", id: "credits-sensitivity", title: "Data in side cases and checks only",
+    lede: "These feed only a labelled side case or check that the tool shows, such as a case on a How sure page or the ADU map's causal forest view. The main numbers do not depend on them." },
   { use: "development", id: "credits-development", title: "Data used in development only",
-    lede: "Used to test, check or calibrate the model while we built it. No number in the tool depends on them. Some appear as cited checks on How sure pages." },
+    lede: "Used to test, check or calibrate the model while we built it. No number the tool shows depends on them." },
+  { use: "dropped", id: "credits-dropped", title: "Data we no longer use",
+    lede: "We used these earlier and then dropped them, because of their terms or a change in the method. They are listed so the record is complete." },
   { use: "read", id: "credits-read", title: "Documents and laws we read",
     lede: "Reports, plans and laws we read and cite. Our own coding of laws is published in the repository." },
 ];
@@ -46,7 +50,7 @@ function table(items: CreditItem[], id: string, title: string): string {
 export function renderCredits(main: HTMLElement, c: Credits, repoUrl: string): void {
   const prov = `${repoUrl}/blob/main/${c.provenance}`;
   main.innerHTML = `<h1 data-testid="credits">Data credits</h1>
-  <p class="lede">Every outside source behind this tool, and how we used it: ${c.counts.model} in the model, ${c.counts.development} in development only, and ${c.counts.read} documents and laws we read.</p>
+  <p class="lede">Every outside source behind this tool, and how we used it: ${c.counts.model} in the main numbers, ${c.counts.sensitivity} in side cases and checks only, ${c.counts.development} in development only, ${c.counts.dropped} no longer used, and ${c.counts.read} documents and laws we read.</p>
   <section class="card" aria-labelledby="credits-lines-h"><h2 id="credits-lines-h">Credit lines</h2>
     <p>These sources' licences ask us to credit them wherever their data appear.</p>
     <ul data-testid="credit-lines">${c.credit_lines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>

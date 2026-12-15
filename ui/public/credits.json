@@ -2,17 +2,22 @@
  "source": "reference/data_credits.csv",
  "provenance": "docs/DATA_PROVENANCE.md",
  "counts": {
-  "model": 67,
-  "development": 49,
-  "read": 10
+  "model": 42,
+  "sensitivity": 30,
+  "development": 39,
+  "dropped": 10,
+  "read": 9
  },
  "credit_lines": [
   "Bus schedules: Milwaukee County Transit System. This tool is not sponsored or endorsed by MCTS.",
+  "California ADU permits 2012–2019: compiled by BuildinganADU.com from California HCD data.",
+  "Charlotte 2019 fallback tables: contains data from the City of Charlotte and Mecklenburg County GIS, adapted (derived and de-identified). Licensed CC BY-NC-SA 4.0.",
   "Contains data from the City and County of Denver Open Data Catalog (CC BY 3.0).",
   "Contains data from the City of Milwaukee Open Data Portal (CC BY).",
   "Contains data from the Utah Geospatial Resource Center (CC BY 4.0).",
   "Contains information licensed under the Open Government Licence – City of Ottawa.",
   "Contains information licensed under the Open Government Licence – Toronto.",
+  "Data provided under license granted by City of Madison, WI, Metro Transit.",
   "Parking reform data: Parking Reform Network reform map (MIT License).",
   "Rhode Island ADU counts: Rhode Island Executive Office of Housing.",
   "Ridership: Chicago Transit Authority, via the City of Chicago data portal.",
@@ -196,11 +201,10 @@
   },
   {
    "publisher": "City of Madison",
-   "used_for": "Madison permits: ADUs, apartment sizes",
-   "use": "model",
+   "used_for": "Madison ADU permits (How sure side case \"minus today's ADUs\"; Where tab's causal forest view)",
+   "use": "sensitivity",
    "reforms": [
-    "adu",
-    "tod"
+    "adu"
    ],
    "licence": "No licence stated; public record",
    "url": "https://cityreports.cityofmadison.com/CityReports/ReportViewer/ReportViewer/?ReportPath=/Web%20Access/Building/Permits/Construction%20Summary",
@@ -208,10 +212,9 @@
   },
   {
    "publisher": "City of Madison",
-   "used_for": "Madison parcels",
-   "use": "model",
+   "used_for": "Madison parcels for the ADU permit lot check (How sure side case)",
+   "use": "sensitivity",
    "reforms": [
-    "tod",
     "adu"
    ],
    "licence": "No licence stated; public record",
@@ -220,8 +223,8 @@
   },
   {
    "publisher": "City of Madison",
-   "used_for": "Madison rezonings for the Madison test",
-   "use": "development",
+   "used_for": "Madison rezonings for the Madison TOD test (test removed from the tool)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -231,8 +234,8 @@
   },
   {
    "publisher": "U.S. Census Bureau",
-   "used_for": "Madison boundary for the Madison test",
-   "use": "development",
+   "used_for": "Madison boundary for the Madison TOD test (test removed from the tool)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -242,8 +245,8 @@
   },
   {
    "publisher": "U.S. Census Bureau",
-   "used_for": "Permits and housing units for the TOD scale check",
-   "use": "development",
+   "used_for": "Permits and housing units for the TOD scale check (shown on How sure)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -287,8 +290,8 @@
   },
   {
    "publisher": "Village of Pleasant Prairie",
-   "used_for": "Pleasant Prairie permits",
-   "use": "model",
+   "used_for": "Pleasant Prairie permits (dropped 2026-12-11: robots.txt bars the report path)",
+   "use": "dropped",
    "reforms": [
     "adu"
    ],
@@ -298,8 +301,8 @@
   },
   {
    "publisher": "City of Sun Prairie",
-   "used_for": "Sun Prairie permits",
-   "use": "model",
+   "used_for": "Sun Prairie ADU applications (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -309,8 +312,8 @@
   },
   {
    "publisher": "Wisconsin DOA and State Cartographer's Office",
-   "used_for": "Parcels for Pleasant Prairie and Sun Prairie",
-   "use": "model",
+   "used_for": "Parcels for the Sun Prairie lot check (How sure side case)",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -327,7 +330,9 @@
    ],
    "licence": "No licence stated; third-party compilation of California HCD data",
    "url": "https://docs.google.com/spreadsheets/d/10rb8p7DU379vQw9oeS_Z9dwK9F9c5ZBeTw09wQlvwQY/edit",
-   "credit": []
+   "credit": [
+    "California ADU permits 2012–2019: compiled by BuildinganADU.com from California HCD data."
+   ]
   },
   {
    "publisher": "California HCD",
@@ -454,8 +459,8 @@
   },
   {
    "publisher": "City of Austin",
-   "used_for": "Austin ADU permits",
-   "use": "model",
+   "used_for": "Austin ADU permit-to-completion lag (check)",
+   "use": "development",
    "reforms": [
     "adu"
    ],
@@ -498,8 +503,8 @@
   },
   {
    "publisher": "Chittenden County Regional Planning Commission",
-   "used_for": "Vermont ADU inventory",
-   "use": "model",
+   "used_for": "Vermont ADU inventory (out of the fit since 2026-12-10: one county, no licence)",
+   "use": "dropped",
    "reforms": [
     "adu"
    ],
@@ -586,8 +591,8 @@
   },
   {
    "publisher": "City of Seattle",
-   "used_for": "Seattle permits (cross-check)",
-   "use": "development",
+   "used_for": "Seattle ADU permit points (Where tab's causal forest view)",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -597,8 +602,8 @@
   },
   {
    "publisher": "City of Seattle",
-   "used_for": "Seattle ADU series",
-   "use": "model",
+   "used_for": "Seattle ADU series (How sure side case \"states and cities\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -608,8 +613,8 @@
   },
   {
    "publisher": "City of Portland (PortlandMaps)",
-   "used_for": "Portland permits and demolitions",
-   "use": "model",
+   "used_for": "Portland permits and demolitions (How sure side cases; Where tab's causal forest view)",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -619,8 +624,8 @@
   },
   {
    "publisher": "City of Austin",
-   "used_for": "Austin permits",
-   "use": "model",
+   "used_for": "Austin permits (How sure side case \"states and cities\"; Where tab's causal forest view)",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -630,8 +635,8 @@
   },
   {
    "publisher": "City and County of Denver",
-   "used_for": "Denver permits and demolitions",
-   "use": "model",
+   "used_for": "Denver permits and demolitions (How sure side cases; Where tab's causal forest view)",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -643,8 +648,8 @@
   },
   {
    "publisher": "City of Minneapolis",
-   "used_for": "Minneapolis permits",
-   "use": "model",
+   "used_for": "Minneapolis permits (How sure side cases; Where tab's causal forest view)",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -687,8 +692,8 @@
   },
   {
    "publisher": "Wisconsin DOA and county zoning offices",
-   "used_for": "Wisconsin town zoning status",
-   "use": "model",
+   "used_for": "Wisconsin town zoning status (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -698,8 +703,8 @@
   },
   {
    "publisher": "City of Green Bay",
-   "used_for": "Green Bay permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Green Bay permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -709,8 +714,8 @@
   },
   {
    "publisher": "City of De Pere",
-   "used_for": "De Pere permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "De Pere permits (dropped 2026-12-11: site terms allow personal use only)",
+   "use": "dropped",
    "reforms": [
     "adu"
    ],
@@ -720,8 +725,8 @@
   },
   {
    "publisher": "Village of Howard",
-   "used_for": "Howard permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Howard permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -731,8 +736,8 @@
   },
   {
    "publisher": "City of Kaukauna",
-   "used_for": "Kaukauna permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Kaukauna permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -753,8 +758,8 @@
   },
   {
    "publisher": "City of Neenah",
-   "used_for": "Neenah permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Neenah permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -764,8 +769,8 @@
   },
   {
    "publisher": "City of Verona",
-   "used_for": "Verona permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Verona permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -775,8 +780,8 @@
   },
   {
    "publisher": "City of Watertown",
-   "used_for": "Watertown permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Watertown permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -786,8 +791,8 @@
   },
   {
    "publisher": "Village of Waunakee",
-   "used_for": "Waunakee permits (sets today's ADU rate for its rule group)",
-   "use": "model",
+   "used_for": "Waunakee permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -797,7 +802,7 @@
   },
   {
    "publisher": "City of Milwaukee",
-   "used_for": "Milwaukee permits and property file",
+   "used_for": "Milwaukee property file: Milwaukee lots for the TOD land scale; permits: How sure side case \"minus today's ADUs\"",
    "use": "model",
    "reforms": [
     "adu",
@@ -811,8 +816,8 @@
   },
   {
    "publisher": "City of Fitchburg",
-   "used_for": "Fitchburg permits",
-   "use": "model",
+   "used_for": "Fitchburg permits (How sure side case \"minus today's ADUs\")",
+   "use": "sensitivity",
    "reforms": [
     "adu"
    ],
@@ -869,8 +874,8 @@
   },
   {
    "publisher": "Wisconsin transit agencies",
-   "used_for": "Wisconsin bus schedules (frequency)",
-   "use": "model",
+   "used_for": "Wisconsin bus frequency: How sure stop-rule cases and the BRT case; bus stops no longer qualify",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -880,8 +885,8 @@
   },
   {
    "publisher": "Milwaukee County Transit System",
-   "used_for": "Milwaukee County bus schedules (frequency)",
-   "use": "model",
+   "used_for": "Milwaukee County bus schedules: BRT case at the rail rate and How sure stop-rule cases; bus stops no longer qualify",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -890,6 +895,43 @@
    "credit": [
     "Bus schedules: Milwaukee County Transit System. This tool is not sponsored or endorsed by MCTS."
    ]
+  },
+  {
+   "publisher": "City of Madison, Metro Transit",
+   "used_for": "Madison bus schedules: BRT case at the rail rate only (counts only)",
+   "use": "sensitivity",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "City of Madison Transit Data Developer License (AQ-082)",
+   "url": "https://transitdata.cityofmadison.com/GTFS/mmt_gtfs.zip",
+   "credit": [
+    "Data provided under license granted by City of Madison, WI, Metro Transit."
+   ]
+  },
+  {
+   "publisher": "U.S. DOT Bureau of Transportation Statistics",
+   "used_for": "Stops inside Wisconsin of agencies outside the Wisconsin list (Metra's Kenosha station)",
+   "use": "model",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY 3.0 US",
+   "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0",
+   "credit": [
+    "Transit stops: U.S. DOT Bureau of Transportation Statistics, National Transit Map (CC BY 3.0 US)."
+   ]
+  },
+  {
+   "publisher": "Federal Transit Administration, National Transit Database",
+   "used_for": "Bus rapid transit agencies and segments (rapid-bus standard plan; fetched, not read by any number)",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "Public domain",
+   "url": "https://data.transportation.gov/resource/d4rg-zyxh.json",
+   "credit": []
   },
   {
    "publisher": "Wisconsin DOA and State Cartographer's Office",
@@ -904,8 +946,8 @@
   },
   {
    "publisher": "City of Milwaukee",
-   "used_for": "Milwaukee zoning near stops",
-   "use": "model",
+   "used_for": "Milwaukee zoning near stops (station-area tables; no number shown)",
+   "use": "development",
    "reforms": [
     "tod"
    ],
@@ -917,8 +959,8 @@
   },
   {
    "publisher": "City of Madison",
-   "used_for": "Madison zoning near stops",
-   "use": "model",
+   "used_for": "Madison zoning near stops (station-area tables; no number shown)",
+   "use": "development",
    "reforms": [
     "tod"
    ],
@@ -939,8 +981,8 @@
   },
   {
    "publisher": "City of Madison and City of Milwaukee",
-   "used_for": "Madison and Milwaukee zoning codes",
-   "use": "read",
+   "used_for": "Madison and Milwaukee zoning codes (zoning rule tables dropped 2026-12-14)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -969,6 +1011,19 @@
    "licence": "No licence stated; public record",
    "url": "https://gis.charlottenc.gov/arcgis/rest/services/PLN",
    "credit": []
+  },
+  {
+   "publisher": "City of Charlotte and Mecklenburg County GIS (derived, de-identified copy)",
+   "used_for": "Charlotte lots and permits: fallback copy, read only when the live fetch fails",
+   "use": "development",
+   "reforms": [
+    "tod"
+   ],
+   "licence": "CC BY-NC-SA 4.0 (non-commercial, share-alike)",
+   "url": null,
+   "credit": [
+    "Charlotte 2019 fallback tables: contains data from the City of Charlotte and Mecklenburg County GIS, adapted (derived and de-identified). Licensed CC BY-NC-SA 4.0."
+   ]
   },
   {
    "publisher": "City of Saint Paul",
@@ -1160,8 +1215,8 @@
   },
   {
    "publisher": "U.S. Census Bureau",
-   "used_for": "Rents by building age (cost check)",
-   "use": "development",
+   "used_for": "Rents by building age (cost check; no longer read)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -1171,8 +1226,8 @@
   },
   {
    "publisher": "U.S. HUD",
-   "used_for": "Building cost limits (cost check)",
-   "use": "development",
+   "used_for": "Building cost limits (cost check; no longer read)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -1182,8 +1237,8 @@
   },
   {
    "publisher": "CBRE",
-   "used_for": "Apartment cap rate (cost check)",
-   "use": "development",
+   "used_for": "Apartment cap rate (cost check; no longer read)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -1193,8 +1248,8 @@
   },
   {
    "publisher": "IREM",
-   "used_for": "Apartment costs and rents (cost check)",
-   "use": "development",
+   "used_for": "Apartment costs and rents (cost check; no longer read)",
+   "use": "dropped",
    "reforms": [
     "tod"
    ],
@@ -1204,8 +1259,8 @@
   },
   {
    "publisher": "U.S. Census Bureau",
-   "used_for": "Tract traits (trait test)",
-   "use": "development",
+   "used_for": "Tract traits (trait test; counts shown on How sure)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -1215,8 +1270,8 @@
   },
   {
    "publisher": "U.S. EPA",
-   "used_for": "Jobs reachable by transit (trait test)",
-   "use": "development",
+   "used_for": "Jobs reachable by transit (trait test; counts shown on How sure)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -1261,8 +1316,8 @@
   },
   {
    "publisher": "U.S. Census Bureau",
-   "used_for": "Tract traits (all-variables test)",
-   "use": "development",
+   "used_for": "Tract traits (all-variables test; counts shown on How sure)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -1356,8 +1411,8 @@
   },
   {
    "publisher": "U.S. Census Bureau (LEHD)",
-   "used_for": "Jobs by block (station traits)",
-   "use": "development",
+   "used_for": "Jobs by block (station traits; How sure lot-model case)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -1367,8 +1422,8 @@
   },
   {
    "publisher": "U.S. EPA",
-   "used_for": "Station-area traits",
-   "use": "development",
+   "used_for": "Station-area traits (How sure lot-model case)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -1378,8 +1433,8 @@
   },
   {
    "publisher": "National Park Service",
-   "used_for": "Historic places (station traits)",
-   "use": "development",
+   "used_for": "Historic places (station traits; How sure lot-model case)",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],
@@ -1402,8 +1457,8 @@
   },
   {
    "publisher": "Wikidata",
-   "used_for": "Station opening years (checks only)",
-   "use": "development",
+   "used_for": "Station opening years (How sure case \"compared with stops on lines of similar age\")",
+   "use": "sensitivity",
    "reforms": [
     "tod"
    ],

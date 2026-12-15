@@ -5,11 +5,17 @@ In:  reference/data_credits.csv (team-made: one row per outside dataset in docs/
      docs/DATA_PROVENANCE.md (the full dataset inventory; checked, not changed)
 Out: ui/public/credits.json
 
-How each source is used (owner 2026-12-10):
-- model: the data feed numbers the tool shows.
-- development: used to test, check or calibrate the model during development; no tool number depends on it
-  (the contest organizers' option 3 for manually collected data).
+How each source is used (owner 2026-12-10; refreshed 2026-12-15 from the code paths that build the bundles):
+- model: the data feed a main number the tool shows (a reform's Summary, Where map or main line and range).
+- sensitivity: the data feed only a side case or check the tool shows (a labelled case on How sure, or the ADU
+  Where tab's causal forest view), never the main numbers.
+- development: used to test, check or calibrate the model during development; no number the tool shows depends on
+  it (the contest organizers' option 3 for manually collected data). Checks shown only on unfinished ("coming soon")
+  tabs count here.
+- dropped: no longer fetched or used (owner ruling, terms, or a cut); kept so the record stays complete.
 - read: documents, reports and laws the team read and cites.
+
+Which use each row has is checked against the code in tests/test_data_credits.py.
 
 Checks: every outside dataset row of the provenance inventory (team-created rows excepted) is matched by exactly one
 credits row, by the start of its dataset name, and every credits row (except "extra:" rows) matches one inventory row.
@@ -31,7 +37,7 @@ CSV = ROOT / "reference" / "data_credits.csv"
 PROV = ROOT / "docs" / "DATA_PROVENANCE.md"
 OUT = ROOT / "ui" / "public" / "credits.json"
 
-USES = ("model", "development", "read")
+USES = ("model", "sensitivity", "development", "dropped", "read")
 REFORMS = {"all", "baseline", "adu", "middle", "tod", "parking"}
 FIELDS = ["key", "publisher", "used_for", "use", "reforms", "licence", "url", "credit"]
 
@@ -110,8 +116,8 @@ def main() -> None:
         return
     OUT.write_text(text, encoding="utf-8")
     c = data["counts"]
-    print(f"wrote {OUT.relative_to(ROOT)}: {c['model']} model, {c['development']} development, {c['read']} read; "
-          f"{len(data['credit_lines'])} credit lines")
+    print(f"wrote {OUT.relative_to(ROOT)}: " + ", ".join(f"{c[u]} {u}" for u in USES)
+          + f"; {len(data['credit_lines'])} credit lines")
 
 
 if __name__ == "__main__":
