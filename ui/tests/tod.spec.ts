@@ -69,7 +69,12 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await expect(page.getByTestId("range-card").getByTestId("range-low")).toHaveText(fmt(R.low));
   await expect(page.getByTestId("range-card").getByTestId("range-high")).toHaveText(fmt(R.high));
   await expect(page.getByTestId("table-range-low")).toHaveText(fmt(R.low));
-  for (const s of sw.side_lines) await expect(page.getByTestId("side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  for (const s of sw.side_lines.filter((x: { where: string }) => x.where === "chart")) await expect(page.getByTestId("side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  // the two 2x2 readings use opening years coded from agency pages: How sure checks, not chart lines (audit 2026-12-15)
+  const checks = sw.side_lines.filter((x: { where: string }) => x.where === "howsure");
+  expect(checks.map((x: { id: string }) => x.id)).toEqual(["new_lines_2x2", "new_lines_trend"]);
+  for (const s of checks) await expect(page.getByTestId("howsure-side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  await expect(page.getByTestId("side-lines")).not.toContainText("2×2");
   // auditor 2026-11-02, spec: the record-year warning, checked at the range's high end
   for (const r of R.record_check_high.filter((x: { years_above_own_record: number[] }) => x.years_above_own_record.length))
     // forecast years read "Year N" (owner, 2026-12-02): 2027 is Year 1

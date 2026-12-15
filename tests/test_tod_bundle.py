@@ -235,6 +235,8 @@ class TestTodBundle(unittest.TestCase):
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)
+        for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
+            self.assertTrue(byid[k]["label"].startswith("Check:"), k)   # opening years coded from agency pages (audit 2026-12-15)
         for k in ("former_central_average_reform:typical", "former_little_station_area:little", "drift_central:typical"):
             self.assertNotIn(k, byid)
         for row in rows:
@@ -309,3 +311,27 @@ class TestTodBundle(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless((RUNS / "latest.json").exists(), "TOD bundle not built")
+class TestTodAuditCleanup(unittest.TestCase):
+    """Audit of 2026-12-15: the 2x2 readings are How sure checks, and the duplicate Milwaukee what-if is gone."""
+
+    def setUp(self):
+        run = json.loads((RUNS / "latest.json").read_text())["run_id"]
+        self.sw = json.loads((RUNS / run / "statewide.json").read_text())
+        self.hs = json.loads((RUNS / run / "howsure.json").read_text())
+
+    def test_2x2_side_lines_on_how_sure_only(self):
+        where = {x["id"]: x["where"] for x in self.sw["side_lines"]}
+        self.assertEqual(where, {"average": "chart", "edge": "chart", "scaled15": "chart",
+                                 "new_lines_2x2": "howsure", "new_lines_trend": "howsure"})
+        cl = SR.causal_table()
+        sl = {x["id"]: x["value"] for x in self.sw["side_lines"]}
+        self.assertAlmostEqual(sl["new_lines_2x2"], cl.loc["causal_upper_2x2", "extra_homes_2027_2031"], delta=0.1)
+        self.assertAlmostEqual(sl["new_lines_trend"], cl.loc["whatif_2x2_trend_adjusted", "extra_homes_2027_2031"], delta=0.1)
+
+    def test_no_census_as_published_duplicate(self):
+        ids = [r["id"] for g in self.hs["groups"] for r in g["rows"]]
+        self.assertNotIn("census_as_published", ids)
+        self.assertNotIn("property", json.dumps(self.hs["trace"]))

@@ -120,7 +120,7 @@ def upper_info() -> str:
             f"about {k(up.extra_homes_2027_2031)} extra homes over Years 1–5 "
             f"(range about {k(up.range_low)} to {k(up.range_high)}, leaving out one place at a time). "
             "Caution: among the 11 places, bigger districts gained less per acre, so scaling up leans on the smallest districts. "
-            f"Two other readings are what-ifs on How sure: rezoned stops on new transit lines ({whole(x2.extra_homes_2027_2031):,}), "
+            f"Two other readings are checks on How sure (some opening years coded from agency pages): rezoned stops on new transit lines ({whole(x2.extra_homes_2027_2031):,}), "
             f"and the same minus growth already under way before the reforms ({whole(ta.extra_homes_2027_2031):,}).")
 
 
@@ -212,9 +212,12 @@ AGENCY_LINES = {
     "City of Eau Claire": "Eau Claire Transit: Routes 9 and 19 run every 20 minutes, so they count only in the wider definitions",
 }
 
+# The 2x2 readings rest on line opening years coded from agency pages for some stations, so they are How sure checks, not chart lines
+# (audit 2026-12-15; docs/tod/TOD_MANUAL_DATA_INVENTORY.md S2).
+HAND_YEARS = ("Check, not a scenario: some stations' opening years (Charlotte's 2018 Blue Line extension, Denver's 2016 A Line, Austin's 2010 MetroRail) are coded into the script from agency line histories, not read from a data file (LINE_CODES in scripts/run_tod_causal_line_age.py).")
 SENS_LABELS = {
     ("law_addition", "typical_range"): ("Central line at the low and high ends of its range", "The 11 places' average recomputed 11 times, each time leaving one place out."),
-    ("law_addition", "upper_2x2"): ("Upzoning with new transit lines", "Near lines that were new when the reform came, rezoned stops against new-line stops not rezoned (7 and 9 places). The upper line for part of 3 November 2026, until its before-reform check failed. Those cities chose to rezone around their new stations."),
+    ("law_addition", "upper_2x2"): ("Upzoning with new transit lines", "Near lines that were new when the reform came, rezoned stops against new-line stops not rezoned (7 and 9 places). The upper line for part of 3 November 2026, until its before-reform check failed. Those cities chose to rezone around their new stations. " + HAND_YEARS),
     ("law_addition", "upper_2x2_trend_adjusted"): ("Upzoning with new transit lines, minus the growth already under way before the reforms (fake-years check)", None),
     ("law_addition", "optiond_lower"): ("Former lower: the best lot model", "The lower line before 3 November 2026: a model of each lot's new homes with lot and place traits. No model beat the plain average on places it had not seen."),
     ("law_addition", "line_age_matched"): ("Beside the central: compared with stops of a similar age", "Each reform stop compared only with stops on lines of a similar age, so new-line growth is not counted as the reform's. Denver and Charlotte fall most."),
@@ -234,7 +237,6 @@ SENS_LABELS = {
     ("where_homes_land", "b_half"): ("All 15-minute stops count within ½ mile", "Bus stops get the same ½ mile as stations in the area counted as near stops. The law's extra homes stay the same."),
     ("baseline_only", "baseline_low"): ("Low current-law path", "The low end of a range that aims at 90%, built from all states' past five-year outcomes and set around Wisconsin's central (0.46 times the central)."),
     ("baseline_only", "baseline_high"): ("High current-law path", "The high end of a range that aims at 90%, built from all states' past five-year outcomes and set around Wisconsin's central (1.77 times the central)."),
-    ("baseline_only", "census_as_published"): ("Milwaukee's apartments as the Census published them", "The Census permit file misses most of Milwaukee's apartments; the main case uses the city's property file instead."),
 }
 TORNADO = {
     "current": [
@@ -249,8 +251,8 @@ TORNADO = {
         ("District of 10% of land instead of 15%", "district_10", "strong"),
         ("District of 25% of land instead of 15%", "district_25", "strong"),
         ("Compared with stops on lines of similar age", "line_age_matched", "typical"),
-        ("Upzoning with new transit lines", "upper_2x2", "strong"),
-        ("Upzoning with new transit lines, minus growth under way before the reforms", "upper_2x2_trend_adjusted", "strong"),
+        ("Check: upzoning with new transit lines (some opening years coded from agency pages)", "upper_2x2", "strong"),
+        ("Check: the same, minus growth under way before the reforms (some opening years coded from agency pages)", "upper_2x2_trend_adjusted", "strong"),
         ("Bus rapid transit added at the rail rate (post hoc)", "brt_served_at_rail_rate", "typical"),
     ],
     "earlier": [
@@ -428,18 +430,19 @@ def build_statewide() -> dict:
 
 # ---- the uniform range display (docs/UNIFORM_DISPLAY_SPEC.md) -------------------------------------
 RANGE_UNIT = "extra homes permitted near major transit stops, Wisconsin, Years 1–5"
-# Side lines across the range (spec, "Side lines"): label, the reference file and line, and one plain sentence.
+# Side lines across the range (spec, "Side lines"): label, the reference file and line, one plain sentence, and where it
+# shows ("chart", or "howsure" for the two 2x2 checks, which use opening years coded from agency pages).
 TOD_SIDE_LINES = [
     ("average", "Average district place, 11 places (the former central)", SR.HEADLINE_FILE, "optiond_average",
-     "The average measured effect of the 11 places that zoned a district near their stops, applied to Wisconsin's land within ¼ mile."),
+     "The average measured effect of the 11 places that zoned a district near their stops, applied to Wisconsin's land within ¼ mile.", "chart"),
     ("edge", "Edge test, rezoned lots' own gain (5 places)", "tod_causal_lines.csv", "causal_lower_edge",
-     "Only the gain on the rezoned lots themselves, just inside against just outside district boundaries. From the 2026-12-07 data, before R1 to R4 and the Austin swap; land scale updated 2026-12-14."),
+     "Only the gain on the rezoned lots themselves, just inside against just outside district boundaries. From the 2026-12-07 data, before R1 to R4 and the Austin swap; land scale updated 2026-12-14.", "chart"),
     ("scaled15", "Average scaled to a 15% district (11 places)", "tod_causal_lines.csv", "upper_average_scaled_15",
-     "The same average, scaled up from the places' 12% of lots to 15%; bigger districts gained less per acre."),
-    ("new_lines_2x2", "Rezoning near new transit lines, 2×2 (9 places)", "tod_causal_lines.csv", "causal_upper_2x2",
-     "Rezoned stops on lines that were new at the time, against new-line stops that were not rezoned."),
-    ("new_lines_trend", "Same minus the growth already under way before the reforms", "tod_causal_lines.csv", "whatif_2x2_trend_adjusted",
-     "The 2×2 reading after taking out the faster growth those stops already had before any reform (its before-reform check failed)."),
+     "The same average, scaled up from the places' 12% of lots to 15%; bigger districts gained less per acre.", "chart"),
+    ("new_lines_2x2", "Check: rezoning near new transit lines, 2×2 (9 places)", "tod_causal_lines.csv", "causal_upper_2x2",
+     "Rezoned stops on lines that were new at the time, against new-line stops that were not rezoned. " + HAND_YEARS, "howsure"),
+    ("new_lines_trend", "Check: the same minus the growth already under way before the reforms", "tod_causal_lines.csv", "whatif_2x2_trend_adjusted",
+     "The 2×2 reading after taking out the faster growth those stops already had before any reform (its before-reform check failed). " + HAND_YEARS, "howsure"),
 ]
 
 
@@ -487,10 +490,10 @@ def build_range90(sw: dict) -> tuple[dict, list]:
                        "observed_max": r(float(g["observed_max"].iloc[0]), 2)})
     range90["record_check_high"] = record
     side = []
-    for sid, label, fname, line, note in TOD_SIDE_LINES:
+    for sid, label, fname, line, note, where in TOD_SIDE_LINES:
         tab = SR.optiond_table() if fname == SR.HEADLINE_FILE else SR.causal_table()
         v = float(tab.loc[line, "extra_homes_2027_2031"])
-        side.append({"id": sid, "label": label, "value": r(v, 1), "where": "chart", "note": note,
+        side.append({"id": sid, "label": label, "value": r(v, 1), "where": where, "note": note,
                      "source": f"reference/{fname} ({'set 1' if fname == SR.HEADLINE_FILE or line == 'upper_average_scaled_15' else line})"})
     return range90, side
 
@@ -708,7 +711,7 @@ def build_howsure(sw: dict, areas: dict) -> dict:
         {"part": "Homes near qualifying stops", "status": "observed",
          "text": f"2020 census homes in blocks whose centre lies within the distance: {sw['stock_homes']:,} homes in the main case."},
         {"part": "Current-law homes permitted near stops", "status": "calculated",
-         "text": "Each place's expected new homes under current law (Census building permits, 2023–2025 average, with Milwaukee's apartments counted from its property records), times its share of homes near stops."},
+         "text": "Each place's expected new homes under current law (Census building permits as published, 2023–2025 average; shared baseline v6), times its share of homes near stops."},
         {"part": "Size of the law's addition", "status": "calculated",
          "text": "All three lines come from our own lot-by-lot data on US places that zoned a district for denser housing near some of their rail stations (docs/tod/CAUSAL_FRAMEWORK_PLAN.md, docs/tod/OPTION_D_PLAN.md). Central: the 11 places' average effect within ¼ mile, against similar stops without reform (no model beat this average on places it had not seen). Lower: the edge test, inside versus just outside district boundaries in 5 places: the rezoned lots' own gain only. Upper: the same 11 places' effect scaled up to a district of 15% of the land. Rezoned stops on new lines (the 2×2) are a what-if. Land beyond ¼ mile counts zero. Earlier lines are shown as comparisons."},
         {"part": "That those results carry over to Wisconsin", "status": "assumed",

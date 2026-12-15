@@ -15,7 +15,7 @@ if terms allow, replaced by a scripted source, or used for development only. Che
 | # | Item | Where it is used | Source and terms | Fitting option |
 |---|---|---|---|---|
 | S1 | Milwaukee and Madison zoning rule tables (`reference/tod_zoning_rules_*.csv`) | "Today" density screens, the per-acre sensitivity, the Madison test. Not the range: Wisconsin lot acres come from parcels | Coded from the two cities' public zoning codes; the code documents are fetched by script | Coding public law. **Keep, documented** |
-| S2 | Agency opening years and grade for stations Wikidata and the stop layers leave blank (`reference/tod_stop_grade_opening_handcoded.csv`) | Two side lines on the main chart, "new transit lines" (13,451 and 5,624), and the option D stop checks. Not the range | Agency web pages, read by hand | Either move the two side lines to How sure (option 3: assumptions page, cited), or rebuild them from Wikidata and the stop layers only (scripted) and see if they move |
+| S2 | Agency opening years for stations Wikidata and the stop layers leave blank: `reference/tod_stop_grade_opening_handcoded.csv` and the `LINE_CODES` list in `scripts/run_tod_causal_line_age.py` | The two "new transit lines" 2×2 readings (1,732 and, minus the growth before the reforms, 724 extra homes, Years 1–5) and the line-age what-if. Not the range. Update 2026-12-15: in the 2×2, the CSV now feeds only Honolulu, which is not in the 9 places. But `LINE_CODES` dates whole cells: Charlotte's 9 rezoned new-line stops, and 5 new-line stops not rezoned (3 of Denver's 4, Austin's 1 and 1 of Charlotte's 11) | Agency web pages | **Done 2026-12-15 (option 3):** the two 2×2 readings left the Summary chart. They are labelled checks on How sure, with the same numbers |
 
 ## 3. Development only (no tool number)
 
@@ -36,4 +36,4 @@ if terms allow, replaced by a scripted source, or used for development only. Che
 
 ## 6. Stale text found while checking
 
-- A TOD bundle note (sensitivity "Milwaukee's apartments as the Census published them") still says "the main case uses the city's property file instead". Since baseline v5 the main case uses the ACS screen. Text fix needed (Ryan's OK).
+- A TOD bundle note (sensitivity "Milwaukee's apartments as the Census published them") said "the main case uses the city's property file instead". **Fixed 2026-12-15:** under baseline v6 the main case is Census as published, so that what-if equalled the main case (60.6 against 60.6 near-stop homes, Years 1–5). It was dropped from the model and the tool. How sure's current-law trace line now says "Census building permits as published".
