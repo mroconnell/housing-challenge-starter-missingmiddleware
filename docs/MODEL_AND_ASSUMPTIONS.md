@@ -603,6 +603,7 @@ History (2026-12-14): on shared baseline v5 the all-housing baseline was 125,081
   - Measured effects, extra homes per 100 lot acres a year within ¼ mile: 25.6, −5.2, 85.9, 42.3 and 19.1 in years 1 to 5. As shares of their five-year sum: 15.3%, −3.1%, 51.2%, 25.2% and 11.4% for 2027–2031.
   - Year 2 (2028) is slightly negative and is used as measured (no zero floor). The script reads the shares from the CSV (`eleven_place_build_up()` in `scripts/run_tod_model.py`).
   - Only the yearly split changed then (2026-11-11); the five-year totals did not.
+  - **Since 2026-12-15 (owner, "yeah run that")** the yearly split is a smoothed S-shaped (logistic) build-up instead: 2.5%, 12.4%, 36.7%, 36.3% and 12.1% of the five-year total in Years 1–5. It won a leave-one-place-out test. Label: chosen after the measured ramp was seen; the win depends on 3 of 10 places ([SMOOTH_RAMP_PLAN_2026-12-15.md](tod/SMOOTH_RAMP_PLAN_2026-12-15.md)). Timing only: the five-year totals did not change.
   - Central line (10,230, since 2026-12-14) by year, 2027–2031: 1,560, −319, 5,241, 2,583, 1,164. Range low end: 584, −119, 1,962, 967, 436. Range high end: 2,554, −522, 8,579, 4,228, 1,905.
   - Before AQ-080 the lines followed the build-up after 17 New York City rezonings in 2003–2013 (shares 9.8%, 9.3%, 26.4%, 47.9%, 6.6%). It is kept as the What-if "Timing: New York rezonings' build-up (the former ramp)", beside the existing smoothed-2031 what-if.
   - The former strong line (Auckland) keeps Auckland's own yearly pattern in its what-if.

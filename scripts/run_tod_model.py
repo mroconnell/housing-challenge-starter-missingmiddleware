@@ -118,7 +118,7 @@ def eleven_place_build_up() -> tuple[list[float], tuple[float, ...]]:
     scripts/run_tod_first_year_check.py; extra homes per 100 lot acres a year), and the lines' yearly shares.
     Since 2026-12-15 (owner, "yeah run that"; docs/tod/SMOOTH_RAMP_PLAN_2026-12-15.md) the shares are the smoothed
     ramp that won the leave-one-place-out test (reference/tod_smooth_ramp_check.csv, scripts/run_tod_smooth_ramp_check.py),
-    chosen after the measured ramp was seen. Timing only: the five-year totals do not use these shares."""
+    chosen after the measured ramp was seen; the win depends on 3 of 10 places. Timing only: the five-year totals do not use these shares."""
     t = pd.read_csv(REFERENCE / "tod_first_year_check.csv")
     t = t[t.section == "by year (place-equal weight)"].set_index("name")
     vals = [float(t.loc[f"year {k} after reform", "value"]) for k in M.YEARS]

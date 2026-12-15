@@ -3,7 +3,7 @@
 Owner approval: Ryan, 2026-12-15 01:14 UTC ("yeah run that").
 Branch `tod-smooth-ramp`, stacked on `tod-rail-main-line` (PR 51).
 
-**Label: chosen after the measured ramp was seen.**
+**Label: chosen after the measured ramp was seen; the win depends on 3 of 10 places.**
 The 11 places' yearly effects (and so the measured shares) were already
 published in `reference/tod_first_year_check.csv` before this plan.
 This note is committed and pushed before any candidate's score is computed.
