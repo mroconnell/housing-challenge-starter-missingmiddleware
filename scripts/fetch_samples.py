@@ -1306,32 +1306,6 @@ def _frame_rows(df, first=None):
     return recs[:N_ROWS]
 
 
-@source("pleasant_prairie_permits")
-def fetch_pleasant_prairie_permits():
-    """Last full month of issued permits, read through the pipeline's own client and loader."""
-    import tempfile
-
-    sys.path.insert(0, str(ROOT))
-    from missing_middleware.permits import pleasant_prairie as pp
-
-    end = dt.date.today().replace(day=1) - dt.timedelta(days=1)
-    start = end.replace(day=1)
-    data = pp._ExagoSession(log=lambda *a: None).run(start, end, "rtf", log=lambda *a: None)
-    with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / f"permits_issued_{end.year}.rtf.gz").write_bytes(gzip.compress(data))
-        df = pp.load_raw_permits(Path(tmp))
-    new = df["permit_type"].str.upper().str.startswith(("NEW ", "RAZING"))
-    rows = _frame_rows(df.drop(columns=["source_file", "source_row"]), first=new)
-    return rows, {
-        "api_url": pp.VIEW_URL,
-        "window": f"{start} to {end}",
-        "records_in_window": len(df),
-        "dropped_columns": list(pp.PERSONAL_FIELDS),
-        "note": "SmartGov/Exago report, run for one month and exported as RTF. Rows are the pipeline's standard frame: owner, contractor and fee fields are dropped, and owner names are removed from descriptions. New-building and razing permits are listed first.",
-        "fields": [{"name": c, "type": "string"} for c in (rows[0].keys() if rows else [])],
-    }
-
-
 @source("sun_prairie_permits")
 def fetch_sun_prairie_permits():
     """One submission year through the pipeline's Power BI client and loader."""
@@ -1555,8 +1529,6 @@ ADDRESS_REDACTION = {
                         "mask_parcel": ["Parcel", "XRefParcel"], "round_ft": ["XCoord", "YCoord"]},
     "madison_address_points": {"street_only": ["Address"], "blank": ["OBJECTID", "HouseNbr", "Unit"], "mask_parcel": ["Parcel"],
                                "round_ft": ["XCoord", "YCoord"]},
-    "pleasant_prairie_permits": {"street_only": ["address_raw"], "blank": ["address_unit"],
-                                 "mask_parcel": ["parcel_raw", "parcel_key"], "scrub": ["description"]},
     "sun_prairie_permits": {"street_only": ["address_raw"], "blank": ["address_unit"],
                             "mask_parcel": ["parcel_raw", "parcel_key"], "scrub": ["description"]},
     "wi_v12_parcels": {"street_only": ["SITEADRESS", "SITEADRESS_STAND"],

@@ -9,7 +9,7 @@ const SCREENS: [string, string?, ((p: Page) => Promise<void>)?][] = [
   ["middle/summary"], ["tod/summary"], ["middle/how-sure"], ["tod/how-sure"], ["where"],
   ["where", "municipalities", async (p) => { await p.getByRole("radio", { name: "Cities, villages and towns" }).check(); }],
   ["where", "Assembly districts", async (p) => { await p.getByRole("radio", { name: "Assembly districts" }).check(); }],
-  ["how-sure"], ["why"], ["pilot/madison"], ["pilot/pleasant-prairie"], ["pilot/sun-prairie"], ["brief"],
+  ["how-sure"], ["why"], ["pilot/madison"], ["pilot/sun-prairie"], ["brief"],
 ];
 // roles that must always carry a name (a <details> is a "group" whose name is its summary text, so it is not listed)
 const NAMED_ROLES = ["button", "link", "radio", "checkbox", "slider", "textbox", "searchbox", "combobox", "spinbutton", "img", "table", "region", "radiogroup", "dialog", "navigation"];
@@ -71,14 +71,16 @@ test("a11y: switch and slider names are short and describe the choice", async ({
   for (const g of ["Numbers", "Chart shows", "Timing", "Details for one year"]) await expect(page.getByRole("group", { name: g, exact: true })).toBeVisible();
   await page.goto("#/where");
   for (const g of ["Areas", "Show", "Measure", "Spread the law's addition by"]) await expect(page.getByRole("group", { name: g, exact: true })).toBeVisible();
-  await expect(page.getByRole("group", { name: /Places whose local ADU rules we have not coded/ })).toBeVisible();
+  // the unknown-rules switch left with the coded rules (owner, 2026-12-14)
+  await expect(page.getByRole("group", { name: /Places whose local ADU rules we have not coded/ })).toHaveCount(0);
   await expect(page.getByRole("slider", { name: /Through year/ })).toHaveAttribute("aria-valuetext", "through Year 5");
   await expect(page.locator("#map canvas")).toHaveAttribute("aria-label", /Map of counties.*table below/);
   await expect(page.getByRole("searchbox", { name: "Search" })).toBeVisible();
 });
 
 test("a11y: charts and the map have text equivalents", async ({ page }) => {
-  for (const s of ["summary", "how-sure", "why", "pilot/madison"]) {
+  // How sure lost its stacked charts with today's rates and coded rules (2026-12-14); its charts are lists
+  for (const s of ["summary", "why", "pilot/madison"]) {
     await page.goto(`#/${s}`);
     const imgs = page.getByRole("img");
     await expect(imgs.first()).toBeVisible();
@@ -94,7 +96,6 @@ test("a11y: switches announce the new numbers in a polite live region", async ({
   const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
   const { run_id } = await (await page.request.get("runs/latest.json")).json();
   const state = await (await page.request.get(`runs/${run_id}/state.json`)).json();
-  const unk = await (await page.request.get(`runs/${run_id}/unknown_rules.json`)).json();
   const live = page.getByTestId("announce");
   await page.goto("#/where");
   await page.getByRole("radio", { name: "Per 1,000 homes per year" }).check();
@@ -103,13 +104,6 @@ test("a11y: switches announce the new numbers in a polite live region", async ({
   await page.goto("#/summary");
   await page.getByRole("radio", { name: "Per 1,000 Wisconsin homes" }).check();
   await expect(live).toContainText("per 1,000 Wisconsin homes");
-  await page.goto("#/how-sure");
-  const pr = unk.variants.find((v: { id: string }) => v.id === "like_prohibited");
-  await page.getByRole("radio", { name: "Like places that prohibit ADUs" }).check();
-  const ad = unk.variants.find((v: { adopted: boolean }) => v.adopted).additional_total.central;
-  const lo = state.range90.low / ad, hi = state.range90.high / ad, prA = pr.additional_total.central;
-  await expect(live).toContainText(`the law adds ${fmt(prA * lo)} to ${fmt(prA * hi)} permits (projected range)`);
-  await expect(live).toContainText(`${fmt(pr.baseline_total + prA * lo)} to ${fmt(pr.baseline_total + prA * hi)} permits in total with the law`);
   await page.goto("#/where");
   await page.getByRole("radio", { name: "Senate districts" }).check();
   await expect(live).toContainText("Map and table: Senate districts");

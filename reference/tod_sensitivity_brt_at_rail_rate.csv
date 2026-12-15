@@ -1,0 +1,2 @@
+tier,stops,stations,acres_quarter,central,range_low,range_high,label,post_hoc,reason,credit
+Rail + Route A served-by + CN1 served-by,169,82,5693.103,9739.1,3646.1,15941.2,"effect measured at rail stations, applied to bus rapid transit",post hoc: this rule was chosen after the numbers were seen,"the owner holds bus stops to a very high standard, and no studied place had bus rapid transit","Madison counts: Data provided under license granted by City of Madison, WI, Metro Transit."

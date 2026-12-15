@@ -1,0 +1,18 @@
+{
+  "title": "San Francisco TOD station-area inputs, de-identified (lots_sf_balboa_park_2009.parquet)",
+  "case": "sf_balboa_park_2009",
+  "contents": "one row per lot within 1 mile of a kept stop, with the big-lot check's lot inputs",
+  "rows": 41290,
+  "built": "2026-12-14",
+  "licence": "ODC PDDL 1.0",
+  "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "credit": "City and County of San Francisco, DataSF (PDDL 1.0); adapted (derived and de-identified)",
+  "apache_note": "Not covered by the repository's Apache-2.0 licence",
+  "derived_from": "data/processed/tod_station_area/candidates/variants/lots_sf_balboa_park_2009__santarosa_in.parquet",
+  "rehost_basis": "Source terms read 2026-12-14 (docs/tod/REHOST_TERMS_CHECK_2026-12-14.md); owner request 2026-12-14",
+  "sha256": "07f22c78c11d59392616f2756f0e8bf4377cea21abc44b2b4fdb1bd52d2bb5c1",
+  "check_columns": [
+    "r1_not_homes"
+  ],
+  "r4_vintage": null
+}

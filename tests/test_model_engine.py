@@ -161,8 +161,8 @@ class TestAdoptedParams(unittest.TestCase):
             "option == 'cap_a2' and config == 'A_ca_in_common_level'").set_index("cluster")["level_with_law_k4"]
         common = pd.read_csv(ref / "pooled_revision_wi.csv").query(
             "option == 'cap_a2' and config == 'A_ca_in_common_level'")["common_level_k4"].iloc[0]
-        # AQ-065 refit: Rhode Island 0.7545, Oregon 0.6450 (law years from 2020); AQ-064: 0.8358, 0.7086
-        self.assertAlmostEqual((st2["RI"] + st2["OR"]) / 2, 0.6998, places=3)
+        # Vermont out (owner 2026-12-10): Rhode Island 0.7504, Oregon 0.6447; AQ-065 refit: 0.7545, 0.6450; AQ-064: 0.8358, 0.7086
+        self.assertAlmostEqual((st2["RI"] + st2["OR"]) / 2, 1.2194, places=3)  # no vacant-lot share 2026-12-15 (was 1.1657); states-only fit 2026-12-14 (was 0.6976)
         self.assertAlmostEqual(rule["factor"], (st2["RI"] + st2["OR"]) / 2 / common, places=4)
         # the lower sits between the two states at a typical place (Oregon now the lower of the two)
         self.assertTrue(min(st2["RI"], st2["OR"]) < rule["factor"] * common < max(st2["RI"], st2["OR"]))
@@ -204,52 +204,37 @@ class TestAdoptedOutputs(unittest.TestCase):
         self.assertFalse(s.description.isna().any())
         self.assertEqual((s.moves == "none (adopted)").sum(), 1)
         self.assertTrue(s.change.str.startswith("Lower as a statistical 10th percentile").any())
-        self.assertTrue(s.change.str.startswith("Milwaukee rises to Madison's rate").any())
+        self.assertTrue(s.change.str.startswith("minus today's ADUs").any())
         # a baseline-only case leaves the with-law level alone, so the addition moves against the baseline
         adopted = s[s.moves.eq("none (adopted)")].iloc[0]
         for r in s[s.moves.eq("baseline only")].itertuples():
             db, da = r.baseline_5yr - adopted.baseline_5yr, r.difference_central
             self.assertLessEqual(db * da, 1e-9, r.change)
 
-    def test_rising_baseline_like_nolaw_case(self):
-        # AQ-058: baseline-only case from the placebo test; adopted numbers unchanged
+    def test_states_only_main_and_minus_today_case(self):
+        # owner 2026-12-14: 7 states only, no Wisconsin permit data or rules, so nothing is subtracted for today
         s = pd.read_csv(self.ref / "adu_model_sensitivities.csv")
-        r = s[s.change.str.startswith("Wisconsin's baseline rises like no-law places")]
-        self.assertEqual(len(r), 1)
-        r = r.iloc[0]
-        self.assertEqual(r.moves, "baseline only")
-        self.assertIn("\u00d71.11 a year", r.change)
-        # values after AQ-067 (2026-11-01: Massachusetts a full year); AQ-066: rise 10460.2, adopted 6320.6 / 10615.1 / 19925.1; AQ-065: rise 10193.3 / 6067.4 / 19137.8, adopted 6222.9 / 10349.0 / 19293.7; values after the AQ-065 refit (2026-10-31: law-year rule, no-reform trend); AQ-064: rise 10295.4 / 6421.1 / 19150.5, adopted 6804.0 / 10679.2 / 19534.9, with-law 11245.1; AQ-061 (2026-10-28): central 10406.7, lower 6354.3, upper 19675.8,
-        # adopted 6734.3 / 10787.6 / 20057.4, with-law 11356.4; before AQ-061: baseline 1083.3, central 8324.3
-        self.assertAlmostEqual(r.baseline_5yr, 949.7, delta=0.05)
-        self.assertAlmostEqual(r.central_additional_5yr, 10337.1, delta=0.05)
-        self.assertAlmostEqual(r.lower_additional_5yr, 6166.2, delta=0.05)
-        self.assertAlmostEqual(r.upper_additional_5yr, 19629.4, delta=0.05)
         a = s[s.moves.eq("none (adopted)")].iloc[0]
-        self.assertAlmostEqual(a.baseline_5yr, 785.9, delta=0.05)   # AQ-065 no-reform trend (was 530.1)
-        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (6320.9, 10492.0, 19784.4))
-        bo = pd.read_csv(self.ref / "adu_model_baseline_only_effects.csv").set_index("case")
-        self.assertAlmostEqual(bo.loc["wi-rising-like-nolaw", "with_law_central"], 11286.8, delta=0.05)
-        pw = pd.read_csv(self.ref / "adu_placebo_wi.csv")
-        pw = pw[pw.case.eq("rising baseline, proportional, C median ratio") & pw.path.eq("central")].iloc[0]
-        self.assertAlmostEqual(pw.additional_5yr, r.central_additional_5yr, delta=0.06)
+        self.assertEqual(a.baseline_5yr, 0.0)
+        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (11152.4, 13601.3, 20440.6))  # no vacant-lot share 2026-12-15 (was 10647.4, 13076.1, 20138.4)
+        r = s[s.change.str.startswith("minus today's ADUs")].iloc[0]
+        self.assertAlmostEqual(r.baseline_5yr, 792.6, delta=0.05)
+        self.assertAlmostEqual(r.central_additional_5yr, 12927.6, delta=0.05)  # was 12403.1 with the vacant-lot share
+        r = s[s.change.str.startswith("states and cities")].iloc[0]
+        self.assertAlmostEqual(r.central_additional_5yr, 11982.3, delta=0.05)  # was 11536.1 with the vacant-lot share
+        r = s[s.change.str.startswith("vacant-lot share removed")].iloc[0]
+        self.assertAlmostEqual(r.central_additional_5yr, 13076.1, delta=0.05)  # the main until 2026-12-15
 
-    def test_vermont_dropped_case(self):
-        # AQ-062: Vermont kept in the adopted model; "Vermont dropped" is a named sensitivity, generated by
-        # scripts/run_adu_model.py from scripts/run_adu_vermont_options.py (option C), and matching its table
+    def test_vermont_out_of_adopted_fit(self):
+        # Owner 2026-12-10: Vermont (one county, no licensed statewide source) is out of the fit and the test states;
+        # the former "Vermont dropped" sensitivity is now the adopted model and gave the same totals.
+        from missing_middleware.comparison import pooled_regression as pr
+        self.assertNotIn("VT_chittenden", pr.STATE_CODING)
+        self.assertNotIn("VT", pr.STATEWIDE_STATES)
         s = pd.read_csv(self.ref / "adu_model_sensitivities.csv")
-        r = s[s.change.str.startswith("Vermont dropped")]
-        self.assertEqual(len(r), 1)
-        r = r.iloc[0]
-        self.assertEqual(r.moves, "statewide addition")
-        self.assertIn("8,767", r.description)
-        vt = pd.read_csv(self.ref / "adu_vermont_options.csv").set_index("option")
-        for opt, row in (("C_drop_vt", r), ("B_drop_vt_2024", s[s.change.str.startswith("Vermont 2024 dropped")].iloc[0])):
-            for p in ("lower", "central", "upper"):
-                # within half a permit: the two scripts round the lower factor and ramps at different steps
-                self.assertAlmostEqual(row[f"{p}_additional_5yr"], vt.loc[opt, f"{p}_additional_5yr"], delta=0.5)
-        self.assertAlmostEqual(vt.loc["C_drop_vt", "reference_line_additional_5yr"], 8767, delta=0.5)
-        self.assertEqual((r.lower_additional_5yr, r.central_additional_5yr, r.upper_additional_5yr), (6336.9, 10771.7, 21540.1))
+        self.assertFalse(s.change.str.startswith("Vermont").any())
+        a3 = pd.read_csv(self.ref / "adu_causal_a3_by_state.csv")
+        self.assertEqual(sorted(a3.state), ["MA", "ME", "OR", "RI", "UT", "WA"])
 
     def test_reference_line_8_states_carried_forward(self):
         lines = pd.read_csv(self.ref / "adu_model_reference_lines.csv")
@@ -258,10 +243,10 @@ class TestAdoptedOutputs(unittest.TestCase):
         self.assertTrue(bool(top.adopted))
         self.assertEqual(top.line_id, "8_state_median")
         by = pd.read_csv(self.ref / "adu_model_reference_line_by_year.csv").query("line == '8_state_median'")
-        # AQ-065: a year needs 4 states (year 4 has only Utah and California once Vermont and Oregon are recoded)
-        self.assertEqual(by.carried_forward.tolist(), [False, False, False, True, True])
-        self.assertEqual(by.forecast_year[by.carried_forward].tolist(), [2030, 2031])
-        self.assertAlmostEqual(by.median_rate.iloc[4], by.median_rate.iloc[2])
+        # AQ-065: a year needs 4 states. Without Vermont (owner 2026-12-10) only year 1 has 4; years 2-5 carry year 1
+        self.assertEqual(by.carried_forward.tolist(), [False, True, True, True, True])
+        self.assertEqual(by.forecast_year[by.carried_forward].tolist(), [2028, 2029, 2030, 2031])
+        self.assertAlmostEqual(by.median_rate.iloc[4], by.median_rate.iloc[0])
         self.assertAlmostEqual(by.additional.sum(), top.additional_5yr, places=0)
         self.assertIn("CA", by.states.iloc[0])
 

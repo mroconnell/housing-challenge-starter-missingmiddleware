@@ -80,7 +80,6 @@ PARKING_NOTE = {
     "san_diego_complete_communities_2020": "detail: the parking change is a separate 2019 reform in Transit Priority Areas",
     "nyc_downtown_brooklyn_2004": "detail: minimums cut later (2013), not with the 2004 upzoning",
     "jersey_city_journal_square_2010": "flag yes but parking detail unknown",
-    "portland_central_city_2035": "flag yes but parking detail unknown",
     "stpaul_green_line_2011": "removal within 1/4 mile of stations, 25% cut elsewhere in T3/T4",
     "salt_lake_city_tsa_2010": "removal in core only; 50% of standard in transition areas",
     "shoreline_station_subareas_2015": "detail dates the parking cut to 2022, after the 2015-2016 upzonings",

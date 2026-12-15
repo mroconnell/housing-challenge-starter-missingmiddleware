@@ -35,7 +35,17 @@ DROPS = {"none (adopted)": (),
          "blocked to scripts (rehost needed): Massachusetts, Rhode Island": ("MA", "RI"),
          "Massachusetts only (rehost terms weak; RI kept)": ("MA",),
          **{f"single source fails: {n}": (ab,) for ab, n in (("WA", "Washington"), ("OR", "Oregon"), ("UT", "Utah"),
-                                                              ("ME", "Maine"), ("VT", "Vermont"), ("RI", "Rhode Island"))}}
+                                                              ("ME", "Maine"), ("VT", "Vermont"), ("RI", "Rhode Island"))},
+         # Law definition option 2 (by right and no owner-occupancy rule at the coded date; LAW_DATE_SOURCES.md):
+         # RI, ME, UT allowed owner occupancy; VT unsettled, so run with and without it. Oregon is already coded from 2020.
+         "definition option 2, Vermont kept: Rhode Island, Maine, Utah": ("RI", "ME", "UT"),
+         "definition option 2, Vermont out: Rhode Island, Maine, Utah, Vermont": ("RI", "ME", "UT", "VT"),
+         # Terms rule (audit's suggested reading, 2026-12-10): Maine MOCA "all rights reserved"; Utah DWS personal/informational use
+         "terms rule: Maine, Utah": ("ME", "UT"),
+         "terms rule: Maine, Utah, Massachusetts (rehost basis not cited)": ("ME", "UT", "MA"),
+         # Browser reads 2026-12-10: RI passes; VT (CCRPC, "(c) Copyright", no licence) fails; MA mixed
+         "terms rule: Maine, Utah, Vermont": ("ME", "UT", "VT"),
+         "terms rule: Maine, Utah, Vermont, Massachusetts": ("ME", "UT", "VT", "MA")}
 _bsf = ram.bottom_states_factor
 _refl = ram.reference_lines
 
@@ -54,7 +64,7 @@ ram.reference_lines = _safe_ref
 def main():
     ctx = vto.context()
     p_all = rv.build(ctx["d"], ctx["pan"])
-    rows = []
+    rows, misses = [], []
     for name, drop in DROPS.items():
         p = pr.subset(p_all, ~p_all.rows["cluster"].isin(drop).to_numpy())
         left = [s for s in pr.STATEWIDE_STATES if s not in drop]
@@ -68,17 +78,20 @@ def main():
         with vto.temp_reference() as ref_dir:
             o = vto.engine_option(f"drop_{len(drop)}", ctx, ref_dir)
         lo = pr.loso_ts(p, sp, clusters=left)
-        e = lo[lo["series"].isin(pr.STATE_CODING)]["log_error"].to_numpy()
+        los = lo[lo["series"].isin(pr.STATE_CODING)]
+        e = los["log_error"].to_numpy()
+        misses.extend(dict(dropped=name, series=r.series, log_error=r.log_error) for r in los.itertuples())
         rv.tspec = orig
         ram.bottom_states_factor = _bsf
         r_ = float(np.sqrt(np.mean(e ** 2)))
         t = float(stats.t.ppf(0.95, len(e) - 1))
         c = float(o["totals"]["central"])
         rows.append(dict(dropped=name, states_left=", ".join(["CA"] + left), n_test_states=len(e), rms_log_miss=r_,
-                         t=t, typical=c, range_low=c * np.exp(-t * r_), range_high=c * np.exp(t * r_),
+                         mean_log_miss=float(np.mean(e)), t=t, typical=c, range_low=c * np.exp(-t * r_), range_high=c * np.exp(t * r_),
                          slow_side_line=float(o["totals"]["lower"]), slow_states="+".join(low_states)))
         print(rows[-1], flush=True)
     pd.DataFrame(rows).round(3).to_csv(REFERENCE / "adu_drop_states.csv", index=False)
+    pd.DataFrame(misses).round(4).to_csv(REFERENCE / "adu_drop_states_misses.csv", index=False)
     print(pd.DataFrame(rows).round(0).to_string(index=False))
 
 

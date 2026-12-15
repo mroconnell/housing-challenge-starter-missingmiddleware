@@ -22,6 +22,8 @@ Units: ADU (second-home) permits or ADU units per 1,000 one-unit detached homes 
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -31,8 +33,13 @@ CA_OPTION_LABELS = {
     "cap_a2": "California cap + A2 (2 per parcel; definite A2 APN rule, cutoff 2023-01-01)",
     "cap_la_calibrated": "California cap + LA-calibrated central multifamily-lot share",
 }
-MINNEAPOLIS_DUPLEX_SHARE = 0.127     # 9 of 71 ADUs on duplex lots, 2021-2025 (12.6% in 2017-2020)
-VACANT_LOT_SHARE = 0.049             # median vacant-lot new-house share, 17 cities (AQ-039)
+# Read from reference/adu_count_adjustments.csv (scripts/build_state_series.py), computed from fetched permit data
+# (owner rule 2026-12-11). Minneapolis: counted ADUs on a two-family (TFD) occupancy, 2021-2025 (scripted rule;
+# was 0.127, 9 of 71 from reading the permit text). Vacant lot: median vacant-lot share of the lot-split cities (AQ-039).
+_ADJ_CSV = Path(__file__).resolve().parents[2] / "reference" / "adu_count_adjustments.csv"
+_ADJ = pd.read_csv(_ADJ_CSV).set_index("name")["value"] if _ADJ_CSV.exists() else pd.Series(dtype=float)
+MINNEAPOLIS_DUPLEX_SHARE = float(_ADJ.get("minneapolis_duplex_share", float("nan")))
+VACANT_LOT_SHARE = float(_ADJ.get("vacant_lot_share", float("nan")))
 PERIODS = {"2018-2019": (2018, 2019), "2020-2022": (2020, 2022), "2023-2025": (2023, 2025)}
 
 

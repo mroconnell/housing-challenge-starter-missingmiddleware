@@ -1,5 +1,6 @@
 // Bundle types for the transit-oriented density (TOD) reform. Written by scripts/build_tod_bundle.py.
 import type { Range90, SideLine } from "../../range";
+import type { Check } from "../../checks";
 export type ScenId = "little" | "typical" | "strong";
 export const SCEN_IDS: ScenId[] = ["little", "typical", "strong"];
 export type ByScen = Record<ScenId, number>;
@@ -14,10 +15,12 @@ export interface Scenario {
 export interface Statewide {
   state_homes: number; stock_homes: number;
   homes_two_cities: { milwaukee: number; madison: number; share: number };
+  /** B sensitivity (2026-12-14): bus rapid transit's served stops at the rail rate; counts only. */
+  brt_at_rail_rate: { central: number; range_low: number; range_high: number; stations: number; label: string; post_hoc: string; reason: string; credit: string };
   ladder: { id: string; label: string; stops: number; homes: number; share_of_state: number; main: boolean; context: boolean }[];
   law: { band: string; label: string; height_ft: number; homes_per_acre: number; far: number }[];
   /** The modelled law (option D, AQ-071): a by-right district on a share of the land within ¼ mile of rail and rapid stops */
-  district: { share: number; radius: string; min_homes_per_acre: number; text: string; places: number; places_mean_share: number;
+  district: { share: number; radius: string; height_ft: number; stories: number; parking: string; law: string; qualifying: string; parking_method: string; text: string; places: number; places_mean_share: number;
     effect_per_100_acres: number; wi_acres_two_cities: number; statewide_scale: number; linear_fit_15: number };
   /** Scenario-years in which a metro's apartment permitting (current law plus the law) passes its own record year */
   record_years: { scenario: ScenId; metro: string; years: number[] }[];
@@ -37,7 +40,7 @@ export interface Statewide {
 }
 export interface Muni {
   id: string; name: string; county: string; metro: string; coded: boolean; homes_near: number; share_near: number;
-  eligible_acres: number; quarter_acres: number; baseline: number; baseline_low: number; baseline_high: number; add: ByScen; add_years: Record<ScenId, number[]>;
+  quarter_acres: number; baseline: number; baseline_low: number; baseline_high: number; add: ByScen; add_years: Record<ScenId, number[]>;
   /** all homes the place is expected to permit under current law, Years 1–5 (shared all-housing baseline) */
   all_baseline: number;
 }
@@ -56,10 +59,10 @@ export interface Areas {
 export interface MapData {
   agencies: string[];
   /** [lon, lat, kind, agency index]; kind r = rail or rapid, b = 15-minute bus, c = 20-minute bus only */
-  stops: [number, number, "r" | "b" | "c", number][];
+  stops: [number, number, "r" | "x" | "b" | "c", number][];
   views: { id: string; label: string; agencies: number[]; bounds: [number, number, number, number] }[];
   outlines: { id: string; name: string | null; tod: boolean; views: string[]; rings: [number, number][][] }[];
-  radius_mi: Record<"r" | "b" | "c", number>;
+  radius_mi: Record<"r" | "x" | "b" | "c", number>;
 }
 export interface SensRow {
   id: string; label: string; text: string; baseline: number; add: Partial<Record<string, number>>;
@@ -67,12 +70,12 @@ export interface SensRow {
 }
 export interface HowSure {
   main_baseline: number;
+  /** How sure's two tests (docs/shared/HOWSURE_TWO_TESTS_WORDING.md); absent in bundles built before 2026-12-14 */
+  checks?: Check[];
   groups: { id: string; label: string; rows: SensRow[] }[];
-  per_acre: { add: ByScen; wisconsin_uncapped: number; wisconsin_capped: number };
   scale: { metro: string; name: string; own_max: number; own_max_year: number; baseline_per_1000: number;
     peak: Record<ScenId, { year: number; total_per_1000: number; exceeds_own_max: boolean }> }[];
   scale_benchmarks: { observed_max: number; observed_max_metro: string; observed_max_year: number; p95: number };
-  madison_share: { judged: { share: number; low: number; high: number; homes: number; stock: number }; main: { share: number }; scenarios: ByScen };
   trace: { part: string; status: string; text: string }[];
   cannot_tell: { title: string; text: string }[];
   tornado: { central: number; rows: { kind: "current" | "earlier"; id: string; label: string; extra: number; vs_central: number }[] };
@@ -82,13 +85,6 @@ export interface Why {
     note: string | null; dose_far: number | null; per_far: number | null; per_far_low: number | null; per_far_high: number | null; parking: string | null; mandate: string | null }[];
   classification: { city: string; year: string | null; strength: string; data: string; parking: string; mandate: string; use: string }[];
   strength_counts: Record<string, number>;
-  madison: {
-    prediction: { value: number; low: number; high: number }; measured: { value: number; low: number; high: number };
-    main: { value: number; low: number; high: number }; per_far: { measured: number; low: number; high: number; predicted: number };
-    confirmed: boolean;
-    years: { year: number; period: string; treatment: { units: number; rate: number; acres: number }; comparison: { units: number; rate: number; acres: number } }[];
-    ramp: { label: string; value: number }[];
-  };
   sources: { scenario: ScenId; study: string; citation: string; url: string; finding: string; status: string }[];
   /** The Why tab's "In and out of the model" card (scripts/build_tod_bundle.py, build_in_out). */
   in_out: {

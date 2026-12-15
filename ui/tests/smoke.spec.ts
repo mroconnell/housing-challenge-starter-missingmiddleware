@@ -11,7 +11,7 @@ async function bundle(page: Page) {
   return { run_id, state: await get("state.json"), pilots: await get("pilots.json"), areas: await get("areas.json"),
     unknown: await get("unknown_rules.json"), districts: await get("districts.json") };
 }
-const SCREENS = ["summary", "where", "how-sure", "why", "pilot/madison", "pilot/pleasant-prairie", "pilot/sun-prairie", "brief"];
+const SCREENS = ["summary", "where", "how-sure", "why", "pilot/madison", "pilot/sun-prairie", "brief"];
 
 test("every screen loads without errors and shows the run id", async ({ page }) => {
   const errors: string[] = [];
@@ -58,8 +58,8 @@ test("Where shows the 90% range, not the three scenarios; pilots keep their scen
   await page.goto("#/where");
   await expect(page.locator('input[name="scen-where"]')).toHaveCount(0);
   await expect(page.getByTestId("reconcile")).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)}`);
-  await page.goto("#/pilot/pleasant-prairie?s=upper");
-  const pp = b.pilots.find((p: { slug: string }) => p.slug === "pleasant-prairie");
+  await page.goto("#/pilot/sun-prairie?s=upper");
+  const pp = b.pilots.find((p: { slug: string }) => p.slug === "sun-prairie");
   await expect(page.getByTestId("pilot-additional")).toHaveText("+" + fmt(sum(pp.add.upper)));
 });
 
@@ -95,13 +95,16 @@ test("pilot pages show baselines and additions from the bundle", async ({ page }
   for (const p of b.pilots) {
     await page.goto(`#/pilot/${p.slug}`);
     await expect(page.locator(".banner-pilot")).toContainText("Pilot example, not a statewide result");
-    await expect(page.getByTestId("pilot-baseline")).toHaveText(fmt(sum(p.base)));
+    // no current-law rate, baseline or rules on pilot pages since 2026-12-14 (no Wisconsin permit data in the main)
+    expect(sum(p.base)).toBe(0);
+    for (const id of ["pilot-baseline", "pilot-x", "pilot-window"]) await expect(page.getByTestId(id)).toHaveCount(0);
+    await expect(page.locator("#h-rules")).toHaveCount(0);
     for (const k of ["lower", "central", "upper"]) await expect(page.getByTestId(`pilot-total-${k}`)).toHaveText(sum(p.add[k]).toFixed(1));
     const obs = page.getByTestId("pilot-observed").locator("tbody tr");
     await expect(obs).toHaveCount(p.permits.years.length);
   }
   const mad = b.pilots.find((p: { slug: string }) => p.slug === "madison");
-  expect(sum(mad.add.central).toFixed(1)).toBe("372.1");
+  expect(sum(mad.add.central).toFixed(1)).toBe("523.2"); // no vacant-lot share 2026-12-15 (was 503.0); states-only main, nothing subtracted for today (2026-12-14; was 382.6); De Pere and Pleasant Prairie out 2026-12-11 (was 382.9; before Vermont out: 372.1)
 });
 
 test("keyboard: skip link, tab navigation and scenario radios", async ({ page, isMobile }) => {
@@ -163,8 +166,7 @@ test("Madison's different treatment is explained on its pilot page and only when
   await expect(page.getByTestId("pilot-intro")).toContainText("already inside the Wisconsin total");
   await expect(page.getByTestId("madison-note")).toContainText("Cities like Madison");
   await expect(page.getByTestId("madison-note")).toContainText("Spokane");
-  await expect(page.getByTestId("madison-2026")).toContainText("provisional");
-  await expect(page.getByTestId("madison-2026")).toContainText("twin home ADU");
+  await expect(page.getByTestId("madison-2026")).toHaveCount(0);   // its 2026-pace note left with the permit data (2026-12-14)
   await page.goto("#/where");
   await expect(page.getByTestId("detail-madison-note")).toHaveCount(0);
   await page.locator("#q").fill("Dane");
@@ -186,7 +188,7 @@ test("chart key, tables and brief use the bundle's labels", async ({ page }) => 
   const legend = page.getByTestId("summary-legend");
   await expect(legend).toContainText("projected range");
   // the Summary chart's own ADU labels (display only, owner 2026-11-11); "typical" is left off the chart
-  const own: Record<string, string> = { median8: "Median path of the 8 statewide-law states", slow2: "Like OR & RI (lowest statewide adoption)", like_california: "Like CA (highest statewide adoption)" };
+  const own: Record<string, string> = { median8: "Median path of the 7 statewide-law states", slow2: "Like OR & RI (lowest statewide adoption)", like_california: "Like CA (highest statewide adoption)" };
   for (const s of b.state.side_lines.filter((x: { where: string; id: string }) => x.where === "chart" && x.id !== "typical")) await expect(legend).toContainText(own[s.id] ?? s.label);
   await expect(legend).not.toContainText("Typical adoption");
   await page.goto("#/how-sure");
@@ -214,9 +216,9 @@ test("map defaults and county labels", async ({ page }) => {
 test("sensitivity cases are grouped by the number they move", async ({ page }) => {
   await page.goto("#/how-sure");
   await expect(page.getByTestId("sens-group-addition")).toBeVisible();
-  await expect(page.getByTestId("sens-group-baseline")).toBeVisible();
+  // today's-rate (baseline-only) cases left the main with the Wisconsin permit data (owner, 2026-12-14)
+  await expect(page.getByTestId("sens-group-baseline")).toHaveCount(0);
   await expect(page.getByTestId("sens-group-local")).toBeVisible();
-  await expect(page.getByTestId("baseline-only-table")).toContainText("+310");
 });
 
 test("Where choice is kept in the URL and the current tab is in view", async ({ page }) => {
@@ -229,69 +231,39 @@ test("Where choice is kept in the URL and the current tab is in view", async ({ 
 });
 
 // ---- Gate 5 -------------------------------------------------------------------------------
-test("unknown-rules switch shows each precomputed run", async ({ page }) => {
+test("no coded Wisconsin rules or today's rates in the main (owner, 2026-12-14)", async ({ page }) => {
   const b = await bundle(page);
+  expect(b.unknown.variants).toHaveLength(1);
+  expect(b.state.baseline.total).toBe(0);
   await page.goto("#/how-sure");
-  // AQ-066 values (AQ-065: 73.9%, 4.9%, 21.2%; AQ-061: 73.6%, 5.2%, 21.2%)
-  await expect(page.getByTestId("trace-summary")).toContainText("72.1%");
-  await expect(page.getByTestId("trace-summary")).toContainText("7.3%");
-  await expect(page.getByTestId("trace-summary")).toContainText("20.6%");
-  for (const v of b.unknown.variants) {
-    await page.locator(`input[name="unk-howsure"][value="${v.id}"]`).check();
-    await expect(page.getByTestId("unk-baseline")).toHaveText(fmt(v.baseline_total));
-    const lo = b.state.range90.low / b.unknown.variants.find((x: { adopted: boolean }) => x.adopted).additional_total.central;
-    const hi = b.state.range90.high / b.unknown.variants.find((x: { adopted: boolean }) => x.adopted).additional_total.central;
-    await expect(page.getByTestId("unk-additional")).toHaveText(`${fmt(v.additional_total.central * lo)} to ${fmt(v.additional_total.central * hi)}`);
-    await expect(page.getByTestId("unk-total")).toHaveText(`${fmt(v.baseline_total + v.additional_total.central * lo)} to ${fmt(v.baseline_total + v.additional_total.central * hi)}`);
-  }
-  // the choice carries to the Where map, where counties reconcile to that run's statewide figures
-  await expect(page).toHaveURL(/u=like_benchmark/);
-  await page.goto("#/where?u=like_benchmark");
-  const ben = b.unknown.variants.find((v: { id: string }) => v.id === "like_benchmark");
+  await expect(page.getByTestId("adu-two-tests")).toBeVisible();   // How sure's two tests (PR 41) replaced "adu-checks"
+  for (const id of ["trace-summary", "unknown-switch", "unknown-table", "coverage-table", "baseline-only-table"])
+    await expect(page.getByTestId(id)).toHaveCount(0);
+  await page.goto("#/where");
+  await expect(page.getByTestId("unknown-switch")).toHaveCount(0);
   await expect(page.getByTestId("reconcile")).toContainText("Checked:");
-  const cen0 = b.state.scenarios.find((s: { id: string }) => s.id === "central");
-  await expect(page.getByTestId("reconcile")).toContainText(fmt(ben.additional_by_year.central.reduce((a: number, x: number) => a + x, 0) * b.state.range90.low / cen0.additional_total));
-  await expect(page.getByTestId("reconcile")).toContainText(fmt(ben.baseline_by_year.reduce((a: number, x: number) => a + x, 0)));
+  await expect(page.getByTestId("reconcile")).not.toContainText("baseline");
 });
 
-test("districts follow the unknown-rules assumption and reconcile to the state", async ({ page }) => {
+test("districts reconcile to the state", async ({ page }) => {
   const b = await bundle(page);
-  const D = await (await page.request.get(`runs/${b.run_id}/districts.json`)).json();
   const sum = (xs: number[]) => xs.reduce((a, x) => a + x, 0);
-  await page.goto("#/where?u=like_prohibited");
-  for (const [name, n, lv] of [["Assembly districts", 99, "assembly"], ["Senate districts", 33, "senate"]] as const) {
+  await page.goto("#/where");
+  const cen0 = b.state.scenarios.find((s: { id: string }) => s.id === "central");
+  for (const [name, n] of [["Assembly districts", 99], ["Senate districts", 33]] as const) {
     await page.getByRole("radio", { name }).check();
-    const sw = page.getByTestId("unknown-switch");
-    for (const i of await sw.locator("input").all()) await expect(i).toBeEnabled();
-    await expect(sw.locator('input[value="like_prohibited"]')).toBeChecked();
-    await expect(page.locator("main")).not.toContainText("adopted assumption only");
-    const v = b.unknown.variants.find((x: { id: string }) => x.id === "like_prohibited");
-    const cen0 = b.state.scenarios.find((s: { id: string }) => s.id === "central");
     const rec = page.getByTestId("reconcile");
     await expect(rec).toContainText("Checked:");
     await expect(rec).toContainText(`${n} ${name}`);
     await expect(rec).toContainText("not allocated to a district");
-    const stAdd = sum(v.additional_by_year.central);
+    const stAdd = sum(cen0.additional_by_year);
     await expect(rec).toContainText(`${fmt(stAdd * b.state.range90.low / cen0.additional_total)} to ${fmt(stAdd * b.state.range90.high / cen0.additional_total)}`);
     await expect(page.getByTestId("unallocated-row")).toContainText("Not allocated to a district");
     await expect(page.getByTestId("where-table").locator("tbody tr")).toHaveCount(n);
     await expect(page.getByTestId("district-caveat")).toContainText("2020 census blocks");
-    expect(Object.keys(D.levels[lv].by_unknown).sort()).toEqual(["like_benchmark", "like_prohibited", "like_restricted"]);
   }
-  // each assumption shows that district's own figures and 90% range from by_unknown
-  const id = "sen:26";
-  for (const u of ["like_restricted", "like_prohibited", "like_benchmark"]) {
-    await page.locator(`input[name="unk-where"][value="${u}"]`).check();
-    await page.getByRole("button", { name: "Details for Senate District 26" }).click();
-    const r = D.levels.senate.by_unknown[u][id].range90;
-    await expect(page.getByTestId("detail-range90")).toHaveText(`${fmt(r.low)} to ${fmt(r.high)} permits`);
-  }
-  const lo = (u: string) => D.levels.senate.by_unknown[u][id].range90.low;
-  expect(new Set(["like_restricted", "like_prohibited", "like_benchmark"].map((u) => Math.round(lo(u)))).size).toBe(3);
+  await page.getByRole("button", { name: "Details for Senate District 26" }).click();
   await expect(page.getByTestId("district-places")).toContainText("Madison city");
-  // back to municipalities: the reader's choice is kept
-  await page.getByRole("radio", { name: "Cities, villages and towns" }).check();
-  await expect(page.locator('input[name="unk-where"][value="like_benchmark"]')).toBeChecked();
 });
 
 test("causal forest view: same statewide range, counties match the bundle", async ({ page }) => {
@@ -312,7 +284,7 @@ test("causal forest view: same statewide range, counties match the bundle", asyn
   const ft = forest.counties[county.id].total;
   const lo = b.state.range90.low / cen.additional_total, hi = b.state.range90.high / cen.additional_total;
   const row = page.getByTestId("where-table").locator("tbody tr").filter({ has: page.locator(`button[data-sel="${county.id}"]`) });
-  await expect(row.locator("td").nth(2)).toHaveText(`${fmt(ft * lo)} to ${fmt(ft * hi)}`);
+  await expect(row.locator("td").nth(1)).toHaveText(`${fmt(ft * lo)} to ${fmt(ft * hi)}`);   // no baseline column since 2026-12-14
   await page.locator(`button[data-sel="${county.id}"]`).click();
   await expect(page.getByTestId("detail-forest-range")).toHaveText(`${fmt(ft * lo)} to ${fmt(ft * hi)} permits`);
   await expect(page.getByTestId("detail-model-range")).toHaveText(`${fmt(sum(county.add.central) * lo)} to ${fmt(sum(county.add.central) * hi)} permits`);
@@ -327,33 +299,17 @@ test("causal forest view: same statewide range, counties match the bundle", asyn
     await expect(page.getByTestId("reconcile")).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)}`);
     await expect(page.getByTestId("reconcile")).toContainText("causal forest pattern");
   }
-  // a non-adopted unknown-rules assumption turns it off
-  await page.goto("#/where?w=forest&u=like_prohibited");
-  await page.getByRole("radio", { name: "Counties", exact: true }).check();
-  for (const i of await sw.locator("input").all()) await expect(i).toBeDisabled();
-  await expect(page.getByTestId("forest-note")).toContainText("adopted assumption");
+  // (the unknown-rules switch that could turn it off left with the coded rules, 2026-12-14)
 });
 
-test("keyboard: unknown-rules switch and district view", async ({ page, isMobile }) => {
+test("keyboard: district view", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard test runs on desktop");
-  const b = await bundle(page);
-  await page.goto("#/how-sure");
-  const first = page.locator('input[name="unk-howsure"][value="like_restricted"]');
-  await first.focus();
-  await page.keyboard.press("ArrowRight");
-  const pro = page.locator('input[name="unk-howsure"][value="like_prohibited"]');
-  await expect(pro).toBeChecked();
-  await expect(pro).toBeFocused();
-  const v = b.unknown.variants.find((x: { id: string }) => x.id === "like_prohibited");
-  await expect(page.getByTestId("unk-baseline")).toHaveText(fmt(v.baseline_total));
   await page.goto("#/where");
   const munis = page.locator('input[name="geo"][value="munis"]');
   await munis.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="geo"][value="assembly"]')).toBeChecked();
   await expect(page.locator('input[name="geo"][value="assembly"]')).toBeFocused();
-  // districts follow the assumption now (owner, 2026-11-11), so the switch stays usable
-  for (const i of await page.getByTestId("unknown-switch").locator("input").all()) await expect(i).toBeEnabled();
   await page.locator('button[data-sel="asm:79"]').focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#detail-h")).toHaveText("Assembly District 79");
@@ -436,7 +392,7 @@ test("ADU How sure and Where carry the 90% range, its coverage note and the How-
   const hs = b.state.side_lines.filter((s: { where: string }) => s.where === "howsure");
   await expect(page.getByTestId("howsure-side-lines").locator("li")).toHaveCount(hs.length);
   for (const s of hs) await expect(page.getByTestId("howsure-side-lines")).toContainText(s.label);
-  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,517 to 13,318");
+  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,854 to 17,607"); // no vacant-lot share 2026-12-15 (was 7,496 to 16,813); states-only main 2026-12-14 (was 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 7,218 to 14,073)
   await page.goto("#/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(R.low)} to ${fmt(R.high)}`);
 });
@@ -449,8 +405,8 @@ test("Where map key: its title states what is mapped and the unit, and follows S
   await expect(t).toHaveText("ADU permits added by the law, Years 1–5, low end of the projected range, per 1,000 single-family homes per year");
   await page.getByRole("radio", { name: "Permits", exact: true }).check();
   await expect(t).toContainText("(per area)");
-  await page.getByRole("radio", { name: "Baseline growth" }).check();
-  await expect(t).toHaveText("ADU permits without statewide reform (baseline growth), Years 1–5 (per area)");
+  // no baseline layer since 2026-12-14 (no Wisconsin permit data in the main)
+  await expect(page.getByRole("radio", { name: "Baseline growth" })).toHaveCount(0);
   await page.getByRole("radio", { name: "Existing homes" }).check();
   await expect(t).toHaveText("Existing single-family homes (per area)");
   // classes below 1 permit keep one decimal; the title carries the unit

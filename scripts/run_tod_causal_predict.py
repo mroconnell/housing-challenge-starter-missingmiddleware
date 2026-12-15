@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from missing_middleware.paths import REFERENCE  # noqa: E402
 
 OUT = ROOT / "data" / "processed" / "tod_station_area"
-HAND_CHECK = REFERENCE / "tod_hand_check_corrections.csv"   # committed hand check of every lot with 100+ new homes
+HAND_CHECK = REFERENCE / "tod_hand_check_corrections.csv"   # committed rule rows (NYC/PHL); AI-helper rows only behind the not-for-counted flag
 CACHE = Path(os.environ.get("TOD_PREDICT_CACHE", Path(tempfile.gettempdir()) / "tod_causal_predict_cache"))  # local aggregates
 EIGHTH = 1609.344 / 8                         # 0-1/8 mile in metres
 WI_FACTOR = 4874.1 / 100 * 5 * 1.2269         # central: 33.54 x this = 10,028
@@ -76,7 +76,8 @@ def event_years(case: str, src: Path = OUT) -> pd.DataFrame:
 def placebo_windows(case: str, D: pd.DataFrame, src: Path = OUT) -> tuple[pd.DataFrame, int]:
     """Fake reform: before = first half of the real before window, after = its second half (h = n // 2 years each;
     an odd middle year is left out). Hand-check corrections of the real before window are split between the halves in
-    proportion to the raw homes in each half (duplicates 0)."""
+    proportion to the raw homes in each half (duplicates 0). The corrections are the counted big-lot check
+    (scripted rules R1-R4, plus New York's and Philadelphia's rule rows), not the AI-helper rows."""
     b0, b1 = cfg(case)["before"]
     h = (b1 - b0 + 1) // 2
     E = event_years(case, src)
@@ -88,7 +89,16 @@ def placebo_windows(case: str, D: pd.DataFrame, src: Path = OUT) -> tuple[pd.Dat
     if not HAND_CHECK.exists():
         raise FileNotFoundError(f"{HAND_CHECK} is missing; the TOD hand-check corrections are required "
                                 "(see docs/REBUILD.md)")
-    H = pd.read_csv(HAND_CHECK)
+    from missing_middleware.tod import big_lot_check as BL
+    if BL.legacy_on():
+        # NOT FOR COUNTED RESULTS: every hand-check row, AI-helper labels included (behaviour before 2026-12-11)
+        H = pd.read_csv(HAND_CHECK)
+    elif case.startswith(BL.SCRIPTED_RULE_PREFIXES):
+        H = BL.scripted_rule_rows(case, HAND_CHECK)          # New York / Philadelphia scripted rule rows
+    else:
+        # scripted big-lot check R1-R4 on the real windows, as run_tod_station_model.event_windows applies it
+        import run_tod_station_model as SM
+        H = SM.big_lot_rows(case, E, E.yr, cfg(case), src)
     H = H[(H["case"] == case) & H.lot_index.isin(out.index) & H["class"].isin(["wrong count", "duplicate"])
           & (H["window"] != "after")]
     for _, r in H.iterrows():

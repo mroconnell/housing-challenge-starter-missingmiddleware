@@ -225,10 +225,10 @@ def city_flat(log) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 def wi_flat() -> pd.DataFrame:
     """Wisconsin second-home permits 2022-2025 by city: permits vs distinct parcel-years (parcel id,
-    else normalised address). Madison, Sun Prairie, Pleasant Prairie records; Milwaukee central
+    else normalised address). Madison and Sun Prairie records; Milwaukee central
     candidates by address."""
     out = []
-    for slug, d in (("Madison", "permits"), ("Sun Prairie", "permits_sun_prairie"), ("Pleasant Prairie", "permits_pleasant_prairie")):
+    for slug, d in (("Madison", "permits"), ("Sun Prairie", "permits_sun_prairie"))  # Pleasant Prairie dropped 2026-12-11 (robots.txt):
         p = pd.read_parquet(PROCESSED / d / "permits_records_full.parquet")
         p["yr"] = pd.to_datetime(p["issue_date"], errors="coerce").dt.year
         s = p[(p["second_home_units"].fillna(0) > 0) & p["yr"].between(2022, 2025)].copy()

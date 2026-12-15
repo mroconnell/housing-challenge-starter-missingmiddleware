@@ -240,9 +240,14 @@ SEATTLE_OPCD_URL = ("https://seattle.gov/documents/Departments/OPCD/OngoingIniti
                     "EncouragingBackyardCottages/OPCD-ADUAnnualReport2024.pdf")
 
 
-def seattle_opcd_table() -> pd.DataFrame:
+def seattle_opcd_table(pdf: Path | None = None) -> pd.DataFrame:
+    """Exhibit 10 of the OPCD 2024 ADU Annual Report, parsed from the fetched PDF (owner rule 2026-12-11; the
+    values were typed before). SEATTLE_OPCD and SEATTLE_OPCD_CONDO_SHARE above are kept only as the test's record."""
+    from missing_middleware.comparison import seattle_opcd as so
+    pdf = pdf or so.DEFAULT_PDF
+    units, share = so.seattle_opcd(pdf), so.seattle_opcd_condo_share(pdf)
     rows = [{"year": y, "aadu_units": a, "dadu_units": b, "total_units": a + b,
-             "condo_parcel_share": SEATTLE_OPCD_CONDO_SHARE.get(y)} for y, (a, b) in SEATTLE_OPCD.items()]
+             "condo_parcel_share": share.get(y)} for y, (a, b) in units.items()]
     out = pd.DataFrame(rows)
     out["source"] = "OPCD 2024 ADU Annual Report, Exhibit 10 (units permitted, by year issued)"
     return out

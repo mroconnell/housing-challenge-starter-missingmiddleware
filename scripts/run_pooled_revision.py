@@ -167,14 +167,24 @@ def wa_partial_inputs():
     return _WA_PARTIAL
 
 
-def build(d, panel, vacant=True, mpls=True, coverage=True, coding=None, drop_vt_2024=False, coverage_states=None,
-          year_homes=True, coverage_override=None, law_year_rule=True, wa_partial=False, ma_full_year=False):
+# Vacant-lot new-house share (AQ-039, x(1 - 0.049) on non-California series): off in the main fit (owner, 2026-12-15:
+# "Drop the ADUs built with a new house city data"; the 4.9% is the median of 18 cities: Portland, Denver,
+# Minneapolis and 15 California cities, reference/madison_like_new_house_lot_split.csv).
+# Kept as a named sensitivity (FIT_VARIANTS "cap_a2|with_vacant_lot").
+VACANT_LOT = False
+
+
+def build(d, panel, vacant=None, mpls=True, coverage=True, coding=None, drop_vt_2024=False, coverage_states=None,
+          year_homes=True, coverage_override=None, law_year_rule=True, wa_partial=False, ma_full_year=False,
+          cities=None):
     """The pooled data for one California option. Defaults = the adopted fit (AQ-061, AQ-064). coverage_states limits
     the coverage correction to those series (None = every series in COVERAGE); coding=pr.STATE_CODING restores the
     Gate 3 Washington coding (law years from enactment); year_homes=False reads every year against ACS 2020-2024
     homes (before AQ-064); coverage_override replaces COVERAGE shares ({series: {year: share}}); law_year_rule=False
     restores the coding before AQ-065 (Vermont by year built, Oregon from 2019, Seattle 2024 as a law year)."""
-    p = rp.pooled({**d, "panel": panel}, state_coding=coding or ADOPTED_CODING)
+    if vacant is None:
+        vacant = VACANT_LOT
+    p = rp.pooled({**d, "panel": panel}, state_coding=coding or ADOPTED_CODING, cities=cities)
     rows = p.rows
     if drop_vt_2024:      # before the year shift: Vermont's 2024 count is the state housing layer's
         rows = rows[~(rows["series"].eq("VT_chittenden") & rows["year"].eq(VT_SOURCE_CHANGE_YEAR))].reset_index(drop=True)
@@ -224,6 +234,8 @@ FIT_VARIANTS = {
     "cap_a2|homes_2020_24_every_year": dict(year_homes=False),
     "cap_a2|coverage_me_homes_estimate": dict(coverage_override=pr.COVERAGE_ME_HOMES_ESTIMATE),
     "cap_a2|before_aq065_coding": dict(law_year_rule=False),
+    "cap_a2|with_cities": dict(cities=True),     # the 5 city series back in the fit (adopted until 2026-12-14)
+    "cap_a2|with_vacant_lot": dict(vacant=True),  # the vacant-lot share back on (adopted until 2026-12-15)
 }
 
 
@@ -535,7 +547,11 @@ def main():
 
     # ---------------- coverage shares used (AQ-061) ----------------
     from missing_middleware.comparison import statewide_states as ss
-    ut = ss.ut_reporting_share(RAW / "statewide_states/ut", RAW / "census_gazetteer_2024/2024_Gaz_place_national.zip",
+    ut_dir = RAW / "statewide_states/ut"
+    if not (ut_dir / "ut_mih_2023_adu_extracted.json").exists():  # no rehosted fallback since 2026-12-11
+        raise SystemExit("Utah extracts missing: run scripts/build_state_series.py --fetch, then "
+                         "scripts/extract_ut_mih_adu.py --out data/raw/statewide_states/ut")
+    ut = ss.ut_reporting_share(ut_dir, RAW / "census_gazetteer_2024/2024_Gaz_place_national.zip",
                                RAW / "census_acs5_2024_tbsf/acsdt5y2024-b25024.dat")
     for row in ut.itertuples():
         want = pr.COVERAGE["UT_mih"][row.year]

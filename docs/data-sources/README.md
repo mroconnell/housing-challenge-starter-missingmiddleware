@@ -96,7 +96,6 @@ Each source below also has a small GeoJSON file with a few complete features, so
 | Done | Source | Status | Sample rows | Geography | Main caveat |
 |---|---|---|---|---|---|
 | [x] | [Madison, WI: building permit Construction Summary report](madison_permits.md) | Fetched | 5 | Street address. No parcel number or coordinates; the pipeline matches… | No ADU flag: ADUs come from keyword matching in descriptions |
-| [x] | [Pleasant Prairie, WI: issued permits (SmartGov detail report)](pleasant_prairie_permits.md) | Fetched | 5 | Site address and Kenosha County parcel number (format NN-N-NNN-NNN-NN… | No dwelling-unit field: units are calculated from the permit type |
 | [x] | [Sun Prairie, WI: submitted permits (Power BI report)](sun_prairie_permits.md) | Fetched | 5 | Street address and Dane County 12-digit parcel number, matched to V12… | Submission date only, no issue date; withdrawn, void and denied records add 0 units |
 | [x] | [Wisconsin V12 statewide parcels](wi_v12_parcels.md) | Fetched | 5 | Parcel polygons; LATITUDE and LONGITUDE give a point. | No year built and no dwelling count |
 | [x] | [Madison, WI: tax parcels](madison_parcels.md) | Fetched | 5 | Parcel. | Madison only |

@@ -255,8 +255,8 @@ def validate(c: dict, statewide: dict, areas: dict) -> dict:
     base = pd.read_csv(ROOT / "reference" / "housing_baseline_by_area.csv").groupby("area_id")[["annual_low", "annual_central"]].sum()
     short = [(aid, role) for aid, roles_v in c["areas"].items() for role in ROLES
              for x in roles_v[role]["total_b"] if float(base["annual_central"].get(aid, 0.0)) + x < -eps]
-    # Printed only since 2026-11-11 (owner: "combined is shelved"): TOD's measured 11-place timing has a slightly
-    # negative second year, which can take a small place below zero in that year.
+    # Printed only since 2026-11-11 (owner: "combined is shelved"): TOD's measured 11-place timing had a slightly
+    # negative second year, which could take a small place below zero in that year (smoothed, all positive, since 2026-12-15).
     print(f"FLAG (printed only): current-law homes plus the combined change below zero: {len(short)} place-year-roles"
           + (f" (e.g. {short[0][0]}, {short[0][1]})" if short else ""), flush=True)
     sign = all(not (x < -eps) or min(min(t, 0), min(pn, 0), min(pe, 0)) < 0

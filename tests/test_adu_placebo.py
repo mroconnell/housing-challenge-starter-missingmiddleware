@@ -62,6 +62,7 @@ class TestWindows(unittest.TestCase):
         pd.testing.assert_frame_equal(d1, d2)
 
 
+@unittest.skip("retired 2026-12-14 (owner): no Wisconsin permit data, coded rules or baseline in the main; see docs/adu/SEVEN_STATES_RERUN_RESULTS.md")
 class TestCommittedOutputs(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

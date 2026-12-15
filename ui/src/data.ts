@@ -1,3 +1,4 @@
+import type { Check } from "./checks";
 // Types for the static bundle written by scripts/build_ui_bundle.py, and the loader.
 // The browser never computes a forecast: it only selects, sums and formats bundle values.
 import type { Range90, SideLine } from "./range";
@@ -53,6 +54,8 @@ export interface StateData {
   baseline: {
     by_year: number[]; total: number; low_total: number; high_total: number; low_by_year: number[]; high_by_year: number[];
     bridge_2026: { low: number; central: number; high: number }; rate_per_1000_per_year: number; source: string;
+    /** false since 2026-12-14: no Wisconsin permit data, so no current-law baseline is subtracted (all zero). */
+    counted?: boolean;
   };
   scenarios: Scenario[];
   /** The Why tab's "In and out of the model" list: places the ADU rate is learned from, and those left out. */
@@ -176,6 +179,8 @@ export interface Evidence {
 export interface Bundle {
   manifest: Manifest; state: StateData; areas: AreasData; uncertainty: Uncertainty; pilots: Pilot[]; evidence: Evidence;
   unknown: UnknownRules; districts: Districts; forest: ForestWhere;
+  /** howsure.json: How sure's two tests, Hold Out Prediction and fake places (docs/shared/HOWSURE_TWO_TESTS_WORDING.md) */
+  howsure: { checks: Check[] };
   base: string;
 }
 
@@ -188,13 +193,13 @@ async function getJSON<T>(url: string): Promise<T> {
 export async function loadBundle(): Promise<Bundle> {
   const { run_id } = await getJSON<{ run_id: string }>("runs/latest.json");
   const base = `runs/${run_id}/`;
-  const [manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest] = await Promise.all([
+  const [manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest, howsure] = await Promise.all([
     getJSON<Manifest>(base + "manifest.json"), getJSON<StateData>(base + "state.json"), getJSON<AreasData>(base + "areas.json"),
     getJSON<Uncertainty>(base + "uncertainty.json"), getJSON<Pilot[]>(base + "pilots.json"), getJSON<Evidence>(base + "evidence.json"),
     getJSON<UnknownRules>(base + "unknown_rules.json"), getJSON<Districts>(base + "districts.json"),
-    getJSON<ForestWhere>(base + "where_forest.json"),
+    getJSON<ForestWhere>(base + "where_forest.json"), getJSON<{ checks: Check[] }>(base + "howsure.json"),
   ]);
-  return { manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest, base };
+  return { manifest, state, areas, uncertainty, pilots, evidence, unknown, districts, forest, howsure, base };
 }
 
 export const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);

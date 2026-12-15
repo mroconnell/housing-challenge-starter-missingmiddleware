@@ -11,10 +11,10 @@ export interface Range90 {
 }
 export interface SideLine { id: string; label: string; value?: number; low?: number; high?: number; note: string; where: "chart" | "howsure"; source?: string }
 
-/** The shared all-housing baseline (v5) central total for Wisconsin, Years 1–5: every reform's range ends are given
+/** The shared all-housing baseline (v6, Census only) central total for Wisconsin, Years 1–5: every reform's range ends are given
  *  as shares of it (spec rule 7). The ADU bundle does not carry it, so it is kept here and tested against
  *  reference/housing_baseline_statewide_by_year.csv (tests/test_uniform_range.py) and the TOD bundle. */
-export const ALL_HOUSING_BASELINE_2027_2031 = 125081;
+export const ALL_HOUSING_BASELINE_2027_2031 = 118148;
 
 export const BAND_COLOR = "#17644f";
 export const CURRENT_LAW_COLOR = "#4b5450";

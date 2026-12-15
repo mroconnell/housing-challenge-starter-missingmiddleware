@@ -1,0 +1,3 @@
+name,value,numerator,denominator,basis
+vacant_lot_share,0.049,,18,median vacant_share over the split cities in reference/madison_like_new_house_lot_split.csv (AQ-039)
+minneapolis_duplex_share,0.151,11.0,73,"Minneapolis counted ADUs 2021-2025 on a two-family (TFD) occupancy / all counted ADUs (CCS permits, classify_minneapolis)"

@@ -45,7 +45,7 @@ N_JOBS = 4               # owner rule: keep machine load reasonable
 SEED = 20261028
 ROBUST_SEEDS = (20261029, 20261030, 20261031, 20261032, 20261033)
 
-LAW_STATES = ("CA", "WA", "OR", "RI", "MA", "ME", "UT", "VT")
+LAW_STATES = ("CA", "WA", "OR", "RI", "MA", "ME", "UT")   # Vermont out (owner, 2026-12-10)
 TEST1_STATES = ("WA", "OR", "RI", "MA", "ME", "UT", "VT")
 TEST1_SERIES = {"WA": "WA_cities", "OR": "OR_cities", "RI": "RI_statewide", "MA": "MA_statewide",
                 "ME": "ME_statewide", "UT": "UT_mih", "VT": "VT_chittenden"}

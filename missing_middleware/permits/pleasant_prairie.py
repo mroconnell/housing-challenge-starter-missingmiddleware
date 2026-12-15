@@ -155,6 +155,8 @@ class _ExagoSession:
 
 def fetch_permits(raw_dir: Path, years: list[int], today: date | None = None, refresh: bool = False,
                   log=print) -> dict:
+    # Dropped (owner 2026-12-11): robots.txt on the SmartGov portal disallows /Public/ReportsView.
+    raise RuntimeError("Pleasant Prairie is not fetched: its portal's robots.txt disallows /Public/ReportsView")
     """One gzip RTF per issue year (Jan 1 .. Dec 31, or today) plus manifest.json."""
     today = today or date.today()
     raw_dir.mkdir(parents=True, exist_ok=True)
