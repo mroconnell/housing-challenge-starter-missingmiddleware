@@ -40,4 +40,4 @@ Units throughout: ADU permits in Wisconsin over Years 1–5 (2027–2031). Every
 
 The two framings differ by 786, about 7% of the typical figure. The adopted model and "version N minus 786" agree to within 15 permits.
 
-**Baseline.** If a framing that uses the all-housing baseline reaches a screen, it uses whichever shared baseline is live then (v5 is 125,081; a rebuild is pending).
+**Baseline.** If a framing that uses the all-housing baseline reaches a screen, it uses whichever shared baseline is live then (v6, live since 2026-12-14, is 118,148; v5 was 125,081).
