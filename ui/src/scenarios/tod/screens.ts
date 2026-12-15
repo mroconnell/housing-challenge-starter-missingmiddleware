@@ -587,7 +587,7 @@ export function brief(b: TodBundle, main: HTMLElement): void {
     <header class="brief-head">
       <p class="eyebrow">Policy brief · Wisconsin · transit-oriented density</p>
       <h1 id="tod-brief-h" data-testid="brief-headline">A statewide transit-oriented density law could add ${num(s.range90.low)} to ${num(s.range90.high)} homes permitted near major transit stops over Years 1–5 (projected range, 90%)</h1>
-      <p class="brief-sub">On top of about ${int(s.baseline.total)} expected there without the law. Comparison scenarios: ${s.side_lines.map((x) => `${esc(lcFirst(x.label))}, ${sideValue(x)}`).join("; ")}. ${esc(s.range90.coverage)}</p>
+      <p class="brief-sub">On top of about ${int(s.baseline.total)} expected there without the law. Comparison scenarios: ${s.side_lines.filter((x) => x.where === "chart").map((x) => `${esc(lcFirst(x.label))}, ${sideValue(x)}`).join("; ")}. ${esc(s.range90.coverage)}</p>
     </header>
     ${estimateCardHTML("tod", s.range90, "extra homes permitted near transit")}
     <h2>What the law does</h2>
@@ -597,7 +597,7 @@ export function brief(b: TodBundle, main: HTMLElement): void {
       <thead><tr><th scope="col">Item</th><th scope="col">What it is</th><th scope="col" class="num">Homes, Years 1–5</th></tr></thead>
       <tbody><tr><th scope="row">Current law</th><td>Each place's 2023–2025 permits, share near stops</td><td class="num">${int(s.baseline.total)}</td></tr>
       <tr><th scope="row">Extra with the law: projected range</th><td>${esc(s.range90.method)}</td><td class="num">${num(s.range90.low)} to ${num(s.range90.high)}</td></tr>
-      ${s.side_lines.map((x) => `<tr><th scope="row">Comparison scenario: ${esc(x.label)}</th><td>${esc(x.note)}</td><td class="num">${sideValue(x)}</td></tr>`).join("")}</tbody></table></div>
+      ${s.side_lines.filter((x) => x.where === "chart").map((x) => `<tr><th scope="row">Comparison scenario: ${esc(x.label)}</th><td>${esc(x.note)}</td><td class="num">${sideValue(x)}</td></tr>`).join("")}</tbody></table></div>
     <p class="small">The projected range by year, Years 1–5: ${s.range90.years.map((y) => `${int(y.low)} to ${int(y.high)}`).join("; ")}. ${esc(s.range90.coverage)} These are homes in issued permits, not completed homes.</p>
     <p class="small" data-testid="brief-shared">${sharedLine(b)} Reforms overlap, so their extra homes are never added together.</p>
     <h2>Where</h2>

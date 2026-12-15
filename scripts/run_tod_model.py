@@ -4,7 +4,7 @@ docs/tod/MODEL.md and docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md).
     uv run python scripts/run_tod_model.py            # rebuilds the lot layer (a few minutes)
     uv run python scripts/run_tod_model.py --cached   # reuses data/processed/tod_model/lots.parquet
 
-In:  reference/tod_near_stop_homes_by_muni.csv, housing_baseline_by_area.csv, housing_baseline_sensitivity_published.csv,
+In:  reference/tod_near_stop_homes_by_muni.csv, housing_baseline_by_area.csv,
      adu_model_district_crosswalk.csv, tod_case_estimates.csv, tod_case_rates_by_year.csv, tod_first_year_check.csv,
      tod_optiond_line.csv (central row from tod_run_2026-12-11_headline.csv, set 1), tod_statewide_land_scale.csv (placement), tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
      raw (git-ignored): the station-area parcel outlines (V12, Milwaukee MPROP, Madison parcels) and 2020 census blocks,
@@ -489,16 +489,8 @@ def run_net_sizing(L: pd.DataFrame, muni: pd.DataFrame, cp: dict, baseline: pd.D
         for r0 in [r for r in sens if r["sensitivity"] == "main"]:
             sens.append({**r0, "group": "baseline_only", "sensitivity": tag, "description": f"{tag.replace('_', ' ')} (all-housing baseline v4)",
                          "baseline_near_stops_2027_2031": float(g[col].sum())})
-    # Census as published for Milwaukee city: the baseline units the Census file misses, all in Milwaukee city, x its
-    # near-stop share
-    pub = pd.read_csv(REFERENCE / "housing_baseline_sensitivity_published.csv")
-    sw = baseline.groupby("structure_type")[["five_year_low", "five_year_central", "five_year_high"]].sum()
-    diff = sw["five_year_central"].sum() - pub[pub.structure_type.isin(sw.index)].central.sum()
-    mke_share = float(muni.set_index("area_id").loc["muni:5507953000"].share_near_main)
-    census = float(net.drop_duplicates("area_id").baseline_near_central_2027_2031.sum()) - diff * mke_share
-    for r0 in [r for r in sens if r["sensitivity"] == "main"]:
-        sens.append({**r0, "group": "baseline_only", "sensitivity": "census_as_published",
-                     "description": "Census as published for Milwaukee city", "baseline_near_stops_2027_2031": census})
+    # The former "Census as published for Milwaukee city" what-if is gone (2026-12-15): under baseline v6 the main case
+    # is Census as published, so it equalled the main case (60.6 near-stop homes either way).
     out = pd.DataFrame(sens)
     write(out.round(4), "tod_model_sensitivities.csv")
 

@@ -72,7 +72,8 @@ class TestTodRange(unittest.TestCase):
             v = tab.loc[line, "extra_homes_2027_2031"]
             self.assertAlmostEqual(got[k]["value"], v, delta=0.05)
             self.assertEqual(round(got[k]["value"]), shown)
-            self.assertEqual(got[k]["where"], "chart")
+            # the two 2x2 readings use opening years coded from agency pages: How sure checks (audit 2026-12-15)
+            self.assertEqual(got[k]["where"], "howsure" if k.startswith("new_lines") else "chart", k)
             self.assertTrue(got[k]["label"] and got[k]["note"])
         self.assertEqual(got["average"]["label"], "Average district place, 11 places (the former central)")
 
