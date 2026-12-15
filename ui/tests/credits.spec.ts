@@ -26,9 +26,7 @@ test("every footer links to the credits page", async ({ page }) => {
     await page.goto(url);
     await expect(page.getByTestId("foot-credits").first()).toBeVisible();
   }
-  // click from a settled reform page ("#/wisconsin-today" is greyed and redirects, which can race the click)
-  await page.goto("#/tod/summary");
-  await expect(page.locator("main h1").first()).toBeVisible();
+  // a click while a reform's data are still loading must still open the credits page (a late load drew over it)
   await page.getByTestId("foot-credits").first().click();
   await expect(page.getByTestId("credits")).toBeVisible();
 });

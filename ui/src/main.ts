@@ -171,10 +171,13 @@ function envFor(entry: ReformEntry): ShellEnv {
   };
 }
 
-async function activate(id: string): Promise<Active> {
+/** Load and mount a reform. Returns null, mounting nothing, if the address changed while its data loaded (e.g. a click
+ *  on the footer's Data credits link), so a late load never draws over the page the visitor moved to. */
+async function activate(id: string, stillWanted: () => boolean): Promise<Active | null> {
   const entry = reformEntry(id)!;
   const mod = moduleFor(entry);
   const data = await dataFor(entry, mod);
+  if (!stillWanted()) return null;
   const env = envFor(entry);
   active?.m.leave?.();
   const m = mod.mount(env, data);
@@ -323,7 +326,10 @@ async function route(keepFocus = false): Promise<void> {
   const { reform, path: rawPath, params } = parse();
   let switched = false;
   if (!active || active.entry.id !== reform || moduleFor(active.entry) !== active.mod) {
-    active = await activate(reform);
+    const hash0 = location.hash;
+    const a = await activate(reform, () => location.hash === hash0);
+    if (!a) return;   // the visitor moved on while the data loaded; that address's own route() draws the page
+    active = a;
     switched = true;
   }
   const { entry, m } = active;
