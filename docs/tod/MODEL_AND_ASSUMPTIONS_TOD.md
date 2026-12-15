@@ -102,6 +102,11 @@ All data are fetched by script, with the source, date, size and checksum recorde
     - Chicago's Cook County codes were removed because their only source refuses scripts (the Assessor's class definitions, HTTP 403).
     - Removing them changed no number: no listed Chicago lot within ¼ mile had 100 or more new homes (`docs/tod/SCRIPTED_ONLY_RERUN_PLAN_2026-12-14.md` on branch `tod-scripted-check`).
   - Privacy: no parcel or permit numbers are committed.
+- **Reform dates:** `reference/tod_reform_dates.csv` gives each of the 11 places' reform year, which date it is (passage, adoption or effective), and its source.
+  - Every row cites the ordinance or council record. Four also cite published research.
+  - New York, Philadelphia and Denver dates are read by script from the cities' own zoning layers.
+  - A test checks that the years in the code match the table.
+  - Full notes: `docs/tod/TOD_LAW_DATES_SOURCES.md`.
 
 ## 4. Methodological approach
 
