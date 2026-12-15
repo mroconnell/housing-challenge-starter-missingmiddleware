@@ -32,6 +32,13 @@ from missing_middleware.model import engine as e
 from missing_middleware.model.params import area_levels_spec, area_paths, madison_floor
 from missing_middleware.paths import PROCESSED, REFERENCE, ROOT, processed_dir
 
+# Share of today's ADUs already inside the Census permit counts behind the all-housing baseline. Our California HCD vs
+# Census BPS check (docs/gate2/CA_COMPARISON_DATA.md, B1) does not identify it statewide: 0 to about 0.5. The owner
+# chose 0.42 as a stated, arbitrary assumption (2026-12-15: "a great place to arbitrarily pick a number and state the
+# rationale"); 0.42 is the B1 estimate with its zero-ADU baseline from places of 10,000+ one-unit homes.
+BPS_ADU_SHARE = 0.42
+BPS_ADU_SHARE_RANGE = (0.0, 0.5)
+
 PARAMS = REFERENCE / "adu_model_params.json"
 PATH_COLS = {"lower": "engine_lower", "central": "engine_central", "upper": "engine_upper_tau90"}
 
@@ -415,6 +422,24 @@ def main():
         "coded rules of 37 places, both removed from the main numbers. The result counts extra ADUs over today instead "
         "of all ADUs the law produces.", "engine", "statewide model", t,
         "engine on data/processed/model_baseline/engine_areas_today.parquet", baseline=b)
+    # Overlap with the all-housing baseline (owner, 2026-12-15): the Census permit counts behind that baseline already
+    # hold part of today's ADUs. Share: BPS_ADU_SHARE, a chosen assumption (range 0 to 0.5 stated). The overlap scales
+    # the engine's floored minus-today difference (main - minus-today, per path), not the raw baseline (audit).
+    sh, (s_lo, s_hi) = BPS_ADU_SHARE, BPS_ADU_SHARE_RANGE
+    gap = {p: main_t[p] - t[p] for p in ("lower", "central", "upper")}
+    add(f"minus ADUs already in Census permit counts ({sh:.0%} of today's, a chosen assumption)", "statewide addition",
+        f"The all-housing baseline comes from Census permit counts, which already hold some of the ADUs Wisconsin "
+        f"permits today. How many is not known: in California, 2018-2025, between none and about half of ADUs appear "
+        f"in those counts, varying by city, and Wisconsin permit offices' practice is unknown. We assume {sh:.0%}, a "
+        f"judgment call within that range. This case removes {sh:.0%} of today's ADUs ({gap['central']:,.0f} over "
+        f"Years 1-5 net, from Wisconsin permit data) so the ADU line can be added to the baseline without counting them "
+        f"twice. From {s_lo:.0%} to {s_hi:.0%}: {main_t['central'] - s_hi * gap['central']:,.0f} to "
+        f"{main_t['central'] - s_lo * gap['central']:,.0f}. Source: our comparison of California HCD Table A2 ADU "
+        f"permits with Census Building Permits Survey counts for the same places (docs/gate2/CA_COMPARISON_DATA.md, "
+        f"section B1; scripts/build_ca_comparison_data.py).", "arithmetic",
+        "statewide model", {p: main_t[p] - sh * gap[p] for p in gap},
+        "main minus 0.42 x (main - minus-today case); share: owner's assumption 2026-12-15 within the 0 to 0.5 of "
+        "docs/gate2/CA_COMPARISON_DATA.md B1", baseline=b)
     sdf = pd.DataFrame(sens)
     sdf.to_csv(REFERENCE / "adu_model_sensitivities.csv", index=False)
 

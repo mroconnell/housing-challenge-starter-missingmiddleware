@@ -14,7 +14,7 @@ const CASES: Case[] = [
     const d = await run(page, "runs/");
     const st = await get(page, `${d}state.json`), u = await get(page, `${d}uncertainty.json`);
     return { pivot: st.scenarios.find((s: { id: string }) => s.id === "central").additional_total,
-      original: u.sensitivity_cases.filter((c: { id: string; group: string }) => c.group === "addition" && c.id !== "adopted-model--the-scenarios").map((c: { id: string }) => c.id) };
+      original: u.sensitivity_cases.filter((c: { id: string; group: string }) => c.group === "addition" && c.id !== "adopted-model--the-scenarios" && c.id !== "minus-adus-already-in-census-permit-coun").map((c: { id: string }) => c.id) };
   } },
   { name: "TOD", url: "#/tod/how-sure", prefix: "tod", pivotWords: "(the 11-place average)", expected: async (page) => {
     const d = await run(page, "scenarios/tod/runs/");
@@ -114,8 +114,10 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   // the corrected range is a bar from its low to its high, not a dot
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:bias_corrected"] .vs-span')).toHaveCount(1);
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:bias_corrected"] .vs-dot')).toHaveCount(0);
-  // counts: 2 former rows (California's cities, minus today's ADUs) + 5 side lines in Other ways
-  expect(other).toHaveLength(7);
+  // counts: 2 former rows (California's cities, minus today's ADUs) + 6 side lines in Other ways (the overlap with
+  // the all-housing baseline: 42% assumed, owner 2026-12-15)
+  expect(other).toHaveLength(8);
+  await expect(page.getByTestId("adu-other").locator('[data-whatif="side:minus_overlap"]')).toContainText("13,318");
   await page.getByTestId("adu-other").getByText("Show as a table").click();
   await expect(page.getByTestId("adu-other-table")).toContainText("uses the Wisconsin permit data and coded rules removed from the main");
   await expect(page.getByTestId("adu-other-table")).toContainText("post hoc");
