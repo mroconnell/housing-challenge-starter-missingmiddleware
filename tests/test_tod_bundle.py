@@ -165,7 +165,7 @@ class TestTodBundle(unittest.TestCase):
         # AQ-075 (owner 2026-11-03 11:52): upper = the average district place scaled to 15%; the 2x2 lines are what-ifs
         self.assertTrue(lab["strong"].startswith("Upper: the average district place, scaled up to 15%"))
         tot = {s["id"]: s["additional_total"] for s in self.sw["scenarios"]}
-        for k, v in (("little", 3958.0), ("typical", 10229.9), ("strong", 12714.2)):
+        for k, v in (("little", 3984.1), ("typical", 10297.5), ("strong", 12798.1)):  # land scale 1.2350 (2026-12-14)
             self.assertAlmostEqual(tot[k], v, delta=0.05)
 
     def test_eau_claire_pilot_adds_nothing(self):
@@ -203,9 +203,9 @@ class TestTodBundle(unittest.TestCase):
         self.assertEqual(len(rows), 17)
         # AQ-075: the upper bar is the scaled average (12,714 on set 1 since 2026-12-14; was 12,521); the 2x2 readings are current what-ifs
         byid = {x["id"]: x for x in rows}
-        self.assertAlmostEqual(byid["main:strong"]["extra"], 12714.2, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 9003.5, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 16984.7, delta=0.1)
+        self.assertAlmostEqual(byid["main:strong"]["extra"], 12798.1, delta=0.1)  # land scale 1.2350 (was 12,714.2)
+        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 9062.9, delta=0.1)
+        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 17096.8, delta=0.1)
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)

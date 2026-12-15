@@ -33,10 +33,11 @@ class TestTodRange(unittest.TestCase):
         # the counted study-set run of 2026-12-11, set 1 (11 original places, shared city draw; owner 2026-12-14)
         fk = pd.read_csv(REF / "tod_run_2026-12-11_fake_stops.csv")
         m = fk[(fk["job"] == "set1_shared_main") & (fk["slots_version"] == "all slots (Austin borrowed)")].iloc[0]
-        self.assertEqual(round(self.R["low"]), 3830)
-        self.assertEqual(round(self.R["high"]), 16745)
-        self.assertAlmostEqual(self.R["low"], m["range_low_wi_homes"], delta=0.1)
-        self.assertAlmostEqual(self.R["high"], m["range_high_wi_homes"], delta=0.1)
+        # land scale 1.2350 since 2026-12-14 (was 3,830 to 16,745 at the run's 1.2269)
+        self.assertEqual(round(self.R["low"]), 3855)
+        self.assertEqual(round(self.R["high"]), 16855)
+        self.assertAlmostEqual(self.R["low"], m["range_low_wi_homes"] * SR.land_ratio(), delta=0.1)
+        self.assertAlmostEqual(self.R["high"], m["range_high_wi_homes"] * SR.land_ratio(), delta=0.1)
         # middle-housing style: real minus the fake 95th / 5th percentile, times the central's factor
         f = m["range_low_wi_homes"] / (m["real_per_100_acres_year"] - m["fake_p95"])
         self.assertAlmostEqual(f, m["real_wi_homes"] / m["real_per_100_acres_year"], places=6)
@@ -60,10 +61,10 @@ class TestTodRange(unittest.TestCase):
         self.assertAlmostEqual(sum(y["high"] for y in self.R["years"]), self.R["high"], delta=0.1)
 
     def test_side_lines_match_reference(self):
-        want = {"average": ("tod_optiond_line.csv", "optiond_average", 10230), "edge": ("tod_causal_lines.csv", "causal_lower_edge", 3958),
-                "scaled15": ("tod_causal_lines.csv", "upper_average_scaled_15", 12714),
-                "new_lines_2x2": ("tod_causal_lines.csv", "causal_upper_2x2", 13451),
-                "new_lines_trend": ("tod_causal_lines.csv", "whatif_2x2_trend_adjusted", 5624)}
+        want = {"average": ("tod_optiond_line.csv", "optiond_average", 10298), "edge": ("tod_causal_lines.csv", "causal_lower_edge", 3984),
+                "scaled15": ("tod_causal_lines.csv", "upper_average_scaled_15", 12798),
+                "new_lines_2x2": ("tod_causal_lines.csv", "causal_upper_2x2", 13539),
+                "new_lines_trend": ("tod_causal_lines.csv", "whatif_2x2_trend_adjusted", 5661)}
         got = {s["id"]: s for s in self.sw["side_lines"]}
         self.assertEqual(list(got), list(want))
         for k, (f, line, shown) in want.items():

@@ -28,7 +28,7 @@ class TestIntroSources(unittest.TestCase):
 
     def test_tod_range(self):
         r = json.loads((latest(PUB / "scenarios" / "tod" / "runs") / "statewide.json").read_text())["range90"]
-        self.assertEqual((round(r["low"]), round(r["high"])), (3830, 16745))  # study-set run 2026-12-11, set 1 (was 4184, 16288)
+        self.assertEqual((round(r["low"]), round(r["high"])), (3855, 16855))  # study-set run 2026-12-11, set 1, land scale 1.2350 (2026-12-14; was 3830, 16745; before that 4184, 16288)
 
     def test_parking_range(self):
         base = latest(PUB / "scenarios" / "parking" / "runs")
