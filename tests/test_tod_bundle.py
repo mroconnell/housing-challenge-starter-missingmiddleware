@@ -335,3 +335,15 @@ class TestTodAuditCleanup(unittest.TestCase):
         ids = [r["id"] for g in self.hs["groups"] for r in g["rows"]]
         self.assertNotIn("census_as_published", ids)
         self.assertNotIn("property", json.dumps(self.hs["trace"]))
+
+    def test_how_sure_home_counts_read_the_causal_lines_file(self):
+        # 2026-12-15: two How sure texts had stale hard-coded or old-scale counts (5,300 and 5,624)
+        cl = SR.causal_table()
+        n = lambda v: f"{int(float(v) + 0.5):,}".replace("-", "\u2212")  # noqa: E731
+        card = next(c["text"] for c in self.hs["cannot_tell"] if c["title"] == "How much comes from the new lines themselves")
+        for line in ("beside_transit_alone", "beside_line_age_m3", "causal_upper_2x2", "whatif_2x2_trend_adjusted"):
+            self.assertIn(n(cl.loc[line, "extra_homes_2027_2031"]), card, line)
+        ta = next(r["text"] for g in self.hs["groups"] for r in g["rows"] if r["id"] == "upper_2x2_trend_adjusted")
+        t = cl.loc["whatif_2x2_trend_adjusted"]
+        for c in ("extra_homes_2027_2031", "range_low", "range_high", "loo_low", "loo_high"):
+            self.assertIn(n(t[c]), ta, c)

@@ -140,10 +140,13 @@ def trend_adjusted_text() -> str:
     fk = pt[(pt.version == "fake, same places") & (pt["row"] == "effect") & (pt["name"] == "law_near_new_lines")].iloc[0]
     ta = pt[(pt.version == "trend-adjusted") & (pt["row"] == "upper")].iloc[0]
     n = lambda v: f"{whole(v):,}".replace("-", "−")  # noqa: E731
+    # Wisconsin numbers from reference/tod_causal_lines.csv, which rescales the T2b-PT file to the current land scale
+    # (the T2b-PT file's own Wisconsin columns use its run's scale; they read 5,624 before this fix, 2026-12-15)
+    cl = SR.causal_table().loc["whatif_2x2_trend_adjusted"]
     return (f"The before-reform check failed. Rezoned stops on new lines were already gaining {fk.value:.1f} extra new homes per 100 lot "
             f"acres a year before any reform (90% range {fk.lo90:.1f} to {fk.hi90:.1f}). Taking that out leaves {ta.value:.1f} a year: "
-            f"about {n(ta.wisconsin)} homes over Years 1–5 (90% range {n(ta.wisconsin_lo90)} to {n(ta.wisconsin_hi90)}; "
-            f"leaving out one place at a time, {n(ta.wisconsin_loo_low)} to {n(ta.wisconsin_loo_high)}).")
+            f"about {n(cl.extra_homes_2027_2031)} homes over Years 1–5 (90% range {n(cl.range_low)} to {n(cl.range_high)}; "
+            f"leaving out one place at a time, {n(cl.loo_low)} to {n(cl.loo_high)}).")
 # The modelled law (AQ-071). Wording by the owner, 2026-12-15 14:42 UTC: "'rail and rapid-bus stations' become 'rail,
 # streetcar and commuter rail stations' works ... the word 'qualifying' might be important here so it's not an abandoned
 # rail station. Option A works but maybe we should say 'over 15%'" (earlier, 2026-12-14: "let's call it 85 feet
@@ -746,7 +749,7 @@ def build_howsure(sw: dict, areas: dict) -> dict:
         {"title": "Whether a bigger district adds proportionally more",
          "text": "The places' districts averaged about 12% of the lots and 18% of the lot acres within ¼ mile; the law asks for over 15% of the lot acres. The central line does not scale it. Among the 11 places the effect fell as the district share grew, so scaling up (the upper line, " + f"{whole(_cl.loc['upper_average_scaled_15', 'extra_homes_2027_2031']):,}" + ") leans on the smallest districts."},
         {"title": "How much comes from the new lines themselves",
-         "text": "Stops on new lines gained about 18 extra homes per 100 lot acres a year with no rezoning (about 5,300 homes in Wisconsin over five years). That belongs to current law, not the law. Compared only with stops on lines of a similar age, the central falls to about "
+         "text": "Stops on new lines gained about 18 extra homes per 100 lot acres a year with no rezoning (about " + f"{whole(_cl.loc['beside_transit_alone', 'extra_homes_2027_2031']):,}" + " homes in Wisconsin over five years). That belongs to current law, not the law. Compared only with stops on lines of a similar age, the central falls to about "
                  f"{whole(_cl.loc['beside_line_age_m3', 'extra_homes_2027_2031']):,} (a check: some opening years coded from agency pages). "
                  f"Rezoned stops on new lines were already gaining faster before any reform, so the new-lines reading ({whole(_cl.loc['causal_upper_2x2', 'extra_homes_2027_2031']):,}) "
                  f"shrinks to about {whole(_cl.loc['whatif_2x2_trend_adjusted', 'extra_homes_2027_2031']):,} once that is taken out. Massachusetts' district law shows no rise in its first year, and in Los Angeles a bigger density bonus at the tier lines did not add building."},
