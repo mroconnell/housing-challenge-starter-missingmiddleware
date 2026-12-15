@@ -1,6 +1,6 @@
 {
   "source_id": "pa_pasda_parcels",
-  "fetched_at": "2026-12-14T20:20:28+00:00",
+  "fetched_at": "2026-12-15T19:24:28+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 12,
@@ -36,8 +36,8 @@
     },
     "AlleghenyCounty": {
       "layer_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/AlleghenyCounty/MapServer/25",
-      "layer_name": "Allegheny County Parcels 202612",
-      "record_count": 587066,
+      "layer_name": "Allegheny County Parcels 20261214",
+      "record_count": 587069,
       "last_edit_date": null,
       "field_names": [
         "Shape",
@@ -183,8 +183,8 @@
     },
     "LancasterCounty": {
       "layer_url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/LancasterCounty/MapServer/21",
-      "layer_name": "Lancaster County Parcels 202609",
-      "record_count": 188990,
+      "layer_name": "Lancaster County Parcels 202612",
+      "record_count": 189197,
       "last_edit_date": null,
       "field_names": [
         "OBJECTID",
@@ -920,12 +920,12 @@
       11,
       11,
       5,
-      8
+      9
     ],
     "simplified": null,
     "file": "data/sample/geo/pa_pasda_parcels.geojson",
     "features": 6,
-    "bytes": 3210,
+    "bytes": 3212,
     "vertices_per_feature": [
       5,
       5,

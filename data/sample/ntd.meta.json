@@ -1,6 +1,6 @@
 {
   "source_id": "ntd",
-  "fetched_at": "2026-12-14T20:19:52+00:00",
+  "fetched_at": "2026-12-15T19:24:13+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -416,15 +416,15 @@
       "updated_at": "2026-12-08T12:59:55.000Z"
     },
     {
-      "id": "bdfq-b7s4",
-      "name": "National Fatality Summary",
-      "type": "filter",
-      "updated_at": "2026-12-08T13:02:31.000Z"
-    },
-    {
       "id": "k22y-bc83",
       "name": "Security Event Rates, Top 25 UZAs",
       "type": "dataset",
+      "updated_at": "2026-12-08T13:02:31.000Z"
+    },
+    {
+      "id": "bdfq-b7s4",
+      "name": "National Fatality Summary",
+      "type": "filter",
       "updated_at": "2026-12-08T13:02:31.000Z"
     },
     {
@@ -494,16 +494,16 @@
       "updated_at": "2025-09-08T19:31:27.000Z"
     },
     {
-      "id": "k9se-yvyg",
-      "name": "2025 NTD Annual Data - Transit Stations",
-      "type": "dataset",
-      "updated_at": "2026-12-04T17:43:43.000Z"
-    },
-    {
       "id": "xne5-u6c5",
       "name": "2024 NTD Annual Data - Facility Inventory",
       "type": "dataset",
       "updated_at": "2026-02-24T14:04:38.000Z"
+    },
+    {
+      "id": "k9se-yvyg",
+      "name": "2025 NTD Annual Data - Transit Stations",
+      "type": "dataset",
+      "updated_at": "2026-12-04T17:43:43.000Z"
     },
     {
       "id": "8rr7-fd8y",

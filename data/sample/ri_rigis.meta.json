@@ -1,6 +1,6 @@
 {
   "source_id": "ri_rigis",
-  "fetched_at": "2026-12-14T20:20:43+00:00",
+  "fetched_at": "2026-12-15T19:24:48+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -79,6 +79,14 @@
       "modified": "2025-11-05"
     },
     {
+      "id": "af22130a825e4299822e67480cf0aa10",
+      "title": "Land Use and Land Cover (2020)",
+      "type": "Feature Service",
+      "url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/PLAN_Land_Cover_Use_2020_spf/FeatureServer",
+      "owner": "URIEDC_RIGIS",
+      "modified": "2026-06-04"
+    },
+    {
       "id": "2f948eea97b04e7cafd5e62fd3001b59",
       "title": "Land Use and Land Cover (2011)",
       "type": "Feature Service",
@@ -93,14 +101,6 @@
       "url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/PLAN_Land_Cover_Use_1995_spf/FeatureServer",
       "owner": "URIEDC_RIGIS",
       "modified": "2025-11-05"
-    },
-    {
-      "id": "af22130a825e4299822e67480cf0aa10",
-      "title": "Land Use and Land Cover (2020)",
-      "type": "Feature Service",
-      "url": "https://services2.arcgis.com/S8zZg9pg23JUEexQ/arcgis/rest/services/PLAN_Land_Cover_Use_2020_spf/FeatureServer",
-      "owner": "URIEDC_RIGIS",
-      "modified": "2026-06-04"
     },
     {
       "id": "7e032247d1974c919952e9d39a83dbb6",
