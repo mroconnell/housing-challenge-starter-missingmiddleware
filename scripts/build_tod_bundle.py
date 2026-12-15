@@ -431,8 +431,8 @@ def build_range90(sw: dict) -> tuple[dict, list]:
     lo_tot, hi_tot = h["range_low"], h["range_high"]
     typ = next(x for x in sw["scenarios"] if x["id"] == "typical")
     shares = [v / sum(typ["by_year"]) for v in typ["by_year"]]
-    # Each end of the range follows the yearly shares (the 11 places' build-up, owner 2026-11-11), so each year's low and
-    # high add up to the five-year ends. Year 2's share is negative as measured, so there its low end is above its high end.
+    # Each end of the range follows the yearly shares (the smoothed build-up, owner 2026-12-15), so each year's low and
+    # high add up to the five-year ends.
     years = [{"year": y, "low": r(lo_tot * sh, 2), "high": r(hi_tot * sh, 2)} for y, sh in zip(YEARS, shares)]
     k = lambda v: f"{whole(v):,}"  # noqa: E731
     n_at, n_sets = h["fake_sets_at_or_above"], h["fake_sets"]
@@ -693,7 +693,7 @@ def build_howsure(sw: dict, areas: dict) -> dict:
         {"part": "That those results carry over to Wisconsin", "status": "assumed",
          "text": "No Wisconsin outcome has tested the sizing. The training cities chose their district land, often land builders already wanted; Wisconsin's district is modelled as spread at random over the ¼-mile land, and a mandate may do less than a city's own choice. A check near Milwaukee's streetcar, with no rezoning, found building rose about as much as in a typical reform place, so quarter-mile gains of that size can happen without zoning changes."},
         {"part": "Timing over Years 1–5", "status": "calculated",
-         "text": "Every line follows the yearly build-up measured across the same 11 places behind the range (their average effect in each of the first five years after reform). The second year dips slightly below zero, as measured."},
+         "text": "Every line follows a smooth S-shaped build-up fitted to the same places' yearly effects in the first five years after reform: about 3%, 12%, 37%, 36% and 12% of the five-year total in Years 1–5. It beat the measured year-by-year shares, an even split and a straight-line rise at predicting places it had not seen. It was chosen after the measured shares were seen. Timing only: the five-year totals are unchanged."},
         {"part": "Where homes land", "status": "assumed",
          "text": f"The district is spread at random over the land within ¼ mile of rail, streetcar and commuter rail stations, so each place gets the statewide homes in proportion to its lot acres there. Milwaukee gets {round(coded_typ / tot_typ * 100)}% of the central line's homes (The Hop); Kenosha (its streetcar and Metra station) gets the rest. Madison has no qualifying station."},
         {"part": "Split into legislative districts", "status": "assumed",

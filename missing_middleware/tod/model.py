@@ -259,6 +259,16 @@ def timing_from_yearly_effects(values: Sequence[float]) -> tuple[float, ...]:
     return tuple(float(x) for x in v / v.sum())
 
 
+def timing_logistic(m: float, s: float) -> tuple[float, ...]:
+    """Yearly shares from a logistic build-up (docs/tod/SMOOTH_RAMP_PLAN_2026-12-15.md, candidate (c)):
+    p_k = [L(k) - L(k-1)] / [L(5) - L(0)], L(t) = 1 / (1 + exp(-(t - m) / s)); m = midpoint year, s = spread in years."""
+    if not (np.isfinite(m) and np.isfinite(s) and s > 0):
+        raise ValueError("need a finite midpoint and a positive spread")
+    L = 1.0 / (1.0 + np.exp(-(np.arange(0, len(YEARS) + 1, dtype=float) - m) / s))
+    d = np.diff(L) / (L[-1] - L[0])
+    return tuple(float(x) for x in d / d.sum())
+
+
 def timing_from_ramp(ramp: Sequence[float]) -> tuple[float, ...]:
     """The New York pooled ramp (mean 1) as yearly shares of a five-year total."""
     return timing_from_profile(ramp)
