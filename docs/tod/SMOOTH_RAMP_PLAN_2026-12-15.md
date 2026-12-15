@@ -66,16 +66,30 @@ Each gives five yearly shares p1 … p5 that sum to 1.
 - Also reported, not used to pick: root mean squared error, and each place's error.
 
 **Pick rule.**
-- The lowest score wins.
+- The lowest score (absolute MSE) wins.
 - Ties: any candidate within 5% of the lowest score counts as tied.
+- The 5% band is a convention, not a statistical test.
+- It is 5% of the MSE (squared units): about 2.5% in RMSE.
 - Among tied candidates, the simplest wins.
 - Simplicity order: (a) even < (b) straight line < (c) logistic < (d) measured.
+
+**Report-only checks (do not change the pick).**
+Seattle and Denver dominate the absolute MSE, so two checks are reported:
+- **Drop one place.** Remove each of the 10 places in turn from the whole set.
+  Rerun the full leave-one-out test on the other 9. Report whether the winner changes.
+- **Share-scale score.** Each place's yearly errors divided by |S|
+  (the size of its own five-year sum), then squared and averaged over 10 × 5.
+  So every place counts on the scale of its own shares. Report its winner.
+
+Audit fixes added 2026-12-15, before any score (audit of e5af2679).
 
 ## Applying the winner
 
 - (a) or (b): their fixed shares.
 - (c): refit m and s on all 10 places, with the same grid and loss.
-- (d): no change (the current 11-row place-equal shares stay).
+- (d): no change. The tool keeps its current 11-row place-equal shares
+  (Seattle's two stations counted as two rows), even though the test used
+  the 10-place version (Seattle as one). Stated now, before scoring.
 - The winner replaces `timing_11` in `scripts/run_tod_model.py`
   (`eleven_place_build_up()`), so it applies wherever `timing_11` is used now.
 - New script: `scripts/run_tod_smooth_ramp_check.py`.
