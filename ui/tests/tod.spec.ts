@@ -53,8 +53,9 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await expect(tod.getByTestId("stock-homes")).toHaveText(fmt(sw.stock_homes));
   await expect(tod.getByTestId("baseline-total")).toHaveText(fmt(sw.baseline.total));
   await expect(tod.getByTestId("acs-homes")).toHaveText(fmt(sw.acs_homes));
-  // option D (AQ-071): the law is a by-right district on 15% of the land within ¼ mile of rail and rapid stops
-  await expect(page.getByTestId("law-district")).toContainText("15%");
+  // option D (AQ-071): the law is a by-right district on over 15% of the land within ¼ mile of qualifying rail,
+  // streetcar and commuter rail stations (owner's wording, 2026-12-15)
+  await expect(page.getByTestId("law-district")).toContainText("How much: over 15% of the lot acres there.");
   await expect(page.getByTestId("law-district")).toContainText(sw.district.text);
   // the owner's wording (2026-12-14): 85 ft (7 stories), no parking minimums; the studied places cut parking too
   await expect(page.getByTestId("law-district")).toContainText("up to 85 ft (7 stories)");
@@ -89,7 +90,7 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   for (const m of b.areas.metros) await expect(page.getByTestId("metro-table")).toContainText(fmt(m.add.typical));
   await expect(page.getByTestId("where-table").locator("tbody tr").first()).toContainText(`of ${fmt(top.all_baseline / 5)}`);
   // the intro names the law's 15% and the scenarios are numbered 1–3 with their totals from the bundle (owner, 2026-11-13)
-  await expect(page.getByTestId("where-intro")).toContainText("15% of the land within ¼ mile");
+  await expect(page.getByTestId("where-intro")).toContainText("over 15% of the land within ¼ mile");
   // the metro table says how many places have land where the law applies (owner, 2026-11-13)
   await expect(page.getByTestId("metro-table")).toContainText("1 place with homes within ¼ mile of a rail, streetcar or commuter rail station; 1 with lot land there, where the law applies");   // rail main line, 2026-12-14 (was 17 places; 2 with land)
   const scen = page.getByTestId("where-scenarios");
