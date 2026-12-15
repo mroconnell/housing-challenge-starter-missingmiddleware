@@ -11,6 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from missing_middleware.tod import study_run as SR  # noqa: E402
 REF = ROOT / "reference"
 RUNS = ROOT / "ui" / "public" / "scenarios" / "tod" / "runs"
 
@@ -135,7 +137,7 @@ class TestTodBundle(unittest.TestCase):
         self.assertEqual(sum(x["ring"]["homes"] for x in t["systems"]), t["state"]["ring"]["homes"])
         stops = pd.read_csv(REF / "tod_stops.csv")
         self.assertEqual(t["stops_total"], int(stops["flag_a_rapid"].astype(bool).sum()))
-        self.assertEqual([x["half"]["stops"] for x in t["systems"]], [106, 138, 22])
+        self.assertEqual([x["half"]["stops"] for x in t["systems"]], [106, 138, 23])  # Kenosha + Metra (stops located in WI, 2026-12-14)
         self.assertEqual([x["place"] for x in t["reforms"]], ["Austin", "Salt Lake City", "Saint Paul", "Seattle", "Seattle"])
         self.assertEqual([x["id"] for x in t["left_out"]], ["bellevue_belred_2009"])
         self.assertEqual(t["reform_years"], [2009, 2014])
@@ -163,8 +165,33 @@ class TestTodBundle(unittest.TestCase):
         # AQ-075 (owner 2026-11-03 11:52): upper = the average district place scaled to 15%; the 2x2 lines are what-ifs
         self.assertTrue(lab["strong"].startswith("Upper: the average district place, scaled up to 15%"))
         tot = {s["id"]: s["additional_total"] for s in self.sw["scenarios"]}
-        for k, v in (("little", 3958.0), ("typical", 10028.1), ("strong", 12520.8)):
+        # rail main line (2026-12-14): was 3,986.1 / 10,302.5 / 12,804.3 on rail and rapid stops with land scale 1.2350
+        for k, v in (("little", 509.8), ("typical", 1317.6), ("strong", 1637.6)):
             self.assertAlmostEqual(tot[k], v, delta=0.05)
+
+    def test_law_wording_and_qualifying(self):
+        # owner Ryan, 2026-12-15 14:42 UTC: "rail, streetcar and commuter rail stations", "qualifying", "over 15%";
+        # the modelled district share stays 15% and the lines do not change
+        d = self.sw["district"]
+        self.assertEqual(d["law"], "By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying "
+                                   "rail, streetcar and commuter rail stations. The district allows up to 85 ft (7 stories) "
+                                   "and has no parking minimums.")
+        self.assertEqual(d["share"], 0.15)
+        q = d["qualifying"]
+        self.assertTrue(q.startswith("A qualifying station is a passenger stop on a rail, light rail, streetcar or "
+                                     "commuter rail line listed in the federal National Transit Map."))
+        self.assertLessEqual(len(re.findall(r"\.(?:\s|$)", q)), 4, "at most 4 sentences")
+        for clause in ("Amtrak intercity stations do not count", "within 150 m of each other count as one station",
+                       "Bus stops do not count"):
+            self.assertIn(clause, q)
+        self.assertNotIn("rapid-bus", d["law"] + q)
+        # where the method is explained: the main estimate keeps the studied districts as they were (set 1 means)
+        sh = pd.read_csv(REF / SR.SHARE_FILE).set_index("city")
+        keys = [SR.SHARE_CITY.get(p, p) for p in SR.place_effects()]
+        lots, acres = sh.loc[keys, "lot_share"].mean(), sh.loc[keys, "acre_share"].mean()
+        self.assertEqual((round(lots * 100), round(acres * 100)), (12, 18))
+        self.assertIn("The main estimate uses the studied districts as they were: on average 12% of the lots and 18% "
+                      "of the lot acres within ¼ mile.", d["text"])
 
     def test_eau_claire_pilot_adds_nothing(self):
         p = {x["slug"]: x for x in json.loads((self.d / "pilots.json").read_text())}
@@ -174,7 +201,7 @@ class TestTodBundle(unittest.TestCase):
             c = p[slug]["corridor"]
             self.assertLessEqual(c["add"]["typical"], self.sw["scenarios"][1]["additional_total"])
             for pl in c["places"]:
-                # option D (AQ-071): the district is 15% of the place's land within 1/4 mile of rail and rapid stops
+                # option D (AQ-071): the modelled district is 15% of the place's land within 1/4 mile of qualifying stations
                 self.assertAlmostEqual(pl["district_acres"], 0.15 * pl["acres"], delta=1.0, msg=pl["name"])
                 self.assertEqual(pl["share_of_place"], 1.0, pl["name"])
 
@@ -196,15 +223,20 @@ class TestTodBundle(unittest.TestCase):
         central = ne[(ne["group"] == "main") & (ne["scenario"] == "typical")]["addition_2027_2031"].iloc[0]
         self.assertAlmostEqual(hs["tornado"]["central"], central, delta=0.1)
         rows = hs["tornado"]["rows"]
-        self.assertEqual(len(rows), 20)
-        # AQ-075: the upper bar is the scaled average (12,521); the 2x2 readings are current what-ifs
+        # owner 2026-12-14 ("TOD can drop them"): the three earlier-method rows that used the team-coded zoning tables
+        # (former central at 71% coverage, former little station-area model, drift rule) are gone
+        # 2026-12-14 rail main line: + the labelled B row (bus rapid transit at the rail rate), so 18
+        self.assertEqual(len(rows), 18)
+        # AQ-075: the upper bar is the scaled average (12,714 on set 1 since 2026-12-14; was 12,521); the 2x2 readings are current what-ifs
         byid = {x["id"]: x for x in rows}
-        self.assertAlmostEqual(byid["main:strong"]["extra"], 12520.8, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 9089.2, delta=0.1)
-        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 16771.1, delta=0.1)
+        self.assertAlmostEqual(byid["main:strong"]["extra"], 1637.6, delta=0.1)  # rail main line (was 12,804.3; before 12,714.2)
+        self.assertAlmostEqual(byid["strong_range:strong_low"]["extra"], 1159.6, delta=0.1)   # rail main line (was 9,067.3)
+        self.assertAlmostEqual(byid["strong_range:strong_high"]["extra"], 2187.6, delta=0.1)  # (was 17,105.1)
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)
+        for k in ("former_central_average_reform:typical", "former_little_station_area:little", "drift_central:typical"):
+            self.assertNotIn(k, byid)
         for row in rows:
             sens, sc = row["id"].split(":")
             src = ne[(ne["group"] == ("main" if sens == "main" else "law_addition")) & (ne["sensitivity"] == sens) & (ne["scenario"] == sc)]
@@ -215,8 +247,29 @@ class TestTodBundle(unittest.TestCase):
         self.assertNotIn("ramp_year5_alt", ids)   # timing only: the five-year total is unchanged
         self.assertNotIn("ramp_new_york", ids)
 
+    def test_no_zoning_table_outputs(self):
+        # owner 2026-12-14: no tool output rests on reference/tod_zoning_rules_{milwaukee,madison}.csv
+        hs = json.loads((self.d / "howsure.json").read_text())
+        why = json.loads((self.d / "why.json").read_text())
+        areas = json.loads((self.d / "areas.json").read_text())
+        self.assertNotIn("per_acre", hs)
+        self.assertNotIn("madison_share", hs)
+        self.assertNotIn("madison", why)
+        self.assertFalse(any("eligible_acres" in m for m in areas["munis"]))
+        where = next(g for g in hs["groups"] if g["id"] == "where_homes_land")
+        self.assertNotIn("old_law_placement", {r["id"] for r in where["rows"]})
+        man = json.loads((self.d / "manifest.json").read_text())
+        for p in [x["path"] for x in man["inputs"]]:
+            self.assertNotIn("tod_zoning_rules", p)
+            self.assertNotIn("tod_madison_test", p)
+        for f in ("build_tod_bundle.py", "run_tod_model.py"):
+            src = (ROOT / "scripts" / f).read_text()
+            self.assertNotIn("read_rules", src, f)
+            self.assertNotIn('tod_zoning_rules_{', src, f)
+
     def test_in_out_card(self):
-        """Why's "In and out of the model": the 11 D-11 places average 33.54 (the central's per-acre effect), their
+        """Why's "In and out of the model": the 11 places average 34.21 (the central's per-acre effect, study-set run of
+        2026-12-11, set 1), their
         shares match the candidate table, and the edge check names the 5 balance-passing places."""
         io = json.loads((self.d / "why.json").read_text())["in_out"]
         names = [p["name"] for p in io["places"]]
@@ -225,15 +278,13 @@ class TestTodBundle(unittest.TestCase):
                   "Seattle Mount Baker 2014", "Seattle Othello 2012", "Salt Lake City 2010", "Saint Paul 2011"):
             self.assertEqual(sum(x.startswith(n) for x in names), 1, n)
         mean = sum(p["effect"] for p in io["places"]) / 11
-        self.assertAlmostEqual(mean, 33.54, places=2)
+        self.assertAlmostEqual(mean, 34.21, places=2)
         self.assertAlmostEqual(mean, io["mean_effect"], places=3)
-        od = pd.read_csv(REF / "tod_optiond_line.csv").set_index("line")
-        self.assertAlmostEqual(round(mean, 2), od.loc["optiond_average", "mean_effect_per_100_acres"], places=2)
+        self.assertAlmostEqual(mean, SR.headline()["effect_per_100_acres"], places=3)
+        self.assertAlmostEqual(round(mean, 2), round(SR.optiond_table().loc["optiond_average", "mean_effect_per_100_acres"], 2), places=2)
         meta = json.loads((REF / "tod_line_draws_meta.json").read_text())
-        self.assertAlmostEqual(mean, meta["point_values_per100ac"]["central"], places=3)
-        pt = pd.read_csv(REF / "tod_causal_central_pretrend.csv")
-        real = pt[pt["row"] == "place"].set_index("name")["real"]
-        self.assertEqual(sorted(round(v, 4) for v in real), sorted(p["effect"] for p in io["places"]))
+        real = SR.place_effects()
+        self.assertEqual(sorted(round(v, 4) for v in real.values()), sorted(p["effect"] for p in io["places"]))
         edge = [p["name"] for p in io["edge"]["places"]]
         self.assertEqual(edge, ["Philadelphia", "Austin 2009", "Chicago 2015", "Denver 2018", "Saint Paul 2011"])
         self.assertIn("5 places Philadelphia; Austin 2009; Chicago 2015; Denver 2018; Saint Paul 2011", meta["methods"]["lower"])

@@ -3,7 +3,7 @@
 The browser runs no model: every number comes from this bundle, built only from committed reference files:
 - reference/middle_model_statewide_by_year.csv, middle_model_lines_2027_2031.csv, middle_model_stronger_band.csv,
   middle_model_by_area.csv (scripts/run_middle_wisconsin.py)
-- reference/middle_test1_summary.csv (Test 1), reference/housing_baseline_statewide_by_year.csv (shared baseline v5)
+- reference/middle_test1_summary.csv (Test 1), reference/housing_baseline_statewide_by_year.csv (shared baseline v6)
 
 Output: ui/public/scenarios/middle/runs/<run_id>/*.json and latest.json. The run id hashes the inputs.
 Run: uv run python scripts/build_middle_bundle.py
@@ -24,13 +24,13 @@ OUT_ROOT = ROOT / "ui" / "public" / "scenarios" / "middle" / "runs"
 REPO_URL = "https://github.com/mroconnell/housing-challenge-starter-missingmiddleware"
 DOC = REPO_URL + "/blob/main/"
 YEARS = [2027, 2028, 2029, 2030, 2031]
-BASELINE_VERSION = "all-housing baseline v5"
+BASELINE_VERSION = "all-housing baseline v6"
 INPUTS = [
     "scripts/build_middle_bundle.py", "scripts/run_middle_wisconsin.py",
     "reference/middle_model_statewide_by_year.csv", "reference/middle_model_lines_2027_2031.csv",
     "reference/middle_model_stronger_band.csv", "reference/middle_model_by_area.csv",
     "reference/middle_test1_summary.csv", "reference/housing_baseline_statewide_by_year.csv",
-    "reference/middle_in_out.csv", "reference/middle_test1_states.csv",
+    "reference/middle_in_out.csv", "reference/middle_test1_states.csv", "reference/middle_holdout_check.csv", "reference/middle_holdout_range.csv",
 ]
 
 
@@ -164,7 +164,7 @@ def build() -> Path:
         "baseline_by_year": base_years,
         "evidence_scope": scope,
         "baseline_2_4_by_year": {k: [round(float(b24.loc[y, k]), 1) for y in YEARS] for k in ("central", "low", "high")},
-        "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v5.",
+        "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v6.",
     }
     area_rows = [{"area_id": a.area_id, "name": a.name, "sf_homes": int(a.homes),
                   "lower": round(a.add_lower_five_year, 2), "central": round(a.add_central_five_year, 2),
@@ -210,6 +210,33 @@ def build() -> Path:
         "Weakest point: the West comparison group is thin (85 places reporting every year) and lumpy.",
     ]}
     howsure["bars"] = howsure["bars"] + inputs
+    # Two checks side by side (Ryan, 2026-12-14): the fake-law test behind the range, and the hold-out prediction.
+    ho = pd.read_csv(REF / "middle_holdout_check.csv")
+    rms = ho[ho["state"].str.startswith("RMS")].iloc[0]
+    st_rows = ho[~ho["state"].str.startswith("RMS")]
+    hr = pd.read_csv(REF / "middle_holdout_range.csv")
+    hr = hr[hr["unit"] == "rate"].set_index("state")
+    n_in = int(hr["inside"].sum())
+    howsure["checks"] = [
+        {"id": "fake_law", "title": "Fake law test",
+         "text": ("We ran the same comparison on 10,000 sets of 4 states that passed no law. The real four states' result "
+                  "sits inside the spread of those fakes, so the evidence can't tell yet whether the law adds homes."),
+         "range": {"low": core["lower"], "high": core["upper"], "unit": "extra homes in 2–4 unit buildings, Years 1–5"}},
+        {"id": "holdout", "title": "Hold Out Prediction",
+         "text": (f"We hid each law state in turn and predicted it from the other three, with a 90% range sized by how "
+                  f"much single states without a law vary by chance. {n_in} of {len(hr)} states landed inside their range: "
+                  "each state's miss is within the chance noise of one state. This is a weak check, not proof the range "
+                  "is right. One state's chance noise is wide, so landing inside is easy, and with 4 states all 4 land "
+                  "inside about 2 times in 3 even when a range is exactly right. "
+                  f"The typical miss is about {whole(rms['miss_tool']):,} extra homes over Years 1–5 in Wisconsin terms. "
+                  "Oregon gained more than predicted; California, Maine and Vermont gained less."),
+         "inside": {"count": n_in, "total": int(len(hr))},
+         "rms_miss": whole(rms["miss_tool"]), "unit": "extra homes in 2–4 unit buildings, Years 1–5",
+         "rows": [{"state": r.state, "actual": whole(r.actual_tool), "predicted": whole(r.predicted_tool),
+                   "miss": whole(r.miss_tool), "low": whole(hr.at[r.state, "low_tool"]),
+                   "high": whole(hr.at[r.state, "high_tool"]), "inside": bool(hr.at[r.state, "inside"])}
+                  for r in st_rows.itertuples()]},
+    ]
     why = {"evidence": [
         doc("docs/middle/TEST_PLAN_LOCKED.md", "Locked test plan"),
         doc("docs/middle/TEST1_RESULTS.md", "Test 1: four law states vs similar places"),

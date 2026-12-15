@@ -1,0 +1,482 @@
+{
+ "headline": "The evidence can't tell yet. We'll know more when we have a full five years in the other states. Most of the range for 2–4 unit homes is above zero, but it includes a small fall, and there is enough noise that we're not sure it's caused by this reform.",
+ "core": {
+  "label": "Homes in 2–4 unit buildings (predicted range)",
+  "lower": -482,
+  "central": 1570,
+  "upper": 4515,
+  "by_year": [
+   {
+    "year": 2027,
+    "lower": 27.2,
+    "central": -88.6,
+    "upper": -254.8
+   },
+   {
+    "year": 2028,
+    "lower": -127.4,
+    "central": 414.6,
+    "upper": 1192.5
+   },
+   {
+    "year": 2029,
+    "lower": -127.4,
+    "central": 414.6,
+    "upper": 1192.5
+   },
+   {
+    "year": 2030,
+    "lower": -127.4,
+    "central": 414.6,
+    "upper": 1192.5
+   },
+   {
+    "year": 2031,
+    "lower": -127.4,
+    "central": 414.6,
+    "upper": 1192.5
+   }
+  ],
+  "split": {
+   "2_unit": {
+    "lower": -446,
+    "central": 1450,
+    "upper": 4171
+   },
+   "3_4_unit": {
+    "lower": -37,
+    "central": 120,
+    "upper": 344
+   }
+  },
+  "rate_per_1000_sf_homes": {
+   "lower": -0.069,
+   "central": 0.225,
+   "upper": 0.648
+  }
+ },
+ "timing": {
+  "label": "Measured slow start",
+  "toggle_off_label": "Same effect every year",
+  "flat": {
+   "lower": -637,
+   "central": 2073,
+   "upper": 5962
+  },
+  "note": "2027 at the measured first-law-year share (about −21% of full size, from Oregon 2022, California 2022 and Vermont 2023), full size from 2028. Three single years: the sign of the 2027 share is not measured. With a negative share, the lower line's 2027 value sits slightly above zero."
+ },
+ "side_measures": [
+  {
+   "id": "1_4",
+   "lower": -9654,
+   "central": 3867,
+   "upper": 15799,
+   "by_year": [
+    {
+     "year": 2027,
+     "lower": 544.7,
+     "central": -218.2,
+     "upper": -891.5
+    },
+    {
+     "year": 2028,
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
+    },
+    {
+     "year": 2029,
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
+    },
+    {
+     "year": 2030,
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
+    },
+    {
+     "year": 2031,
+     "lower": -2549.8,
+     "central": 1021.2,
+     "upper": 4172.6
+    }
+   ],
+   "label": "About +3,867 more homes over 5 years when we count all 1–4 unit buildings, including 1-unit homes on split lots and other single-unit types.",
+   "caveat": "Too noisy to include in predicted range because Census mixes these single units with conventional single-family homes."
+  },
+  {
+   "id": "1_6",
+   "lower": -9753,
+   "central": 4188,
+   "upper": 16724,
+   "by_year": [
+    {
+     "year": 2027,
+     "lower": 550.3,
+     "central": -236.3,
+     "upper": -943.6
+    },
+    {
+     "year": 2028,
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
+    },
+    {
+     "year": 2029,
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
+    },
+    {
+     "year": 2030,
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
+    },
+    {
+     "year": 2031,
+     "lower": -2575.8,
+     "central": 1106.1,
+     "upper": 4416.9
+    }
+   ],
+   "label": "About +4,188 more homes over 5 years when we add our estimate for 5 and 6 unit buildings.",
+   "caveat": "Too noisy to include in predicted range because Census mixes 5 and 6 unit projects with all 5+ unit projects."
+  },
+  {
+   "id": "all",
+   "lower": -12567,
+   "central": 7516,
+   "upper": 28411,
+   "by_year": [
+    {
+     "year": 2027,
+     "lower": 709.1,
+     "central": -424.1,
+     "upper": -1603.1
+    },
+    {
+     "year": 2028,
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
+    },
+    {
+     "year": 2029,
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
+    },
+    {
+     "year": 2030,
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
+    },
+    {
+     "year": 2031,
+     "lower": -3319.0,
+     "central": 1984.9,
+     "upper": 7503.6
+    }
+   ],
+   "label": "About +7,516 more homes over 5 years. Counts every building size, so swings in house and apartment building swamp any change from this reform.",
+   "caveat": "Too noisy to include in predicted range."
+  }
+ ],
+ "extra_lines": [
+  {
+   "id": "with_addons",
+   "lower": -1184,
+   "central": 3854,
+   "upper": 11084,
+   "label": "With add-ons",
+   "info": "The core plus estimated townhouses and split-lot homes (Census files them as 1-unit; records that include them show 1.5–3× the Census 2–4 count, middle 2.25×) and 5–6 unit buildings. Estimated, not measured."
+  },
+  {
+   "id": "stronger_reform",
+   "lower": -581,
+   "central": 1891,
+   "upper": 5440,
+   "label": "Stronger reform (up to 6 homes per lot)",
+   "info": "Possibility, not measured. Assumes that if 5–6 homes were allowed, new small buildings would split between 2–4 and 5–6 units the way past building did in OR, CA, ME and VT. None of the tested laws allowed 5–6 homes by right.",
+   "share_band_central": {
+    "low": 1692,
+    "high": 2139,
+    "portland_check": 1618
+   },
+   "never_add_to": "1_6"
+  }
+ ],
+ "baseline": {
+  "version": "all-housing baseline v6",
+  "total": 118148,
+  "low_total": 53834,
+  "high_total": 208537
+ },
+ "years": [
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "range90": {
+  "low": -482,
+  "high": 4515,
+  "unit": "extra homes in 2–4 unit buildings permitted, 2027–2031",
+  "method": "The real four-state result (Oregon, California, Maine and Vermont against similar places in the same regions) placed against 10,000 sets of 4 fake law states drawn from 34 comparison states: the 5th to 95th percentile of their spread around the real result, in extra 2–4 unit homes per 1,000 single-family homes a year, times Wisconsin's 1,839,569 single-family homes.",
+  "coverage": "Built from fake-law estimates, so it already carries their spread and is not widened (shared rule 5). Most of the range is above zero, but it includes a small fall.",
+  "source": "reference/middle_test1_summary.csv (Test 1, M2, four states)",
+  "years": [
+   {
+    "year": 2027,
+    "low": 27.2,
+    "high": -254.8
+   },
+   {
+    "year": 2028,
+    "low": -127.4,
+    "high": 1192.5
+   },
+   {
+    "year": 2029,
+    "low": -127.4,
+    "high": 1192.5
+   },
+   {
+    "year": 2030,
+    "low": -127.4,
+    "high": 1192.5
+   },
+   {
+    "year": 2031,
+    "low": -127.4,
+    "high": 1192.5
+   }
+  ],
+  "years_method": "Measured slow start: 2027 at about −21% of full size, full size from 2028."
+ },
+ "range90_flat": {
+  "low": -637,
+  "high": 5962,
+  "unit": "extra homes in 2–4 unit buildings permitted, 2027–2031",
+  "method": "The real four-state result (Oregon, California, Maine and Vermont against similar places in the same regions) placed against 10,000 sets of 4 fake law states drawn from 34 comparison states: the 5th to 95th percentile of their spread around the real result, in extra 2–4 unit homes per 1,000 single-family homes a year, times Wisconsin's 1,839,569 single-family homes.",
+  "coverage": "Built from fake-law estimates, so it already carries their spread and is not widened (shared rule 5). Most of the range is above zero, but it includes a small fall.",
+  "source": "reference/middle_test1_summary.csv (Test 1, M2, four states)",
+  "years": [
+   {
+    "year": 2027,
+    "low": -127.4,
+    "high": 1192.4
+   },
+   {
+    "year": 2028,
+    "low": -127.4,
+    "high": 1192.4
+   },
+   {
+    "year": 2029,
+    "low": -127.4,
+    "high": 1192.4
+   },
+   {
+    "year": 2030,
+    "low": -127.4,
+    "high": 1192.4
+   },
+   {
+    "year": 2031,
+    "low": -127.4,
+    "high": 1192.4
+   }
+  ],
+  "years_method": "Same effect every year."
+ },
+ "side_lines": [
+  {
+   "id": "four_state",
+   "label": "Four-state measured result",
+   "value": 1570,
+   "where": "chart",
+   "note": "The real result in Oregon, California, Maine and Vermont against similar places, applied to Wisconsin."
+  },
+  {
+   "id": "1_4",
+   "label": "All 1–4 unit buildings",
+   "value": 3867,
+   "where": "chart",
+   "note": "Includes 1-unit homes on split lots and other single-unit types. Too noisy to include in predicted range because Census mixes these single units with conventional single-family homes."
+  },
+  {
+   "id": "1_6",
+   "label": "Adding 5 and 6 unit buildings",
+   "value": 4188,
+   "where": "chart",
+   "note": "Our estimate for 5 and 6 unit buildings added to all 1–4 unit buildings. Too noisy to include in predicted range because Census mixes 5 and 6 unit projects with all 5+ unit projects."
+  },
+  {
+   "id": "all",
+   "label": "All building sizes",
+   "value": 7516,
+   "where": "chart",
+   "note": "Its own range is -12,567 to 28,411. Counts every building size, so swings in house and apartment building swamp any change from this reform. Too noisy to include in predicted range."
+  },
+  {
+   "id": "with_addons",
+   "label": "With townhouses, split-lot homes and 5–6 unit buildings",
+   "value": 3854,
+   "where": "howsure",
+   "note": "Estimated, not measured: Census files townhouses as 1-unit."
+  },
+  {
+   "id": "stronger",
+   "label": "Stronger reform (up to 6 homes per lot)",
+   "low": 1692,
+   "high": 2139,
+   "where": "howsure",
+   "note": "Possibility, not measured. Assumes new small buildings would split between 2–4 and 5–6 units the way past building did in OR, CA, ME and VT."
+  }
+ ],
+ "baseline_by_year": {
+  "central": [
+   23629.7,
+   23629.7,
+   23629.7,
+   23629.7,
+   23629.7
+  ],
+  "low": [
+   10766.8,
+   10766.8,
+   10766.8,
+   10766.8,
+   10766.8
+  ],
+  "high": [
+   41707.4,
+   41707.4,
+   41707.4,
+   41707.4,
+   41707.4
+  ]
+ },
+ "evidence_scope": {
+  "in": [
+   {
+    "name": "Oregon",
+    "kind": "state",
+    "area": "66 of 132 Census places",
+    "role": "law state: sets the measured effect",
+    "note": "HB 2001 (2019): duplexes in cities 10,000–25,000 from 2021-06-30; 2–4 homes in cities 25,000+ and Metro from 2022-06-30. Before 2015–2019, after 2023–2025. Every reporting place in the state counts, Portland included."
+   },
+   {
+    "name": "California",
+    "kind": "state",
+    "area": "224 of 465 Census places",
+    "role": "law state: sets the measured effect",
+    "note": "SB 9 (2021): 2 homes per lot and lot splits in single-family zones from 2022-01-01. Before 2018–2021, after 2023–2025. Every reporting place counts, Sacramento included. Read as California's 2022 package (other housing laws at the same time)."
+   },
+   {
+    "name": "Maine",
+    "kind": "state",
+    "area": "85 of 388 Census places",
+    "role": "law state: sets the measured effect",
+    "note": "LD 2003 (2022): 2 homes per lot, up to 4 in growth areas, from 2024 (council towns 2024-01-01, others 2024-07-01). Before 2019–2023, after 2024–2025."
+   },
+   {
+    "name": "Vermont",
+    "kind": "state",
+    "area": "75 of 204 Census places",
+    "role": "law state: sets the measured effect",
+    "note": "Act 47 (2023): duplexes wherever homes are allowed, up to 4 homes where water and sewer serve, from 2023-07-01. Before 2019–2022, after 2024–2025."
+   },
+   {
+    "name": "West: Idaho, Wyoming, Alaska, Nevada, New Mexico",
+    "kind": "comparison places",
+    "area": "101 places (Oregon windows); 118 (California windows)",
+    "role": "comparison: similar places without a law",
+    "note": "Same Census region as Oregon and California, no state law of the screened kinds 2015–2025. Each law place is compared with places ½ to 2 times its population. West pool is thin."
+   },
+   {
+    "name": "Northeast: Pennsylvania, New York, New Jersey",
+    "kind": "comparison places",
+    "area": "1,907 places (Maine windows); 1,949 (Vermont windows)",
+    "role": "comparison: similar places without a law",
+    "note": "Same Census region as Maine and Vermont, no state law of the screened kinds 2015–2025."
+   },
+   {
+    "name": "34 states that pass the screen",
+    "kind": "states",
+    "area": "10,000 sets of 4",
+    "role": "test only",
+    "note": "Used only to test the result: 10,000 sets of 4 fake law states, each compared the same way."
+   }
+  ],
+  "out": [
+   {
+    "name": "Places in the four states that did not report every month",
+    "kind": "places",
+    "reason": "739 of 1,189 (all four states): Left out: a place counts only if it reported all 12 months in every before and after year and has at least 100 single-family homes."
+   },
+   {
+    "name": "California matches",
+    "kind": "comparison places",
+    "reason": "18% of California's single-family homes: Places with no comparison place at ½ to 2 times their population are left unmatched (not compared nationally in the main result)."
+   },
+   {
+    "name": "Washington, Montana, Arizona",
+    "kind": "state",
+    "reason": "whole states: Own state middle-housing laws, binding 2024 or later. Too new to test; never comparisons."
+   },
+   {
+    "name": "Massachusetts, Colorado, Rhode Island, Connecticut, Utah, New Hampshire",
+    "kind": "state",
+    "reason": "whole states: Own state housing laws of the screened kinds (ADUs, upzoning near transit, parking) binding 2015–2025, so not a clean comparison."
+   },
+   {
+    "name": "Texas, Florida, Maryland",
+    "kind": "state",
+    "reason": "whole states: Own state housing laws: Texas SB 840 and SB 15 (2025-09-01), Florida Live Local Act (2023-07-01), Maryland HB 538 (2024)."
+   },
+   {
+    "name": "24 cities and boroughs outside the law states",
+    "kind": "places",
+    "reason": "24 places: Their own local reform of the same kinds 2015–2025, or a city studied separately: Anchorage, Boise, Chicago, Minneapolis, St. Paul, Reno, Trenton, New York's 5 boroughs, Buffalo, Durham, Raleigh, Mecklenburg County, Philadelphia, Pittsburgh, Austin, Houston, Alexandria, Arlington County, Spokane, Walla Walla. Never comparisons."
+   },
+   {
+    "name": "Places in counties bordering Oregon or California",
+    "kind": "places",
+    "reason": "38 places: Next door to a law state, so builders may cross the line. Never comparisons."
+   }
+  ],
+  "source": "reference/middle_in_out.csv; docs/middle/TEST_PLAN_LOCKED.md; docs/middle/TEST1_RESULTS.md"
+ },
+ "baseline_2_4_by_year": {
+  "central": [
+   1684.3,
+   1684.3,
+   1684.3,
+   1684.3,
+   1684.3
+  ],
+  "low": [
+   767.5,
+   767.5,
+   767.5,
+   767.5,
+   767.5
+  ],
+  "high": [
+   2972.9,
+   2972.9,
+   2972.9,
+   2972.9,
+   2972.9
+  ]
+ },
+ "baseline_2_4_note": "Homes in 2–4 unit buildings (2-unit plus 3–4 unit) expected under current law, shared baseline v6."
+}

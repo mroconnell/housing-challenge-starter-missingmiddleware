@@ -90,7 +90,7 @@ The building-permit measure is `NO_BUILDING_PERMITS` ("Total number of units iss
 | … of which dated 2018–2025 (kept, flagged) | 2,860 |
 | Dedup table: units with an issue year before 2000 (ignored: outside 2018–2025) | 66 |
 | Dedup table: issue-year range as entered | 1916–2109 |
-| CSV vs datastore API, year × UNIT_CAT cells matching | 48 of 48 |
+| CSV vs datastore API, year × UNIT_CAT cells matching | 48 of 48 at the last run (2026-10-24); dropped 2026-12-11 because robots.txt disallows the API |
 <!-- /generated:apr_measures -->
 
 **Impossible issue dates (N2).** Issue years in the dedup table run far outside any plausible range as entered. They are flagged, not corrected: `issue_year_flag` is `after_first_report_year` when the permit is dated after the report year it was first listed in, and `before_2000` for very old dates. Step 0 reads only issue years 2018–2025, so flagged rows outside that window are ignored. Flagged rows dated 2018–2025 are kept in the dedup measure; their size is in the table above.

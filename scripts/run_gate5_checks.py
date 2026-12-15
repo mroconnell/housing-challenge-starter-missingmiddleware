@@ -29,8 +29,8 @@ from missing_middleware.model import engine as e  # noqa: E402
 from missing_middleware.model.params import area_paths, madison_floor  # noqa: E402
 from missing_middleware.paths import PROCESSED, RAW, REFERENCE  # noqa: E402
 
-PILOTS = {"muni:5502548000": "Madison city", "muni:5505963300": "Pleasant Prairie village",
-          "muni:5502578600": "Sun Prairie city"}
+# Pleasant Prairie left the pilots 2026-12-11 (owner; robots.txt bars its permit report).
+PILOTS = {"muni:5502548000": "Madison city", "muni:5502578600": "Sun Prairie city"}
 GROUP_RATE_BASES = ("prohibited_group_rate", "restricted_group_rate", "uncoded_like_restricted_AQ027")
 CONTEXTS = ("urban", "suburban", "small_community", "rural")
 YRS = 5
@@ -110,7 +110,7 @@ def main():
                  "denominator": f"Madison homes {h[mad]:,.0f}; x {homes_state:,.0f} state homes", "note": "not used"})
     pid = list(PILOTS)
     r3 = c5.loc[pid, "additional_units"].sum() / h[pid].sum()
-    rows.append({"case": "Three-pilot multiplier: pilots' addition per home x Wisconsin's homes",
+    rows.append({"case": "Two-pilot multiplier: pilots' addition per home x Wisconsin's homes",
                  "central_additional_5yr": r3 * homes_state,
                  "numerator": f"pilots' addition {c5.loc[pid, 'additional_units'].sum():.1f} permits",
                  "denominator": f"pilots' homes {h[pid].sum():,.0f}; x {homes_state:,.0f} state homes", "note": "not used"})
@@ -133,7 +133,7 @@ def main():
                  "central_additional_5yr": bind.additional_units.sum(),
                  "numerator": f"{bind.area_id.nunique()} areas, {bind.drop_duplicates('area_id').homes.sum():,.0f} homes",
                  "denominator": "", "note": "floor binds where the pooled level is below 0.2345"})
-    rows.append({"case": "addition in the three pilot areas (central)",
+    rows.append({"case": "addition in the two pilot areas (central)",
                  "central_additional_5yr": c5.loc[pid, "additional_units"].sum(),
                  "numerator": ", ".join(f"{PILOTS[i]} {c5.loc[i, 'additional_units']:.1f}" for i in pid),
                  "denominator": f"{h[pid].sum():,.0f} homes ({h[pid].sum() / homes_state:.1%} of the state)", "note": ""})
@@ -259,9 +259,10 @@ def main():
         lv.loc[lv.area_id.isin(ids), "y_central"] = floor
         t3 = tot(e.run(areas, scen, growth, lv, apaths))
         add("alternative grouping", f"places at the Madison floor: {lab}", B, {"central": t3["central"][1]}, "this script")
-    want = float(sw[sw.change.str.startswith("rural and small-community")].central_additional_5yr.iloc[0])
-    if abs(sens[-1]["additional_central_5yr"] - want) > 0.1:
-        raise SystemExit(f"rural case {sens[-1]['additional_central_5yr']:.1f} != adu_model_sensitivities.csv {want}")
+    # the adopted table dropped its rural-floor case on 2026-12-14 (it used Madison's permits); check it only if present
+    rw = sw[sw.change.str.startswith("rural and small-community")]
+    if len(rw) and abs(sens[-1]["additional_central_5yr"] - float(rw.central_additional_5yr.iloc[0])) > 0.1:
+        raise SystemExit(f"rural case {sens[-1]['additional_central_5yr']:.1f} != adu_model_sensitivities.csv")
     # transferred response rates (from the adopted sensitivity table)
     for key, lab in (("Lower as a statistical 10th", "lower at the 10th percentile of the between-state spread"),
                      ("California out", "California out of the between-state level"),
@@ -271,7 +272,10 @@ def main():
                      ("Madison on the path of similar cities", "Madison on the path of similar cities in Washington and Oregon (before AQ-066)"),
                      ("multiplicative", "multiplicative law (scales current rates)"),
                      ("California-only", "California-only market regression")):
-        r = sw[sw.change.str.contains(key, regex=False)].iloc[0]
+        rr = sw[sw.change.str.contains(key, regex=False)]
+        if rr.empty:     # dropped from the adopted table on 2026-12-14 (needed Wisconsin permit data or today's rates)
+            continue
+        r = rr.iloc[0]
         t = {p: (None if pd.isna(r[f"{p}_additional_5yr"]) else float(r[f"{p}_additional_5yr"])) for p in e.PATHS}
         add("transferred response rates", lab, float(r.baseline_5yr), t, "reference/adu_model_sensitivities.csv",
             r.change)

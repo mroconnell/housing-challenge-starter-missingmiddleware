@@ -1,20 +1,33 @@
 """Download the TOD transit inputs: BTS National Transit Map layers for every Wisconsin agency, and
 the official GTFS schedule files whose terms allow our use.
 
-    uv run python scripts/fetch_tod_transit.py [--only ntm|gtfs] [--feed NTD_ID ...]
+    uv run python scripts/fetch_tod_transit.py [--only ntm|gtfs|ntm_wi_location|ntd_rb|madison_gtfs] [--feed NTD_ID ...]
 
 Raw (git-ignored): data/raw/tod_transit/ntm/{agencies.json,stops.json,routes.geojson}
                    data/raw/tod_transit/gtfs/<ntd_id>_<label>.zip
                    data/raw/tod_transit/manifest.json (URL, access time, bytes, SHA-256, HTTP Last-Modified)
 
 Rules (docs/tod/TRANSIT_PIPELINE.md, AQ-045, AQ-047):
-- Madison Metro's own GTFS file is never downloaded (licence question open). Madison frequency comes
-  from the route descriptions in the NTM routes layer.
+- Madison Metro's own GTFS file is not part of the default run (AQ-045). Since 2026-12-14 (AQ-082, owner: read-only
+  use) --only madison_gtfs fetches it at run time into gtfs/50005_madison.zip with its own manifest
+  (manifest_madison.json); it is used read-only for the national BRT tier, never committed, and only counts are
+  published. Madison frequency in the tool still comes from the NTM route descriptions.
 - MCTS: the official URL is tried first; when it fails, the Mobility Database stored copy is used and
   the manifest says so.
 - Green Bay has no current feed that scripts can fetch: it is recorded, not downloaded, and treated as
   having no frequent routes.
 - Amtrak is excluded (AQ-047 item 10); the Amtrak Stations layer is not fetched.
+- Stops by location (owner Ryan, 2026-12-14 21:33 UTC: "use the national transit data for identifying stops
+  geographically located in WI"): --only ntm_wi_location queries the NTM stops layer by the Wisconsin bounding box,
+  whatever the agency's home state, and keeps the stops of agencies not already in the WI agency table, plus those
+  agencies' rows and their route shapes that meet the box. New files only (ntm/wi_location_*.json[geojson]) and their
+  own manifest (manifest_wi_location.json); the files fetched before are not rewritten. scripts/build_tod_stops.py
+  clips the stops to the Census county subdivisions. Amtrak's stops come too; the stop builder excludes them by the
+  current rule and uses them only for the "with Amtrak" sensitivity.
+- NTD bus rapid transit (owner, 2026-12-14 21:46 UTC; docs/tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md, amendment 1):
+  --only ntd_rb fetches the NTD 2025 Agency/Mode/Type of Service list and Reportable Segments rows with mode RB
+  (data.transportation.gov, public domain), and the NTM route attributes (no shapes) of those agencies. New files in
+  ntd/ and ntm/ntd_rb_routes.json, with their own manifest (manifest_ntd_rb.json).
 """
 from __future__ import annotations
 
@@ -88,12 +101,15 @@ def _record(data: bytes, url: str, extra: dict | None = None) -> dict:
     return rec
 
 
-def ntm_query(layer: str, where: str, geojson: bool = False, page: int = 2000, retries: int = 3) -> tuple[list, list[str]]:
-    """All features of an NTM layer matching `where` (paged). Returns (features, request URLs)."""
+def ntm_query(layer: str, where: str, geojson: bool = False, page: int = 2000, retries: int = 3,
+              extra: dict | None = None) -> tuple[list, list[str]]:
+    """All features of an NTM layer matching `where` (paged; `extra`: more query parameters, e.g. a spatial filter).
+    Returns (features, request URLs)."""
     feats, urls, off = [], [], 0
     while True:
         p = dict(where=where, outFields="*", returnGeometry=str(geojson).lower(), outSR=4326,
-                 f="geojson" if geojson else "json", resultOffset=off, resultRecordCount=page, orderByFields="OBJECTID")
+                 f="geojson" if geojson else "json", resultOffset=off, resultRecordCount=page, orderByFields="OBJECTID",
+                 **(extra or {}))
         url = f"{NTM_BASE}/{layer}/FeatureServer/0/query?" + urllib.parse.urlencode(p)
         for attempt in range(retries):
             try:
@@ -186,11 +202,111 @@ def fetch_gtfs(manifest: dict, only: set[str] | None = None) -> None:
         print(f"GTFS {nid} {f['label']}: {rec['source_kind']} {rec['bytes']:,} bytes")
 
 
+WI_BBOX = (-92.95, 42.45, -86.2, 47.35)   # lon/lat box around Wisconsin (clipped to the Census polygons later)
+
+
+def fetch_ntm_wi_location() -> None:
+    """NTM stops inside the Wisconsin box from agencies outside the WI agency table, those agencies' rows and their
+    route shapes meeting the box. Writes new files only, with their own manifest."""
+    out = D / "ntm"
+    names = {"stops": "wi_location_stops.json", "agencies": "wi_location_agencies.json", "routes": "wi_location_routes.geojson"}
+    for n in names.values():
+        if (out / n).exists():
+            raise SystemExit(f"{out / n} exists; not overwritten")
+    known = {str(a.get(k)) for a in json.loads((out / "agencies.json").read_text()) for k in ("NTD_ID", "NTAD_NTD_ID") if a.get(k)}
+    box = {"geometry": ",".join(map(str, WI_BBOX)), "geometryType": "esriGeometryEnvelope", "inSR": 4326,
+           "spatialRel": "esriSpatialRelIntersects"}
+    stops, st_urls = ntm_query(NTM_LAYERS["stops"], "1=1", extra=box)
+    new = [s["attributes"] for s in stops if str(s["attributes"].get("ntd_id")) not in known]
+    ids = sorted({str(s["ntd_id"]) for s in new if s.get("ntd_id")})
+    print(f"NTM stops in the Wisconsin box: {len(stops):,}; of agencies outside the WI table: {len(new):,} ({ids})")
+    ag, ag_urls = (ntm_query(NTM_LAYERS["agencies"], "NTD_ID IN (" + ",".join(f"'{i}'" for i in ids) + ")") if ids else ([], [""]))
+    rt, rt_urls = (ntm_query(NTM_LAYERS["routes"], "ntd_id IN (" + ",".join(f"'{i}'" for i in ids) + ")", geojson=True, page=200, extra=box)
+                   if ids else ([], [""]))
+    files = {names["stops"]: (json.dumps(new).encode(), st_urls[0], len(st_urls)),
+             names["agencies"]: (json.dumps([a["attributes"] for a in ag], indent=1).encode(), ag_urls[0], len(ag_urls)),
+             names["routes"]: (json.dumps({"type": "FeatureCollection", "features": rt}).encode(), rt_urls[0], len(rt_urls))}
+    man = {"source_id": "tod_transit_wi_location", "publisher": "BTS National Transit Map (NTAD)",
+           "purpose": "Stops geographically inside Wisconsin from agencies outside the WI agency table (owner 2026-12-14)",
+           "bbox_lonlat": WI_BBOX, "agencies_new": ids, "files": {}}
+    for n, (data, url, pages) in files.items():
+        (out / n).write_bytes(data)
+        man["files"][f"ntm/{n}"] = _record(data, url, {"licence": NTM_LICENCE, "pages": pages,
+                                                         "note": "first page URL shown; later pages add resultOffset"})
+    (D / "manifest_wi_location.json").write_text(json.dumps(man, indent=2, sort_keys=True) + "\n")
+    print(f"wrote {', '.join(names.values())}: {len(new)} stops, {len(ag)} agencies, {len(rt)} route shapes")
+
+
+NTD_SODA = "https://data.transportation.gov/resource"
+NTD_TABLES = {"ntd/rb_agency_mode_2025.json": "d4rg-zyxh", "ntd/rb_segments_2025.json": "depa-z348"}
+NTD_LICENCE = "Public Domain U.S. Government (data.transportation.gov dataset metadata). Source: FTA National Transit Database"
+
+
+def fetch_ntd_rb() -> None:
+    """NTD rows with mode RB (agency/mode list and reportable segments) and the NTM route attributes of those agencies."""
+    man = {"source_id": "tod_transit_ntd_rb", "publisher": "FTA National Transit Database; BTS National Transit Map",
+           "purpose": "National bus rapid transit stop tier (RAPID_BUS_STANDARD_PLAN_2026-12-14.md, amendment 1)", "files": {}}
+    ids = set()
+    for name, ds in NTD_TABLES.items():
+        f = D / name
+        if f.exists():
+            raise SystemExit(f"{f} exists; not overwritten")
+        url = f"{NTD_SODA}/{ds}.json?" + urllib.parse.urlencode({"$where": "mode='RB'", "$limit": 50000})
+        with _open(url, 180) as r:
+            data = r.read()
+        rows = json.loads(data)
+        ids |= {str(x["ntd_id"]) for x in rows if x.get("ntd_id")}
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(data)
+        man["files"][name] = _record(data, url, {"licence": NTD_LICENCE, "rows": len(rows), "dataset": ds})
+        print(f"{name}: {len(rows)} RB rows")
+    f = D / "ntm" / "ntd_rb_routes.json"
+    if f.exists():
+        raise SystemExit(f"{f} exists; not overwritten")
+    rt, urls = ntm_query(NTM_LAYERS["routes"], "ntd_id IN (" + ",".join(f"'{i}'" for i in sorted(ids)) + ")")
+    data = json.dumps([x["attributes"] for x in rt]).encode()
+    f.write_bytes(data)
+    man["files"]["ntm/ntd_rb_routes.json"] = _record(data, urls[0], {"licence": NTM_LICENCE, "pages": len(urls),
+                                                                      "note": "attributes only; first page URL shown"})
+    (D / "manifest_ntd_rb.json").write_text(json.dumps(man, indent=2, sort_keys=True) + "\n")
+    print(f"NTM routes of {len(ids)} RB agencies: {len(rt)} shapes (attributes)")
+
+
+MADISON_GTFS = "https://transitdata.cityofmadison.com/GTFS/mmt_gtfs.zip"
+MADISON_TERMS = ("City of Madison Transit Data Developer License Agreement and Terms of Use "
+                 "(http://transitdata.cityofmadison.com/MetroTransitDataTermsOfUse.pdf, re-read 2026-12-14): revocable; "
+                 "limited to assisting riders or promoting public transportation; derived data claimed by the City. "
+                 "Read-only use, owner ruling AQ-082. Credit: Data provided under license granted by City of Madison, WI, Metro Transit.")
+
+
+def fetch_madison_gtfs() -> None:
+    """Madison Metro GTFS, read-only (AQ-082). Refetched each run; the manifest records the copy used."""
+    with _open(MADISON_GTFS, 180) as r:
+        data, lm = r.read(), r.headers.get("Last-Modified")
+    out = D / "gtfs" / "50005_madison.zip"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(data)
+    man = {"source_id": "tod_transit_madison_gtfs", "publisher": "City of Madison, Metro Transit",
+           "purpose": "Route A served stops and headways, national BRT tier (read-only; counts only published)",
+           "files": {"gtfs/50005_madison.zip": _record(data, MADISON_GTFS, {"terms": MADISON_TERMS, "last_modified": lm})}}
+    (D / "manifest_madison.json").write_text(json.dumps(man, indent=2, sort_keys=True) + "\n")
+    print(f"Madison GTFS: {len(data):,} bytes (Last-Modified {lm})")
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--only", choices=["ntm", "gtfs"])
+    ap.add_argument("--only", choices=["ntm", "gtfs", "ntm_wi_location", "ntd_rb", "madison_gtfs"])
     ap.add_argument("--feed", nargs="*", help="NTD ids of GTFS feeds to (re)fetch")
     a = ap.parse_args(argv)
+    if a.only == "madison_gtfs":
+        fetch_madison_gtfs()
+        return
+    if a.only == "ntd_rb":
+        fetch_ntd_rb()
+        return
+    if a.only == "ntm_wi_location":
+        fetch_ntm_wi_location()
+        return
     D.mkdir(parents=True, exist_ok=True)
     mpath = D / "manifest.json"
     manifest = json.loads(mpath.read_text()) if mpath.exists() else {}

@@ -1,6 +1,6 @@
 {
   "scenario_id": "adu_benchmark_statewide",
-  "status": "Adopted 2026-10-25 (AQ-042): pooled revision option (ii) cap+A2, configuration A (California in the common level); Madison on the observed Madison-like path. Revised 2026-10-26 (AQ-043): lower = mean of Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate; reference line = median of all 8 statewide-law states. Revised 2026-10-28 (AQ-061): reporting-share coverage applied (Maine, Massachusetts, Rhode Island 2025; Utah 2023-2025), Massachusetts 2025 as 11/12 of a year, Washington law years from local compliance, value gap top-coded at California's maximum for allocation, measured Wisconsin cities pooled into the current-law group rates. Revised 2026-11-01 (AQ-066): Madison on the statewide model (the Madison-like path is a sensitivity)",
+  "status": "Adopted 2026-10-25 (AQ-042): pooled revision option (ii) cap+A2, configuration A (California in the common level); Madison on the observed Madison-like path. Revised 2026-10-26 (AQ-043): lower = mean of Rhode Island and Oregon; Milwaukee at its measured 2022-2025 rate; reference line = median of all 8 statewide-law states. Revised 2026-10-28 (AQ-061): reporting-share coverage applied (Maine, Massachusetts, Rhode Island 2025; Utah 2023-2025), Massachusetts 2025 as 11/12 of a year, Washington law years from local compliance, value gap top-coded at California's maximum for allocation, measured Wisconsin cities pooled into the current-law group rates. Revised 2026-11-01 (AQ-066): Madison on the statewide model (the Madison-like path is a sensitivity). Revised 2026-12-10 (owner): Vermont out of the fit and the test states (no statewide ADU source with a reuse licence); post hoc. Revised 2026-12-11 (owner): De Pere and Pleasant Prairie out of the Wisconsin rate pools (contest-rules terms check); ramps refit. Revised 2026-12-11 (owner rule: the model uses only data fetched by script): comparison-state counts, reporting shares (Maine 0.733 from its report, was typed 0.73) and the Minneapolis duplex share (0.151, scripted rule; was 0.127) are read from fetched files; lower factor and ramps refit",
   "units": "second-home permits on single-family lots per 1,000 one-unit detached homes per year",
   "area_levels": {
     "file": "reference/pooled_revision_wi_y_by_area.csv",
@@ -33,9 +33,9 @@
       "level": 0.2345,
       "spillover": 0.0,
       "ramp": [
-        0.6764,
-        0.8428,
-        1.0,
+        0.6007,
+        0.7721,
+        0.803,
         1.0,
         1.0
       ],
@@ -45,46 +45,52 @@
           "RI",
           "OR"
         ],
-        "factor": 0.6296,
+        "factor": 0.82,
         "levels_file": "reference/pooled_revision_stage2_levels.csv",
-        "rule": "each area's central level x (mean of the states' stage-2 levels at a typical place, law in force 4+ years / the common level of the same fit); Rhode Island 0.7545 and Oregon 0.6450, mean 0.6997, / common level 1.1114 = 0.6296 (AQ-067 refit)"
+        "rule": "each area's central level x (mean of the states' stage-2 levels at a typical place, law in force 4+ years / the common level of the same fit); Rhode Island 1.2570 and Oregon 1.1817, mean 1.2194, / common level 1.4871 = 0.8200 (states-only fit with no vacant-lot share, owner 2026-12-15; with the share: 0.8143, owner 2026-12-14; Vermont out 2026-12-10: 0.6158; before: 0.6296)"
       },
       "basis": "Like the slowest statewide-law states (owner decision 2026-10-26, AQ-043): the mean of Rhode Island's (0.8484) and Oregon's (0.6997) stage-2 levels, 0.7741 permits per 1,000 single-family homes per year at a typical place with the law in force 4+ years, = 0.6361 of the common level 1.2169 (AQ-061 refit; was 0.6497 of 1.0035). Every area's central level is multiplied by 0.6361 (same within-state differences). Ramp: the pooled ramp recomputed for this level the way the central and upper ramps were (homes-weighted, on the adopted current-law rates since AQ-061), not Oregon's observed ramp. Replaces the 10th percentile of the between-state spread (factor 1/1.885), now a sensitivity case.",
       "label": "Sluggish adoption",
-      "info": "Like the average of the two slowest statewide-law states, Rhode Island and Oregon."
+      "info": "Like the average of the two slowest statewide-law states, Rhode Island and Oregon.",
+      "floor_rate": 0.0
     },
     "central": {
       "level": 0.2345,
       "spillover": 0.0,
       "ramp": [
-        0.685,
-        0.8469,
-        1.0,
+        0.6007,
+        0.7721,
+        0.803,
         1.0,
         1.0
       ],
       "basis": "Like a typical statewide-law state: pooled revision (ii) configuration A central; ramp from the pooled year terms",
       "label": "Like a typical statewide-law state",
-      "info": "Like a typical statewide-law state."
+      "info": "Like a typical statewide-law state.",
+      "floor_rate": 0.0
     },
     "upper": {
       "level": 0.2345,
       "spillover": 0.0,
       "ramp": [
-        0.6912,
-        0.85,
-        1.0,
+        0.6007,
+        0.7721,
+        0.803,
         1.0,
         1.0
       ],
       "basis": "Strong adoption: pooled revision (ii) configuration A, 90th percentile of the between-state spread (factor 1.83 after the AQ-061 refit). The high end of what statewide-law states have reached; only California has gone higher.",
       "label": "Strong adoption",
-      "info": "The high end of what statewide-law states have reached; only California has gone higher."
+      "info": "The high end of what statewide-law states have reached; only California has gone higher.",
+      "floor_rate": 0.0
     }
   },
   "area_paths": {},
   "statewide_adoption_line": "Adopted 2026-10-26 (AQ-043): median observed statewide rate across all 8 statewide-law states, California included (cap+A2 counts, 2020 = year 1; the other seven x0.951 for vacant-lot ADUs), years 1-4 (2027-2030) where data exist; year 5 (2031) has only California, so the year-4 median is carried forward and flagged. Points: reference/pooled_revision_reference_points.csv (AQ-061: written by scripts/run_pooled_revision.py with the adopted coverage and Washington coding; replaces scenario_options_reference_points.csv); computed by scripts/run_adu_model.py into reference/adu_model_reference_lines.csv and adu_model_reference_line_by_year.csv. The 7-state line (California out; reference/pooled_revision_adoption_line.csv) is kept as an alternative row.",
-  "notes": "Uniform 'level' (the Madison floor) applies only where an area has no model level. The Madison floor is set once, in madison_floor (in_use selects the variant; every path and script reads it via missing_middleware.model.params.madison_floor). area_paths replaces an area's level and ramp with an explicit observed path (engine.run area_paths). The California ramp is not applied on top of the pooled ramp. Path-specific ramps reproduce the pooled model's direct totals (each path scales the whole rate path); rounded to 4 decimals. The lower's level_from rule is applied by scripts/run_adu_model.py (load_area_levels); the stored factor and ramp are checked against the files there.",
+  "notes": [
+    "Uniform 'level' (the Madison floor) applies only where an area has no model level. The Madison floor is set once, in madison_floor (in_use selects the variant; every path and script reads it via missing_middleware.model.params.madison_floor). area_paths replaces an area's level and ramp with an explicit observed path (engine.run area_paths). The California ramp is not applied on top of the pooled ramp. Path-specific ramps reproduce the pooled model's direct totals (each path scales the whole rate path); rounded to 4 decimals. The lower's level_from rule is applied by scripts/run_adu_model.py (load_area_levels); the stored factor and ramp are checked against the files there.",
+    "2026-12-14 (owner): every path's floor_rate is 0. The Madison floor came from Wisconsin permit data, which the main numbers no longer use; madison_floor stays for named sensitivities only."
+  ],
   "area_paths_retired": {
     "madison_like_path": {
       "area_ids": [

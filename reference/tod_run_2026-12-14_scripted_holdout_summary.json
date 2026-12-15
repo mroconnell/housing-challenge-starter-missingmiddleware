@@ -1,0 +1,14 @@
+{
+ "id": "holdout",
+ "title": "Hold Out Prediction",
+ "version": "set1, scripted-only",
+ "label": "post hoc check, not in the tool",
+ "unit": "extra homes near stops, Wisconsin, Years 1-5",
+ "places": 10,
+ "mean_of_places_per_100_acres_year": 32.7784,
+ "rms_miss_per_100_acres_year": 42.4691,
+ "rms_miss_wi_homes": 12698.3358,
+ "inside_own_fake_range": 7,
+ "inside_t_interval": 8,
+ "inside_others_min_max": 8
+}

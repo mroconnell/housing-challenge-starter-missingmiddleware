@@ -99,6 +99,7 @@ export function unknownVariant(ctx: Ctx, id?: UnknownId): UnknownVariant {
 /** Radio group for the unknown-rules assumption. `disabled` greys it out (district views: adopted run only). */
 export function unknownPicker(ctx: Ctx, name: string, disabled = false, note = ""): string {
   const u = ctx.b.unknown;
+  if (u.variants.length < 2) return "";   // no coded rules in the main since 2026-12-14: nothing to switch
   return `<fieldset class="unk-picker" ${disabled ? "disabled" : ""} data-testid="unknown-switch"><legend>Places whose local ADU rules we have not coded (${Math.round((u.uncoded_homes / u.state_homes) * 100)}% of single-family homes) behave…</legend>
     ${u.variants.map((v) => `<label><input type="radio" name="${esc(name)}" value="${v.id}" ${(disabled ? v.adopted : ctx.ui.unknown === v.id) ? "checked" : ""}> ${esc(v.label)}</label>`).join("")}
     ${note ? `<p class="small muted" data-testid="unknown-note">${esc(note)}</p>` : ""}</fieldset>`;
