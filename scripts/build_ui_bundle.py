@@ -505,6 +505,12 @@ def build_state(p: dict) -> dict:
         {"id": "minus_today", "label": "Minus today's ADUs (uses Wisconsin permit data)",
          "value": r(today_add, 0), "where": "howsure",
          "note": "Extra ADUs over what Wisconsin permits today, from 11 cities' and villages' permits and 37 places' coded rules, both left out of the main numbers."},
+        {"id": "minus_overlap", "label": "Minus ADUs already in the all-housing baseline",
+         "low": r(_sens("minus ADUs already in Census permit counts"), 0), "high": r(cen_tot, 0), "where": "howsure",
+         "note": ("Census permit counts, which the all-housing baseline uses, already hold some of today's ADUs. In "
+                  "California, 2018–2025, between none and about half appear in them, varying by city (our comparison "
+                  "of HCD and Census counts); Wisconsin offices' practice is unknown. Use this range when adding ADUs "
+                  "to the all-housing baseline.")},
         {"id": "whatif_2255", "label": "A model fitted on California cities alone",
          "value": r(_sens("California-only market regression"), 0), "where": "howsure",
          "note": "California cities like Madison responded weakly; a downside case."},
