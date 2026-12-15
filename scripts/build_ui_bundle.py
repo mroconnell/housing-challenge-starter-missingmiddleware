@@ -578,10 +578,11 @@ def build_state(p: dict) -> dict:
                 "Households of 4+ people", "Households with children", "Adults with a bachelor's degree",
                 "Owner homes with no mortgage", "Owner costs with no mortgage", "Households earning $100,000+",
                 "Homes in 2–4 unit buildings", "Households with 2+ vehicles"],
-            "result": ("Each was tested alone, in pairs and as a state average, hiding places and states the model then had "
-                       "to predict. None beat today's three by enough to replace them: the best pair (homes per square mile "
-                       "+ households of 4+ people) was 0.2% better, and households of 4+ people appeared in every pick. "
-                       "Kept as a finding, not a model change (owner, 2 December 2026)."),
+            "result": ("Tested on the earlier pool of 8 states and 5 cities (2 December 2026), not on today's fit of 7 "
+                       "states; not rerun. Each was tested alone, in pairs and as a state average, hiding places and "
+                       "states the model then had to predict. None beat the three kept by enough to replace them: the "
+                       "best pair (homes per square mile + households of 4+ people) was 0.2% better, and households of 4+ "
+                       "people appeared in every pick. Kept as a finding, not a model change (owner, 2 December 2026)."),
             "source": "docs/adu/PLACE_VARIABLES_RESULTS.md"},
         "citations": [
             {"id": "mercatus_2025", "short": "Mercatus Center, 2025",

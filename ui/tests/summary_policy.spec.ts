@@ -423,4 +423,6 @@ test("ADU Why lists every place variable looked at (kept and tested)", async ({ 
   await expect(page.getByTestId("tp-kept").locator("li")).toHaveCount(3);
   await expect(page.getByTestId("tp-tested").locator("li")).toHaveCount(24);
   await expect(page.getByTestId("tp-kept")).toContainText("Median home value");
+  // the result says which fit the test ran on (audit 2026-12-15)
+  await expect(page.getByTestId("adu-typical-place")).toContainText("earlier pool of 8 states and 5 cities (2 December 2026), not on today's fit of 7 states");
 });
