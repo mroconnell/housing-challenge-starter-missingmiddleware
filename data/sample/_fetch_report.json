@@ -2,217 +2,217 @@
   "acs": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:07+00:00",
+    "fetched_at": "2026-12-15T19:36:44+00:00",
     "error": null
   },
   "az_azgeo": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:48+00:00",
+    "fetched_at": "2026-12-15T19:37:04+00:00",
     "error": null
   },
   "bls_ces_ppi": {
     "status": "ok",
     "rows": 8,
-    "fetched_at": "2026-12-15T19:42:11+00:00",
+    "fetched_at": "2026-12-15T19:36:48+00:00",
     "error": null
   },
   "bls_qcew": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:12+00:00",
+    "fetched_at": "2026-12-15T19:36:48+00:00",
     "error": null
   },
   "buildinganadu_ca_adu": {
     "status": "ok",
     "rows": 6,
-    "fetched_at": "2026-12-15T19:44:03+00:00",
+    "fetched_at": "2026-12-15T19:37:58+00:00",
     "error": null
   },
   "census_bps": {
     "status": "ok",
     "rows": 10,
-    "fetched_at": "2026-12-15T19:42:39+00:00",
+    "fetched_at": "2026-12-15T19:36:54+00:00",
     "error": null
   },
   "census_pep_housing_units": {
     "status": "ok",
     "rows": 6,
-    "fetched_at": "2026-12-15T19:44:04+00:00",
+    "fetched_at": "2026-12-15T19:37:59+00:00",
     "error": null
   },
   "census_tiger": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:04+00:00",
+    "fetched_at": "2026-12-15T19:37:59+00:00",
     "error": null
   },
   "ct_cama_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:49+00:00",
+    "fetched_at": "2026-12-15T19:37:06+00:00",
     "error": null
   },
   "fhfa_hpi": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:39+00:00",
+    "fetched_at": "2026-12-15T19:36:54+00:00",
     "error": null
   },
   "google_open_buildings": {
     "status": "sample_dropped",
     "rows": 0,
-    "fetched_at": "2026-12-15T19:42:39+00:00",
+    "fetched_at": "2026-12-15T19:36:54+00:00",
     "error": null
   },
   "hcd_apr": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:45+00:00",
+    "fetched_at": "2026-12-15T19:37:01+00:00",
     "error": null
   },
   "hi_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:52+00:00",
+    "fetched_at": "2026-12-15T19:37:08+00:00",
     "error": null
   },
   "madison_address_points": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:07+00:00",
+    "fetched_at": "2026-12-15T19:38:01+00:00",
     "error": null
   },
   "madison_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:05+00:00",
+    "fetched_at": "2026-12-15T19:37:59+00:00",
     "error": null
   },
   "madison_permits": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:12+00:00",
+    "fetched_at": "2026-12-15T19:38:21+00:00",
     "error": null
   },
   "madison_zoning": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:08+00:00",
+    "fetched_at": "2026-12-15T19:38:18+00:00",
     "error": null
   },
   "ms_buildings": {
     "status": "sample_dropped",
     "rows": 0,
-    "fetched_at": "2026-12-15T19:42:39+00:00",
+    "fetched_at": "2026-12-15T19:36:54+00:00",
     "error": null
   },
   "nasa_modis_lc": {
     "status": "ok",
     "rows": 3,
-    "fetched_at": "2026-12-15T19:42:15+00:00",
+    "fetched_at": "2026-12-15T19:36:51+00:00",
     "error": null
   },
   "nh_granit": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:43:53+00:00",
+    "fetched_at": "2026-12-15T19:37:53+00:00",
     "error": null
   },
   "nlcd": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:12+00:00",
+    "fetched_at": "2026-12-15T19:36:49+00:00",
     "error": null
   },
   "ntd": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:41+00:00",
+    "fetched_at": "2026-12-15T19:36:57+00:00",
     "error": null
   },
   "or_geohub": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:51+00:00",
+    "fetched_at": "2026-12-15T19:37:07+00:00",
     "error": null
   },
   "or_metro_taxlots": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:42:50+00:00",
+    "fetched_at": "2026-12-15T19:37:06+00:00",
     "error": null
   },
   "pa_pasda": {
     "status": "ok",
     "rows": 10,
-    "fetched_at": "2026-12-15T19:42:54+00:00",
+    "fetched_at": "2026-12-15T19:37:10+00:00",
     "error": null
   },
   "pa_pasda_parcels": {
     "status": "ok",
     "rows": 12,
-    "fetched_at": "2026-12-15T19:42:55+00:00",
+    "fetched_at": "2026-12-15T19:37:10+00:00",
     "error": null
   },
   "ri_rigis": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:43:52+00:00",
+    "fetched_at": "2026-12-15T19:37:52+00:00",
     "error": null
   },
   "sun_prairie_permits": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:17+00:00",
+    "fetched_at": "2026-12-15T19:38:26+00:00",
     "error": null
   },
   "tn_comptroller": {
     "status": "request_form",
     "rows": 0,
-    "fetched_at": "2026-12-15T19:43:10+00:00",
+    "fetched_at": "2026-12-15T19:37:46+00:00",
     "error": null
   },
   "usps_vacancy": {
     "status": "restricted",
     "rows": 0,
-    "fetched_at": "2026-12-15T19:42:41+00:00",
+    "fetched_at": "2026-12-15T19:36:57+00:00",
     "error": null
   },
   "ut_housing_unit_inventory": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:43:11+00:00",
+    "fetched_at": "2026-12-15T19:37:46+00:00",
     "error": null
   },
   "ut_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:43:11+00:00",
+    "fetched_at": "2026-12-15T19:37:47+00:00",
     "error": null
   },
   "va_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:43:13+00:00",
+    "fetched_at": "2026-12-15T19:37:49+00:00",
     "error": null
   },
   "wi_assembly_districts": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:10+00:00",
+    "fetched_at": "2026-12-15T19:38:19+00:00",
     "error": null
   },
   "wi_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:43:51+00:00",
+    "fetched_at": "2026-12-15T19:37:51+00:00",
     "error": null
   },
   "wi_v12_parcels": {
     "status": "ok",
     "rows": 5,
-    "fetched_at": "2026-12-15T19:44:17+00:00",
+    "fetched_at": "2026-12-15T19:38:27+00:00",
     "error": null
   }
 }

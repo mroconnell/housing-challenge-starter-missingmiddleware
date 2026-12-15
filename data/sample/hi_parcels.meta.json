@@ -1,6 +1,6 @@
 {
   "source_id": "hi_parcels",
-  "fetched_at": "2026-12-15T19:42:52+00:00",
+  "fetched_at": "2026-12-15T19:37:08+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -204,18 +204,18 @@
       "modified": "2021-11-19"
     },
     {
-      "id": "71f8eac159814c3084fa00413e51e7c9",
-      "title": "Parcels - TMK Zone",
-      "type": "Feature Service",
-      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/27",
-      "owner": "HawaiiStateGIS",
-      "modified": "2021-11-19"
-    },
-    {
       "id": "eb68e4eb00384e77add5848724d9d56c",
       "title": "Parcels - TMK Plat",
       "type": "Feature Service",
       "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/26",
+      "owner": "HawaiiStateGIS",
+      "modified": "2021-11-19"
+    },
+    {
+      "id": "71f8eac159814c3084fa00413e51e7c9",
+      "title": "Parcels - TMK Zone",
+      "type": "Feature Service",
+      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/27",
       "owner": "HawaiiStateGIS",
       "modified": "2021-11-19"
     },
@@ -236,10 +236,10 @@
       "modified": "2023-12-17"
     },
     {
-      "id": "26b8a1dc5e2540ad8ae97225d7147792",
-      "title": "Maui Island Plan 2012 - Growth Areas",
+      "id": "c617acac2f3940218a99bc9b6409f91d",
+      "title": "Maui Island Plan 2012 - Agricultural Preserves",
       "type": "Feature Service",
-      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/16",
+      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/18",
       "owner": "HawaiiStateGIS",
       "modified": "2022-08-31"
     }
@@ -310,20 +310,20 @@
       "modified": "2026-08-18"
     },
     {
-      "id": "66a59db4bc31459298b28a94564de533",
-      "title": "Fire Response Zones",
-      "type": "Feature Service",
-      "url": "https://geodata.hawaii.gov/arcgis/rest/services/EmergMgmtPubSafety/MapServer/6",
-      "owner": "HawaiiStateGIS",
-      "modified": "2026-04-20"
-    },
-    {
       "id": "9f848a2d325a42688c18055ff8f9d85b",
       "title": "Opportunity Zones 1.0  (OZ 1.0)",
       "type": "Feature Service",
       "url": "https://geodata.hawaii.gov/arcgis/rest/services/BusinessEconomy/MapServer/5",
       "owner": "HawaiiStateGIS",
       "modified": "2026-11-13"
+    },
+    {
+      "id": "66a59db4bc31459298b28a94564de533",
+      "title": "Fire Response Zones",
+      "type": "Feature Service",
+      "url": "https://geodata.hawaii.gov/arcgis/rest/services/EmergMgmtPubSafety/MapServer/6",
+      "owner": "HawaiiStateGIS",
+      "modified": "2026-04-20"
     }
   ],
   "geometry_sample": {
