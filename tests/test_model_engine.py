@@ -162,7 +162,7 @@ class TestAdoptedParams(unittest.TestCase):
         common = pd.read_csv(ref / "pooled_revision_wi.csv").query(
             "option == 'cap_a2' and config == 'A_ca_in_common_level'")["common_level_k4"].iloc[0]
         # Vermont out (owner 2026-12-10): Rhode Island 0.7504, Oregon 0.6447; AQ-065 refit: 0.7545, 0.6450; AQ-064: 0.8358, 0.7086
-        self.assertAlmostEqual((st2["RI"] + st2["OR"]) / 2, 1.1657, places=3)  # states-only fit 2026-12-14 (was 0.6976)
+        self.assertAlmostEqual((st2["RI"] + st2["OR"]) / 2, 1.2194, places=3)  # no vacant-lot share 2026-12-15 (was 1.1657); states-only fit 2026-12-14 (was 0.6976)
         self.assertAlmostEqual(rule["factor"], (st2["RI"] + st2["OR"]) / 2 / common, places=4)
         # the lower sits between the two states at a typical place (Oregon now the lower of the two)
         self.assertTrue(min(st2["RI"], st2["OR"]) < rule["factor"] * common < max(st2["RI"], st2["OR"]))
@@ -216,12 +216,14 @@ class TestAdoptedOutputs(unittest.TestCase):
         s = pd.read_csv(self.ref / "adu_model_sensitivities.csv")
         a = s[s.moves.eq("none (adopted)")].iloc[0]
         self.assertEqual(a.baseline_5yr, 0.0)
-        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (10647.4, 13076.1, 20138.4))
+        self.assertEqual((a.lower_additional_5yr, a.central_additional_5yr, a.upper_additional_5yr), (11152.4, 13601.3, 20440.6))  # no vacant-lot share 2026-12-15 (was 10647.4, 13076.1, 20138.4)
         r = s[s.change.str.startswith("minus today's ADUs")].iloc[0]
         self.assertAlmostEqual(r.baseline_5yr, 792.6, delta=0.05)
-        self.assertAlmostEqual(r.central_additional_5yr, 12403.1, delta=0.05)
+        self.assertAlmostEqual(r.central_additional_5yr, 12927.6, delta=0.05)  # was 12403.1 with the vacant-lot share
         r = s[s.change.str.startswith("states and cities")].iloc[0]
-        self.assertAlmostEqual(r.central_additional_5yr, 11536.1, delta=0.05)
+        self.assertAlmostEqual(r.central_additional_5yr, 11982.3, delta=0.05)  # was 11536.1 with the vacant-lot share
+        r = s[s.change.str.startswith("vacant-lot share removed")].iloc[0]
+        self.assertAlmostEqual(r.central_additional_5yr, 13076.1, delta=0.05)  # the main until 2026-12-15
 
     def test_vermont_out_of_adopted_fit(self):
         # Owner 2026-12-10: Vermont (one county, no licensed statewide source) is out of the fit and the test states;

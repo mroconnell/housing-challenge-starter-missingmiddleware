@@ -1,9 +1,9 @@
 flag,area_id,value_gap_log,value_gap_cap_log,y_plateau_central_uncapped,y_plateau_central,name,parent_county_id,context_group,homes,central_additional_5yr_uncapped,central_additional_5yr
-value gap above California's maximum: top-coded for allocation,muni:5513314225,1.6822,1.0095,7.9587,4.204,Chenequa village,55133,small_community,271,8.9945,4.7512
-value gap above California's maximum: top-coded for allocation,muni:5513340750,1.6392,1.0095,7.6404,4.204,Lac La Belle village,55133,small_community,110,3.5049,1.9285
-value gap above California's maximum: top-coded for allocation,muni:5513359300,1.535,1.0095,6.9207,4.204,Oconomowoc Lake village,55133,small_community,300,8.6584,5.2596
-value gap above California's maximum: top-coded for allocation,muni:5508905450,1.1678,1.0095,4.8823,4.204,Bayside village,55089,suburban,46,0.9366,0.8065
-value gap above California's maximum: top-coded for allocation,muni:5512548462,1.072,1.0095,4.4577,4.204,Manitowish Waters town,55125,rural,1020,18.9617,17.8826
-value gap above California's maximum: top-coded for allocation,muni:5502548750,1.2189,1.0095,5.1254,4.204,Maple Bluff village,55025,suburban,544,11.6277,9.5374
-value gap above California's maximum: top-coded for allocation,muni:5502573750,1.2817,1.0095,5.4404,4.204,Shorewood Hills village,55025,suburban,560,12.7053,9.8179
-value gap above California's maximum: top-coded for allocation,muni:5505540750,1.6392,1.0095,7.6404,4.204,Lac La Belle village,55055,small_community,1,0.0319,0.0175
+value gap above California's maximum: top-coded for allocation,muni:5513314225,1.6822,1.0095,8.2676,4.3672,Chenequa village,55133,small_community,271,9.356,4.9421
+value gap above California's maximum: top-coded for allocation,muni:5513340750,1.6392,1.0095,7.9369,4.3672,Lac La Belle village,55133,small_community,110,3.6457,2.006
+value gap above California's maximum: top-coded for allocation,muni:5513359300,1.535,1.0095,7.1893,4.3672,Oconomowoc Lake village,55133,small_community,300,9.0063,5.471
+value gap above California's maximum: top-coded for allocation,muni:5508905450,1.1678,1.0095,5.0718,4.3672,Bayside village,55089,suburban,46,0.9742,0.8389
+value gap above California's maximum: top-coded for allocation,muni:5512548462,1.072,1.0095,4.6307,4.3672,Manitowish Waters town,55125,rural,1020,19.7236,18.6013
+value gap above California's maximum: top-coded for allocation,muni:5502548750,1.2189,1.0095,5.3242,4.3672,Maple Bluff village,55025,suburban,544,12.0946,9.9207
+value gap above California's maximum: top-coded for allocation,muni:5502573750,1.2817,1.0095,5.6515,4.3672,Shorewood Hills village,55025,suburban,560,13.2157,10.2125
+value gap above California's maximum: top-coded for allocation,muni:5505540750,1.6392,1.0095,7.9369,4.3672,Lac La Belle village,55055,small_community,1,0.0331,0.0182

@@ -104,7 +104,7 @@ test("pilot pages show baselines and additions from the bundle", async ({ page }
     await expect(obs).toHaveCount(p.permits.years.length);
   }
   const mad = b.pilots.find((p: { slug: string }) => p.slug === "madison");
-  expect(sum(mad.add.central).toFixed(1)).toBe("503.0"); // states-only main, nothing subtracted for today (2026-12-14; was 382.6); De Pere and Pleasant Prairie out 2026-12-11 (was 382.9; before Vermont out: 372.1)
+  expect(sum(mad.add.central).toFixed(1)).toBe("523.2"); // no vacant-lot share 2026-12-15 (was 503.0); states-only main, nothing subtracted for today (2026-12-14; was 382.6); De Pere and Pleasant Prairie out 2026-12-11 (was 382.9; before Vermont out: 372.1)
 });
 
 test("keyboard: skip link, tab navigation and scenario radios", async ({ page, isMobile }) => {
@@ -392,7 +392,7 @@ test("ADU How sure and Where carry the 90% range, its coverage note and the How-
   const hs = b.state.side_lines.filter((s: { where: string }) => s.where === "howsure");
   await expect(page.getByTestId("howsure-side-lines").locator("li")).toHaveCount(hs.length);
   for (const s of hs) await expect(page.getByTestId("howsure-side-lines")).toContainText(s.label);
-  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,496 to 16,813"); // states-only main 2026-12-14 (was 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 7,218 to 14,073)
+  await expect(page.getByTestId("howsure-side-lines")).toContainText("7,854 to 17,607"); // no vacant-lot share 2026-12-15 (was 7,496 to 16,813); states-only main 2026-12-14 (was 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 7,218 to 14,073)
   await page.goto("#/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(R.low)} to ${fmt(R.high)}`);
 });

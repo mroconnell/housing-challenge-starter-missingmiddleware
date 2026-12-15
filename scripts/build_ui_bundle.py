@@ -436,8 +436,8 @@ def build_state(p: dict) -> dict:
                            + f". Drawn through {last_drawn}"
                            + (f"; {', '.join(map(str, cf))} carries {last_drawn} forward (dashed), because only one state "
                               "has that many years of data. " if cf else ". ")
-                           + "Non-California series leave out ADUs built with a new house on an empty lot (× 0.951); "
-                           "California's counts use the cap of 2 ADUs per parcel and the multifamily-lot rule. Median "
+                           + "Non-California series count every ADU, including those built with a new house on an "
+                           "empty lot; California's counts use the cap of 2 ADUs per parcel and the multifamily-lot rule. Median "
                            "rates: " + ", ".join(f"{v:.2f}" for v in al.median_rate) + " permits per 1,000 single-family "
                            f"homes per year in 2027–2031. Added permits over the observed years only ({rl.observed_years}): "
                            f"{float(rl.additional_observed_years):,.0f}. Series: {REFERENCE_FILE} ({REFERENCE_LINE})."),
@@ -1208,8 +1208,8 @@ def build_evidence(p: dict) -> dict:
         {"kind": A, "title": "With the law, every place reaches at least a minimum rate set from Madison", "type": "judgment", "status": "assumed",
          "text": "With the law, every area's rate is at least 0.2345 permits per 1,000 single-family homes per year: Madison's 2022–2025 rate (40 permits ÷ 213.168 thousand home-years = 0.1876) divided by 0.8.",
          "links": [doc("docs/gate3/POOLED_REVISION.md", "Pooled model revision")]},
-        {"kind": A, "title": "ADUs built with a new house on a vacant lot do not count", "type": "descriptive", "status": "calculated",
-         "text": "In 17 cities split by demolition records, vacant-lot new-house ADUs were a median 4.9% of ADUs, so every non-California series is multiplied by 0.951.",
+        {"kind": A, "title": "ADUs built with a new house on a vacant lot still count in the state series", "type": "judgment", "status": "assumed",
+         "text": "The statewide counts outside California include ADUs built together with a new house on an empty lot, which the benchmark law does not cover. They are not removed (owner, 2026-12-15), because the only measure of their share (a median 4.9% in 18 cities split by demolition records: Portland, Denver, Minneapolis and 15 California cities) comes from city-level permit data. Removing 4.9% is a sensitivity case.",
          "links": [doc("docs/gate3/MADISON_LIKE_CITIES.md", "Cities like Madison (vacant-lot share)")]},
         {"kind": A, "title": "Rural home values include acreage", "type": "judgment", "status": "assumed",
          "text": f"Rural areas get {F['rural']:,.0f} of the {F['cen']:,.0f} central permits ({F['rural'] / F['cen'] * 100:.0f}%) with {F['rural_homes']:,} of the 1,839,569 single-family homes ({F['rural_homes'] / WI_HOMES * 100:.0f}%), partly because rural median home values include land.",

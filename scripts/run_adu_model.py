@@ -293,7 +293,7 @@ def main():
         return path_totals(o), float(e.five_year_totals(o)["baseline_units"].iloc[0])
 
     add("adopted: pooled revision (ii) cap+A2, configuration A, the 7 law states only, no Wisconsin permit data or coded "
-        "rules (owner, 2026-12-14); lower = mean of Rhode Island and Oregon", "none (adopted)",
+        "rules (owner, 2026-12-14), no vacant-lot share (owner, 2026-12-15); lower = mean of Rhode Island and Oregon", "none (adopted)",
         "The three scenarios as adopted.", "engine", "statewide model", main_t, "this run")
     t10, _ = run_t(sc=load_scenario(lower={"ramp": revision_ramps(rev, opt0, cfg0)["lower"]["ramp"]}),
                    lv=load_area_levels(lower="percentile10"))
@@ -358,9 +358,10 @@ def main():
              "Seattle, Portland, Austin, Denver and Minneapolis rejoin the 7 law states as fitting points. The Washington "
              "and Oregon series leave Seattle and Portland out, so nothing is counted twice. The main fit uses the 7 "
              "states only (owner, 2026-12-14)."),
-            ("cap_a2|no_vacant_lot", "no vacant-lot share (state counts not reduced by 4.9%)",
-             "The state counts include ADUs built together with a new house. The main fit removes 4.9% of them, a share "
-             "measured in Portland, Denver and Minneapolis permit data. This case removes none."),
+            ("cap_a2|with_vacant_lot", "vacant-lot share removed (state counts reduced by 4.9%; main until 2026-12-15)",
+             "The state counts include ADUs built together with a new house on an empty lot. The main fit keeps them "
+             "all (owner, 2026-12-15). This case removes 4.9% of each statewide count, the median share in 18 cities "
+             "split by demolition records (Portland, Denver, Minneapolis and 15 California cities)."),
             ("cap_a2|coverage_me_homes_estimate", "Maine's reporting share as a homes share (0.62, not 0.73)",
              "Maine's published share (0.73) counts people in the 182 reporting towns; no town list is published. "
              "Reporting towns are mostly the larger ones, and the largest towns holding 73% of Maine's people hold "

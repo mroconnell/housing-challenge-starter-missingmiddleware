@@ -89,12 +89,12 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   const bars = await ids(page, "adu-inputs", ".tn-row"), flat = await ids(page, "adu-inputs", ".tn-flat [data-whatif]"), other = await ids(page, "adu-other", "[data-whatif]");
   // the lower scenario is tested and leaves the total alone; it only moves the OR & RI side line
   expect(flat).toContain("lower-scenario-at-the-10th-percentile-of");
-  await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (10,647 → 8,491)");
-  // Gate 4's three data settings are one bar at 10,430 (states-only main, 2026-12-14; 8,265 before; 8,272 before De Pere and Pleasant Prairie left, 2026-12-11; 8,402 before Vermont left, 2026-12-10)
+  await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (11,152 → 9,050)");
+  // Gate 4's three data settings are one bar at 10,858 (no vacant-lot share, 2026-12-15; 10,430 states-only main, 2026-12-14; 8,265 before; 8,272 before De Pere and Pleasant Prairie left, 2026-12-11; 8,402 before Vermont left, 2026-12-10)
   expect(bars).toContain("comparison-state-counts-and-coding-as-at");
   const g4 = page.getByTestId("adu-inputs").locator('.tn-row[data-whatif="comparison-state-counts-and-coding-as-at"]');
   await expect(g4).toContainText("Three data settings at once (as at Gate 4)");
-  await expect(g4).toContainText("10,430");
+  await expect(g4).toContainText("10,858");
   await expect(page.getByTestId("adu-inputs")).toContainText("no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12");
   // no slow start stays an input
   expect([...bars, ...flat]).toContain("no-slow-start--full-effect-from-2027");
@@ -105,7 +105,7 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   for (const id of ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected"]) expect(other.filter((x) => x === `side:${id}`), id).toHaveLength(1);
   expect(other).not.toContain("side:whatif_791");
   expect(other).not.toContain("side:whatif_2255");
-  const want: Record<string, string> = { drift_main: "13,977", drift_heat_only: "13,045", drift_equal_weight: "13,356", ca_high: "20,138", bias_corrected: "7,496 to 16,813" }; // states-only main 2026-12-14 (was 11,578 / 10,729 / 11,009 / 21,516 / 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
+  const want: Record<string, string> = { drift_main: "14,538", drift_heat_only: "13,570", drift_equal_weight: "13,893", ca_high: "20,441", bias_corrected: "7,854 to 17,607" }; // no vacant-lot share 2026-12-15 (was 13,977 / 13,045 / 13,356 / 20,138 / 7,496 to 16,813); states-only main 2026-12-14 (was 11,578 / 10,729 / 11,009 / 21,516 / 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
   for (const [id, v] of Object.entries(want)) {
     const r = page.getByTestId("adu-other").locator(`[data-whatif="side:${id}"]`);
     await expect(r).toContainText(st.side_lines.find((s: { id: string }) => s.id === id).label);

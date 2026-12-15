@@ -360,7 +360,7 @@ test("ADU Summary legend: the owner's labels, numbers from the bundle, no Typica
     `Like OR & RI (lowest statewide adoption): ${n(v("slow2"))}`,
     `Like CA (highest statewide adoption): ${n(v("like_california"))}`,
   ]);
-  expect([n(st.range90.low), n(st.range90.high), n(v("median8")), n(v("slow2")), n(v("like_california"))]).toEqual(["8,261", "20,698", "9,553", "10,647", "20,138"]); // states-only main 2026-12-14 (was 7,885, 14,679, 8,760, 6,330, 21,517); De Pere and Pleasant Prairie out 2026-12-11 (was 7,882, 14,721, 8,767, 6,337)
+  expect([n(st.range90.low), n(st.range90.high), n(v("median8")), n(v("slow2")), n(v("like_california"))]).toEqual(["8,674", "21,328", "10,045", "11,152", "20,441"]); // no vacant-lot share 2026-12-15 (was 8,261, 20,698, 9,553, 10,647, 20,138); states-only main 2026-12-14 (was 7,885, 14,679, 8,760, 6,330, 21,517); De Pere and Pleasant Prairie out 2026-12-11 (was 7,882, 14,721, 8,767, 6,337)
   await expect(page.locator('#sum-chart svg path[data-series="side-typical"]')).toHaveCount(0);
   // the popups keep the bundle's notes
   const slow = (st.side_lines as { id: string; note: string }[]).find((s) => s.id === "slow2")!;

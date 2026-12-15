@@ -23,7 +23,7 @@ const CASES: { id: string; pre: string; root: string; file: string; unit: string
 ];
 // the owner-approved numbers the cards must show (five-year totals, Years 1–5)
 const EXPECTED: Record<string, [string, string]> = {
-  adu: ["8,261", "20,698"], middle: ["−482", "+4,515"], tod: ["493", "2,157"],   // rail main line, 2026-12-14 (was 3,857, 16,863)
+  adu: ["8,674", "21,328"], middle: ["−482", "+4,515"], tod: ["493", "2,157"],   // ADU no vacant-lot share 2026-12-15 (was 8,261, 20,698); TOD rail main line, 2026-12-14 (was 3,857, 16,863)
 };
 
 // Parking is off the tool (owner, 2026-11-12; git tag parking-ui-before-removal-2026-11-12): its line stays in the
