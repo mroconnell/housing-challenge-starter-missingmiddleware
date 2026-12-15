@@ -1,6 +1,6 @@
 {
   "source_id": "madison_address_points",
-  "fetched_at": "2026-12-14T20:20:57+00:00",
+  "fetched_at": "2026-12-15T19:44:07+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -146,7 +146,7 @@
     "simplified": null,
     "file": "data/sample/geo/madison_address_points.geojson",
     "features": 3,
-    "bytes": 537,
+    "bytes": 548,
     "vertices_per_feature": [
       1,
       1,
