@@ -38,7 +38,7 @@ const ADU_OTHER_NOTE: Record<string, string> = {
 /** How-sure-only side lines that are other ways to estimate it. whatif_791 and whatif_2255 are already the
  *  "multiplies" and "California's cities" cases, so they are not repeated. */
 const ADU_SIDE_OTHERS = ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected", "minus_overlap"];
-/** Sensitivity rows shown instead as a side-line range (owner and audit, 2026-12-15: the overlap is a range, 0 to 50%). */
+/** Sensitivity rows shown instead as a side line with its note (the overlap with the all-housing baseline, 2026-12-15). */
 const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"]);
 
 export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; pivot: number } {

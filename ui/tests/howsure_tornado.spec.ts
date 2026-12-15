@@ -115,10 +115,9 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:bias_corrected"] .vs-span')).toHaveCount(1);
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:bias_corrected"] .vs-dot')).toHaveCount(0);
   // counts: 2 former rows (California's cities, minus today's ADUs) + 6 side lines in Other ways (the overlap with
-  // the all-housing baseline is a range side line, 0 to 50%, owner and audit 2026-12-15)
+  // the all-housing baseline: 42% assumed, owner 2026-12-15)
   expect(other).toHaveLength(8);
-  await expect(page.getByTestId("adu-other").locator('[data-whatif="side:minus_overlap"] .vs-span')).toHaveCount(1);
-  await expect(page.getByTestId("adu-other").locator('[data-whatif="side:minus_overlap"]')).toContainText("13,264");
+  await expect(page.getByTestId("adu-other").locator('[data-whatif="side:minus_overlap"]')).toContainText("13,318");
   await page.getByTestId("adu-other").getByText("Show as a table").click();
   await expect(page.getByTestId("adu-other-table")).toContainText("uses the Wisconsin permit data and coded rules removed from the main");
   await expect(page.getByTestId("adu-other-table")).toContainText("post hoc");
