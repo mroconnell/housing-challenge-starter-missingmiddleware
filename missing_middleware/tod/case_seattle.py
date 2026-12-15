@@ -291,7 +291,7 @@ def build(case: str) -> tuple[C.CaseInputs, dict]:
             "permits_located_share": round(float(_load()["permits"]["pix"].notna().mean()), 4)}
     ci = C.CaseInputs(case=case, role="fit", effective_year=f["effective_year"], first_year=FIRST_YEAR,
                       last_full_year=LAST_FULL_YEAR, permits=f["permits"][["project", "area", "year", "units"]], acres=acres,
-                      homes=homes, dose_table=dose_table, parking_change="reduced near stations (Station Area Overlay; source_lead)",
+                      homes=homes, dose_table=dose_table, parking_change="none at the rezone; already no minimum near stations (Station Area Overlay)",
                       mandate="no (incentive zoning, voluntary)", original_spec=f["original"],
                       notes=f"dose = City capacity-model residential FAR on {0 if np.isnan(cover) else round(100 * cover)}% of treated acres; "
                             "single-family land has no FAR")

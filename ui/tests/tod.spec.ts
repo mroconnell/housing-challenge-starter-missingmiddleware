@@ -56,6 +56,11 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   // option D (AQ-071): the law is a by-right district on 15% of the land within ¼ mile of rail and rapid stops
   await expect(page.getByTestId("law-district")).toContainText("15%");
   await expect(page.getByTestId("law-district")).toContainText(sw.district.text);
+  // the owner's wording (2026-12-14): 85 ft (7 stories), no parking minimums; the studied places cut parking too
+  await expect(page.getByTestId("law-district")).toContainText("up to 85 ft (7 stories)");
+  await expect(page.getByTestId("law-district")).toContainText("Parking: no parking minimums.");
+  await expect(page.getByTestId("law-district")).toContainText(sw.district.parking_method);
+  await expect(page.getByTestId("law-district")).not.toContainText(/homes per acre|parking rules/);
   // the former Statewide comparison: the range card, side lines and yearly table are How sure's Details
   await page.goto("#/tod/how-sure");
   // the uniform range display: one 90% range, ends labelled, side lines below

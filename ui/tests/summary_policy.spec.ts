@@ -50,7 +50,9 @@ async function policyText(page: Page, id: string): Promise<string> {
   if (id === "middle") return constString("scenarios/middle/index.ts", "MIDDLE_POLICY_TEXT");
   if (id === "parking") return constString("scenarios/parking/index.ts", "PARKING_POLICY_TEXT");
   const d = (await json(page, "scenarios/tod/runs/", "statewide.json")).district;
-  return `Requiring every Wisconsin city with rail, streetcar or commuter rail stations to zone ${Math.round(d.share * 100)}% of the land within ${d.radius} of those stations for apartments by right, at least ${d.min_homes_per_acre} homes per acre.`;
+  // the owner's law text (2026-12-14)
+  expect(d.law).toBe("By-right apartment districts on 15% of the lot acres within ¼ mile of qualifying rail and rapid-bus stations. The district allows up to 85 ft (7 stories) and has no parking minimums.");
+  return `${d.law} ${d.qualifying}`;
 }
 
 for (const id of ["adu", "middle", "tod"]) {

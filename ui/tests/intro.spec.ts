@@ -106,7 +106,7 @@ test("step 3's links, in order, word for word, each open that reform's Summary d
   const cases: Record<string, [string, string]> = {
     "intro-link-adu": ["Accessory dwelling units", "Allowing one ADU (detached or semi-detached) on parcels with existing single-family buildings."],
     "intro-link-middle": ["Missing middle housing", "Allowing 2–6 homes, up to three stories, on parcels now limited to one single-family home."],
-    "intro-link-tod": ["Transit-oriented density", "for apartments by right"],
+    "intro-link-tod": ["Transit-oriented density", "By-right apartment districts on 15% of the lot acres"],
   };
   for (const [id, name, url] of LINKS) {
     await page.goto("#/");
