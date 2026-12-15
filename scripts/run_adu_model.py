@@ -434,7 +434,9 @@ def main():
         f"judgment call within that range. This case removes {sh:.0%} of today's ADUs ({gap['central']:,.0f} over "
         f"Years 1-5 net, from Wisconsin permit data) so the ADU line can be added to the baseline without counting them "
         f"twice. From {s_lo:.0%} to {s_hi:.0%}: {main_t['central'] - s_hi * gap['central']:,.0f} to "
-        f"{main_t['central'] - s_lo * gap['central']:,.0f}.", "arithmetic",
+        f"{main_t['central'] - s_lo * gap['central']:,.0f}. Source: our comparison of California HCD Table A2 ADU "
+        f"permits with Census Building Permits Survey counts for the same places (docs/gate2/CA_COMPARISON_DATA.md, "
+        f"section B1; scripts/build_ca_comparison_data.py).", "arithmetic",
         "statewide model", {p: main_t[p] - sh * gap[p] for p in gap},
         "main minus 0.42 x (main - minus-today case); share: owner's assumption 2026-12-15 within the 0 to 0.5 of "
         "docs/gate2/CA_COMPARISON_DATA.md B1", baseline=b)

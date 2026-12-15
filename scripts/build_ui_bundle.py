@@ -512,7 +512,10 @@ def build_state(p: dict) -> dict:
                   "(our comparison of HCD and Census counts), and Wisconsin offices' practice is unknown. 42% is a "
                   "judgment call in that range; 0% to 50% gives "
                   f"{r(cen_tot - 0.5 * (cen_tot - today_add), 0):,.0f} to {r(cen_tot, 0):,.0f}. Use this line when "
-                  "adding ADUs to the all-housing baseline.")},
+                  "adding ADUs to the all-housing baseline. Source: our comparison of California HCD Table A2 ADU "
+                  "permits with Census Building Permits Survey counts for the same places, 2018–2025 "
+                  "(docs/gate2/CA_COMPARISON_DATA.md, section B1; scripts/build_ca_comparison_data.py)."),
+         "source": "docs/gate2/CA_COMPARISON_DATA.md (B1); scripts/build_ca_comparison_data.py; reference/adu_model_sensitivities.csv"},
         {"id": "whatif_2255", "label": "A model fitted on California cities alone",
          "value": r(_sens("California-only market regression"), 0), "where": "howsure",
          "note": "California cities like Madison responded weakly; a downside case."},
