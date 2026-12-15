@@ -121,6 +121,13 @@ class TestNetSizing(unittest.TestCase):
             M.timing_from_yearly_effects([1.0, -2.0, 0.5, 0.2, 0.1])  # sum not positive
         with self.assertRaises(ValueError):
             M.NetEffect(0.01, (0.3, 0.3, 0.3, 0.3, 0.3))  # does not sum to 1
+        # the smoothed ramp's logistic shares (2026-12-15): positive, sum to 1, symmetric about a midpoint of 2.5
+        t = M.timing_logistic(2.99, 0.57)
+        self.assertAlmostEqual(sum(t), 1.0)
+        np.testing.assert_allclose(t, [0.0252, 0.1244, 0.3671, 0.3626, 0.1208], atol=1e-4)
+        np.testing.assert_allclose(M.timing_logistic(2.5, 1.0), M.timing_logistic(2.5, 1.0)[::-1])
+        with self.assertRaises(ValueError):
+            M.timing_logistic(2.0, 0.0)
 
     def test_switch(self):
         df = pd.DataFrame({"area_id": ["a", "b", "c"], **{f"add_y{k}": [3.0 * k, 1.0 * k, 0.0] for k in M.YEARS}})
@@ -147,9 +154,9 @@ class TestNetSizing(unittest.TestCase):
         self.assertEqual(set(st.sizing), {"net_effect"})
         five = st.year == "2027-2031"
         self.assertTrue(M.check_no_negative(st[five].addition))
-        # AQ-080: the 11 places' build-up dips below zero in year 2 (2028), as measured; no zero floor
-        self.assertTrue((st[st.year.astype(str) == "2028"].addition < 0).all())
-        self.assertTrue(M.check_no_negative(st[~five & (st.year.astype(str) != "2028")].addition))
+        # 2026-12-15: the smoothed ramp's shares are all positive, so every year's addition is positive (the measured
+        # build-up, AQ-080 to 2026-12-15, dipped below zero in 2028; no zero floor was ever applied)
+        self.assertTrue(M.check_no_negative(st[~five].addition))
         # the little line's range may go below zero (best lot model; owner rule: no evidence-free floors)
         self.assertTrue(M.check_no_negative(st[five & (st.scenario != "little")].addition_range_low.dropna()))
         lit = st[(st.scenario == "little") & (st.year == "2027-2031")].iloc[0]
@@ -296,14 +303,17 @@ class TestNetSizing(unittest.TestCase):
             alt = net[net.sensitivity == sid].set_index("scenario").addition_2027_2031
             for k in ("little", "typical", "strong"):
                 self.assertAlmostEqual(alt[k], main[k], delta=0.01, msg=sid)
-        # AQ-080: the lines are timed by the 11 places' build-up (read from reference/tod_first_year_check.csv, year 2
-        # negative as measured); the New York ramp is a timing-only what-if
-        fy = pd.read_csv(REF / "tod_first_year_check.csv")
-        v = fy[fy.section == "by year (place-equal weight)"].value.to_numpy()
+        # 2026-12-15 (docs/tod/SMOOTH_RAMP_PLAN_2026-12-15.md): the lines are timed by the smoothed ramp that won the
+        # leave-one-place-out test (reference/tod_smooth_ramp_check.csv; logistic m 2.99, s 0.57); the New York ramp
+        # is a timing-only what-if
+        sc = pd.read_csv(REF / "tod_smooth_ramp_check.csv")
+        w = sc[(sc.section == "score") & (sc.winner.astype(str) == "True")].iloc[0]
+        self.assertEqual(w.candidate, "logistic")
         m = net[(net.sensitivity == "main") & (net.scenario == "typical")].iloc[0]
         got = np.array([m[f"add_{y}"] for y in range(2027, 2032)]) / m.addition_2027_2031
-        np.testing.assert_allclose(got, v / v.sum(), atol=1e-6)
-        self.assertLess(m.add_2028, 0)
+        np.testing.assert_allclose(got, M.timing_logistic(float(w.m), float(w.s)), atol=1e-6)
+        np.testing.assert_allclose(got, [0.0252, 0.1244, 0.3671, 0.3626, 0.1208], atol=1e-4)
+        self.assertTrue((got > 0).all())
         nyr = net[(net.sensitivity == "ramp_new_york") & (net.scenario == "typical")].iloc[0]
         self.assertAlmostEqual(nyr.add_2030 / nyr.addition_2027_2031, 0.479, delta=0.001)
         y5 = net[(net.sensitivity == "ramp_year5_alt") & (net.scenario == "typical")].iloc[0]
