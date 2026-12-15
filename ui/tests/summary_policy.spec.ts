@@ -31,7 +31,7 @@ async function modeled(page: Page, id: string): Promise<string[]> {
   if (id === "middle") return [constString("scenarios/middle/index.ts", "MIDDLE_LAW_TEXT")];
   if (id === "tod") {
     const s = await json(page, "scenarios/tod/runs/", "statewide.json");
-    return [s.district.text, `A major transit stop here is a rail or rapid-bus stop, and the proximity threshold is ${s.district.radius}`];
+    return [s.district.text, `A major transit stop here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}`];   // rail main line, 2026-12-14
   }
   const m = await json(page, "scenarios/parking/runs/", "manifest.json");
   const w = await json(page, "scenarios/parking/runs/", "why.json");
@@ -50,7 +50,10 @@ async function policyText(page: Page, id: string): Promise<string> {
   if (id === "middle") return constString("scenarios/middle/index.ts", "MIDDLE_POLICY_TEXT");
   if (id === "parking") return constString("scenarios/parking/index.ts", "PARKING_POLICY_TEXT");
   const d = (await json(page, "scenarios/tod/runs/", "statewide.json")).district;
-  return `Requiring every Wisconsin city with rail or rapid-bus stops to zone ${Math.round(d.share * 100)}% of the land within ${d.radius} of those stops for apartments by right, at least ${d.min_homes_per_acre} homes per acre.`;
+  // the owner's law text (2026-12-15) and the definition of "qualifying" that follows it
+  expect(d.law).toBe("By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying rail, streetcar and commuter rail stations. The district allows up to 85 ft (7 stories) and has no parking minimums.");
+  expect(d.qualifying).toMatch(/^A qualifying station is a passenger stop on a rail, light rail, streetcar or commuter rail line listed in the federal National Transit Map\. /);
+  return `${d.law} ${d.qualifying}`;
 }
 
 for (const id of ["adu", "middle", "tod"]) {
@@ -133,26 +136,23 @@ for (const id of ["adu", "middle", "tod"]) {
 
 // ADU Why: the in/out list is the bundle's state.json evidence_scope: 13 in (8 states that set the statewide level,
 // 5 cities for the law and local-rules terms only) and 15 out (10 states, then 5 places), each with its reason.
-test("ADU Why: In and out of the model lists 13 places in (8 states, 5 cities) and 15 out, from evidence_scope", async ({ page }) => {
+test("ADU Why: In and out of the model lists the 7 states in and 20 out (5 cities a sensitivity), from evidence_scope", async ({ page }) => {
   await page.goto("#/why");
   const box = page.locator("#adu-in-out");
   await expect(box).toBeVisible();
   await expect(box.getByRole("heading", { level: 2 })).toHaveText("In and out of the model");
   const sc = (await json(page, "runs/", "state.json")).evidence_scope as { in: { name: string; kind: string; role: string }[]; out: { name: string; kind: string }[]; source: string };
-  expect(sc.in).toHaveLength(13);
-  expect(sc.out).toHaveLength(15);
+  expect(sc.in).toHaveLength(7);    // states only in the main fit (owner, 2026-12-14)
+  expect(sc.out).toHaveLength(20);
   const states = sc.in.filter((x) => x.kind === "state");
-  expect(states.map((x) => x.name).sort()).toEqual(["California", "Maine", "Massachusetts", "Oregon", "Rhode Island", "Utah", "Vermont", "Washington"]);
-  await expect(box.getByTestId("in-states").locator("li")).toHaveCount(8);
+  expect(states.map((x) => x.name).sort()).toEqual(["California", "Maine", "Massachusetts", "Oregon", "Rhode Island", "Utah", "Washington"]);
+  await expect(box.getByTestId("in-states").locator("li")).toHaveCount(7);
   for (const s of states) await expect(box.getByTestId("in-states")).toContainText(`${s.name}:`);
   for (const s of states) expect(s.role).toBe("sets the statewide level");
-  const cities = box.getByTestId("in-cities");
-  await expect(cities.locator("li")).toHaveCount(5);
-  for (const c of ["Seattle", "Portland", "Austin", "Denver", "Minneapolis"]) await expect(cities).toContainText(c);
-  for (const t of await cities.locator("li").allInnerTexts()) expect(t).toContain("law and local-rules terms only");
+  await expect(box.getByTestId("in-cities")).toHaveCount(0);
   const out = box.getByTestId("out-places");
-  await expect(out.locator("li")).toHaveCount(15);
-  expect(sc.out.slice(0, 10).every((x) => x.kind === "state")).toBe(true);
+  await expect(out.locator("li")).toHaveCount(20);
+  for (const c of ["Seattle", "Portland", "Austin", "Denver", "Minneapolis"]) await expect(out).toContainText(`${c}: sensitivity only`);
   for (const s of ["Montana", "Arizona", "Colorado", "Arkansas", "Iowa", "New Hampshire", "Connecticut", "Hawaii", "Maryland", "Nevada", "Tucson", "Spokane", "Honolulu", "Montgomery County", "Bozeman"]) await expect(out).toContainText(s);
   for (const t of await out.locator("li").allInnerTexts()) expect(t).toMatch(/^.+: .+$/);
   await expect(box.getByTestId("in-out-source")).toHaveText(`Source: ${sc.source}`);
@@ -166,9 +166,9 @@ test("ADU Summary link opens Why at the in/out list", async ({ page }) => {
   await expect(page.locator("#adu-in-out")).toBeInViewport();
 });
 
-// The TOD Why card: the 11 D-11 places (effects average 33.54 extra homes per 100 lot acres a year, the central's
+// The TOD Why card: the 11 D-11 places (effects average 34.21 extra homes per 100 lot acres a year, the central's
 // per-acre effect), the 5 edge-check places, and the places left out with a reason each.
-test("TOD Why: In and out of the model lists 11 places averaging 33.54, 5 edge places, and the places left out", async ({ page }) => {
+test("TOD Why: In and out of the model lists 11 places averaging 34.21, 5 edge places, and the places left out", async ({ page }) => {
   await page.goto("#/tod/why");
   const box = page.locator("#tod-in-out");
   await expect(box).toBeVisible();
@@ -176,9 +176,9 @@ test("TOD Why: In and out of the model lists 11 places averaging 33.54, 5 edge p
   const why = await json(page, "scenarios/tod/runs/", "why.json");
   const effects = (why.in_out.places as { effect: number }[]).map((p) => p.effect);
   expect(effects).toHaveLength(11);
-  expect((effects.reduce((a, b) => a + b, 0) / 11).toFixed(2)).toBe("33.54");
+  expect((effects.reduce((a, b) => a + b, 0) / 11).toFixed(2)).toBe("34.21");
   await expect(box.getByTestId("tod-in-places").locator("tbody tr")).toHaveCount(11);
-  await expect(box.getByTestId("tod-in-mean")).toHaveText("+33.54");
+  await expect(box.getByTestId("tod-in-mean")).toHaveText("+34.21");
   for (const n of ["New York", "Philadelphia", "Austin 2009", "Charlotte 2019", "Chicago 2015", "Denver 2018", "Portland 2020", "Seattle Mount Baker 2014", "Seattle Othello 2012", "Salt Lake City 2010", "Saint Paul 2011"])
     await expect(box.getByTestId("tod-in-places")).toContainText(n);
   const edge = box.getByTestId("tod-edge-places").locator("li");
@@ -303,10 +303,10 @@ for (const id of ["adu", "middle"]) {
 
 // ---- owner, 2026-11-11 19:41: range lead-in, chart headings, side-lines toggle, ADU legend labels ------------------
 const HEADING: Record<string, string> = {
-  adu: "ADU permits each year, 2027–2031",
-  middle: "Homes in 2–4 unit buildings each year, 2027–2031",
-  tod: "Homes permitted near major transit stops each year, 2027–2031",
-  parking: "Homes permitted each year, 2027–2031",
+  adu: "ADU permits each year, Years 1–5",
+  middle: "Homes in 2–4 unit buildings each year, Years 1–5",
+  tod: "Homes permitted near major transit stops each year, Years 1–5",
+  parking: "Homes permitted each year, Years 1–5",
 };
 
 for (const id of ["adu", "middle", "tod"]) {
@@ -314,7 +314,7 @@ for (const id of ["adu", "middle", "tod"]) {
     await page.goto(`#${PRE[id]}/summary?show=totals`);
     const card = page.getByTestId("summary-range");
     await expect(card.getByRole("heading")).toHaveCount(0);
-    await expect(page.locator("main")).not.toContainText("The 90% range, 2027–2031");
+    await expect(page.locator("main")).not.toContainText("The 90% range, Years 1–5");
     await expect(card.locator(".range-lead")).toHaveText("Projected range:");
     await expect(card).toContainText("Low end");
     await expect(card).toContainText("High end");
@@ -359,11 +359,11 @@ test("ADU Summary legend: the owner's labels, numbers from the bundle, no Typica
   await expect(items).toHaveText([
     "Current law (ADU permits without statewide reform)",
     `With the law: projected range, ${n(st.range90.low)} to ${n(st.range90.high)} extra ADU permits (on top of current law)`,
-    `Median path of the 8 statewide-law states: ${n(v("median8"))}`,
+    `Median path of the 7 statewide-law states: ${n(v("median8"))}`,
     `Like OR & RI (lowest statewide adoption): ${n(v("slow2"))}`,
     `Like CA (highest statewide adoption): ${n(v("like_california"))}`,
   ]);
-  expect([n(st.range90.low), n(st.range90.high), n(v("median8")), n(v("slow2")), n(v("like_california"))]).toEqual(["8,055", "13,666", "10,038", "6,321", "19,790"]);
+  expect([n(st.range90.low), n(st.range90.high), n(v("median8")), n(v("slow2")), n(v("like_california"))]).toEqual(["8,674", "21,328", "10,045", "11,152", "20,441"]); // no vacant-lot share 2026-12-15 (was 8,261, 20,698, 9,553, 10,647, 20,138); states-only main 2026-12-14 (was 7,885, 14,679, 8,760, 6,330, 21,517); De Pere and Pleasant Prairie out 2026-12-11 (was 7,882, 14,721, 8,767, 6,337)
   await expect(page.locator('#sum-chart svg path[data-series="side-typical"]')).toHaveCount(0);
   // the popups keep the bundle's notes
   const slow = (st.side_lines as { id: string; note: string }[]).find((s) => s.id === "slow2")!;

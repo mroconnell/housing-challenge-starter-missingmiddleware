@@ -28,7 +28,17 @@ from missing_middleware.paths import REFERENCE  # noqa: E402
 
 OUT = ROOT / "data" / "processed" / "tod_station_area"
 CANDIDATES = OUT / "candidates"
+# Austin 2009 lot source (CANDIDATE_CODING_2026-12-11, "Austin lot source"): None = the counted folder's file (the old
+# appraisal-district build); a folder (--austin-lots-dir, e.g. candidates/austin_swap) = its lots_/events_austin_2009
+# files are read instead when the counted folder is read. Nothing in the counted folder is overwritten.
+AUSTIN_SRC: Path | None = None
+AUSTIN_SWAP = CANDIDATES / "austin_swap"
 BANDS = ["0-1/4", "1/4-1/2", "1/2-1"]
+
+
+def cfg_of(case: str) -> dict:
+    import build_tod_station_lot_table as B
+    return {**B.CASES, **{k: v for k, (_, v) in B.adapter_cases().items()}}[case]
 
 
 def windows(case: str) -> tuple[int, int]:
@@ -67,13 +77,52 @@ def king_permit_years(case: str, E: pd.DataFrame, out: Path = OUT) -> pd.Series:
     return pd.Series(out, index=E.index, dtype=float)
 
 
-def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT) -> pd.DataFrame:
+def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT, E: pd.DataFrame | None = None,
+                  H: pd.DataFrame | None = None, traits: dict | None = None,
+                  ai_helper_rows_not_for_counted_results: bool | None = None, log: list | None = None) -> pd.DataFrame:
     """Window totals per lot recomputed from the per-building events, on one date type for both sides of the case:
     mode "permit_est" (actual permit year, else completion year minus the county's gap) or "completed". Where a case
     has both a permit file and county year built for the same buildings without a one-to-one match (LA, San Diego),
-    only the source used on both sides (county year built) is read, to avoid counting a building twice."""
+    only the source used on both sides (county year built) is read, to avoid counting a building twice.
+
+    Big-lot check (permit_est only): the scripted rules R1-R4 (missing_middleware/tod/big_lot_check.py, plan v3) on
+    every lot with 100+ new homes in a window, plus New York's and Philadelphia's own scripted rule rows. The AI-helper
+    hand-check rows are NOT applied (owner ruling); ai_helper_rows_not_for_counted_results=True (or the environment
+    variable AI_HELPER_ROWS_NOT_FOR_COUNTED_RESULTS=1) restores the old behaviour, which is not for counted results.
+    E and traits, when given, replace the events file and the lot traits the rules read (the Charlotte licensed
+    fallback); H replaces the hand-check rows in the old behaviour only. log, when given, collects the rules' log."""
     import build_tod_station_lot_table as B
-    E = pd.read_parquet(src / f"events_{case}.parquet")
+    from missing_middleware.tod import big_lot_check as BL
+    E, yr = counted_events(case, mode, src, E)
+    cfg = {**B.CASES, **{k: v for k, (_, v) in B.adapter_cases().items()}}[case]
+    out = D.copy()
+    for col, (a, b) in (("homes_before_win", cfg["before"]), ("homes_after_win", cfg["after"])):
+        out[col] = E[yr.between(a, b)].groupby("lot_index").homes.sum().reindex(out.index).fillna(0)
+    if mode != "permit_est":
+        return out
+    if BL.legacy_on(ai_helper_rows_not_for_counted_results):
+        # NOT FOR COUNTED RESULTS: every hand-check row, AI-helper labels included (the behaviour before 2026-12-11)
+        if H is None and traits is not None and traits.get("fallback"):
+            raise ValueError("the AI-helper hand-check rows are on the counted table's lot numbers and cannot be "
+                             "applied to the Charlotte fallback copy")
+        H = B.load_hand_check() if H is None else H
+        H = H[(H["case"] == case) & H["class"].isin(["wrong count", "duplicate"])]
+    else:
+        H = big_lot_rows(case, E, yr, cfg, src, traits, log)
+    H = H[H.lot_index.isin(out.index)]
+    for _, r in H.iterrows():
+        col = "homes_after_win" if r["window"] == "after" else "homes_before_win"
+        v = 0.0 if r["class"] == "duplicate" else r["homes_corrected"]
+        if pd.notna(v):
+            out.loc[r["lot_index"], col] = float(v)
+    return out
+
+
+def counted_events(case: str, mode: str = "permit_est", src: Path = OUT, E: pd.DataFrame | None = None
+                   ) -> tuple[pd.DataFrame, pd.Series]:
+    """The case's per-building events as the model counts them, and the year each is counted in (see event_windows)."""
+    if E is None:
+        E = pd.read_parquet(src / f"events_{case}.parquet")
     if "match" in E:
         E = E[E["match"] != "completed_only_near_permit"]
     elif E.completed_year.notna().any() and E.permit_year.notna().any():
@@ -82,33 +131,96 @@ def event_windows(case: str, D: pd.DataFrame, mode: str, src: Path = OUT) -> pd.
         E = E.copy()
         E["permit_year"] = king_permit_years(case, E, src)
     yr = permit_year_est(E, county_of(case)) if mode == "permit_est" else E.completed_year
-    cfg = {**B.CASES, **{k: v for k, (_, v) in B.adapter_cases().items()}}[case]
-    out = D.copy()
-    for col, (a, b) in (("homes_before_win", cfg["before"]), ("homes_after_win", cfg["after"])):
-        out[col] = E[yr.between(a, b)].groupby("lot_index").homes.sum().reindex(out.index).fillna(0)
-    # hand-check corrections (every lot with 100+ new homes): wrong counts take the corrected number, duplicates 0
-    h = OUT / "hand_check_big_lots.csv"
-    if h.exists() and mode == "permit_est":
-        H = pd.read_csv(h)
-        H = H[(H["case"] == case) & H.lot_index.isin(out.index) & H["class"].isin(["wrong count", "duplicate"])]
-        for _, r in H.iterrows():
-            col = "homes_after_win" if r["window"] == "after" else "homes_before_win"
-            v = 0.0 if r["class"] == "duplicate" else r["homes_corrected"]
-            if pd.notna(v):
-                out.loc[r["lot_index"], col] = float(v)
+    return E, yr
+
+
+def big_lot_rows(case: str, E: pd.DataFrame, yr: pd.Series, cfg: dict, src: Path = OUT, traits: dict | None = None,
+                 log: list | None = None) -> pd.DataFrame:
+    """Counted big-lot corrections for a case, in the hand-check row shape: New York and Philadelphia's scripted rule
+    rows (committed file), else rules R1-R4 run on the case's (already filtered) events E with window years yr."""
+    from missing_middleware.tod import big_lot_check as BL
+    if case.startswith(BL.SCRIPTED_RULE_PREFIXES):
+        H = BL.scripted_rule_rows(case)
+        if log is not None:
+            log += [{"case": case, "rule": r, "window": w, "ran": False, "lots_in_scope": np.nan, "lots_changed": 0,
+                     "homes_removed": 0.0, "reason": "New York / Philadelphia: own scripted rules "
+                     "(scripts/build_tod_hand_check_rules.py) applied instead"} for r in BL.RULES for w in ("before", "after")]
+        return H
+    BL.scripted_rule_rows(case)          # the committed rule file must be present for every counted build
+    if traits is None:
+        traits = BL.case_traits(case, src)
+    lag = max(LAG_BY_COUNTY.get(county_of(case), LAG_BY_SIZE).values())
+    H, lg = BL.check(case, E, yr, cfg, traits, lag)
+    if log is not None:
+        log += lg
+    return H
+
+
+def charlotte_inputs(src: Path, use_fallback: bool) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame] | None:
+    """Charlotte 2019 from the licensed fallback copy (reference/rehosted/tod_charlotte/, CC BY-NC-SA 4.0) when
+    --use-fallback is passed or the counted tables from the live fetch and build are missing or unreadable; None
+    means: read the counted tables as usual."""
+    from missing_middleware.tod import charlotte_fallback as CF
+    if src != OUT:
+        return None
+    reason = "--use-fallback passed" if use_fallback else None
+    if reason is None:
+        if not CF.counted_available(src):
+            reason = "counted tables from the live fetch and build are missing"
+        else:
+            try:
+                pd.read_parquet(src / f"lots_{CF.CASE}.parquet", columns=["band"])
+                pd.read_parquet(src / f"events_{CF.CASE}.parquet", columns=["lot_index"])
+            except Exception as e:  # noqa: BLE001 - any unreadable counted file sends the case to the fallback
+                reason = f"counted tables unreadable ({type(e).__name__})"
+    if reason is None:
+        return None
+    out = CF.load()
+    CF.log_used(reason)
     return out
 
 
-def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None) -> pd.DataFrame:
-    """Effects of every case in src (default: the training cases); only = one case of src."""
+def case_effects(mode: str = "stored", src: Path = OUT, only: str | None = None, use_fallback: bool = False) -> pd.DataFrame:
+    """Effects of every case in src (default: the training cases); only = one case of src. Charlotte 2019 may come
+    from its licensed fallback copy (charlotte_inputs); the places in rehosted_fallback.CASES from theirs
+    (rehosted_fallback.inputs), on --use-fallback or when their counted tables are missing or unreadable."""
+    from missing_middleware.tod import rehosted_fallback as RF
+    from missing_middleware.tod.charlotte_fallback import CASE as CLT
     rows = []
-    for f in sorted(src.glob("lots_*.parquet")):
-        case = f.stem.removeprefix("lots_")
+    copies = {}       # case -> (lots, events, traits) from a rehosted fallback copy
+    clt = charlotte_inputs(src, use_fallback) if not only or only == CLT else None
+    if clt is not None:
+        copies[CLT] = clt
+    files = {f.stem.removeprefix("lots_"): f for f in src.glob("lots_*.parquet")}
+    if AUSTIN_SRC is not None and src == OUT and "austin_2009" in files:
+        files["austin_2009"] = Path(AUSTIN_SRC) / "lots_austin_2009.parquet"
+    if src == OUT:
+        # other places' rehosted copies (reference/rehosted/tod_<place>/, each under its source's own licence);
+        # Austin's copy is of the city land-use swap, so it stands in only when that swap is the Austin source
+        for case, (_, csrc, sfx) in RF.CASES.items():
+            if sfx or (only and case != only):
+                continue
+            if csrc != OUT and not (case == "austin_2009" and AUSTIN_SRC is not None and Path(AUSTIN_SRC) == csrc):
+                continue
+            got = RF.inputs(case, csrc, use_fallback)
+            if got is not None:
+                copies[case] = got
+    for case in copies:
+        files[case] = None
+    for case in sorted(files):
+        f = files[case]
         if only and case != only:
             continue
-        D = pd.read_parquet(f, columns=["group", "band", "homes_existing", "homes_before_win", "homes_after_win", "in_reform_area", "implausible", "acres_land"])
-        if mode != "stored" and (src / f"events_{case}.parquet").exists():
-            D = event_windows(case, D, mode, src)
+        cols = ["group", "band", "homes_existing", "homes_before_win", "homes_after_win", "in_reform_area", "implausible", "acres_land"]
+        if case in copies:
+            c = copies[case]
+            D = c[0][cols]
+            if mode != "stored":
+                D = event_windows(case, D, mode, src, E=c[1], traits=c[2])
+        else:
+            D = pd.read_parquet(f, columns=cols)
+            if mode != "stored" and (f.parent / f"events_{case}.parquet").exists():
+                D = event_windows(case, D, mode, f.parent)
         D = D[~D.implausible.fillna(False)]
         yb, ya = windows(case)
         g = D.groupby(["group", "band"]).agg(e=("homes_existing", "sum"), b=("homes_before_win", "sum"), a=("homes_after_win", "sum"),
@@ -183,28 +295,47 @@ def main() -> None:
     ap.add_argument("--dates", choices=["stored", "permit_est", "completed"], default="permit_est")
     ap.add_argument("--candidate", help="measure one case from data/processed/tod_station_area/candidates/ only")
     ap.add_argument("--write", help="with --candidate: file name in reference/ for its effects (same columns as by_city)")
+    ap.add_argument("--use-fallback", action="store_true",
+                    help="read every place that has a rehosted fallback copy (reference/rehosted/tod_<place>/, each "
+                         "under its source's own licence; Charlotte CC BY-NC-SA 4.0) from that copy instead of the "
+                         "counted tables; a copy is used anyway when its counted tables are missing")
+    ap.add_argument("--austin-lots-dir", nargs="?", const=str(AUSTIN_SWAP), default=None,
+                    help="read Austin 2009 from this folder's lots_/events_austin_2009.parquet (the city land-use swap: "
+                         f"{AUSTIN_SWAP}, the default when the flag is given bare) instead of the counted folder's file")
+    ap.add_argument("--ai-helper-rows-not-for-counted-results", action="store_true",
+                    help="NOT FOR COUNTED RESULTS: apply every row of reference/tod_hand_check_corrections.csv "
+                         "(AI-helper labels included) instead of the scripted big-lot check R1-R4")
     a = ap.parse_args()
+    global AUSTIN_SRC
+    if a.austin_lots_dir:
+        AUSTIN_SRC = Path(a.austin_lots_dir)
+    from missing_middleware.tod import big_lot_check as BL
+    if a.ai_helper_rows_not_for_counted_results:
+        BL.AI_HELPER_ROWS_NOT_FOR_COUNTED_RESULTS = True
+    write = not BL.AI_HELPER_ROWS_NOT_FOR_COUNTED_RESULTS     # the old behaviour never overwrites counted outputs
     if a.candidate:
         C = city_level(case_effects(a.dates, CANDIDATES, a.candidate))
         pd.set_option("display.width", 200)
         print(C.round(2).to_string(index=False))
-        if a.write:
+        if a.write and write:
             C.round(4).to_csv(REFERENCE / a.write, index=False)
         return
-    E = case_effects(a.dates)
+    E = case_effects(a.dates, use_fallback=a.use_fallback)
     C = city_level(E)
     pd.set_option("display.width", 200)
     print(C.round(2).to_string(index=False))
     for col in ("effect_raw", "effect_scaled", "effect_per_100_acres"):
         print(f"\n{col}:")
         print(pooled(C, col).round(2).to_string(index=False))
-    C.round(4).to_csv(REFERENCE / "tod_station_area_effects_by_city.csv", index=False)
+    if write:
+        C.round(4).to_csv(REFERENCE / "tod_station_area_effects_by_city.csv", index=False)
     print("\npooled ratio per 100 acres at full coverage (locked scaling):", pooled_scaled(C).round(2).to_dict())
     if (OUT / "wi_lots_station.parquet").exists():
         V = wisconsin_versions(C)
         print("\nWisconsin, pre-registered versions (Milwaukee + Madison, extra homes over 5 years):")
         print(V.round(2).to_string())
-        V.round(3).to_csv(REFERENCE / "tod_station_area_wisconsin_versions.csv")
+        if write:
+            V.round(3).to_csv(REFERENCE / "tod_station_area_wisconsin_versions.csv")
 
 
 

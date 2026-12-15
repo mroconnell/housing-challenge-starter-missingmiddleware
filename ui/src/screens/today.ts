@@ -120,10 +120,10 @@ export function aduTodayHTML(b: Bundle, link: (path: string) => string): string 
   <p class="muted">Accessory dwelling units (ADUs) plus single-family-to-duplex conversions on lots that already have a home, counted when the permit is issued. Their rates use a different base: per 1,000 <em>single-family</em> homes per year, not per 1,000 housing units of all types.</p>
   <div class="tiles tiles-3">
     <section class="tile tile-accent" aria-labelledby="t-adu-base">
-      <h3 id="t-adu-base" class="tile-label">ADU permits expected under current law, 2027–2031</h3>
+      <h3 id="t-adu-base" class="tile-label">ADU permits expected under current law, Years 1–5</h3>
       <p class="tile-num" data-testid="today-baseline">${int(s.baseline.total)}</p>
       <p class="tile-sub">permits over five years, about ${int(s.baseline.total / 5)} a year (range ${int(s.baseline.low_total)} to ${int(s.baseline.high_total)}) ${pill("calculated")}</p>
-      <p class="tile-note">The model's 2027–2031 average under current law: ${dec(s.baseline.rate_per_1000_per_year)} permits per 1,000 single-family homes per year. There is no observed statewide ADU series.</p>
+      <p class="tile-note">The model's Years 1–5 average under current law: ${dec(s.baseline.rate_per_1000_per_year)} permits per 1,000 single-family homes per year. There is no observed statewide ADU series.</p>
     </section>
     <section class="tile" aria-labelledby="t-adu-allow">
       <h3 id="t-adu-allow" class="tile-label">Places that already allow ADUs much like the law</h3>

@@ -1,0 +1,10 @@
+item,value
+comparison suburbs with a full permit series,31.0
+rest-of-metro places with a full permit series,238.0
+fake reform years,15.0
+"noise SD, per 1,000 suburb homes a year",4.716811561998201
+smallest detectable shift (2.486 x SD),11.725993543127528
+"largest plausible shift, whole effect out of comparison land within 1/4 mile",0.6536686939066156
+"detectable / largest plausible, 1/4 mile",17.93874121926776
+"largest plausible shift, whole effect out of comparison land within 1 mile",6.147453869281188
+"detectable / largest plausible, 1 mile",1.9074553127958047

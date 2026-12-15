@@ -1,20 +1,20 @@
 // The seven TOD screens. Every number comes from the bundle (scripts/build_tod_bundle.py); the browser only selects,
 // sorts and formats. Plain language first: each screen opens with what the reader is looking at.
-import { legendHTML, xyChart } from "../../charts";
 import { dec, esc, int, pill, small } from "../../format";
 import { estimateCardHTML } from "../../estimate";
 import { num, rangeCardHTML, sideLinesHTML, sideValue } from "../../range";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
+import { twoTestsHTML } from "../../checks";
 import { flatRange, type SummaryInput, type WiHomes } from "../../summary";
 import type { ShellEnv } from "../types";
+import { forecastYears, yearLabel, yearNumber } from "../../years";
 import { mapKey, rapidMapKey, stationMap } from "./map";
 import { SCEN_IDS, type AggRow, type DensityBands, type Muni, type Pilot, type ScenId, type TodBundle } from "./types";
 
-const YEARS = [2027, 2028, 2029, 2030, 2031];
-/** The rail and rapid lines whose stops count as major transit stops in the modelled law. */
-const RAPID_LINES = "Rail and rapid transit means The Hop and Kenosha streetcars, CONNECT 1 and Madison's Rapid Route A.";
-const C: Record<string, string> = { baseline: "#4b5450", little: "#2f6db5", typical: "#17644f", strong: "#7b3fb0" };
-const DASH: Record<string, string | undefined> = { baseline: "7 5", little: "2 4", typical: undefined, strong: "9 3 2 3" };
+/** The lines whose stations qualify in the modelled law (since 2026-12-14: rail, streetcar and commuter rail only). */
+const RAPID_LINES = "Qualifying stations are The Hop and Kenosha streetcars and Metra's Kenosha station (commuter rail counted at the rail rate). Bus rapid transit (Madison's Rapid Route A and Milwaukee's CONNECT 1) does not qualify.";
+/** The B sensitivity sentence (bus rapid transit at the rail rate; labelled, post hoc). */
+const brtSentence = (s: TodBundle["statewide"]) => `Sensitivity (${s.brt_at_rail_rate.post_hoc}): with Route A and CONNECT 1 added at the stops their own buses serve, about ${int(Math.round(s.brt_at_rail_rate.central / 10) * 10)} extra homes over Years 1–5 (range ${int(Math.round(s.brt_at_rail_rate.range_low / 10) * 10)} to ${int(Math.round(s.brt_at_rail_rate.range_high / 10) * 10)}); ${s.brt_at_rail_rate.label}. Left out because ${s.brt_at_rail_rate.reason}.`;
 
 /** A share: three significant figures from 1% (11.5%, 5.47%), two below (0.055%, 0.8%). */
 export function sharePct(v: number): string {
@@ -32,7 +32,7 @@ const placeName = (n: string) => n.replace(/ (city|village|town)$/, " ($1)");
 function sharedLine(b: TodBundle): string {
   const s = b.statewide;
   const t = scen(b, "typical"), l = scen(b, "little"), g = scen(b, "strong");
-  return `On the central line the law adds about ${int(t.per_year)} homes a year statewide, about ${sharePct(t.share_of_state_baseline)} above the ${int(s.state_baseline_per_year)} homes a year Wisconsin is expected to permit under current law (all homes, all places, 2027–2031), or ${sharePct(t.share_of_acs_homes)} of Wisconsin's ${int(s.acs_homes)} homes (ACS 2020–2024). The lower line adds about ${int(l.per_year)} a year (${sharePct(l.share_of_state_baseline)} above) and the upper line about ${int(g.per_year)} a year (${sharePct(g.share_of_state_baseline)} above).`;
+  return `On the central line the law adds about ${int(t.per_year)} homes a year statewide, about ${sharePct(t.share_of_state_baseline)} above the ${int(s.state_baseline_per_year)} homes a year Wisconsin is expected to permit under current law (all homes, all places, Years 1–5), or ${sharePct(t.share_of_acs_homes)} of Wisconsin's ${int(s.acs_homes)} homes (ACS 2020–2024). The lower line adds about ${int(l.per_year)} a year (${sharePct(l.share_of_state_baseline)} above) and the upper line about ${int(g.per_year)} a year (${sharePct(g.share_of_state_baseline)} above).`;
 }
 const ext = (url: string, label: string) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}<span class="sr-only"> (opens in a new tab)</span> ↗</a>`;
 
@@ -111,7 +111,7 @@ function densityToday(b: TodBundle, view: string): string {
     <section class="tile" aria-labelledby="t-rapid-stops"><h3 id="t-rapid-stops" class="tile-label">Rail and rapid transit stops</h3>
       <p class="tile-num" data-testid="rapid-stops">${int(t.stops_total)}</p>
       <p class="tile-sub">Milwaukee ${int(sysByName("Milwaukee"))} · Madison ${int(sysByName("Madison"))} · Kenosha ${int(sysByName("Kenosha"))} ${pill("observed")}</p>
-      <p class="tile-note">Bus rapid transit and streetcar stops. Each direction of a street counts once.</p></section>
+      <p class="tile-note">Bus rapid transit, streetcar and commuter rail stops located in Wisconsin (Kenosha includes the Metra station). Each direction of a street counts once.</p></section>
     <section class="tile tile-accent" aria-labelledby="t-hpa-half"><h3 id="t-hpa-half" class="tile-label">Homes per acre within ½ mile</h3>
       <p class="tile-num" data-testid="hpa-half">${hpa(t.state.half.homes_per_acre)}</p>
       <p class="tile-sub">Five older reform places: <strong data-testid="hpa-half-five">${hpa(t.five_places.half.homes_per_acre)}</strong> ${pill("calculated")}</p>
@@ -148,16 +148,16 @@ export function today(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
   const max = Math.max(...s.ladder.map((l) => l.homes));
   main.innerHTML = `
   <h1>Homes near major transit stops in Wisconsin today</h1>
-  <p class="lede">The modelled law: every Wisconsin city with rail or rapid transit stops zones a district for apartments, by right, on 15% of the land within ¼ mile of those stops. This page shows how many homes are near major transit stops today, how many new homes are expected there without the law, and which transit lines count. Homes are housing units; new homes are counted when the building permit is issued.</p>
+  <p class="lede">The modelled law: ${esc(s.district.law)} ${esc(s.district.qualifying)} This page shows how many homes are near major transit stops today, how many new homes are expected there without the law, and which transit lines count. Homes are housing units; new homes are counted when the building permit is issued.</p>
   <div class="tiles tiles-3">
     <section class="tile tile-accent"><h2 class="tile-label">Homes near qualifying stops</h2>
       <p class="tile-num" data-testid="stock-homes">${int(s.stock_homes)}</p>
       <p class="tile-sub">of ${int(s.state_homes)} homes in Wisconsin in the 2020 census (${sharePct(s.stock_homes / s.state_homes)}) ${pill("observed")}</p>
-      <p class="tile-note">Within ½ mile of a rail or rapid transit station, or ¼ mile of a stop on a bus route every 15 minutes (the main case). Counted from 2020 census blocks. To compare reforms, the tool uses Wisconsin's newer count of <span data-testid="acs-homes">${int(s.acs_homes)}</span> homes (ACS 2020–2024).</p></section>
-    <section class="tile"><h2 class="tile-label">New homes expected near these stops under current law, 2027–2031</h2>
+      <p class="tile-note">Within ¼ mile of a rail, streetcar or commuter rail station (the main case, since 14 December 2026; before, ½ mile of rail and rapid transit and ¼ mile of 15-minute buses). Counted from 2020 census blocks. To compare reforms, the tool uses Wisconsin's newer count of <span data-testid="acs-homes">${int(s.acs_homes)}</span> homes (ACS 2020–2024).</p></section>
+    <section class="tile"><h2 class="tile-label">New homes expected near these stops under current law, Years 1–5</h2>
       <p class="tile-num" data-testid="baseline-total">${int(s.baseline.total)}</p>
       <p class="tile-sub">homes permitted over five years (range ${int(s.baseline.low_total)}–${int(s.baseline.high_total)}) ${pill("calculated")}</p>
-      <p class="tile-note">That is ${sharePct(s.baseline.total / s.state_baseline_total)} of the ${int(s.state_baseline_total)} homes Wisconsin is expected to permit statewide over 2027–2031: each place's expected permits times its share of homes near stops.</p></section>
+      <p class="tile-note">That is ${sharePct(s.baseline.total / s.state_baseline_total)} of the ${int(s.state_baseline_total)} homes Wisconsin is expected to permit statewide over Years 1–5: each place's expected permits times its share of homes near stops.</p></section>
     <section class="tile"><h2 class="tile-label">Share in the cities of Milwaukee and Madison</h2>
       <p class="tile-num" data-testid="two-cities-share">${sharePct(s.homes_two_cities.share)}</p>
       <p class="tile-sub">${int(s.homes_two_cities.milwaukee)} homes in Milwaukee and ${int(s.homes_two_cities.madison)} in Madison, of the ${int(s.stock_homes)} ${pill("observed")}</p>
@@ -172,16 +172,17 @@ export function today(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
     <div class="table-wrap"><table class="data" data-testid="ladder-table"><caption>Homes near stops by definition, narrowest to widest (2020 census)</caption>
       <thead><tr><th scope="col">Definition</th><th scope="col" class="num">Qualifying stops</th><th scope="col" class="num">Homes nearby</th><th scope="col" class="num">Share of Wisconsin's ${int(s.state_homes)} homes (2020 census)</th></tr></thead>
       <tbody>${s.ladder.map((l) => `<tr><th scope="row">${l.main ? `<strong>${esc(l.label)}</strong>` : esc(l.label)}</th><td class="num">${int(l.stops)}</td><td class="num">${int(l.homes)}</td><td class="num">${sharePct(l.share_of_state)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small muted">Stops counted as boarding points (each direction of a street counts once). Rail and rapid transit means The Hop and Kenosha streetcars, CONNECT 1 and Madison's Rapid Route A; Amtrak stations are left out because their service is too infrequent. ${pill("observed")}</p></section>
+    <p class="small muted">Stops counted as boarding points (each direction of a street counts once). Rail and rapid transit means The Hop and Kenosha streetcars, Metra's Kenosha station, CONNECT 1 and Madison's Rapid Route A; only the rail, streetcar and commuter rail stations qualify for the law. Amtrak stations are left out because their service is too infrequent. ${pill("observed")}</p></section>
   <section class="card" data-testid="law-district"><h2>What the modelled law does</h2>
     <ul class="tod-points">
-      <li>Who: every city with rail or rapid stops.</li>
-      <li>Where: ${esc(s.district.radius)} of those stops.</li>
-      <li>How much: ${sharePct(s.district.share)} of the land there.</li>
-      <li>What: apartments by right, ${int(s.district.min_homes_per_acre)}+ homes per acre.</li>
+      <li>Who: every city with rail, streetcar or commuter rail stations.</li>
+      <li>Where: within ${esc(s.district.radius)} of qualifying rail, streetcar and commuter rail stations.</li>
+      <li>How much: over ${sharePct(s.district.share)} of the lot acres there.</li>
+      <li>What: apartments by right, up to ${int(s.district.height_ft)} ft (${int(s.district.stories)} stories).</li>
+      <li>Parking: ${esc(s.district.parking)}.</li>
       <li>Which land: the city picks.</li>
     </ul>
-    <p class="small muted">${esc(s.district.text)} Land beyond ¼ mile counts zero. ${esc(RAPID_LINES)} The modelled law does not change parking rules and requires no affordable homes. The 15% follows the ${int(s.district.places)} US places the numbers come from, whose districts covered about ${sharePct(s.district.places_mean_share)} of that land on average.</p></section>
+    <p class="small muted">${esc(s.district.text)} Land beyond ¼ mile counts zero. ${esc(RAPID_LINES)} The modelled law requires no affordable homes. ${esc(s.district.parking_method)} The 15% follows the ${int(s.district.places)} US places the numbers come from.</p></section>
   <section class="card"><h2>The transit lines that qualify</h2>
     <div class="table-wrap"><table class="data" data-testid="agencies-table"><caption>Qualifying stops by transit system (main case unless marked)</caption>
       <thead><tr><th scope="col">Transit system and lines</th><th scope="col" class="num">Rail or rapid stops</th><th scope="col" class="num">15-minute bus stops</th><th scope="col" class="num">20-minute bus stops (wider case only)</th></tr></thead>
@@ -196,33 +197,34 @@ export function today(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
 }
 
 // ---- 2. Statewide comparison --------------------------------------------------------------------
-const TOD_SCOPE_UNIT = "extra homes near major transit stops over 2027–2031";
+const TOD_SCOPE_UNIT = "extra homes near major transit stops over Years 1–5";
 export function todRangeCard(b: TodBundle, headingLevel: 2 | 3 = 2, testid = "range-card"): string {
   return rangeCardHTML({ title: "Extra homes from the law: the projected range (90%)", range: b.statewide.range90, baselineTotal: b.statewide.state_baseline_total, testid, headingLevel });
 }
 /** The record-year warning, checked at the range's high end. */
 const andList = (xs: string[]): string => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+/** Forecast years in running text: "Year 3", "Years 1, 3 and 4". */
+const yearsList = (ys: number[]): string => (ys.length < 2 ? ys.map((y) => yearLabel(y)).join("") : `Years ${andList(ys.map((y) => String(yearNumber(y))))}`);
 
 function recordNote(b: TodBundle): string {
   const R = b.statewide.range90, rc = R.record_check_high ?? [];
   const over = rc.filter((x) => x.years_above_own_record.length);
   if (!over.length) return "";
   const top = rc.filter((x) => x.above_observed_max);
-  return `<div class="note-box" role="note" data-testid="record-years"><p><strong>Above the metros' own records at the high end.</strong> At the range's high end (${num(R.high)} extra homes), apartment permitting (current law plus the law) would pass the metro's own record year in ${over.map((x) => `${esc(x.metro)} ${andList(x.years_above_own_record.map(String))}`).join("; ")}. ${top.length ? `In ${top.map((x) => `${esc(x.metro)} (${dec(x.peak_total_per_1000, 1)} apartment homes per 1,000 existing homes in ${x.peak_year})`).join(" and ")} it would also pass the busiest year any of 79 comparable US metros has recorded (${dec(top[0].observed_max, 1)} per 1,000).` : "No metro would pass the busiest year any comparable US metro has recorded."} The scale check above has the details.</p></div>`;
+  return `<div class="note-box" role="note" data-testid="record-years"><p><strong>Above the metros' own records at the high end.</strong> At the range's high end (${num(R.high)} extra homes), apartment permitting (current law plus the law) would pass the metro's own record year in ${over.map((x) => `${esc(x.metro)} ${yearsList(x.years_above_own_record)}`).join("; ")}. ${top.length ? `In ${top.map((x) => `${esc(x.metro)} (${dec(x.peak_total_per_1000, 1)} apartment homes per 1,000 existing homes in ${yearLabel(x.peak_year)})`).join(" and ")} it would also pass the busiest year any of 79 comparable US metros has recorded (${dec(top[0].observed_max, 1)} per 1,000).` : "No metro would pass the busiest year any comparable US metro has recorded."} The scale check above has the details.</p></div>`;
 }
 
 /** The TOD Summary: the shared component fed from the TOD bundle. */
-/** "The policy" on the TOD Summary: the owner's text (2026-11-11 20:23), with the share, radius and density read from
- *  the bundle's district fields. */
+/** "The policy" on the TOD Summary: the owner's law text (2026-12-14), read from the bundle's district fields. */
 export function todPolicyText(d: TodBundle["statewide"]["district"]): string {
-  return `Requiring every Wisconsin city with rail or rapid-bus stops to zone ${sharePct(d.share)} of the land within ${d.radius} of those stops for apartments by right, at least ${int(d.min_homes_per_acre)} homes per acre.`;
+  return `${d.law} ${d.qualifying}`;
 }
 
 export function todSummaryInput(b: TodBundle, homes: WiHomes, env: ShellEnv): SummaryInput {
   const s = b.statewide, y = s.baseline.years;
   return {
-    id: "tod", title: "Transit-oriented density", law: `zones apartments by right on ${sharePct(s.district.share)} of the land within ${s.district.radius} of rail and rapid-bus stops`,
-    modeled: [s.district.text, `A major transit stop here is a rail or rapid-bus stop, and the proximity threshold is ${s.district.radius}: land beyond it counts zero. ${RAPID_LINES}`],
+    id: "tod", title: "Transit-oriented density", law: `zones apartments by right, up to ${int(s.district.height_ft)} ft (${int(s.district.stories)} stories) with no parking minimums, on over ${sharePct(s.district.share)} of the lot acres within ${s.district.radius} of qualifying rail, streetcar and commuter rail stations`,
+    modeled: [s.district.text, `A major transit stop here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}: land beyond it counts zero. ${RAPID_LINES}`, brtSentence(s), s.district.parking_method],
     // owner, 2026-11-11 20:23: the ADU Summary pattern (policy beside the estimate; modeled + benchmark under the chart)
     policy: todPolicyText(s.district), sentence: false, policyBeside: true,
     scopeLink: { href: env.link(`/why?section=${TOD_IN_OUT_ID}`), label: "Why → In and out of the model", text: `For the ${b.why.in_out.places.length} places behind the range, and the places left out, see` },
@@ -250,12 +252,12 @@ function todDetails(b: TodBundle): string {
   <section class="card" aria-labelledby="h-tod-years"><h3 id="h-tod-years">Homes permitted near stops each year</h3>
     <div class="table-wrap"><table class="data" data-testid="compare-table"><caption>Homes permitted near major transit stops: current law, and the law's extra homes as a projected range</caption>
       <thead><tr><th scope="col">Year</th><th scope="col" class="num">Current law</th><th scope="col" class="num">Current law: low</th><th scope="col" class="num">Current law: high</th><th scope="col" class="num">Extra with the law: low end</th><th scope="col" class="num">Extra with the law: high end</th></tr></thead>
-      <tbody>${base.years.map((y, i) => `<tr><th scope="row">${y.year}</th><td class="num">${int(y.central)}</td><td class="num">${int(y.low)}</td><td class="num">${int(y.high)}</td><td class="num">${int(R.years[i].low)}</td><td class="num">${int(R.years[i].high)}</td></tr>`).join("")}
-      <tr><th scope="row">2027–2031</th><td class="num">${int(base.total)}</td><td class="num">${int(base.low_total)}</td><td class="num">${int(base.high_total)}</td><td class="num" data-testid="table-range-low">${num(R.low)}</td><td class="num" data-testid="table-range-high">${num(R.high)}</td></tr></tbody></table></div>
+      <tbody>${base.years.map((y, i) => `<tr><th scope="row">${yearLabel(y.year)}</th><td class="num">${int(y.central)}</td><td class="num">${int(y.low)}</td><td class="num">${int(y.high)}</td><td class="num">${int(R.years[i].low)}</td><td class="num">${int(R.years[i].high)}</td></tr>`).join("")}
+      <tr><th scope="row">Years 1–5</th><td class="num">${int(base.total)}</td><td class="num">${int(base.low_total)}</td><td class="num">${int(base.high_total)}</td><td class="num" data-testid="table-range-low">${num(R.low)}</td><td class="num" data-testid="table-range-high">${num(R.high)}</td></tr></tbody></table></div>
     <p class="small" data-testid="median-note">${esc(s.median_line.note)}</p>
-    <p class="small muted">Current law near stops is held at each place's 2023–2025 average, so it is flat; its range (${int(base.low_total)}–${int(base.high_total)} over five years) comes from Wisconsin's own five-year swings. ${esc(R.years_method ?? "")} The yearly ends are not added to current law's own range. The yearly split follows the build-up measured across the 11 places, so 2028, the second year, dips slightly below zero. The former New York timing is in the tables above. Yearly rows may not add exactly to the totals because of rounding.</p></section>
+    <p class="small muted">Current law near stops is held at each place's 2023–2025 average, so it is flat; its range (${int(base.low_total)}–${int(base.high_total)} over five years) comes from Wisconsin's own five-year swings. ${esc(R.years_method ?? "")} The yearly ends are not added to current law's own range. The yearly split follows a smooth build-up fitted to the 11 places' yearly effects (chosen after the measured ramp was seen; the win depends on 3 of 10 places; timing only). The former New York timing is in the tables above. Yearly rows may not add exactly to the totals because of rounding.</p></section>
   <section class="card" aria-labelledby="h-tod-big"><h3 id="h-tod-big">How big is that?</h3>
-    <p data-testid="compare-size">The law adds ${num(R.low)} to ${num(R.high)} homes (projected range) to the ${int(base.total)} expected near stops under current law over 2027–2031: ${sharePct(R.low / base.total)} to ${sharePct(R.high / base.total)} more. Against all new homes in Wisconsin, that is about ${int(R.low / 5)} to ${int(R.high / 5)} extra homes a year, ${sharePct(R.low / s.state_baseline_total)} to ${sharePct(R.high / s.state_baseline_total)} of the ${int(s.state_baseline_per_year)} homes a year Wisconsin is expected to permit under current law (all homes, all places), or ${sharePct(R.low / s.acs_homes)} to ${sharePct(R.high / s.acs_homes)} of Wisconsin's ${int(s.acs_homes)} homes (ACS 2020–2024).</p>
+    <p data-testid="compare-size">The law adds ${num(R.low)} to ${num(R.high)} homes (projected range) to the ${int(base.total)} expected near stops under current law over Years 1–5: ${sharePct(R.low / base.total)} to ${sharePct(R.high / base.total)} more. Against all new homes in Wisconsin, that is about ${int(R.low / 5)} to ${int(R.high / 5)} extra homes a year, ${sharePct(R.low / s.state_baseline_total)} to ${sharePct(R.high / s.state_baseline_total)} of the ${int(s.state_baseline_per_year)} homes a year Wisconsin is expected to permit under current law (all homes, all places), or ${sharePct(R.low / s.acs_homes)} to ${sharePct(R.high / s.acs_homes)} of Wisconsin's ${int(s.acs_homes)} homes (ACS 2020–2024).</p>
     <p class="small muted" data-testid="shared-unit">These are homes in issued building permits, not completed homes, compared with current law in the same places. The homes near stops are part of Wisconsin's all-homes count, and the reforms overlap (homes near stops can gain from other reforms too), so the extra homes of different reforms are never added together. Station-area shares use the 2020 census, because the station areas are built from census blocks.</p></section>`;
 }
 
@@ -300,7 +302,7 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
     const on = sortKey === k;
     return `<th scope="col" class="${num ? "num" : ""}"${on ? ` aria-sort="${dir === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" class="tod-sort-btn" id="sort-${k}" data-sort="${k}">${esc(label)}<span class="tod-sort-ind" aria-hidden="true">${on ? (dir === "asc" ? "▲" : "▼") : "↕"}</span></button></th>`;
   });
-  if (level === "place") head.splice(1, 0, `<th scope="col">County and area</th>`, `<th scope="col" class="num">Land within ¼ mile of rail or rapid stops (acres)</th>`);
+  if (level === "place") head.splice(1, 0, `<th scope="col">County and area</th>`, `<th scope="col" class="num">Land within ¼ mile of rail, streetcar or commuter rail stations (acres)</th>`);
   head.push(`<th scope="col" class="num">Extra homes, projected range</th>`, `<th scope="col" class="num">Extra a year, of all new homes a year there</th>`);
   const R = b.statewide.range90;
   const rangeCell = (r: Row) => { const sh = r.add / sc.additional_total; return `<td class="num">${small(sh * R.low)} to ${small(sh * R.high)}</td>`; };
@@ -320,7 +322,7 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
   const shMin = Math.min(...io.places.map((p) => p.share)), shMax = Math.max(...io.places.map((p) => p.share));
   main.innerHTML = `
   <h1>Where we expect the extra homes</h1>
-  <p class="lede" data-testid="where-intro">The law would require cities to zone an apartment district on ${sharePct(b.statewide.district.share)} of the land within ¼ mile of rail and rapid-transit stops. Most of that land is in ${landTop.slice(0, 2).map(landTxt).join(" and ")}. The rest is in ${landTop.slice(2, 4).map(landTxt).join(", ")}${landRest ? ` and ${landRest} smaller ${landRest === 1 ? "place" : "places"}` : ""}. Each place gets the same share of the extra homes as its share of that land (in lot acres). Totals are 2027–2031.</p>
+  <p class="lede" data-testid="where-intro">The law would require cities to zone an apartment district on over ${sharePct(b.statewide.district.share)} of the land within ¼ mile of rail, streetcar or commuter rail stations. Most of that land is in ${landTop.slice(0, 2).map(landTxt).join(" and ")}.${landTop.length > 2 ? ` The rest is in ${landTop.slice(2, 4).map(landTxt).join(", ")}${landRest ? ` and ${landRest} smaller ${landRest === 1 ? "place" : "places"}` : ""}.` : ""} Each place gets the same share of the extra homes as its share of that land (in lot acres). Totals are Years 1–5.</p>
   <section class="card" data-testid="where-scenarios"><h2>Three scenarios</h2>
     <p>To build our projected range, we studied ${io.places.length} places that zoned a mapped apartment district within ¼ mile of their stops. Their districts covered about ${sharePct(io.mean_share)} of that land on average (from ${Math.round(shMin * 100)}% to ${Math.round(shMax * 100)}%). We also looked at ${io.out_broad.length} places that upzoned half or more of the land near their stops, but left them out, because the law zones a district, not most of the land.</p>
     <p>Pick a scenario to see the extra homes in each place:</p>
@@ -329,28 +331,28 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
       <li><strong>${whereNo("typical")}, the ${io.places.length}-place average (${int(scen(b, "typical").additional_total)} extra homes):</strong> how the ${io.places.length} district places did on average, at their ${sharePct(io.mean_share)} of land. Our projected range is built on this number.</li>
       <li><strong>${whereNo("strong")}, scaled to ${sharePct(b.statewide.district.share)} (${int(scen(b, "strong").additional_total)} extra homes):</strong> the same average, scaled up because the law covers ${sharePct(b.statewide.district.share)} of the land.</li>
     </ul>
-    <p class="small muted">All figures are extra homes permitted over 2027–2031.</p>
+    <p class="small muted">All figures are extra homes permitted over Years 1–5.</p>
   <form id="tod-where-scen">${scenRadios(b, "tod-scen", sid)}</form></section>
   <section class="card"><h2>Two metro areas and the rest of the state</h2>
-    <div class="table-wrap"><table class="data" data-testid="metro-table"><caption>Homes near stops, current-law permits and extra homes by area, 2027–2031</caption>
+    <div class="table-wrap"><table class="data" data-testid="metro-table"><caption>Homes near stops, current-law permits and extra homes by area, Years 1–5</caption>
       <thead><tr><th scope="col">Area</th><th scope="col" class="num">Homes near stops (2020 census)</th><th scope="col" class="num">Permitted near stops, current law</th>${SCEN_IDS.map((id) => `<th scope="col" class="num">${id === sid ? "<strong>" : ""}Extra: ${esc(whereNo(id))}${id === sid ? "</strong>" : ""}</th>`).join("")}</tr></thead>
-      <tbody>${A.metros.map((m) => `<tr><th scope="row">${esc(m.name)}<br><span class="small muted">${esc(m.counties.join(", "))}; ${m.places} ${m.places === 1 ? "place" : "places"} near major transit stops; ${lawPlaces(m.id)} with land within ¼ mile of rail or rapid stops, where the law applies</span></th><td class="num">${int(m.homes_near)}</td><td class="num">${small(m.baseline)}</td>${SCEN_IDS.map((id) => `<td class="num">${small(m.add[id])}</td>`).join("")}</tr>`).join("")}
+      <tbody>${A.metros.map((m) => `<tr><th scope="row">${esc(m.name)}<br><span class="small muted">${esc(m.counties.join(", "))}; ${m.places} ${m.places === 1 ? "place" : "places"} with homes within ¼ mile of a rail, streetcar or commuter rail station; ${lawPlaces(m.id)} with lot land there, where the law applies</span></th><td class="num">${int(m.homes_near)}</td><td class="num">${small(m.baseline)}</td>${SCEN_IDS.map((id) => `<td class="num">${small(m.add[id])}</td>`).join("")}</tr>`).join("")}
       <tr><th scope="row">Wisconsin</th><td class="num">${int(A.metros.reduce((a, m) => a + m.homes_near, 0))}</td><td class="num">${int(b.statewide.baseline.total)}</td>${SCEN_IDS.map((id) => `<td class="num">${int(scen(b, id).additional_total)}</td>`).join("")}</tr></tbody></table></div>
     <p class="small muted">Metro areas as the federal government defines them (Milwaukee, Waukesha, Ozaukee and Washington counties; Dane, Columbia, Green and Iowa counties).</p></section>
   <section class="card"><h2>Station areas on a map</h2>
     <form id="tod-where-view"><fieldset class="seg"><legend>Map area</legend>${VIEWS.map(([v, l]) => `<label><input type="radio" name="tod-view" value="${v}" ${view === v ? "checked" : ""}> ${l}</label>`).join("")}</fieldset></form>
-    ${stationMap(b.map, { view, labels, title: `Station areas: ${VIEWS.find(([v]) => v === view)![1]}`, desc: `Shaded circles show land within ½ mile of rail and rapid transit stations and ¼ mile of 15-minute bus stops. Tinted places are those the model gives extra homes. The table below has the numbers by place.` })}
+    ${stationMap(b.map, { view, labels, title: `Station areas: ${VIEWS.find(([v]) => v === view)![1]}`, desc: `Shaded circles show land within ¼ mile of rail, streetcar or commuter rail stations. Bus rapid transit and 15-minute bus stops are pale dots: they do not qualify. Tinted places are those the model gives extra homes. The table below has the numbers by place.` })}
     ${mapKey()}
     <p class="small muted">Stops from the federal National Transit Map. Place outlines are simplified. The map shows where the law would apply, not where homes will be built.</p></section>
   <section class="card"><h2>By place and district</h2>
     <form id="tod-where-level"><fieldset class="seg"><legend>Show by</legend>${LEVELS.map(([l, t]) => `<label><input type="radio" name="tod-level" value="${l}" ${level === l ? "checked" : ""}> ${t}</label>`).join("")}</fieldset></form>
-    <div class="table-wrap"><table class="data" data-testid="where-table"><caption>Extra homes, ${esc(whereNo(sid))}, by ${esc(LEVELS.find(([l]) => l === level)![1].toLowerCase())}, 2027–2031 (statewide total ${int(sc.additional_total)}). Select a column heading to sort.</caption>
+    <div class="table-wrap"><table class="data" data-testid="where-table"><caption>Extra homes, ${esc(whereNo(sid))}, by ${esc(LEVELS.find(([l]) => l === level)![1].toLowerCase())}, Years 1–5 (statewide total ${int(sc.additional_total)}). Select a column heading to sort.</caption>
       <thead><tr>${head.join("")}</tr></thead>
       <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${level === "place" ? `<td>${esc(r.county ?? "")}<br><span class="small muted">${esc(r.metro ?? "")}</span></td><td class="num">${int(r.qacres ?? 0)}</td><td class="num">${int(r.homes)}</td>` : ""}<td class="num">${small(r.baseline)}</td><td class="num">${small(r.add)}</td>${rangeCell(r)}${sharedCell(r)}</tr>`).join("")}</tbody></table></div>
     ${A.few_homes_places.length ? `<p class="small" data-testid="few-homes-note">Some places get extra homes though few or no homes are near their stops today (${esc(A.few_homes_places.map((n) => n.replace(/ (city|village|town)$/, " ($1)")).join(", "))}). Extra homes are placed in proportion to land within ¼ mile of rail and rapid stops, which includes vacant and commercial land, not in proportion to existing homes.</p>` : ""}
     ${A.low_permit_places.length ? `<p class="small" data-testid="low-permit-note">Current-law permits come from Census building-permit counts. ${A.low_permit_places.map((x) => `${esc(x.name.replace(/ (city|village|town)$/, ""))} reported ${x.units.map((u) => int(u)).join(", ")} new homes a year in ${x.years[0]}–${x.years[x.years.length - 1]}, ${x.units_5plus ? `${int(x.units_5plus)} of them apartments` : "none of them apartments"}`).join("; ")}. Those low figures make current law there very small next to the law's extra homes, and may be an under-count like the one found for Milwaukee's apartments.</p>` : ""}
-    <p class="small muted">${others ? `The other ${others} ${level === "county" ? "counties" : "districts"} have no qualifying stops and are left out. ` : ""}Each place's share of the statewide extra homes is its share of Wisconsin's land (lot acres) within ¼ mile of rail and rapid stops, because the model spreads the district at random over that land. District figures split each place's numbers as its detached homes are split, an approximation. The last column compares the extra homes a year with all the homes the area is expected to permit a year under current law (the statewide all-housing forecast, ${int(b.statewide.state_baseline_per_year)} a year); no percentage is shown where fewer than ${MIN_ALL} a year are expected. "under 1" means more than zero but less than half a home. Rows may not add exactly because of rounding.</p>
-    <p class="small muted" data-testid="where-range-note">Each area's projected range is the statewide projected range (${num(b.statewide.range90.low)} to ${num(b.statewide.range90.high)} extra homes, 2027–2031) times the area's share.</p></section>`;
+    <p class="small muted">${others ? `The other ${others} ${level === "county" ? "counties" : "districts"} have no qualifying stops and are left out. ` : ""}Each place's share of the statewide extra homes is its share of Wisconsin's land (lot acres) within ¼ mile of rail, streetcar or commuter rail stations, because the model spreads the district at random over that land. District figures split each place's numbers as its detached homes are split, an approximation. The last column compares the extra homes a year with all the homes the area is expected to permit a year under current law (the statewide all-housing forecast, ${int(b.statewide.state_baseline_per_year)} a year); no percentage is shown where fewer than ${MIN_ALL} a year are expected. "under 1" means more than zero but less than half a home. Rows may not add exactly because of rounding.</p>
+    <p class="small muted" data-testid="where-range-note">Each area's projected range is the statewide projected range (${num(b.statewide.range90.low)} to ${num(b.statewide.range90.high)} extra homes, Years 1–5) times the area's share.</p></section>`;
   const setQ = (k: string, v: string, msg: string) => {
     const q = new URLSearchParams(params);
     q.set(k, v);
@@ -382,7 +384,7 @@ export function todWhatIfs(b: TodBundle): { inputs: InputRow[]; others: OtherRow
   if (TOD_INPUT_IDS.every((id) => byId[id])) inputs.push({ ids: TOD_INPUT_IDS, label: "Share of land near stops in the district (15% used)",
     settings: [{ name: "10% of land", value: byId["district_10:strong"].extra }, { name: "25% of land", value: byId["district_25:strong"].extra }],
     note: `Run on the upper line only (${int(strong)} at 15%); not yet run on the 11-place average.` });
-  // Timing, stop-rule and current-law what-ifs: the law's extra homes over 2027-2031 at the 11-place average.
+  // Timing, stop-rule and current-law what-ifs: the law's extra homes over Years 1–5 at the 11-place average.
   const flat = H.groups.flatMap((g) => g.rows.filter((r) => (g.id === "law_addition" ? r.id.startsWith("ramp_") : g.id !== "law_addition") && r.add.typical !== undefined)
     .map((r) => ({ ids: [r.id], label: r.label, settings: [{ name: "with this change", value: r.add.typical! }] })));
   inputs.push(...flat);
@@ -395,7 +397,7 @@ export function todWhatIfs(b: TodBundle): { inputs: InputRow[]; others: OtherRow
 const SENS_SHORT: Record<string, string> = { little: "edge test", typical: "11-place average", strong: "scaled to 15%" };
 
 // ---- 4. How sure ---------------------------------------------------------------------------------
-export function howSure(b: TodBundle, env: ShellEnv, main: HTMLElement): void {
+export function howSure(b: TodBundle, _env: ShellEnv, main: HTMLElement): void {
   const H = b.howsure;
   const s = b.statewide;
   const cell = (v: number | undefined) => (v === undefined ? `<td class="num">—</td>` : `<td class="num">${int(v)}</td>`);
@@ -404,9 +406,9 @@ export function howSure(b: TodBundle, env: ShellEnv, main: HTMLElement): void {
     const where_ = g.id === "where_homes_land";
     const mm = b.areas.metros;
     return `<section class="card"><h2>${esc(g.label)}</h2>
-    <div class="table-wrap"><table class="data sens-table" data-testid="sens-${esc(g.id)}"><caption>${esc(g.label)}: homes permitted near stops, 2027–2031</caption>
+    <div class="table-wrap"><table class="data sens-table" data-testid="sens-${esc(g.id)}"><caption>${esc(g.label)}: homes permitted near stops, Years 1–5</caption>
       <colgroup><col class="sens-col-what"><col class="sens-col-means"></colgroup><thead><tr><th scope="col">What if</th><th scope="col">What it means</th><th scope="col" class="num">Current law</th>${SCEN_IDS.map((id) => `<th scope="col" class="num" title="${esc(scen(b, id).label)}">Extra: ${esc(SENS_SHORT[id] ?? lcFirst(scen(b, id).label))}</th>`).join("")}${where_ ? `<th scope="col" class="num">Milwaukee metro (central)</th><th scope="col" class="num">Madison metro (central)</th>` : ""}</tr></thead>
-      <tbody>${where_ ? mainRow.replace("</tr>", `<td class="num">${int(mm[0].add.typical)}</td><td class="num">${int(mm[1].add.typical)}</td></tr>`) : mainRow}${g.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.text)}${r.typical_by_year ? ` Central line by year, 2027–2031: ${r.typical_by_year.map((v) => int(v)).join(" / ")}, instead of ${scen(b, "typical").by_year.map((v) => int(v)).join(" / ")}.` : ""}</td><td class="num">${int(r.baseline)}</td>${r.id === "typical_range"
+      <tbody>${where_ ? mainRow.replace("</tr>", `<td class="num">${int(mm[0].add.typical)}</td><td class="num">${int(mm[1].add.typical)}</td></tr>`) : mainRow}${g.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.text)}${r.typical_by_year ? ` Central line by year, Years 1–5: ${r.typical_by_year.map((v) => int(v)).join(" / ")}, instead of ${scen(b, "typical").by_year.map((v) => int(v)).join(" / ")}.` : ""}</td><td class="num">${int(r.baseline)}</td>${r.id === "typical_range"
         ? `<td class="num">—</td><td class="num">${int(r.add.typical_low)} to ${int(r.add.typical_high)}</td><td class="num">—</td>`
         : r.id === "little_range"
         ? `<td class="num">${int(r.add.little_low)} to ${int(r.add.little_high)}</td><td class="num">—</td><td class="num">—</td>`
@@ -415,48 +417,37 @@ export function howSure(b: TodBundle, env: ShellEnv, main: HTMLElement): void {
         : SCEN_IDS.map((id) => cell(r.add[id])).join("")}${where_ ? `<td class="num">${r.milwaukee_metro === null ? "—" : int(r.milwaukee_metro)}</td><td class="num">${r.madison_metro === undefined ? "—" : int(r.madison_metro)}</td>` : ""}</tr>`).join("")}</tbody></table></div></section>`;
   };
   const sb = H.scale_benchmarks;
-  const ms = H.madison_share;
   // The two what-if charts (docs/shared/HOWSURE_TORNADO_CLASSIFICATION.md): inputs as a tornado around the 11-place
   // average, everything else in the former chart as other ways to estimate it.
   const R = s.range90;
   const w = todWhatIfs(b);
-  const tornadoCard = howSureChartsHTML({ prefix: "tod", unit: "Extra homes near major transit stops, 2027–2031", range: R,
+  const tornadoCard = howSureChartsHTML({ prefix: "tod", unit: "Extra homes near major transit stops, Years 1–5", range: R,
     pivot: w.pivot, pivotName: "as used", pivotLabel: `The number the projected range is built on: ${int(w.pivot)} (the 11-place average)`,
     inputs: w.inputs, others: w.others,
     inputsNote: "Inputs about timing, stop rules and current law are listed under the bars: they leave the five-year total unchanged." });
   main.innerHTML = `
   <h1>How sure are we?</h1>
-  <p class="lede">The law's extra homes are one projected range (90%), ${num(s.range90.low)} to ${num(s.range90.high)} over 2027–2031. This page shows which model inputs move the projected range and how other ways to estimate it compare with that range, whether the results are believable for Milwaukee and Madison, and which parts rest on data and which on judgment. The tables further down still list the three former lines (lower, central, upper), which are now comparison scenarios. The range card, the comparison scenarios and the yearly table are under Details at the end.</p>
+  <p class="lede">The law's extra homes are one projected range (90%), ${num(s.range90.low)} to ${num(s.range90.high)} over Years 1–5. This page shows which model inputs move the projected range and how other ways to estimate it compare with that range, whether the results are believable for Milwaukee and Madison, and which parts rest on data and which on judgment. The tables further down still list the three former lines (lower, central, upper), which are now comparison scenarios. The range card, the comparison scenarios and the yearly table are under Details at the end.</p>
   ${tornadoCard}
-  <section class="card" data-testid="stop-types"><h2>Rail stops in the study, mostly bus rapid transit in Wisconsin</h2>
-    <p>Every reform stop in the 11 study places is a rail stop: subway, light rail, commuter rail or streetcar. Most of Wisconsin's qualifying stops are bus rapid transit stops (Madison's Rapid Route A and Milwaukee's CONNECT 1); the rest are streetcar stops (The Hop and Kenosha's streetcar). The model assumes a district near a bus rapid transit stop draws as much building as one near a rail stop. No measured bus rapid transit case can check that yet.</p></section>
+  ${twoTestsHTML("tod", H.checks, [{ id: "fake_stops", text: "In each study place, stops that got no reform were picked at random and treated as if rezoned. The projected range is built from the spread of those fakes.", range: { low: R.low, high: R.high, unit: R.unit } }])}
+  <section class="card" data-testid="stop-types"><h2>Rail stops in the study, and in Wisconsin's law</h2>
+    <p>Every reform stop in the 11 study places is a rail stop: subway, light rail, commuter rail or streetcar. So Wisconsin's qualifying stations are rail too: The Hop and Kenosha's streetcar, and Metra's Kenosha station (commuter rail counted at the rail rate). Bus rapid transit (Madison's Rapid Route A and Milwaukee's CONNECT 1) does not qualify: bus stops are held to a very high standard, and no studied place had bus rapid transit. ${esc(brtSentence(b.statewide))}</p></section>
   ${H.groups.map(groupTable).join("")}
-  <section class="card"><h2>A sizing method that was tested and set aside</h2>
-    <p data-testid="per-acre">For the broader law modelled before (upzoning most land near stops), the model was first sized from the extra homes per acre measured right where cities upzoned. Spread over all the land near Wisconsin's stops, that gave ${int(H.per_acre.add.little)}, ${int(H.per_acre.add.typical)} and ${int(H.per_acre.add.strong)} extra homes over 2027–2031: even the smallest would have taken Madison's apartment permitting above its own record. Upzoning one block partly moves building there from nearby blocks, so block-level gains overstate a city's net gain. Using the per-acre response measured in Madison and Chicago instead gives ${int(H.per_acre.wisconsin_uncapped)}. Capping each metro at the level comparable metros stayed under in 95% of years (${dec(H.scale_benchmarks.p95, 2)} apartment homes permitted per 1,000 existing homes a year) gives ${int(H.per_acre.wisconsin_capped)}, all in the Milwaukee metro: Madison gets none under the cap, because its current permitting is already above that level. The tool therefore moved to comparisons of reform stops with similar stops without reform.</p></section>
   <section class="card"><h2>Scale check: could the metros absorb this?</h2>
     <p>Apartment homes (in buildings of 5 or more) permitted per 1,000 existing homes per year, in each scenario's busiest year, current law plus the law's addition, against the metro's own best year.</p>
-    <div class="table-wrap"><table class="data" data-testid="scale-table"><caption>Apartment homes permitted per 1,000 existing homes per year, busiest year of 2027–2031</caption>
+    <div class="table-wrap"><table class="data" data-testid="scale-table"><caption>Apartment homes permitted per 1,000 existing homes per year, busiest year of Years 1–5</caption>
       <thead><tr><th scope="col">Metro</th><th scope="col" class="num">Current law</th>${SCEN_IDS.map((id) => `<th scope="col" class="num">${esc(scen(b, id).label)}</th>`).join("")}<th scope="col" class="num">The metro's own record</th></tr></thead>
-      <tbody>${H.scale.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td class="num">${dec(m.baseline_per_1000, 2)}</td>${SCEN_IDS.map((id) => `<td class="num">${dec(m.peak[id].total_per_1000, 2)} <span class="small muted">(${m.peak[id].year})</span>${m.peak[id].exceeds_own_max ? " <strong>above record</strong>" : ""}</td>`).join("")}<td class="num">${dec(m.own_max, 2)} <span class="small muted">(${m.own_max_year})</span></td></tr>`).join("")}</tbody></table></div>
-    <p class="small muted">The highest year any of 79 comparable US metros (500,000 to 2.5 million people, 2000–2025) has recorded is ${esc(sb.observed_max_metro)} in ${sb.observed_max_year}: ${dec(sb.observed_max, 1)} per 1,000. No scenario reaches it. ${(() => { const over = SCEN_IDS.filter((id) => H.scale.some((m) => m.peak[id].exceeds_own_max)); return over.length ? `Above a metro's own record in its busiest year: ${over.map((id) => lcFirst(scen(b, id).label)).join("; ")}.` : "No scenario beats the two metros' own records."; })()} Census Building Permits Survey and housing-unit estimates.</p></section>
-  <section class="card"><h2>A check against Madison's own overlay (not set in advance)</h2>
-    <p data-testid="madison-share">In 2023 Madison raised allowed density along its transit corridors. Over 2023–2025, the extra homes permitted on the overlay's lots were about ${sharePct(ms.judged.share)} of the ${int(ms.judged.stock)} homes on those lots (likely range ${sharePct(ms.judged.low)} to ${sharePct(ms.judged.high)}; ${sharePct(ms.main.share)} on the narrower main estimate). Over their first three years, the scenarios give ${SCEN_IDS.map((id) => `${sharePct(ms.scenarios[id])} (${lcFirst(scen(b, id).label)})`).join(", ")} of the homes near stops. Madison's range includes zero and all three, so it cannot pick between them.</p>
-    <p class="small muted">This comparison was added after the results were known and has no pass rule; the Madison test, whose pass rule was written before counting, is on <a href="${env.link("/why")}">Why</a>.</p></section>
+      <tbody>${H.scale.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td class="num">${dec(m.baseline_per_1000, 2)}</td>${SCEN_IDS.map((id) => `<td class="num">${dec(m.peak[id].total_per_1000, 2)} <span class="small muted">(${yearLabel(m.peak[id].year)})</span>${m.peak[id].exceeds_own_max ? " <strong>above record</strong>" : ""}</td>`).join("")}<td class="num">${dec(m.own_max, 2)} <span class="small muted">(${m.own_max_year})</span></td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted">The highest year any of 79 comparable US metros (500,000 to 2.5 million people, 2000–2025) has recorded is ${esc(sb.observed_max_metro)} in ${sb.observed_max_year}: ${dec(sb.observed_max, 1)} per 1,000. ${(() => { const top = SCEN_IDS.flatMap((id) => H.scale.filter((m) => m.peak[id].total_per_1000 > sb.observed_max).map((m) => `${lcFirst(scen(b, id).label)}, ${esc(m.name)}, busiest year ${dec(m.peak[id].total_per_1000, 2)} per 1,000 homes, ${Math.abs(m.peak[id].total_per_1000 / sb.observed_max - 1) < 0.02 ? "about the same as" : "above"} the highest peer year, ${dec(sb.observed_max, 2)}`)); return top.length ? `${top.join("; ")}.` : "No scenario reaches it."; })()} ${(() => { const over = SCEN_IDS.filter((id) => H.scale.some((m) => m.peak[id].exceeds_own_max)); return over.length ? `Above a metro's own record in its busiest year: ${over.map((id) => lcFirst(scen(b, id).label)).join("; ")}.` : "No scenario beats the two metros' own records."; })()} Census Building Permits Survey and housing-unit estimates.</p></section>
   <section class="card"><h2>What rests on data and what on judgment</h2>
     <ul class="plain" data-testid="trace">${H.trace.map((t) => `<li>${pill(t.status)} <strong>${esc(t.part)}.</strong> ${esc(t.text)}</li>`).join("")}</ul></section>
   <section class="card"><h2>What the model cannot tell you</h2>
     <ul class="plain">${H.cannot_tell.map((c) => `<li><strong>${esc(c.title)}.</strong> ${esc(c.text)}</li>`).join("")}</ul>
-    <p class="small muted">Current law near stops is ${int(s.baseline.total)} homes over 2027–2031 in the main case; the "Current law" column above shows how each what-if changes it.</p></section>
+    <p class="small muted">Current law near stops is ${int(s.baseline.total)} homes over Years 1–5 in the main case; the "Current law" column above shows how each what-if changes it.</p></section>
   ${todDetails(b)}`;
 }
 
 // ---- 5. Why --------------------------------------------------------------------------------------
-function ciChart(rows: { label: string; v: number; lo: number; hi: number; color: string }[], aria: string): string {
-  const min = Math.min(0, ...rows.map((r) => r.lo)), max = Math.max(...rows.map((r) => r.hi));
-  const P = (x: number) => ((x - min) / (max - min)) * 100;
-  return `<div class="tod-ci" role="img" aria-label="${esc(aria)}">${rows.map((r) => `<div class="tod-ci-row" aria-hidden="true"><span>${esc(r.label)}</span><span class="tod-ci-track"><span class="tod-ci-zero" style="left:${P(0)}%"></span><span class="tod-ci-range" style="left:${P(r.lo)}%;width:${P(r.hi) - P(r.lo)}%;background:${r.color}"></span><span class="tod-ci-pt" style="left:${P(r.v)}%;background:${r.color}"></span></span></div>`).join("")}</div>`;
-}
-
 /** The anchor of the in/out card; the TOD Summary's "What we modeled" card links here (?section=tod-in-out). */
 export const TOD_IN_OUT_ID = "tod-in-out";
 
@@ -485,11 +476,10 @@ function inOutHTML(b: TodBundle): string {
 
 export function why(b: TodBundle, main: HTMLElement): void {
   const W = b.why;
-  const M = W.madison;
   const fmtCI = (v: number | null, lo: number | null, hi: number | null) => (v === null ? "—" : `${signed(v)} <span class="small muted">(${lo === null ? "—" : signed(lo)} to ${hi === null ? "—" : signed(hi)})</span>`);
   main.innerHTML = `
   <h1>Why: the evidence</h1>
-  <p class="lede">No US state has required transit districts long enough ago to measure. So the size of each scenario comes from US places that zoned a district for denser housing near some of their rail or rapid stops: the central from 11 places measured against similar stops without reform, the lower from just inside versus just outside district boundaries, the upper from the same 11 places scaled up to a district of 15% of the land. Where the homes go follows the land within ¼ mile of Wisconsin's rail and rapid stops.</p>
+  <p class="lede">No US state has required transit districts long enough ago to measure. So the size of each scenario comes from US places that zoned a district for denser housing near some of their rail stations: the central from 11 places measured against similar stops without reform, the lower from just inside versus just outside district boundaries, the upper from the same 11 places scaled up to a district of 15% of the land. Where the homes go follows the land within ¼ mile of Wisconsin's rail, streetcar or commuter rail stations.</p>
   <section class="card"><h2>The evidence behind the three scenarios</h2>
     <div class="tod-studies">${W.sources.map((x) => `<div class="card"><h3>${esc(scen(b, x.scenario).label)}: ${esc(x.study)}</h3><p>${esc(x.finding)}</p><p class="small">${pill(x.status)} ${ext(x.url, x.citation)}</p><p class="small muted">Used as ${sharePct(scen(b, x.scenario).share_of_stock)} of the homes near stops over five years.</p></div>`).join("")}</div>
     <p class="small muted">Effects are extra new homes per 100 acres of lots a year, before and after. Those cities chose their district land, often land builders already wanted, so a state mandate may do less. No model beat the plain average on places it had not seen. Growth from new lines alone belongs to current law, not the law. The former lines for a broader law (Auckland, Los Angeles and others) are on How sure.</p></section>
@@ -497,22 +487,11 @@ export function why(b: TodBundle, main: HTMLElement): void {
   ${W.city_checks?.length ? `<section class="card" data-testid="city-checks"><h2>Checking the scenarios against our own cities</h2>
     ${W.city_checks.map((c) => `<h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><p class="small">${ext(c.doc.url, c.doc.label)}</p>`).join("")}
   </section>` : ""}
-  <section class="card"><h2>The Madison test: prediction against what happened</h2>
-    <p data-testid="madison-test">Before counting any Madison permit, the model predicted that Madison's 2023 transit overlay would add ${dec(M.prediction.value, 2)} homes per acre of eligible overlay land per year (likely range ${dec(M.prediction.low, 2)} to ${dec(M.prediction.high, 2)}). Measured over 2023–2025 against nearby land that was not rezoned, it added ${signed(M.measured.value, 2)} (likely range ${signed(M.measured.low, 2)} to ${signed(M.measured.high, 2)}). The prediction lies inside the measured range, so the test ${M.confirmed ? "passes" : "fails"} the rule written in advance, but only weakly: the measured range also includes zero, and the measured value is about a third of the prediction. This test checked the method that now decides where homes go, not the size of the statewide total.</p>
-    ${ciChart([{ label: "Predicted before counting", v: M.prediction.value, lo: M.prediction.low, hi: M.prediction.high, color: C.strong }, { label: "Measured, 2023–2025", v: M.measured.value, lo: M.measured.low, hi: M.measured.high, color: C.typical }],
-      `Predicted ${dec(M.prediction.value, 2)} (${dec(M.prediction.low, 2)} to ${dec(M.prediction.high, 2)}) and measured ${signed(M.measured.value, 2)} (${signed(M.measured.low, 2)} to ${signed(M.measured.high, 2)}) extra homes per acre per year; the vertical line is zero.`)}
-    <h3>Homes permitted per acre each year, rezoned land and nearby land</h3>
-    <div class="chart-box" id="tod-madison-chart"></div>
-    ${legendHTML([{ name: "Overlay land whose allowed density rose", color: C.typical }, { name: "Nearby land with no zoning change (within ¼ mile)", color: C.baseline, dash: DASH.baseline }])}
-    <div class="table-wrap"><table class="data" data-testid="madison-years"><caption>Madison: homes permitted by year on rezoned and nearby land (homes, and homes per acre)</caption>
-      <thead><tr><th scope="col">Year</th><th scope="col">Period</th><th scope="col" class="num">Rezoned land: homes</th><th scope="col" class="num">per acre</th><th scope="col" class="num">Nearby land: homes</th><th scope="col" class="num">per acre</th></tr></thead>
-      <tbody>${M.years.map((y) => `<tr><th scope="row">${y.year}</th><td>${y.period.startsWith("shown") ? "partial year, shown only" : esc(y.period)}</td><td class="num">${int(y.treatment.units)}</td><td class="num">${dec(y.treatment.rate, 2)}</td><td class="num">${int(y.comparison.units)}</td><td class="num">${dec(y.comparison.rate, 2)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small muted">Rezoned land: ${int(M.years[0].treatment.acres)} eligible acres; nearby land: ${int(M.years[0].comparison.acres)} acres. Each area has only a handful of projects a year, so one building moves a year a lot. Rapid Route A opened in September 2024. The prediction and the pass rule were written down and saved before any Madison permit was counted.</p></section>
   <section class="card"><h2>Comparison cases: extra homes per acre after rezoning</h2>
     <div class="table-wrap"><table class="data" data-testid="cases-table"><caption>Extra homes permitted per acre of eligible land per year, rezoned land against nearby land (likely range in brackets)</caption>
       <thead><tr><th scope="col">Case</th><th scope="col">Role</th><th scope="col" class="num">Extra homes per acre per year</th><th scope="col" class="num">Per 1.0 of added floor area ratio (extra floor space equal to the lot's area)</th><th scope="col">Parking minimums</th><th scope="col">Affordability mandate</th></tr></thead>
       <tbody>${W.cases.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td>${esc(c.role_label)}${c.note ? `<br><span class="small muted">${esc(c.note)}</span>` : ""}</td><td class="num">${fmtCI(c.estimate, c.low, c.high)}</td><td class="num">${fmtCI(c.per_far, c.per_far_low, c.per_far_high)}</td><td>${esc(c.parking ?? "—")}</td><td>${esc(c.mandate ?? "—")}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small muted">These measure the effect right where land was rezoned, which counts building pulled from nearby blocks as new. That is why they now only decide where homes go within Wisconsin, not how many. Chicago was kept aside to test the model: its effect per added floor area (${signed(W.cases.find((c) => c.id.startsWith("chicago"))?.per_far ?? 0, 2)}) is close to Madison's measured ${signed(M.per_far.measured, 2)}.</p></section>
+    <p class="small muted">These measure the effect right where land was rezoned, which counts building pulled from nearby blocks as new. That is why they now only decide where homes go within Wisconsin, not how many.</p></section>
   <section class="card"><h2>How the policies were classified</h2>
     <p data-testid="classification">${W.classification.length} transit-oriented reforms were rated against the benchmark: a plain height or floor-area increase, approved by right, with no affordability mandate. ${int(W.strength_counts.strong ?? 0)} were strong, ${int(W.strength_counts.medium ?? 0)} medium and ${int(W.strength_counts.weak ?? 0)} weak (most weak ones bundled an affordability mandate). Parking cuts were recorded but did not lower a rating.</p>
     ${more(`All ${W.classification.length} reforms`, `<div class="table-wrap"><table class="data" data-testid="classification-table"><caption>Transit-oriented reforms and how they were rated</caption>
@@ -520,16 +499,6 @@ export function why(b: TodBundle, main: HTMLElement): void {
       <tbody>${W.classification.map((c) => `<tr><th scope="row">${esc(c.city)}</th><td>${esc(c.year ?? "—")}</td><td>${esc(c.strength)}</td><td>${esc(c.data)}</td><td>${esc(c.parking)}</td><td>${esc(c.mandate)}</td><td class="small">${esc(c.use)}</td></tr>`).join("")}</tbody></table></div>
       <p class="small muted">Permit data: A = permits with dates and unit counts by lot, and the rezoned boundary, both open; B = one of the two missing; C = a published study only.</p>`)}</section>
   <p class="small">${W.docs.map((d) => ext(d.url, d.label)).join(" · ")}</p>`;
-  xyChart(document.getElementById("tod-madison-chart")!, {
-    title: "Madison: homes permitted per acre per year, overlay land and nearby land, 2017–2026",
-    desc: "The overlay took effect in 2023. 2026 is a partial year. The table below has the same values.",
-    yLabel: "Homes per acre per year", xTicks: M.years.map((y) => y.year), yFormat: (v) => dec(v, 1),
-    series: [
-      { name: "Rezoned land", values: M.years.map((y) => ({ x: y.year, y: y.treatment.rate })), color: C.typical, marker: "circle" },
-      { name: "Nearby land", values: M.years.map((y) => ({ x: y.year, y: y.comparison.rate })), color: C.baseline, dash: DASH.baseline, marker: "square" },
-    ],
-    vline: { x: 2022.5, label: "Overlay in effect" },
-  });
 }
 
 // ---- 6. Pilot examples ---------------------------------------------------------------------------
@@ -552,14 +521,14 @@ export function pilot(b: TodBundle, env: ShellEnv, slug: string, main: HTMLEleme
     ${nav}${banner}
     <p class="lede">${esc(p.intro)}</p>
     <div class="tiles tiles-3">
-      <section class="tile tile-accent"><h2 class="tile-label">Extra homes near the corridor's stations, 2027–2031</h2>
+      <section class="tile tile-accent"><h2 class="tile-label">Extra homes near the corridor's stations, Years 1–5</h2>
         <p class="tile-num" data-testid="pilot-corridor-typical">${int(c.add.typical)}</p>
         <p class="tile-sub">central line (${rng(c.add)}) ${pill("calculated")}</p>
         </section>
-      <section class="tile"><h2 class="tile-label">Extra homes near all qualifying stops in ${esc(placeName(p.city))}, 2027–2031</h2>
+      <section class="tile"><h2 class="tile-label">Extra homes near all qualifying stops in ${esc(placeName(p.city))}, Years 1–5</h2>
         <p class="tile-num" data-testid="pilot-city-typical">${int(p.city_add.typical)}</p>
         <p class="tile-sub">central line (${rng(p.city_add)}) ${pill("calculated")}</p></section>
-      <section class="tile"><h2 class="tile-label">Homes permitted near all qualifying stops in ${esc(placeName(p.city))} under current law, 2027–2031</h2>
+      <section class="tile"><h2 class="tile-label">Homes permitted near all qualifying stops in ${esc(placeName(p.city))} under current law, Years 1–5</h2>
         <p class="tile-num" data-testid="pilot-baseline">${int(p.city_baseline)}</p>
         <p class="tile-sub">new homes in permits, without the law ${pill("calculated")}</p>
         <p class="tile-note">For scale: ${int(p.city_homes_near)} of the city's ${int(p.city_homes)} existing homes (2020 census) are near qualifying stops.</p></section>
@@ -567,17 +536,17 @@ export function pilot(b: TodBundle, env: ShellEnv, slug: string, main: HTMLEleme
     <section class="card"><h2>The corridor</h2>
       <p>${esc(p.line)}: ${stops}.</p>
       <p class="small" data-testid="pilot-method">${esc(p.method ?? "")}</p>
-      ${stationMap(b.map, { view: p.view, labels, emphasizeRapid: true, title: `${p.title}: station areas`, desc: `Purple circles are land within ½ mile of the corridor's stations; green circles are ¼ mile from 15-minute bus stops. The tables below have the numbers.` })}
+      ${stationMap(b.map, { view: p.view, labels, emphasizeRapid: true, title: `${p.title}: station areas`, desc: `Purple circles are land within ¼ mile of the corridor's qualifying stations; bus stops are pale dots (not qualifying). The tables below have the numbers.` })}
       ${mapKey()}</section>
     <section class="card"><h2>Land near the corridor's stations</h2>
-      <div class="table-wrap"><table class="data" data-testid="pilot-places"><caption>Land within ¼ mile of rail and rapid stops, by place, and the extra homes placed there (central line, 2027–2031)</caption>
+      <div class="table-wrap"><table class="data" data-testid="pilot-places"><caption>Land within ¼ mile of rail, streetcar or commuter rail stations, by place, and the extra homes placed there (central line, Years 1–5)</caption>
         <thead><tr><th scope="col">Place</th><th scope="col" class="num">Acres within ¼ mile</th><th scope="col" class="num">District acres (15%)</th><th scope="col" class="num">Existing homes</th><th scope="col" class="num">Share of the place's extra homes</th><th scope="col" class="num">Extra homes</th></tr></thead>
         <tbody>${c.places.map((x) => `<tr><th scope="row">${esc(placeName(x.name))}</th><td class="num">${int(x.acres)}</td><td class="num">${int(x.district_acres)}</td><td class="num">${int(x.existing_homes)}</td><td class="num">${sharePct(x.share_of_place)}</td><td class="num">${small(x.add_typical)}</td></tr>`).join("")}
         <tr><th scope="row">Corridor</th><td class="num">${int(c.acres)}</td><td class="num">${int(c.district_acres)}</td><td class="num">${int(c.existing_homes)}</td><td class="num">—</td><td class="num">${small(c.add.typical)}</td></tr></tbody></table></div>
       <p class="small muted">Acres are lot acres. The district is 15% of them, spread at random in the model; the city would pick the actual land. ${esc(p.zoning_note ?? "")} Existing homes are counted from parcel records, so they differ slightly from the census count used elsewhere.</p></section>
     <section class="card"><h2>Extra homes near the corridor by year</h2>
       <div class="table-wrap"><table class="data" data-testid="pilot-years"><caption>Extra homes permitted near the corridor's stations by year and scenario</caption>
-        <thead><tr><th scope="col">Scenario</th>${YEARS.map((y) => `<th scope="col" class="num">${y}</th>`).join("")}<th scope="col" class="num">2027–2031</th></tr></thead>
+        <thead><tr><th scope="col">Scenario</th>${forecastYears().map((y) => `<th scope="col" class="num">${yearLabel(y)}</th>`).join("")}<th scope="col" class="num">Years 1–5</th></tr></thead>
         <tbody>${SCEN_IDS.map((id) => `<tr><th scope="row">${esc(scen(b, id).label)}</th>${c.add_years[id].map((v) => `<td class="num">${small(v)}</td>`).join("")}<td class="num">${small(c.add[id])}</td></tr>`).join("")}</tbody></table></div>
       <p class="small muted">${esc(b.statewide.timing_caveat)}</p></section>`;
     return;
@@ -590,10 +559,10 @@ export function pilot(b: TodBundle, env: ShellEnv, slug: string, main: HTMLEleme
     <section class="tile"><h2 class="tile-label">Homes near qualifying stops</h2>
       <p class="tile-num" data-testid="pilot-homes-near">${int(p.city_homes_near)}</p>
       <p class="tile-sub">of ${int(p.city_homes)} homes in the city (2020) ${pill("observed")}</p></section>
-    <section class="tile tile-accent"><h2 class="tile-label">Extra homes from the law, 2027–2031</h2>
+    <section class="tile tile-accent"><h2 class="tile-label">Extra homes from the law, Years 1–5</h2>
       <p class="tile-num" data-testid="pilot-eau-claire-add">${int(p.city_add.typical)}</p>
       <p class="tile-sub">in every scenario ${pill("calculated")}</p></section>
-    <section class="tile"><h2 class="tile-label">Homes Eau Claire is expected to permit anyway, 2027–2031</h2>
+    <section class="tile"><h2 class="tile-label">Homes Eau Claire is expected to permit anyway, Years 1–5</h2>
       <p class="tile-num" data-testid="pilot-baseline-all">${int(p.city_baseline_all)}</p>
       <p class="tile-sub">all homes in the city under current law ${pill("calculated")}</p></section>
   </div>
@@ -617,26 +586,26 @@ export function brief(b: TodBundle, main: HTMLElement): void {
   <article class="brief tod-brief" aria-labelledby="tod-brief-h" data-testid="brief">
     <header class="brief-head">
       <p class="eyebrow">Policy brief · Wisconsin · transit-oriented density</p>
-      <h1 id="tod-brief-h" data-testid="brief-headline">A statewide transit-oriented density law could add ${num(s.range90.low)} to ${num(s.range90.high)} homes permitted near major transit stops over 2027–2031 (projected range, 90%)</h1>
+      <h1 id="tod-brief-h" data-testid="brief-headline">A statewide transit-oriented density law could add ${num(s.range90.low)} to ${num(s.range90.high)} homes permitted near major transit stops over Years 1–5 (projected range, 90%)</h1>
       <p class="brief-sub">On top of about ${int(s.baseline.total)} expected there without the law. Comparison scenarios: ${s.side_lines.map((x) => `${esc(lcFirst(x.label))}, ${sideValue(x)}`).join("; ")}. ${esc(s.range90.coverage)}</p>
     </header>
     ${estimateCardHTML("tod", s.range90, "extra homes permitted near transit")}
     <h2>What the law does</h2>
-    <p>${esc(s.district.text)} Results are counted near major transit stops, which hold ${int(s.stock_homes)} of Wisconsin's ${int(s.state_homes)} homes in the 2020 census (${sharePct(s.stock_homes / s.state_homes)}), ${sharePct(s.homes_two_cities.share)} of them in the cities of Milwaukee and Madison. Parking rules and affordability requirements are unchanged.</p>
+    <p>${esc(s.district.text)} Results are counted near major transit stops, which hold ${int(s.stock_homes)} of Wisconsin's ${int(s.state_homes)} homes in the 2020 census (${sharePct(s.stock_homes / s.state_homes)}), ${sharePct(s.homes_two_cities.share)} of them in the cities of Milwaukee and Madison. Affordability requirements are unchanged.</p>
     <h2>The numbers</h2>
-    <div class="table-wrap"><table class="data" data-testid="brief-table"><caption>Homes permitted near major transit stops, 2027–2031</caption>
-      <thead><tr><th scope="col">Item</th><th scope="col">What it is</th><th scope="col" class="num">Homes, 2027–2031</th></tr></thead>
+    <div class="table-wrap"><table class="data" data-testid="brief-table"><caption>Homes permitted near major transit stops, Years 1–5</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">What it is</th><th scope="col" class="num">Homes, Years 1–5</th></tr></thead>
       <tbody><tr><th scope="row">Current law</th><td>Each place's 2023–2025 permits, share near stops</td><td class="num">${int(s.baseline.total)}</td></tr>
       <tr><th scope="row">Extra with the law: projected range</th><td>${esc(s.range90.method)}</td><td class="num">${num(s.range90.low)} to ${num(s.range90.high)}</td></tr>
       ${s.side_lines.map((x) => `<tr><th scope="row">Comparison scenario: ${esc(x.label)}</th><td>${esc(x.note)}</td><td class="num">${sideValue(x)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small">The projected range by year, 2027–2031: ${s.range90.years.map((y) => `${int(y.low)} to ${int(y.high)}`).join("; ")}. ${esc(s.range90.coverage)} These are homes in issued permits, not completed homes.</p>
+    <p class="small">The projected range by year, Years 1–5: ${s.range90.years.map((y) => `${int(y.low)} to ${int(y.high)}`).join("; ")}. ${esc(s.range90.coverage)} These are homes in issued permits, not completed homes.</p>
     <p class="small" data-testid="brief-shared">${sharedLine(b)} Reforms overlap, so their extra homes are never added together.</p>
     <h2>Where</h2>
-    <p>${A.metros.map((m) => `${esc(m.name)} ${int(m.add.typical)}`).join("; ")} (central line). By place: ${top.map((m) => `${esc(m.name.replace(/ (city|village|town)$/, ""))} ${int(m.add.typical)}`).join(", ")}. Eau Claire and other mid-size cities get none: they have no rail or rapid transit stops.</p>
+    <p>${A.metros.map((m) => `${esc(m.name)} ${int(m.add.typical)}`).join("; ")} (central line). By place: ${top.map((m) => `${esc(m.name.replace(/ (city|village|town)$/, ""))} ${int(m.add.typical)}`).join(", ")}. Eau Claire and other mid-size cities get none: they have no rail, streetcar or commuter rail stations.</p>
     <h2>Why these numbers</h2>
-    <p>All three lines use our own lot data on ${int(s.district.places)} US places that zoned a district near some of their rail or rapid stops (about ${sharePct(s.district.places_mean_share)} of the land within ¼ mile, on average), compared with similar stops without reform. Central: the places' average effect, about ${dec(s.district.effect_per_100_acres, 1)} extra homes per 100 lot acres a year within ¼ mile, applied to Wisconsin's land there. Lower: the rezoned lots' own gain at district boundaries, a floor. Upper: the same average scaled up to the law's 15% of the land; bigger districts gained less per acre, so it is the upside. No model beat the plain average on places it had not seen. Land beyond ¼ mile counts zero. The cities chose their district land; a state mandate may do less. The former lines for a broader law (average reform city, Auckland, station-area model) are on How sure.</p>
+    <p>All three lines use our own lot data on ${int(s.district.places)} US places that zoned a district near some of their rail stations (about ${sharePct(s.district.places_mean_share)} of the land within ¼ mile, on average), compared with similar stops without reform. Central: the places' average effect, about ${dec(s.district.effect_per_100_acres, 1)} extra homes per 100 lot acres a year within ¼ mile, applied to Wisconsin's land there. Lower: the rezoned lots' own gain at district boundaries, a floor. Upper: the same average scaled up to 15% of the lots; bigger districts gained less per acre, so it is the upside. No model beat the plain average on places it had not seen. ${esc(s.district.parking_method)} Land beyond ¼ mile counts zero. The cities chose their district land; a state mandate may do less. The former lines for a broader law (Auckland, Los Angeles and others) are on How sure.</p>
     <h2>What it cannot tell you</h2>
-    <p>${esc(s.timing_caveat)} The sizing has no Wisconsin test of its own. The model does not cover rents, displacement, ridership, or the law combined with parking reform, and it predicts nothing for any single lot.</p>
+    <p>${esc(s.timing_caveat)} The sizing has no Wisconsin test of its own. The model does not cover rents, displacement, ridership, or the law combined with the separate statewide parking reform, and it predicts nothing for any single lot.</p>
     <p class="small muted brief-foot">Run ${esc(b.manifest.run_id)} · ${esc(b.manifest.outcome.short)} · ${esc(b.manifest.repo_url)}</p>
   </article>`;
   document.getElementById("tod-print")!.addEventListener("click", () => window.print());

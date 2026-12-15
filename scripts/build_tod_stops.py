@@ -9,6 +9,22 @@ In:  data/raw/tod_transit/ (NTM layers, GTFS feeds, manifest.json)
 Out: reference/tod_stops.csv, reference/tod_near_stop_homes_by_muni.csv, reference/tod_definition_summary.csv
 
 Method and definitions: docs/tod/TRANSIT_PIPELINE.md and docs/tod/MAJOR_TRANSIT_STOP.md.
+
+Main case since 2026-12-14 (owner Ryan, 22:07 UTC; docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md): the law's qualifying
+stations are rail, streetcar and commuter rail (commuter rail counted at the rail rate), 1/4 mile; column flag_rail
+(transit.MAIN_STOP_FLAG). The former main case (rail and rapid 1/2 mile, 15-minute bus 1/4 mile) is kept as the
+definition row main_rapid_bus_2026-12-14; flag_a_rapid (rail and rapid) is kept for the "today" screen and sensitivities.
+
+Stops in Wisconsin (owner Ryan, 2026-12-14: "we should be basing it on stops in WI jurisdictions" and "use the
+national transit data for identifying stops geographically located in WI"; plan section "Stop layer fix" in
+docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md):
+- the stops are every NTM boarding stop located in Wisconsin (within 100 m of a 2024 county subdivision, the
+  shoreline-clipped Census file), whatever the agency's home state: the WI agencies' layer plus the NTM stops and
+  routes fetched by location (fetch_tod_transit.py --only ntm_wi_location). Stops of WI agencies outside Wisconsin
+  drop out.
+- rail and rapid are judged by the same rule as before (transit.is_rapid on the agency's NTM route lines, within 30 m);
+  Amtrak stays excluded.
+- location_type "Null" (the NTM's text for a missing value) counts as blank, a boarding point, as GTFS defines it.
 """
 from __future__ import annotations
 
@@ -41,7 +57,8 @@ METRO_COUNTIES = ("079", "025")  # Milwaukee County, Dane County
 
 DEFINITIONS = [  # key, description, rapid radius, bus radius, bus threshold (None: no bus), all stops
     ("rapid_half", "(a) rail and rapid transit only, 1/2 mile", 0.5, None, None),
-    ("main", "Main case: rail and rapid 1/2 mile, 15-minute bus 1/4 mile", 0.5, 0.25, T.MAIN_N),
+    ("main", "Main case (law, since 2026-12-14): rail, streetcar and commuter rail stations, 1/4 mile; commuter rail counted at the rail rate", 0.25, None, None),
+    ("main_rapid_bus_2026-12-14", "Former main case (to 2026-12-14): rail and rapid 1/2 mile, 15-minute bus 1/4 mile", 0.5, 0.25, T.MAIN_N),
     ("high", "High case: rail and rapid 1/2 mile, 20-minute bus 1/4 mile", 0.5, 0.25, T.HIGH_N),
     ("b_half", "(b) rail and rapid plus 15-minute bus, all 1/2 mile", 0.5, 0.5, T.MAIN_N),
     ("c_half", "(c) rail and rapid plus 20-minute bus, all 1/2 mile", 0.5, 0.5, T.HIGH_N),
@@ -49,24 +66,38 @@ DEFINITIONS = [  # key, description, rapid radius, bus radius, bus threshold (No
 ]
 
 
+WI_EDGE_M = 100.0       # a stop within this distance of a WI county subdivision is in Wisconsin
+LOC = {"stops": D / "ntm" / "wi_location_stops.json", "agencies": D / "ntm" / "wi_location_agencies.json",
+       "routes": D / "ntm" / "wi_location_routes.geojson"}
+
+
 def load_ntm():
     """Agency names, boarding stops and route rows. routes['line'] holds each route's line feature in EPSG:3071."""
     agencies = pd.DataFrame(json.loads((D / "ntm" / "agencies.json").read_text()))
+    agencies = pd.concat([agencies, pd.DataFrame(json.loads(LOC["agencies"].read_text()))], ignore_index=True)
     names = {}
     for _, a in agencies.iterrows():
         for k in ("NTD_ID", "NTAD_NTD_ID"):
             if a.get(k):
                 names[str(a[k])] = a["Agency_Name"]
     excluded = {i for i, n in names.items() if T.is_excluded_agency(n)}
-    stops = pd.DataFrame(json.loads((D / "ntm" / "stops.json").read_text()))
-    # Boarding points only: location_type 0 or blank (stations, entrances and 'Null' rows dropped).
+    stops = pd.concat([pd.DataFrame(json.loads((D / "ntm" / "stops.json").read_text())),
+                       pd.DataFrame(json.loads(LOC["stops"].read_text()))], ignore_index=True)
+    stops["ntd_id"] = stops["ntd_id"].astype(str)
+    stops = stops.drop_duplicates(subset=["ntd_id", "stop_id"])   # the two NTM files share no stop today (checked 2026-12-14)
+    # Boarding points only: location_type 0, blank or 'Null' (stations and entrances dropped).
     lt = stops["location_type"].fillna("").astype(str).str.strip()
-    stops = stops[lt.isin(["0", ""]) & ~stops["ntd_id"].isin(excluded)].copy()
-    rl = G.read_geojson(D / "ntm" / "routes.geojson").to_crs(CRS_M)
-    routes = rl.attrs.copy()
-    lines = np.empty(len(rl.polys), dtype=object)
-    lines[:] = rl.polys
-    routes["line"] = lines
+    stops = stops[lt.isin(["0", "", "Null"]) & ~stops["ntd_id"].isin(excluded)].copy()
+    parts = []
+    for f in (D / "ntm" / "routes.geojson", LOC["routes"]):
+        rl = G.read_geojson(f).to_crs(CRS_M)
+        r = rl.attrs.copy()
+        lines = np.empty(len(rl.polys), dtype=object)
+        lines[:] = rl.polys
+        r["line"] = lines
+        parts.append(r)
+    routes = pd.concat(parts, ignore_index=True)
+    routes["ntd_id"] = routes["ntd_id"].astype(str)
     routes = routes[~routes["ntd_id"].isin(excluded) & routes["line"].map(bool)].copy()
     for c in ("route_short_name", "route_long_name", "route_desc", "route_type"):
         routes[c] = routes[c].fillna("").astype(str).str.strip()
@@ -112,9 +143,17 @@ def main() -> None:
     routes["tph"], src, facts = route_frequencies(routes, manifest)
     routes["rapid"] = [T.is_rapid(n, t, s, names.get(n, "")) for n, t, s in
                        zip(routes["ntd_id"], routes["route_type"], routes["route_short_name"])]
+    routes["rail"] = [T.is_rail(n, t, s, names.get(n, "")) for n, t, s in
+                      zip(routes["ntd_id"], routes["route_type"], routes["route_short_name"])]
 
     sg = stops.reset_index(drop=True)
     sp = np.c_[G.transform(sg.stop_lon.astype(float).values, sg.stop_lat.astype(float).values, 4326, CRS_M)]
+    # stops located in Wisconsin only, whatever the agency's home state (owner 2026-12-14)
+    inwi = X.nearest_polygon(sp[:, 0], sp[:, 1], G.read_shapefile(COUSUB).to_crs(CRS_M).polys)[1] <= WI_EDGE_M
+    print("stops outside Wisconsin dropped:", pd.Series(sg.ntd_id[~inwi].map(names)).value_counts().to_dict())
+    print("stops in Wisconsin by agency outside the WI table:",
+          pd.Series(sg.ntd_id[inwi & sg.ntd_id.isin(set(pd.DataFrame(json.loads(LOC["stops"].read_text())).ntd_id.astype(str))).values].map(names)).value_counts().to_dict())
+    sg, sp = sg[inwi].reset_index(drop=True), sp[inwi]
     sa = sg["ntd_id"].values
     rlines = list(routes["line"])
 
@@ -122,6 +161,7 @@ def main() -> None:
         return T.stops_near_routes(sp, sa, [rlines[i] for i in np.flatnonzero(mask)], routes["ntd_id"].values[mask])
 
     A = on(routes["rapid"].values)
+    Rl = on(routes["rail"].values)   # the law's qualifying stations since 2026-12-14 (T.MAIN_STOP_FLAG)
     B = on((routes["tph"] >= T.MAIN_N).values) | A
     C = on((routes["tph"] >= T.HIGH_N).values) | A
 
@@ -147,13 +187,14 @@ def main() -> None:
         "c_half": within(C, HALF),
         "any_half": within(allstops, HALF),
     }
-    masks["main"] = masks["rapid_half"] | within(B, QUARTER)
+    masks["main"] = within(Rl, QUARTER)
+    masks["main_rapid_bus_2026-12-14"] = masks["rapid_half"] | within(B, QUARTER)
     masks["high"] = masks["rapid_half"] | within(C, QUARTER)
     # Sensitivity: rail and rapid get the 1/4-to-1/2 mile outer ring only in cities of 35,000+ people.
     radii = np.where(np.isin(smun[A], list(big)), HALF, QUARTER)
     rapid_35k = T.blocks_within_variable(bp, sp[A], radii)
     masks["main_35k"] = rapid_35k | within(B, QUARTER)
-    stop_counts = {"rapid_half": int(A.sum()), "main": int(B.sum()), "high": int(C.sum()), "b_half": int(B.sum()),
+    stop_counts = {"rapid_half": int(A.sum()), "main": int(Rl.sum()), "main_rapid_bus_2026-12-14": int(B.sum()), "high": int(C.sum()), "b_half": int(B.sum()),
                    "c_half": int(C.sum()), "any_half": len(sp), "main_35k": int(B.sum())}
 
     # ---- reference/tod_stops.csv: every stop that qualifies under (c), the widest major-stop definition
@@ -162,12 +203,13 @@ def main() -> None:
     out["lat"] = out.pop("stop_lat").astype(float).round(5)
     out["lon"] = out.pop("stop_lon").astype(float).round(5)
     out["flag_a_rapid"], out["flag_b_15min"], out["flag_c_20min"] = A[C].astype(int), B[C].astype(int), C[C].astype(int)
+    out["flag_rail"] = Rl[C].astype(int)
     out["frequency_source"] = [src.get(n, NO_GTFS.get(n, DEFAULT_NO_GTFS)) for n in out["ntd_id"]]
     out = out.sort_values(["ntd_id", "stop_id"]).reset_index(drop=True)
     out.to_csv(REFERENCE / "tod_stops.csv", index=False)
 
     # ---- reference/tod_near_stop_homes_by_muni.csv
-    keys = ["main", "high", "rapid_half", "b_half", "c_half", "any_half", "main_35k"]
+    keys = ["main", "main_rapid_bus_2026-12-14", "high", "rapid_half", "b_half", "c_half", "any_half", "main_35k"]
     df = pd.DataFrame({"geoid": geoid, "homes": hu} | {k: hu * masks[k] for k in keys}).groupby("geoid").sum()
     cs_idx = cs.set_index("GEOID")
     muni = pd.DataFrame({

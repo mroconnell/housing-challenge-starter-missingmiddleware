@@ -39,13 +39,14 @@ def write_case(src: Path, seed: int = 0, after_scale: float = 1.0, before_scale:
     pd.DataFrame({"lot_index": rng.choice(lots.index, k), "homes": homes, "yr": yr}).to_parquet(src / f"events_{CASE}.parquet")
     pd.DataFrame({"case": [CASE] * 3, "lot_index": [lots.index[3], lots.index[120], lots.index[5]],
                   "window": ["before", "before", "after"], "class": ["wrong count", "duplicate", "wrong count"],
-                  "homes_corrected": [2.0 * before_scale, np.nan, hc_after]}).to_csv(src / "hand_check_big_lots.csv", index=False)
+                  "homes_corrected": [2.0 * before_scale, np.nan, hc_after]}).to_csv(src / "tod_hand_check_corrections.csv", index=False)
 
 
 def run(src: Path) -> tuple[float, int]:
     ev = lambda case, s=src: pd.read_parquet(s / f"events_{case}.parquet")  # noqa: E731
     with mock.patch.object(CP.P, "cfg", lambda case: CFG), mock.patch.object(CP.P, "event_years", ev), \
-            mock.patch.object(CP.P, "OUT", src):
+            mock.patch.object(CP.P, "OUT", src), \
+            mock.patch.object(CP.P, "HAND_CHECK", src / "tod_hand_check_corrections.csv"):
         return CP.fake_effect(CASE, src)
 
 

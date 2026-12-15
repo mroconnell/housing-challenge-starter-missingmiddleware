@@ -1,11 +1,11 @@
-// The estimate card on each reform's Brief tab (owner, 2026-11-12): the 90% range for 2027–2031 with its unit, and the
+// The estimate card on each reform's Brief tab (owner, 2026-11-12): the 90% range for Years 1–5 with its unit, and the
 // "How we count" line from howwecount.ts (the same source as each Summary). It replaces the Introduction's ranges table.
 // The ends are always read from the reform's own bundle by the caller, never typed here.
 import { esc, int } from "./format";
 import { HOW_WE_COUNT, type ReformKey } from "./howwecount";
 import { num } from "./range";
 
-export const ESTIMATE_TITLE = "Projected range, 2027–2031 (90%)";
+export const ESTIMATE_TITLE = "Projected range, Years 1–5 (90%)";
 
 /** A range that dips below zero shows a sign on both ends (minus and plus); otherwise plain whole numbers. */
 function ends(low: number, high: number): [string, string] {

@@ -2,6 +2,7 @@
 // development; "ready" since Gate 4 (AQ-053). Every expected number is read from the TOD bundle, never hard-coded.
 import { expect, test, type Page } from "@playwright/test";
 import registry from "../src/scenarios/registry.json" with { type: "json" };
+import { rewriteForecastText } from "../src/years";
 
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 const SCREENS = ["summary", "where", "where?level=assembly&s=strong", "where?level=county&view=madison", "how-sure", "why",
@@ -52,9 +53,15 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await expect(tod.getByTestId("stock-homes")).toHaveText(fmt(sw.stock_homes));
   await expect(tod.getByTestId("baseline-total")).toHaveText(fmt(sw.baseline.total));
   await expect(tod.getByTestId("acs-homes")).toHaveText(fmt(sw.acs_homes));
-  // option D (AQ-071): the law is a by-right district on 15% of the land within ¼ mile of rail and rapid stops
-  await expect(page.getByTestId("law-district")).toContainText("15%");
+  // option D (AQ-071): the law is a by-right district on over 15% of the land within ¼ mile of qualifying rail,
+  // streetcar and commuter rail stations (owner's wording, 2026-12-15)
+  await expect(page.getByTestId("law-district")).toContainText("How much: over 15% of the lot acres there.");
   await expect(page.getByTestId("law-district")).toContainText(sw.district.text);
+  // the owner's wording (2026-12-14): 85 ft (7 stories), no parking minimums; the studied places cut parking too
+  await expect(page.getByTestId("law-district")).toContainText("up to 85 ft (7 stories)");
+  await expect(page.getByTestId("law-district")).toContainText("Parking: no parking minimums.");
+  await expect(page.getByTestId("law-district")).toContainText(sw.district.parking_method);
+  await expect(page.getByTestId("law-district")).not.toContainText(/homes per acre|parking rules/);
   // the former Statewide comparison: the range card, side lines and yearly table are How sure's Details
   await page.goto("#/tod/how-sure");
   // the uniform range display: one 90% range, ends labelled, side lines below
@@ -65,7 +72,8 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   for (const s of sw.side_lines) await expect(page.getByTestId("side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
   // auditor 2026-11-02, spec: the record-year warning, checked at the range's high end
   for (const r of R.record_check_high.filter((x: { years_above_own_record: number[] }) => x.years_above_own_record.length))
-    await expect(page.getByTestId("record-years")).toContainText(`${r.metro} ${r.years_above_own_record.length < 2 ? r.years_above_own_record.join("") : `${r.years_above_own_record.slice(0, -1).join(", ")} and ${r.years_above_own_record[r.years_above_own_record.length - 1]}`}`);
+    // forecast years read "Year N" (owner, 2026-12-02): 2027 is Year 1
+    await expect(page.getByTestId("record-years")).toContainText(`${r.metro} ${((ys: number[]) => ys.length < 2 ? `Year ${ys[0]}` : `Years ${ys.slice(0, -1).join(", ")} and ${ys[ys.length - 1]}`)(r.years_above_own_record.map((y: number) => y - 2026))}`);
   await expect(page.getByTestId("timing-caveat")).toContainText(sw.timing_caveat);
   // AQ-054: shared unit against the statewide all-housing baseline and the ACS home count; no median line for 3 studies
   const size = page.getByTestId("compare-size");
@@ -82,9 +90,9 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   for (const m of b.areas.metros) await expect(page.getByTestId("metro-table")).toContainText(fmt(m.add.typical));
   await expect(page.getByTestId("where-table").locator("tbody tr").first()).toContainText(`of ${fmt(top.all_baseline / 5)}`);
   // the intro names the law's 15% and the scenarios are numbered 1–3 with their totals from the bundle (owner, 2026-11-13)
-  await expect(page.getByTestId("where-intro")).toContainText("15% of the land within ¼ mile");
+  await expect(page.getByTestId("where-intro")).toContainText("over 15% of the land within ¼ mile");
   // the metro table says how many places have land where the law applies (owner, 2026-11-13)
-  await expect(page.getByTestId("metro-table")).toContainText("17 places near major transit stops; 2 with land within ¼ mile of rail or rapid stops, where the law applies");
+  await expect(page.getByTestId("metro-table")).toContainText("1 place with homes within ¼ mile of a rail, streetcar or commuter rail station; 1 with lot land there, where the law applies");   // rail main line, 2026-12-14 (was 17 places; 2 with land)
   const scen = page.getByTestId("where-scenarios");
   await expect(scen.locator("label")).toHaveText([
     `Scenario 1 (${fmt(sc("little").additional_total)} extra homes)`,
@@ -129,7 +137,7 @@ test("TOD today shows homes per acre near rail and rapid stops from the bundle",
   const one = (v: number) => v.toFixed(1);
   await page.goto("#/tod/today");
   await expect(page.getByTestId("rapid-stops")).toHaveText(fmt(t.stops_total));
-  await expect(page.getByTestId("density-tiles")).toContainText("Milwaukee 106 · Madison 138 · Kenosha 22");
+  await expect(page.getByTestId("density-tiles")).toContainText("Milwaukee 106 · Madison 138 · Kenosha 23");
   await expect(page.getByTestId("hpa-half")).toHaveText(one(t.state.half.homes_per_acre));
   await expect(page.getByTestId("hpa-quarter")).toHaveText(one(t.state.quarter.homes_per_acre));
   await expect(page.getByTestId("hpa-half-five")).toHaveText(one(t.five_places.half.homes_per_acre));
@@ -251,14 +259,18 @@ test("TOD How sure: the district-share tornado and the other ways against the 90
   const current = rows.filter((r) => r.kind === "current");
   const earlier = rows.filter((r) => r.kind === "earlier");
   // AQ-075: the two 2x2 readings join the current what-ifs; the option D upper is now the upper line itself
-  expect(current.length).toBe(13);
-  expect(earlier.length).toBe(7);
+  // 2026-12-14 rail main line: + the labelled B row (bus rapid transit at the rail rate)
+  expect(current.length).toBe(14);
+  // owner 2026-12-14 ("TOD can drop them"): the three earlier rows that used the team-coded zoning tables are gone
+  expect(earlier.length).toBe(4);
+  for (const id of ["former_central_average_reform:typical", "former_little_station_area:little", "drift_central:typical"]) expect(rows.some((r) => r.id === id)).toBe(false);
   await page.goto("#/tod/how-sure?preview=1");
   // the study stops are all rail; Wisconsin's are mostly bus rapid transit (owner, 2026-11-13)
-  await expect(page.getByTestId("stop-types")).toContainText("No measured bus rapid transit case can check that yet.");
+  await expect(page.getByTestId("stop-types")).toContainText("Bus rapid transit (Madison's Rapid Route A and Milwaukee's CONNECT 1) does not qualify");   // rail main line, 2026-12-14
+  await expect(page.getByTestId("stop-types")).toContainText("effect measured at rail stations, applied to bus rapid transit");
   await expect(page.getByTestId("range-card").getByTestId("range-low")).toHaveText(fmt(R.low));
   await expect(page.getByTestId("range-card").getByTestId("range-high")).toHaveText(fmt(R.high));
-  await expect(page.getByTestId("range-card").getByTestId("range-coverage")).toContainText("84.5%");
+  await expect(page.getByTestId("range-card").getByTestId("range-coverage")).toContainText("not widened");
   // How sure's two charts: the district share is the one input that moves the total; every other row of the
   // bundle's tornado is an other way, each its own total against the band (outside ones marked)
   const inputs = page.getByTestId("tod-inputs"), other = page.getByTestId("tod-other");
@@ -272,6 +284,15 @@ test("TOD How sure: the district-share tornado and the other ways against the 90
   await expect(page.locator("main")).not.toContainText("compared with the central");
   await expect(page.getByTestId("tod-inputs-flat")).toBeVisible();
   await expect(page.locator("main")).toContainText("Homes that would have been built elsewhere in the city anyway");
+  // dropped with the team-coded zoning tables (owner 2026-12-14): the per-acre paragraph, the Madison share check,
+  // the old-law placement what-if, and the Madison test card on Why
+  await expect(page.getByTestId("per-acre")).toHaveCount(0);
+  await expect(page.getByTestId("madison-share")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("Homes placed as under the broader law");
+  await page.goto("#/tod/why?preview=1");
+  await expect(page.getByTestId("tod-in-out")).toBeVisible();
+  await expect(page.getByTestId("madison-test")).toHaveCount(0);
+  await expect(page.getByTestId("madison-years")).toHaveCount(0);
 });
 
 for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/how-sure", "scenarios/tod/runs/"]] as const) {
@@ -285,11 +306,12 @@ for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/
     await expect(card.getByTestId("range-high")).toHaveText(fmt(R.high));
     await expect(card).toContainText("Low end");
     await expect(card).toContainText("High end");
-    await expect(card.getByTestId("range-unit")).toContainText(R.unit);
-    await expect(card.getByTestId("range-method")).toContainText(R.method);
-    await expect(card.getByTestId("range-coverage")).toContainText(R.coverage);
-    await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 124000 * 100).toFixed(1)}% of the 124,000`);
-    await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 124000 * 100).toFixed(1)}% of the 124,000`);
+    // bundle text is shown with its forecast period as "Years 1–5" (ui/src/years.ts)
+    await expect(card.getByTestId("range-unit")).toContainText(rewriteForecastText(R.unit));
+    await expect(card.getByTestId("range-method")).toContainText(rewriteForecastText(R.method));
+    await expect(card.getByTestId("range-coverage")).toContainText(rewriteForecastText(R.coverage));
+    await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 118148 * 100).toFixed(1)}% of the 118,148`);
+    await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 118148 * 100).toFixed(1)}% of the 118,148`);
     if (R.caveat) {
       // the Wisconsin-side caveat sits with the side lines, not in the range card (owner, 2026-11-10)
       await expect(card.getByTestId("range-caveat")).toHaveCount(0);

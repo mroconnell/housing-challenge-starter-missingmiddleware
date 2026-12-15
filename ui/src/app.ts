@@ -70,7 +70,7 @@ export function scenarioPicker(ctx: Ctx, name: string, compact = false): string 
     <label class="scen-opt scen-${s.id}">
       <input type="radio" name="${esc(name)}" value="${s.id}" ${ctx.ui.scenario === s.id ? "checked" : ""} aria-labelledby="${esc(name)}-${s.id}-n"${compact ? "" : ` aria-describedby="${esc(name)}-${s.id}-num ${esc(name)}-${s.id}-t ${esc(name)}-${s.id}-i"`}>
       <span class="scen-body"><span class="scen-name" id="${esc(name)}-${s.id}-n"><span class="swatch sw-${s.id}" aria-hidden="true"></span>${esc(s.label)}</span>
-      ${compact ? "" : `<span class="scen-desc" id="${esc(name)}-${s.id}-t">${esc(s.title)}</span><span class="scen-info" id="${esc(name)}-${s.id}-i">${esc(s.text)}</span><span class="scen-num" id="${esc(name)}-${s.id}-num"><strong>${int(s.additional_total)}</strong> additional permits over 2027–2031</span>`}</span>
+      ${compact ? "" : `<span class="scen-desc" id="${esc(name)}-${s.id}-t">${esc(s.title)}</span><span class="scen-info" id="${esc(name)}-${s.id}-i">${esc(s.text)}</span><span class="scen-num" id="${esc(name)}-${s.id}-num"><strong>${int(s.additional_total)}</strong> additional permits over Years 1–5</span>`}</span>
     </label>`).join("")}</fieldset>`;
 }
 
@@ -99,6 +99,7 @@ export function unknownVariant(ctx: Ctx, id?: UnknownId): UnknownVariant {
 /** Radio group for the unknown-rules assumption. `disabled` greys it out (district views: adopted run only). */
 export function unknownPicker(ctx: Ctx, name: string, disabled = false, note = ""): string {
   const u = ctx.b.unknown;
+  if (u.variants.length < 2) return "";   // no coded rules in the main since 2026-12-14: nothing to switch
   return `<fieldset class="unk-picker" ${disabled ? "disabled" : ""} data-testid="unknown-switch"><legend>Places whose local ADU rules we have not coded (${Math.round((u.uncoded_homes / u.state_homes) * 100)}% of single-family homes) behave…</legend>
     ${u.variants.map((v) => `<label><input type="radio" name="${esc(name)}" value="${v.id}" ${(disabled ? v.adopted : ctx.ui.unknown === v.id) ? "checked" : ""}> ${esc(v.label)}</label>`).join("")}
     ${note ? `<p class="small muted" data-testid="unknown-note">${esc(note)}</p>` : ""}</fieldset>`;

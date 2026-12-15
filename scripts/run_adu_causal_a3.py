@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from scipy import stats
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,7 +27,6 @@ import run_pooled_revision as rv  # noqa: E402
 from missing_middleware.comparison import pooled_regression as pr  # noqa: E402
 from missing_middleware.paths import REFERENCE  # noqa: E402
 
-T6_90 = 1.943180
 SEED = 20261103
 
 
@@ -38,14 +38,16 @@ def main():
     st = pd.read_csv(REFERENCE / "adu_model_statewide.csv").set_index("path")["additional_units"]
     c = float(st["central"])
     rms = float(np.sqrt(np.mean(e ** 2)))
+    df = len(e) - 1   # one fewer than the test states (6 df with Vermont; 5 since Vermont left, owner 2026-12-10)
+    t90 = float(stats.t.ppf(0.95, df))
     rng = np.random.default_rng(SEED)
     boot = np.array([np.sqrt(np.mean(rng.choice(e.to_numpy(), len(e)) ** 2)) for _ in range(10_000)])
     b95 = float(np.percentile(boot, 95))
     by = pd.DataFrame({"state": e.index, "obs_rate": la["obs_rate"].values, "pred_rate": la["pred_rate"].values,
                        "log_error": e.values, "central_if_wi_missed_like_this": c * np.exp(-e.values)})
     rng_rows = pd.DataFrame([
-        dict(version="t 6 df x RMS", rms=rms, multiplier=T6_90, low=c * np.exp(-T6_90 * rms), central=c,
-             high=c * np.exp(T6_90 * rms)),
+        dict(version=f"t {df} df x RMS", rms=rms, multiplier=t90, low=c * np.exp(-t90 * rms), central=c,
+             high=c * np.exp(t90 * rms)),
         dict(version="1.645 x bootstrap 95th pct RMS", rms=b95, multiplier=1.645, low=c * np.exp(-1.645 * b95),
              central=c, high=c * np.exp(1.645 * b95)),
         dict(version="each state's own miss (min-max)", rms=np.nan, multiplier=np.nan,

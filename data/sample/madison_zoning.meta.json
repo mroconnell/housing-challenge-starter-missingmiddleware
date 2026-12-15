@@ -1,6 +1,6 @@
 {
   "source_id": "madison_zoning",
-  "fetched_at": "2026-10-24T05:29:28+00:00",
+  "fetched_at": "2026-12-14T20:20:57+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -21,7 +21,7 @@
     "falseM": -100000,
     "mUnits": 10000
   },
-  "record_count": 2473,
+  "record_count": 2446,
   "max_record_count": 2000,
   "last_edit_date": null,
   "description": "City of Madison Wisconsin Zoning Districtshttp://www.cityofmadison.com/dpced/",
@@ -110,9 +110,9 @@
     "simplified": null,
     "file": "data/sample/geo/madison_zoning.geojson",
     "features": 3,
-    "bytes": 3706,
+    "bytes": 3840,
     "vertices_per_feature": [
-      11,
+      13,
       34,
       14
     ],

@@ -10,7 +10,7 @@ const num = (v: number) => (Math.round(v) < 0 ? `−${fmt(-v)}` : fmt(v));
 const dec2 = (v: number) => { const r = Math.round(v * 100) / 100; return r < 0 ? `−${(-r).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : (r === 0 ? 0 : r).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 
 const ADU_LABELS: Record<string, string> = {
-  median8: "Median path of the 8 statewide-law states",
+  median8: "Median path of the 7 statewide-law states",
   slow2: "Like OR & RI (lowest statewide adoption)",
   like_california: "Like CA (highest statewide adoption)",
 };
@@ -65,7 +65,7 @@ for (const id of ["adu", "middle", "tod"]) {
     await expect(card.getByTestId("range-high")).toHaveText(num(r.R.high));
     await expect(card).toContainText("Low end");
     await expect(card).toContainText("High end");
-    await expect(card.getByTestId("range-unit")).toContainText("2027–2031 (projected range, 90%)");
+    await expect(card.getByTestId("range-unit")).toContainText("Years 1–5 (projected range, 90%)");
     await expect(page.getByTestId("summary-how")).toContainText("How we count.");
     // only one row of links under the chart
     const links = page.getByTestId("summary-links").locator("a");
@@ -87,7 +87,7 @@ for (const id of ["adu", "middle", "tod"]) {
       await expect(pop).toBeVisible();
       await expect(pop).toContainText(s.label);
       await expect(pop.getByTestId("pop-side-value")).toHaveText(num(s.value!));
-      await expect(pop).toContainText("2027–2031");
+      await expect(pop).toContainText("Years 1–5");
       await expect(pop.getByTestId("pop-side-note")).toHaveText(s.note);
     }
     await svg.dispatchEvent("pointerleave");
@@ -223,13 +223,13 @@ test("Wisconsin today shows the baseline, then all housing and the three reforms
   await page.goto("#/wisconsin-today");
   await expect(page.locator("h1")).toHaveText("Wisconsin today");
   await expect(page).toHaveTitle("Wisconsin today · Missing Middleware");
-  // the baseline from the shared reference files (the same as the Introduction): about 124,000, 56,500 to 218,865
+  // the baseline from the shared reference files (the same as the Introduction): about 118,148, 53,834 to 208,537
   const proj = csv("housing_baseline_statewide_by_year.csv").filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031);
-  const central = proj.reduce((a, r) => a + Number(r.central), 0);
-  const band = csv("housing_baseline_band.csv").find((r) => r.structure_type === "1unit")!;
+  const sum = (k: string) => Math.round(proj.reduce((a, r) => a + Number(r[k]), 0) * 10) / 10;
+  const central = sum("central"), lowSum = sum("low"), highSum = sum("high");
   await expect(page.getByTestId("wt-baseline-total")).toHaveText(fmt(central));
-  await expect(page.getByTestId("wt-baseline-range")).toHaveText(`${fmt(central * Number(band.low))} to ${fmt(central * Number(band.high))}`);
-  expect([Math.round(central), Math.round(central * Number(band.low)), Math.round(central * Number(band.high))]).toEqual([124000, 56500, 218865]);
+  await expect(page.getByTestId("wt-baseline-range")).toHaveText(`${fmt(lowSum)} to ${fmt(highSum)}`);
+  expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([118148, 53834, 208537]);
   await expect(page.locator("#wt-base-chart svg")).toBeVisible();
   await expect(page.getByTestId("wt-baseline-table").locator("tbody tr").last()).toContainText(fmt(central));
   // sections in the fixed order, each with its reform's own content

@@ -26,6 +26,7 @@ import { renderWisconsinToday, type TodayData } from "./screens/wisconsin_today"
 import { middleReform } from "./scenarios/middle";
 import { placeholderReform } from "./scenarios/placeholder";
 import { todReform } from "./scenarios/tod/index";
+import { prepareBundle } from "./years";
 import { REGISTRY, reformEntry, type MountedReform, type ReformEntry, type ReformModule, type Route, type ShellEnv } from "./scenarios/types";
 
 /** Code for each reform id; a reform without its own module (or not yet "ready") gets the holding page. */
@@ -150,7 +151,7 @@ function shell(e: ReformEntry, m: MountedReform): void {
 /** A reform's loaded data, shared by its screens and the Wisconsin today page (loaded once). */
 async function dataFor(entry: ReformEntry, mod: ReformModule): Promise<unknown> {
   const key = `${entry.id}:${mod === placeholderReform ? "holding" : "screens"}`;
-  if (!cache.has(key)) cache.set(key, await mod.load(entry));
+  if (!cache.has(key)) cache.set(key, prepareBundle(await mod.load(entry)));   // Year 1 … Year 5 (ui/src/years.ts)
   return cache.get(key);
 }
 

@@ -210,7 +210,7 @@ def build() -> tuple[C.CaseInputs, dict]:
         diag["homes_note"] = "per-1,000-homes sensitivity not computed for the stacked members (comparison areas overlap)"
     ci = C.CaseInputs(case="philadelphia_2012_remapping", role="fit", effective_year=0, first_year=-C.BEFORE_MAX,
                       last_full_year=max(C.AFTER_YEARS), permits=pd.concat(allp, ignore_index=True), acres=acres, homes=homes,
-                      dose_table=None, parking_change="none code-wide (the /TOD overlay cuts minimums but was rarely mapped)",
+                      dose_table=None, parking_change="none at the remappings; the 2012 code had already cut minimums citywide (1 per unit to 3 per 10 units)",
                       mandate="no", dose_unit="none", original_spec=(pd.concat(orig_p, ignore_index=True), orig_a),
                       notes="district-plan remapping bills 2013-2020 stacked in event time; no FAR dose (height-only districts)")
     return ci, diag

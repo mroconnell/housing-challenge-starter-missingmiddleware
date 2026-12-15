@@ -22,6 +22,7 @@ import { HANDBOOK_BENCHMARK, HANDBOOK_SOURCE } from "./benchmarks";
 import { HOW_WE_COUNT, type ReformKey } from "./howwecount";
 import { BAND_COLOR, CURRENT_LAW_COLOR, drawRangeChart, num, SCENARIOS_HEADING, SCENARIOS_NOTE, sideStyle, yearShares, type Range90, type SideLine } from "./range";
 import type { ShellEnv } from "./scenarios/types";
+import { forecastYears, yearLabel } from "./years";
 
 export interface WiHomes { value: number; vintage: string }
 
@@ -87,9 +88,9 @@ export interface SummaryInput {
   legendNote?: string;
   /** One line on side lines listed elsewhere but not drawn. */
   notDrawn?: string;
-  /** Current law, 2027–2031, in the same unit. */
+  /** Current law, Years 1–5, in the same unit. */
   base: { central: number[]; low: number[]; high: number[] };
-  /** The chart's heading, before "each year, 2027–2031": "ADU permits", "Homes permitted near major transit stops". */
+  /** The chart's heading, before "each year, Years 1–5": "ADU permits", "Homes permitted near major transit stops". */
   chartName: string;
   /** The current-law legend entry, when the reform words it its own way (default "Current law (baseName; its range
    *  shaded grey)"). */
@@ -99,7 +100,6 @@ export interface SummaryInput {
   homes: WiHomes;
 }
 
-const YEARS = [2027, 2028, 2029, 2030, 2031];
 const sumOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** A signed number with two decimals and a true minus sign (rates per 1,000 homes). */
@@ -109,6 +109,7 @@ function dec2(v: number): string {
 }
 
 export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv, params: URLSearchParams): void {
+  const YEARS = forecastYears();
   const per = params.get("per") === "1000";
   const extra = params.get("show") !== "totals";   // "Extra homes only" is the default (owner, 2026-11-11 20:42)
   const hasRamp = o.rangeFlat !== "none";
@@ -119,8 +120,8 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
   const fmt = (v: number) => (per ? dec2(v / k) : num(v));
   const homesTxt = `${int(o.homes.value)} homes, ${acsLabel(o.homes.vintage)}`;
   const unitLine = per
-    ? `extra ${o.unit} per 1,000 Wisconsin homes, 2027–2031 (projected range, 90%)`
-    : `extra ${o.unit}, Wisconsin, 2027–2031 (projected range, 90%)`;
+    ? `extra ${o.unit} per 1,000 Wisconsin homes, Years 1–5 (projected range, 90%)`
+    : `extra ${o.unit}, Wisconsin, Years 1–5 (projected range, 90%)`;
   const unitShort = per ? `extra ${o.unit} per 1,000 Wisconsin homes` : `extra ${o.unit}`;
   const yearUnit = per ? `${o.unit} per 1,000 Wisconsin homes in the year` : `${o.unit} in the year`;
   const signTxt = o.range.low > 0
@@ -142,10 +143,10 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
   };
   const radio = (name: string, value: string, label: string, on: boolean, disabled = false) =>
     `<label><input type="radio" name="${name}" value="${value}" ${on ? "checked" : ""} ${disabled ? "disabled" : ""}> ${esc(label)}</label>`;
-  const chartHeading = `${o.chartName} each year, 2027–2031`;
+  const chartHeading = `${o.chartName} each year, Years 1–5`;
   const chartTitle = extra
-    ? `Extra ${o.unit} from the law each year, Wisconsin, 2027–2031${per ? ", per 1,000 Wisconsin homes" : ""}`
-    : `${o.unit[0].toUpperCase()}${o.unit.slice(1)} each year, Wisconsin, 2027–2031: current law and with the law${per ? ", per 1,000 Wisconsin homes" : ""}`;
+    ? `Extra ${o.unit} from the law each year, Wisconsin, Years 1–5${per ? ", per 1,000 Wisconsin homes" : ""}`
+    : `${o.unit[0].toUpperCase()}${o.unit.slice(1)} each year, Wisconsin, Years 1–5: current law and with the law${per ? ", per 1,000 Wisconsin homes" : ""}`;
   /** The chart, its popup, its key (side lines as buttons) and the year buttons: on the page, or (big) in the dialog. */
   const chartBlock = (big: boolean) => {
     const sfx = big ? "-big" : "", popId = `sum-pop${sfx}`;
@@ -165,7 +166,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
     </ul>` : ""}
     </div>
     ${o.legendNote ? `<p class="small muted sum-legend-note" data-testid="summary-legend-note${sfx}">${esc(o.legendNote)}</p>` : ""}
-    <div class="sum-years" role="group" aria-label="Details for one year" data-testid="summary-years${sfx}"><span class="small muted" aria-hidden="true">Year details:</span>${YEARS.map((y) => `<button type="button" class="sum-year" data-year="${y}" aria-describedby="${popId}">${y}</button>`).join("")}</div>`;
+    <div class="sum-years" role="group" aria-label="Details for one year" data-testid="summary-years${sfx}"><span class="small muted" aria-hidden="true">Year details:</span>${YEARS.map((y) => `<button type="button" class="sum-year" data-year="${y}" aria-describedby="${popId}">${yearLabel(y)}</button>`).join("")}</div>`;
   };
 
   const benchmarkPart = (h = "h3") => `<div class="policy-part" data-testid="policy-benchmark">
@@ -190,7 +191,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
   main.innerHTML = `
   <article class="summary-page" data-testid="summary" data-reform="${esc(o.id)}">
   <h1>${esc(o.title)}</h1>
-  ${o.sentence === false ? "" : `<p class="lede summary-sentence" data-testid="summary-sentence">If Wisconsin ${esc(o.law)} from 1 January 2027, the range below is our projection of the extra ${esc(o.unit)} it would permit over the first five years; ${esc(signTxt)}.</p>`}
+  ${o.sentence === false ? "" : `<p class="lede summary-sentence" data-testid="summary-sentence">If Wisconsin ${esc(o.law)} from 1 January of Year 1, the range below is our projection of the extra ${esc(o.unit)} it would permit over the first five years; ${esc(signTxt)}.</p>`}
 
   ${o.policyBeside ? `<div class="summary-top summary-top-beside" data-testid="summary-top">` : ""}
   <section class="card summary-policy" aria-labelledby="sum-policy-h" data-testid="summary-policy">
@@ -223,10 +224,10 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
     ${chartBlock(false)}
     <p><button type="button" class="linkish" id="sum-table-btn" aria-expanded="false" aria-controls="sum-table-wrap" data-testid="summary-table-toggle">Show as a table</button></p>
     <div id="sum-table-wrap" hidden>
-      <div class="table-wrap"><table class="data" data-testid="summary-table"><caption>${esc(extra ? `Extra ${o.unit} each year with the law` : `${o.unit} each year: current law, and with the law`)}${per ? ", per 1,000 Wisconsin homes" : ""}, 2027–2031</caption>
+      <div class="table-wrap"><table class="data" data-testid="summary-table"><caption>${esc(extra ? `Extra ${o.unit} each year with the law` : `${o.unit} each year: current law, and with the law`)}${per ? ", per 1,000 Wisconsin homes" : ""}, Years 1–5</caption>
         <thead><tr><th scope="col">Year</th>${extra ? "" : `<th scope="col" class="num">Current law</th>`}<th scope="col" class="num">${extra ? "Low end" : "With the law: low end"}</th><th scope="col" class="num">${extra ? "High end" : "With the law: high end"}</th>${drawn.map((s) => `<th scope="col" class="num">${esc(s.label)}</th>`).join("")}</tr></thead>
-        <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${y}</th>${extra ? "" : `<td class="num">${fmt(o.base.central[i])}</td>`}<td class="num">${fmt(lo(i))}</td><td class="num">${fmt(hi(i))}</td>${drawn.map((s) => `<td class="num">${fmt(sideAt(s, i))}</td>`).join("")}</tr>`).join("")}
-        <tr><th scope="row">2027–2031</th>${extra ? "" : `<td class="num">${fmt(sumOf(o.base.central))}</td>`}<td class="num" data-testid="table-total-low">${fmt((extra ? 0 : sumOf(o.base.central)) + R.low)}</td><td class="num" data-testid="table-total-high">${fmt((extra ? 0 : sumOf(o.base.central)) + R.high)}</td>${drawn.map((s) => `<td class="num">${fmt((extra ? 0 : sumOf(o.base.central)) + s.value!)}</td>`).join("")}</tr></tbody></table></div>
+        <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${yearLabel(y)}</th>${extra ? "" : `<td class="num">${fmt(o.base.central[i])}</td>`}<td class="num">${fmt(lo(i))}</td><td class="num">${fmt(hi(i))}</td>${drawn.map((s) => `<td class="num">${fmt(sideAt(s, i))}</td>`).join("")}</tr>`).join("")}
+        <tr><th scope="row">Years 1–5</th>${extra ? "" : `<td class="num">${fmt(sumOf(o.base.central))}</td>`}<td class="num" data-testid="table-total-low">${fmt((extra ? 0 : sumOf(o.base.central)) + R.low)}</td><td class="num" data-testid="table-total-high">${fmt((extra ? 0 : sumOf(o.base.central)) + R.high)}</td>${drawn.map((s) => `<td class="num">${fmt((extra ? 0 : sumOf(o.base.central)) + s.value!)}</td>`).join("")}</tr></tbody></table></div>
       <p class="small muted">${extra ? "" : "The totals add current law to each end; current law's own range is shaded on the chart and is not added. "}Rows may not add exactly because of rounding.</p>
     </div>
     <p class="small muted" data-testid="summary-timing-note">${esc(R.years_method ?? "")}${o.notDrawn ? ` ${esc(o.notDrawn)}` : ""} No centre line is drawn: the range has no single best guess.</p>
@@ -290,7 +291,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
         return e;
       };
       const layer = mk("g", { class: "sum-hit-layer", "data-testid": `summary-hit-layer${sfx}` });
-      const step = g.X(2028) - g.X(2027);
+      const step = g.X(YEARS[1]) - g.X(YEARS[0]);
       YEARS.forEach((y) => layer.appendChild(mk("rect", { class: "sum-hit-year", "data-year": y, x: g.X(y) - step / 2, y: g.m.t, width: step, height: g.H - g.m.t - g.m.b, fill: "transparent" })));
       layer.appendChild(mk("line", { class: "sum-cross", "data-testid": `summary-crosshair${sfx}`, x1: 0, x2: 0, y1: g.m.t, y2: g.H - g.m.b, visibility: "hidden" }));
       drawn.forEach((s) => {
@@ -308,7 +309,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
     function onPointer(ev: Event): void {
       const t = ev.target as Element;
       const side = t.closest?.(".sum-hit-side") as Element | null;
-      if (side) { showSide(side.getAttribute("data-side")!, Number(side.getAttribute("data-year")) || 2031); return; }
+      if (side) { showSide(side.getAttribute("data-side")!, Number(side.getAttribute("data-year")) || YEARS[YEARS.length - 1]); return; }
       const yr = t.closest?.("[data-year]") as Element | null;
       if (yr) showYear(Number(yr.getAttribute("data-year")));
     }
@@ -338,7 +339,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
       pop.dataset.kind = "year";
       pop.dataset.year = String(year);
       delete pop.dataset.side;
-      pop.innerHTML = `<p class="sum-pop-h"><strong>${year}</strong></p><ul class="plain">
+      pop.innerHTML = `<p class="sum-pop-h"><strong>${yearLabel(year)}</strong></p><ul class="plain">
         <li><span class="sw sw-band" aria-hidden="true"></span>With the law, projected range: <strong data-testid="pop-low">${fmt(lo(i))}</strong> to <strong data-testid="pop-high">${fmt(hi(i))}</strong></li>
         <li><span class="sw sw-law" aria-hidden="true"></span>Current law: <strong data-testid="pop-current-law">${fmt(extra ? 0 : o.base.central[i])}</strong>${extra ? " (the zero line)" : ""}</li>
         ${drawn.map((s, j) => `<li data-side="${esc(s.id)}"><span class="sw" style="background:${sideStyle(j).color}" aria-hidden="true"></span>${esc(s.label)}: <strong>${fmt(sideAt(s, i))}</strong></li>`).join("")}
@@ -347,7 +348,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
       place(geom.X(year), geom.m.t);
     }
 
-    function showSide(id: string, year = 2031): void {
+    function showSide(id: string, year = YEARS[YEARS.length - 1]): void {
       const j = drawn.findIndex((s) => s.id === id);
       if (j < 0 || !geom) return;
       const s = drawn[j];
@@ -355,7 +356,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
       pop.dataset.side = id;
       delete pop.dataset.year;
       pop.innerHTML = `<p class="small muted sum-pop-kind">Comparison scenario</p><p class="sum-pop-h"><span class="sw" style="background:${sideStyle(j).color}" aria-hidden="true"></span><strong>${esc(s.label)}</strong></p>
-        <p><strong data-testid="pop-side-value">${fmt(s.value!)}</strong> ${esc(unitShort)}, 2027–2031</p>
+        <p><strong data-testid="pop-side-value">${fmt(s.value!)}</strong> ${esc(unitShort)}, Years 1–5</p>
         <p class="small" data-testid="pop-side-note">${esc(s.note)}</p>`;
       cross(null);
       const yi = Math.max(0, YEARS.indexOf(year));

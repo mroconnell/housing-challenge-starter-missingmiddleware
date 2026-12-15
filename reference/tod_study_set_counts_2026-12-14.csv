@@ -1,0 +1,18 @@
+set,place,rezonings,reform_stations_sum_over_rezonings,reform_stations_distinct,reform_lots_sum_over_rezonings,reform_lot_points_distinct,reform_lots_distinct,reform_acres_sum_over_rezonings,reform_acres_distinct,comparison_stations_sum_over_rezonings,comparison_stations_distinct,comparison_lots_sum_over_rezonings,comparison_lot_points_distinct,comparison_lots_distinct,comparison_acres_sum_over_rezonings,comparison_acres_distinct,stations_reform_in_one_comparison_in_another,stations_distinct_any_role,comparison_stations_distinct_never_reform,reform_stations_distinct__heavy rail,comparison_stations_distinct__heavy rail,lots_reform_in_one_comparison_in_another,reform_stations_distinct__commuter rail,reform_stations_distinct__light rail/trolley,comparison_stations_distinct__commuter rail,comparison_stations_distinct__light rail/trolley,reform_stations_distinct__light rail,comparison_stations_distinct__light rail,comparison_stations_distinct__streetcar,reform_stations_distinct__streetcar,"reform_stations_distinct__Subway, Metro","reform_stations_distinct__Tram, Streetcar, Light rail","comparison_stations_distinct__Tram, Streetcar, Light rail"
+set1,New York,23,159,129,64597,52611,52656,8561.3,6843.9,7632,426,4560199,240451,240662,485151.0,26604.8,106,449,320,129.0,426.0,42256,,,,,,,,,,,
+set1,Philadelphia,83,334,149,265387,107580,107581,18411.1,7501.5,2680,89,2049208,63191,63191,175028.9,4765.8,36,202,53,38.0,13.0,28761,25.0,86.0,24.0,52.0,,,,,,,
+set1,Seattle,2,4,3,1977,1298,1301,284.6,209.5,20,10,3178,1574,1589,1158.1,579.0,0,13,10,,,0,,,,,3.0,10.0,,,,,
+set1,austin_2009,1,5,5,1086,1086,1086,452.0,452.0,1,1,8,8,8,123.3,123.3,0,6,1,,,0,5.0,,1.0,,,,,,,,
+set1,charlotte_2019,1,23,23,4167,2974,4167,2061.6,2061.6,18,18,4663,1976,4663,887.6,887.6,0,41,18,,,0,,,,,23.0,1.0,17.0,,,,
+set1,chicago_2015,1,194,194,93162,91451,93162,15317.4,15317.4,74,74,27297,27262,27297,5867.0,5867.0,0,268,74,121.0,20.0,0,73.0,,54.0,,,,,,,,
+set1,denver_2018,1,5,5,2366,1997,2366,372.2,372.2,27,27,9808,5497,9808,2231.1,2231.1,0,32,27,,,0,1.0,,1.0,,4.0,26.0,,,,,
+set1,portland_2020,1,75,75,12488,12483,12488,3063.2,3063.2,13,13,502,502,502,719.5,719.5,0,88,13,,,0,,,,,38.0,13.0,,37.0,,,
+set1,slc_2010,1,16,16,3693,3630,3693,1209.4,1209.4,11,11,2394,2376,2394,1021.6,1021.6,0,27,11,,,0,,,,,16.0,11.0,,,,,
+set1,stpaul_2011,1,10,10,3573,3285,3573,818.9,818.9,4,4,2573,278,2573,345.0,345.0,0,14,4,,,0,,,,,10.0,4.0,,,,,
+set1,TOTAL,115,825,609,452496,278395,282073,50551.8,37849.6,10480,673,6659830,343115,352687,672533.0,43144.7,142,1140,531,288.0,459.0,71017,104.0,86.0,80.0,52.0,94.0,65.0,17.0,37.0,,,
+set3_added,San Francisco,2,9,8,5908,4996,4996,590.4,521.7,18,11,8426,5575,5576,1099.0,661.5,0,19,11,,,0,,,,,,,,,1.0,7.0,11.0
+set3_added,Seattle,1,1,1,571,571,571,69.2,69.2,10,10,1589,1574,1589,579.0,579.0,0,11,10,,,0,,,,,1.0,10.0,,,,,
+set3_added,TOTAL,3,10,9,6479,5567,5567,659.6,591.0,28,21,10015,7149,7165,1678.0,1240.5,0,30,21,,,0,,,,,1.0,10.0,,,1.0,7.0,11.0
+set3,"Seattle (set 3 place, all cases)",3,5,4,2548,1869,1872,353.8,278.7,30,10,4767,1574,1589,1737.1,579.0,0,14,10,,,0,,,,,4.0,10.0,,,,,
+set3,"San Francisco (set 3 place, all cases)",2,9,8,5908,4996,4996,590.4,521.7,18,11,8426,5575,5576,1099.0,661.5,0,19,11,,,0,,,,,,,,,1.0,7.0,11.0
+set3,TOTAL,118,835,618,458975,283962,287640,51211.4,38440.6,10508,684,6669845,348690,358263,674211.0,43806.1,142,1160,542,288.0,459.0,71017,104.0,86.0,80.0,52.0,95.0,65.0,17.0,37.0,1.0,7.0,11.0

@@ -598,8 +598,8 @@ def wi_observations_2022_2025(ref_dir: Path) -> pd.DataFrame:
     m = mad[(mad["category"] == "second_home_sf_lot") & mad["year"].between(2022, 2025)]
     rows.append({"jurisdiction": "5502548000", "place": "Madison city", "permits": float(m["units"].sum()),
                  "years": float(m["year"].nunique()), "source": "madison_adu_permits_by_year.csv (issued)"})
-    for f, jid, place, stage in (("pleasant_prairie_adu_equivalent_by_year.csv", "5505963300", "Pleasant Prairie village", "issued"),
-                                 ("sun_prairie_adu_equivalent_by_year.csv", "5502578600", "Sun Prairie city", "applications")):
+    # Pleasant Prairie dropped (owner 2026-12-11: its permit site's robots.txt bars the report path).
+    for f, jid, place, stage in (("sun_prairie_adu_equivalent_by_year.csv", "5502578600", "Sun Prairie city", "applications"),):
         d = pd.read_csv(ref_dir / f)
         d = d[(d["series"] == "second_home_sf_lot") & d["year"].between(2022, 2025)]
         rows.append({"jurisdiction": jid, "place": place, "permits": float(d["units"].sum()),

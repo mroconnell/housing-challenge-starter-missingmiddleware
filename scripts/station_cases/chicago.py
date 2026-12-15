@@ -25,6 +25,9 @@ Parcel ids stay in data/ only.
 """
 from __future__ import annotations
 
+import datetime as dt
+import hashlib
+import json
 import sys
 import time
 import urllib.parse
@@ -56,9 +59,13 @@ def _lot_model_windows() -> dict:
 
 
 CASES = {
-    "chicago_2015": _lot_model_windows(),
     "chicago_2022": {"eff": 2022, "before": (2016, 2021), "after": (2023, 2025)},
 }
+# chicago_2015's windows come from the lot model's table. On a clean checkout (no data/) that table is absent and
+# Chicago has no rehosted copy (terms: docs/tod/REHOST_TERMS_CHECK_2026-12-14.md), so the case is simply not listed;
+# other modules (and the rehosted copies of other places) still import.
+if (ROOT / "data" / "processed" / "tod_lot_model" / "lots_rebuilt_halfmile.parquet").exists():
+    CASES = {"chicago_2015": _lot_model_windows(), **CASES}
 
 # Comparison cities: CTA (Evanston, Skokie, Oak Park, Forest Park, Cicero) plus Metra in inner Cook County suburbs
 # (places touching or near Chicago). Own TOD rezoning in the window is listed in OWN_TOD.
@@ -74,8 +81,17 @@ EVENTS: dict[str, pd.DataFrame] = {}   # case -> one row per new-building record
 
 # --------------------------------------------------------------------------- fetch (Cook County open data; local only)
 
+def log_download(out: Path, url: str, rows: int, accessed: str, note: str = "local only") -> None:
+    """Record a Cook County file in COOK/manifest.json: query URL, access date, rows, bytes and sha256."""
+    mp = out.parent / "manifest.json"
+    m = json.loads(mp.read_text()) if mp.exists() else {}
+    m[out.name] = {"url": url, "accessed": accessed, "rows": rows, "bytes": out.stat().st_size,
+                   "sha256": hashlib.sha256(out.read_bytes()).hexdigest(), "note": note}
+    mp.write_text(json.dumps(m, indent=1) + "\n")
+
+
 def _socrata_csv(dataset: str, select: str, where: str, out: Path, order: str = "pin", page: int = 200_000) -> Path:
-    """Fetch a Socrata query to CSV in pages (no owner or taxpayer fields are ever selected)."""
+    """Fetch a Socrata query to CSV in pages (no owner or taxpayer fields are ever selected); logged in the manifest."""
     if out.exists():
         return out
     parts, off = [], 0
@@ -103,6 +119,8 @@ def _socrata_csv(dataset: str, select: str, where: str, out: Path, order: str = 
     tmp = out.with_suffix(".part")
     tmp.write_text("\n".join(parts) + "\n")
     tmp.rename(out)
+    q = urllib.parse.urlencode({"$select": select, "$where": where, "$order": order})
+    log_download(out, f"{SOCRATA}/{dataset}.csv?{q}", len(parts) - 1, dt.date.today().isoformat())
     return out
 
 

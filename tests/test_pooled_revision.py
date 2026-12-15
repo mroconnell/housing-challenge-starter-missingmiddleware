@@ -69,7 +69,7 @@ class TestOtherRows(unittest.TestCase):
         r = R.adjust_other_rows(rows)
         self.assertEqual(r["count"].iloc[0], 100.0)                                   # California unchanged
         self.assertAlmostEqual(r["count"].iloc[1], 100 * 0.951)
-        self.assertAlmostEqual(r["count"].iloc[2], 100 * 0.951 * 0.873)
+        self.assertAlmostEqual(r["count"].iloc[2], 100 * (1 - R.VACANT_LOT_SHARE) * (1 - R.MINNEAPOLIS_DUPLEX_SHARE))  # shares read from fetched data 2026-12-11
         self.assertEqual(r["count"].iloc[3], 100.0)                                   # excludes new-house ADUs
         self.assertTrue((R.adjust_other_rows(rows, False, False)["count"] == 100).all())
 
@@ -93,7 +93,9 @@ class TestFloor(unittest.TestCase):
         self.assertEqual(params.madison_floor("adopted_2026_10_24"), 0.229)
         self.assertEqual(params.madison_floor("g3f_revision_2026_10_25"), 0.2345)
         spec = json.loads(params.PARAMS.read_text())
-        self.assertNotIn("floor_rate", json.dumps(spec["paths"]))       # paths read the shared floor
+        # states-only main (owner 2026-12-14): every path sets the floor to 0 (no Wisconsin permit data); the shared
+        # floor stays defined for the sensitivity that uses today's rates
+        self.assertEqual({p["floor_rate"] for p in spec["paths"].values()}, {0.0})
         v = spec["madison_floor"]["variants"]["g3f_revision_2026_10_25"]
         self.assertAlmostEqual(v["numerator_units"] / v["home_years_thousands"] / v["divisor"], v["rate"], places=3)
         with tempfile.TemporaryDirectory() as t:
@@ -138,11 +140,12 @@ class TestAQ059Outputs(unittest.TestCase):
     def test_measured_pool(self):
         m = pd.read_csv(self.REF / "wi_baseline_measured_pool.csv", dtype={"GEOID": str})
         used = m[m.used]
-        self.assertEqual(sorted(used.place.unique()), sorted(["Howard village", "De Pere city", "Verona city", "Waunakee village",
+        self.assertEqual(sorted(used.place.unique()), sorted(["Howard village", "Verona city", "Waunakee village",
                                                               "Watertown city", "Neenah city", "Green Bay city"]))
         self.assertFalse(m.loc[m.place.eq("Kaukauna city"), "used"].any())
         self.assertFalse(m.loc[m.place.eq("Milwaukee city"), "used"].any())
         g = pd.read_csv(self.REF / "wi_baseline_rates_by_group.csv").set_index("group")
-        # prohibited 5 permits / 214.27 thousand home-years; restricted 36 / 699.35
-        self.assertAlmostEqual(g.loc["prohibited", "x_central"], 5 / 214.2738, places=4)
-        self.assertAlmostEqual(g.loc["restricted", "x_central"], 36 / 699.3503, places=4)
+        # De Pere and Pleasant Prairie out 2026-12-11: prohibited 2 permits / 131.77 thousand home-years; restricted 36 / 679.78
+        # (was 5 / 214.27 and 36 / 699.35)
+        self.assertAlmostEqual(g.loc["prohibited", "x_central"], 2 / 131.7678, places=4)
+        self.assertAlmostEqual(g.loc["restricted", "x_central"], 36 / 679.7843, places=4)

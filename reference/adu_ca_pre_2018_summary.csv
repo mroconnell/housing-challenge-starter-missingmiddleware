@@ -1,0 +1,3 @@
+version,pre_years,wave3_cutoff,ca_places,ca_pre_rate_median,ca_pre_rate_mean,pooled_ca_rows,ramp,typical,n_test_states,rms_log_miss,t,heldout_low,heldout_high,a3_low,a3_high,places_changing_group
+adopted (pre-law 2017-2019),2017-2018-2019,1.0379,457,0.3368,0.7524,2659,0.6850|0.8469|1.0000|1.0000|1.0000,10491.9654,7,0.136,1.9432,8055.1204,13666.0077,8055.1208,13666.0072,0
+HCD only (pre-law 2018-2019),2018-2019,1.3244,458,0.4349,0.9384,2665,0.6860|0.8482|1.0000|1.0000|1.0000,10483.5108,7,0.1364,1.9432,8042.025,13666.2096,8048.6298,13654.995,30

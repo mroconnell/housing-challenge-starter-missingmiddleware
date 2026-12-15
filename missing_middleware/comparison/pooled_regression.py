@@ -41,7 +41,14 @@ PRE_OFFSET = 0.1         # log(pre-law rate + 0.1): zeros allowed
 TOP_CODES = {"value": 2000001, "rent": 3501, "income": 250001}
 
 # Statewide-law states used for the adoption curve and the leave-one-state-out headline
-STATEWIDE_STATES = ("WA", "OR", "RI", "MA", "ME", "UT", "VT")
+# Test-state rule (owner, 2026-12-10): a test state needs a statewide law and a statewide ADU permit source whose
+# licence allows reuse ("we do not do one county studies"). Vermont (Chittenden County only, no licence) is out.
+# City series stay as training data only (proposal, pending owner ruling). Post hoc: decided after seeing results.
+STATEWIDE_STATES = ("WA", "OR", "RI", "MA", "ME", "UT")
+# Fit rows (owner, 2026-12-14: "Do states only for the main tool and fit"): the 7 law states only. The 5 city series
+# (CITY_CODING) leave the main fit and stay as a named sensitivity (run_pooled_revision FIT_VARIANTS "with_cities").
+FIT_CITIES = False
+EXCLUDED_SERIES = {"VT_chittenden": "one county only; no statewide ADU source with a reuse licence (owner, 2026-12-10)"}
 LOWER_VALUE_STATES = ("ME", "OR", "VT")
 
 # ---------------------------------------------------------------------------
@@ -64,7 +71,6 @@ STATE_CODING = {
     "MA_statewide": ("MA", _span(2025, 2025, 1, 0, 1)),
     "ME_statewide": ("ME", _span(2025, 2025, 1, 0, 1)),
     "UT_mih": ("UT", _span(2023, 2025, 1, 0, 2)),
-    "VT_chittenden": ("VT", _span(2021, 2024, 1, 0, 1)),
 }
 CITY_CODING = {
     # city (other_cities_annual.csv) -> cluster, place geoid, {year: (law, local, k)}
@@ -123,10 +129,21 @@ NEW_HOUSE_FACTOR = 0.8      # named sensitivity only: series that include ADUs b
 # Maine keeps its published share (no town list): 0.73 is a share of population. Reporting towns are mostly the larger
 # ones, and the largest towns holding 73% of Maine's people hold about 62% of its detached homes, so 0.73 probably
 # under-corrects (true share about 0.62-0.70). Sensitivity "cap_a2|coverage_me_homes_estimate" uses 0.62.
-COVERAGE = {"ME_statewide": {2025: 0.73},
-            "MA_statewide": {2025: 0.8090},
-            "RI_statewide": {2023: 0.8704, 2024: 0.8704, 2025: 0.8099},
-            "UT_mih": {2023: 0.7951, 2024: 0.8031, 2025: 0.8042}}
+# Since 2026-12-11 (owner rule: nothing the model uses may skip a scripted fetch) every share is read from
+# reference/statewide_series_coverage.csv, written by scripts/build_state_series.py from the fetched reports.
+# Maine's is now the report's own 73.3% (it was typed as 0.73).
+COVERAGE_CSV = Path(__file__).resolve().parents[2] / "reference" / "statewide_series_coverage.csv"
+
+
+def _load_coverage(path: Path = COVERAGE_CSV) -> dict:
+    out: dict = {}
+    if path.exists():
+        for r in pd.read_csv(path).itertuples():
+            out.setdefault(r.series, {})[int(r.year)] = float(r.reporting_share)
+    return out
+
+
+COVERAGE = _load_coverage()
 # Homes-share estimate for Maine 2025, run only as a sensitivity (see above).
 COVERAGE_ME_HOMES_ESTIMATE = {"ME_statewide": {2025: 0.62}}
 # Share of the year the statewide law was in force in a k = 1 calendar year coded as a full year (AQ-061):

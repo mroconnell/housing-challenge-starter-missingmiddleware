@@ -21,13 +21,13 @@ async function bundle(page: Page, root: string, file: string) {
 // The approved copy, word for word (rev 180, as changed by the owner on 2026-11-12).
 const COPY = [
   "What would housing reforms mean for new home permits in Wisconsin?",
-  "Missing Middleware estimates how different housing reforms would change the number of homes Wisconsin permits. We study real places that already adopted each reform and compare them to places that didn’t. We use what we learn to build a model and apply it to Wisconsin. The result is a range of extra home permits over the first five years after each reform, assuming the law takes effect on January 1, 2027.",
+  "Missing Middleware estimates how different housing reforms would change the number of homes Wisconsin permits. We study real places that already adopted each reform and compare them to places that didn’t. We use what we learn to build a model and apply it to Wisconsin. The result is a range of extra home permits over the first five years after each reform (Years 1–5).",
   "What you'll see",
   "How we got there",
 ];
 const STEPS = [
   "Pick a state. Wisconsin",
-  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 124,000 homes over 2027–2031 (projected range, 90%: 56,500 to 218,865). Wisconsin Today",
+  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 118,148 homes over Years 1–5 (projected range, 90%: 53,834 to 208,537). Wisconsin Today",
   "Define the proposed policies. ADU reform: the modelled law and what it adds Middle housing reform: what the modelled law adds TOD reform: the modelled law and the homes near transit today",
   "Look at cities and states outside Wisconsin to measure the effect of each proposed policy. Compare places where the reforms passed, and places that did not reform.",
   "Carry the effect to Wisconsin. We apply each measured effect to Wisconsin, producing a range of new permits we expect to see from each policy.",
@@ -75,13 +75,14 @@ test("the root address opens the Introduction with the approved copy", async ({ 
 test("the baseline equals its sources (no reform ranges on the Introduction)", async ({ page }) => {
   await page.goto("#/");
   const tod = await bundle(page, "scenarios/tod/runs/", "statewide.json");
-  const central = csv("housing_baseline_statewide_by_year.csv")
-    .filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031)
-    .reduce((a, r) => a + Number(r.central), 0);
-  const band = csv("housing_baseline_band.csv").find((r) => r.structure_type === "1unit")!;
+  // each figure is the sum of the stored yearly rows, as docs/shared/HOUSING_BASELINE.md publishes it
+  const proj = csv("housing_baseline_statewide_by_year.csv")
+    .filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031);
+  const sum = (k: string) => Math.round(proj.reduce((a, r) => a + Number(r[k]), 0) * 10) / 10;
+  const central = sum("central"), lowSum = sum("low"), highSum = sum("high");
   await expect(page.getByTestId("intro-baseline")).toHaveText(fmt(central));
-  await expect(page.getByTestId("intro-baseline-range")).toHaveText(`${fmt(central * Number(band.low))} to ${fmt(central * Number(band.high))}`);
-  expect([Math.round(central), Math.round(central * Number(band.low)), Math.round(central * Number(band.high))]).toEqual([124000, 56500, 218865]);
+  await expect(page.getByTestId("intro-baseline-range")).toHaveText(`${fmt(lowSum)} to ${fmt(highSum)}`);
+  expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([118148, 53834, 208537]);
   expect(Math.round(central)).toBe(Math.round(tod.state_baseline_total));
   for (const id of ["adu", "middle", "tod", "parking"]) await expect(page.getByTestId(`intro-${id}-low`)).toHaveCount(0);
 });
@@ -105,7 +106,7 @@ test("step 3's links, in order, word for word, each open that reform's Summary d
   const cases: Record<string, [string, string]> = {
     "intro-link-adu": ["Accessory dwelling units", "Allowing one ADU (detached or semi-detached) on parcels with existing single-family buildings."],
     "intro-link-middle": ["Missing middle housing", "Allowing 2–6 homes, up to three stories, on parcels now limited to one single-family home."],
-    "intro-link-tod": ["Transit-oriented density", "for apartments by right"],
+    "intro-link-tod": ["Transit-oriented density", "By-right apartment districts on over 15% of the lot acres"],
   };
   for (const [id, name, url] of LINKS) {
     await page.goto("#/");

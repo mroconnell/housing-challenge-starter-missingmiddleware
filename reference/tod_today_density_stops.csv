@@ -243,28 +243,29 @@ wisconsin,Madison (BRT),City of Madison 839,43.07361,-89.4335,790,113.7,6.95,223
 wisconsin,Madison (BRT),City of Madison 864,43.07515,-89.45625,1166,242.1,4.82,2984,492.2,6.06
 wisconsin,Madison (BRT),City of Madison 871,43.07457,-89.43847,669,108.8,6.15,2107,516.9,4.08
 wisconsin,Madison (BRT),City of Madison 973,43.0719,-89.39734,4059,122.2,33.21,11237,448.1,25.08
-wisconsin,Kenosha (streetcar),City of Kenosha 8529848,42.5867,-87.82081,435,106.8,4.07,2373,483.7,4.91
-wisconsin,Kenosha (streetcar),City of Kenosha 8726874,42.58441,-87.82464,494,124.0,3.98,2993,489.7,6.11
-wisconsin,Kenosha (streetcar),City of Kenosha 8726875,42.58438,-87.82361,514,137.3,3.74,2850,447.1,6.37
-wisconsin,Kenosha (streetcar),City of Kenosha 8726951,42.58593,-87.82494,418,121.2,3.45,2909,498.4,5.84
-wisconsin,Kenosha (streetcar),City of Kenosha 8726953,42.58481,-87.82106,477,118.9,4.01,2471,432.0,5.72
-wisconsin,Kenosha (streetcar),City of Kenosha 8726954,42.58557,-87.81392,712,59.1,12.05,1338,282.5,4.74
-wisconsin,Kenosha (streetcar),City of Kenosha 8726964,42.58668,-87.82114,441,108.7,4.06,2438,471.3,5.17
-wisconsin,Kenosha (streetcar),City of Kenosha 8727000,42.58573,-87.81265,578,78.5,7.36,1189,249.4,4.77
-wisconsin,Kenosha (streetcar),City of Kenosha 8727001,42.58706,-87.80996,79,52.5,1.5,781,173.1,4.51
-wisconsin,Kenosha (streetcar),City of Kenosha 8727003,42.58762,-87.81378,355,41.1,8.64,1292,282.9,4.57
-wisconsin,Kenosha (streetcar),City of Kenosha 9184105,42.5841,-87.82469,510,122.2,4.17,3033,490.6,6.18
-wisconsin,Kenosha (streetcar),City of Kenosha 9184106,42.58425,-87.82353,504,134.6,3.75,2794,457.7,6.1
-wisconsin,Kenosha (streetcar),City of Kenosha 9270243,42.58476,-87.82235,531,139.8,3.8,2665,457.4,5.83
-wisconsin,Kenosha (streetcar),City of Kenosha 9288679,42.58468,-87.82118,449,116.6,3.85,2470,443.3,5.57
-wisconsin,Kenosha (streetcar),City of Kenosha 9288681,42.58497,-87.81873,1051,117.9,8.91,2034,397.4,5.12
-wisconsin,Kenosha (streetcar),City of Kenosha 9288682,42.58512,-87.81757,917,94.0,9.76,1784,390.5,4.57
-wisconsin,Kenosha (streetcar),City of Kenosha 9288683,42.58527,-87.81637,796,84.0,9.47,1695,345.8,4.9
-wisconsin,Kenosha (streetcar),City of Kenosha 9288684,42.58542,-87.81515,738,67.0,11.01,1471,311.6,4.72
-wisconsin,Kenosha (streetcar),City of Kenosha 9288685,42.58743,-87.81538,431,68.5,6.29,1545,334.5,4.62
-wisconsin,Kenosha (streetcar),City of Kenosha 9288686,42.58728,-87.81659,449,92.9,4.83,1738,377.6,4.6
-wisconsin,Kenosha (streetcar),City of Kenosha 9288687,42.58713,-87.81779,569,93.6,6.08,1882,421.0,4.47
-wisconsin,Kenosha (streetcar),City of Kenosha 9288688,42.58695,-87.81932,556,104.9,5.3,2102,434.9,4.83
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8529848,42.5867,-87.82081,435,106.8,4.07,2373,483.7,4.91
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8726874,42.58441,-87.82464,494,124.0,3.98,2993,489.7,6.11
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8726875,42.58438,-87.82361,514,137.3,3.74,2850,447.1,6.37
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8726951,42.58593,-87.82494,418,121.2,3.45,2909,498.4,5.84
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8726953,42.58481,-87.82106,477,118.9,4.01,2471,432.0,5.72
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8726954,42.58557,-87.81392,712,59.1,12.05,1338,282.5,4.74
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8726964,42.58668,-87.82114,441,108.7,4.06,2438,471.3,5.17
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8727000,42.58573,-87.81265,578,78.5,7.36,1189,249.4,4.77
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8727001,42.58706,-87.80996,79,52.5,1.5,781,173.1,4.51
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 8727003,42.58762,-87.81378,355,41.1,8.64,1292,282.9,4.57
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9184105,42.5841,-87.82469,510,122.2,4.17,3033,490.6,6.18
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9184106,42.58425,-87.82353,504,134.6,3.75,2794,457.7,6.1
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9270243,42.58476,-87.82235,531,139.8,3.8,2665,457.4,5.83
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288679,42.58468,-87.82118,449,116.6,3.85,2470,443.3,5.57
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288681,42.58497,-87.81873,1051,117.9,8.91,2034,397.4,5.12
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288682,42.58512,-87.81757,917,94.0,9.76,1784,390.5,4.57
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288683,42.58527,-87.81637,796,84.0,9.47,1695,345.8,4.9
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288684,42.58542,-87.81515,738,67.0,11.01,1471,311.6,4.72
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288685,42.58743,-87.81538,431,68.5,6.29,1545,334.5,4.62
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288686,42.58728,-87.81659,449,92.9,4.83,1738,377.6,4.6
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288687,42.58713,-87.81779,569,93.6,6.08,1882,421.0,4.47
+wisconsin,Kenosha (streetcar and Metra),City of Kenosha 9288688,42.58695,-87.81932,556,104.9,5.3,2102,434.9,4.83
+wisconsin,Kenosha (streetcar and Metra),Northeast Illinois Regional Commuter Railroad Corporation KENOSHA,42.58583,-87.82583,478,106.9,4.47,2573,487.7,5.28
 reform_stops,austin_2009,M L King Jr Station,30.27982,-97.70903,829,108.2,7.67,2561,509.5,5.03
 reform_stops,austin_2009,Downtown Station,30.26484,-97.73845,611,122.8,4.98,4570,477.5,9.57
 reform_stops,austin_2009,Crestview Station,30.33856,-97.71969,1896,139.5,13.59,3662,498.7,7.34

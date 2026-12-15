@@ -5,8 +5,9 @@ stations are left out of this file for now. Writes reference/tod_stop_extra_trai
 of reference/tod_stop_table.csv; scripts/build_tod_stop_table.py merges it as ADDED columns (existing columns unchanged).
 
 Inputs (all local, see each folder's manifest.json):
-  data/raw/tod_stop_table/wikidata/wd_<city>.json   Wikidata (CC0) station items by bounding box: P1619 opening, P571
-                                                    inception, P31 classes, P81 line
+  reference/tod_wikidata_stations.csv              Wikidata (CC0) station items by bounding box: P1619 opening, P571
+                                                    inception, P31 classes, P81 line (snapshot of 2026-11-02 written
+                                                    by scripts/fetch_tod_wikidata.py from data/raw/tod_stop_table/wikidata)
   data/raw/tod_stop_table/ridership/<source>/       agency station ridership (annual series)
   reference/tod_stop_grade_opening_handcoded.csv    line-level grade / opening facts from agency sources (with URL)
 
@@ -378,18 +379,12 @@ RAIL_CLASS = {"tram stop", "railway station", "metro station", "light rail stati
               "Keilbahnhof", "bus rapid transit station", "bus station", "airport railway station", "streetcar stop"}
 
 
+WD_SNAPSHOT = REFERENCE / "tod_wikidata_stations.csv"   # committed Wikidata snapshot (CC0), scripts/fetch_tod_wikidata.py
+
+
 def wikidata_items() -> pd.DataFrame:
-    rows = []
-    for f in sorted(WD.glob("wd_*.json")):
-        for b in json.load(open(f))["results"]["bindings"]:
-            g = lambda k: b.get(k, {}).get("value")  # noqa: E731
-            m = re.match(r"Point\((-?[\d.]+) (-?[\d.]+)\)", g("coord") or "")
-            if not m:
-                continue
-            rows.append({"qid": g("item").rsplit("/", 1)[-1], "label": g("itemLabel"), "lon": float(m.group(1)), "lat": float(m.group(2)),
-                         "open": (g("open") or "")[:4], "incep": (g("incep") or "")[:4], "closed": (g("closed") or "")[:4],
-                         "inst": g("instLabel") or "", "line": g("lineLabel") or ""})
-    D = pd.DataFrame(rows)
+    D = pd.read_csv(WD_SNAPSHOT, dtype=str, keep_default_na=False).drop(columns="file")
+    D["lon"], D["lat"] = D.lon.astype(float), D.lat.astype(float)
     I = D.groupby("qid").agg(label=("label", "first"), lon=("lon", "first"), lat=("lat", "first"),
                              open=("open", lambda s: min([v for v in s if v.isdigit()], default="")),
                              incep=("incep", lambda s: min([v for v in s if v.isdigit()], default="")),

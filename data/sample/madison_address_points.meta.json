@@ -1,6 +1,6 @@
 {
   "source_id": "madison_address_points",
-  "fetched_at": "2026-10-24T06:48:08+00:00",
+  "fetched_at": "2026-12-14T20:20:57+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -21,7 +21,7 @@
     "falseM": -100000,
     "mUnits": 10000
   },
-  "record_count": 157222,
+  "record_count": 157249,
   "max_record_count": 2000,
   "last_edit_date": null,
   "description": "The points in this layer are the general locations of current address data in the City of Madison's property system. They are placed automatically at the center of the tax parcel that the address is associated with. They do not reflect the actual location of the address as represented by a building access location or front door.",
@@ -146,7 +146,7 @@
     "simplified": null,
     "file": "data/sample/geo/madison_address_points.geojson",
     "features": 3,
-    "bytes": 524,
+    "bytes": 537,
     "vertices_per_feature": [
       1,
       1,

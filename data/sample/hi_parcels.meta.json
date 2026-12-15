@@ -1,6 +1,6 @@
 {
   "source_id": "hi_parcels",
-  "fetched_at": "2026-10-24T05:28:45+00:00",
+  "fetched_at": "2026-12-14T20:20:25+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -8,18 +8,18 @@
   "layer_name": "Statewide TMKs",
   "geometry_type": "esriGeometryPolygon",
   "spatial_reference": {
-    "wkid": 102202,
-    "latestWkid": 3750,
+    "falseM": -100000,
     "xyTolerance": 0.001,
+    "mUnits": 10000,
+    "zUnits": 10000,
+    "latestWkid": 3750,
     "zTolerance": 0.001,
+    "wkid": 102202,
+    "xyUnits": 10000,
     "mTolerance": 0.001,
     "falseX": -5120900,
     "falseY": -9998100,
-    "xyUnits": 10000,
-    "falseZ": -100000,
-    "zUnits": 10000,
-    "falseM": -100000,
-    "mUnits": 10000
+    "falseZ": -100000
   },
   "record_count": 384035,
   "max_record_count": 1000,
@@ -196,18 +196,18 @@
       "modified": "2026-06-03"
     },
     {
-      "id": "eb68e4eb00384e77add5848724d9d56c",
-      "title": "Parcels - TMK Plat",
-      "type": "Feature Service",
-      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/26",
-      "owner": "HawaiiStateGIS",
-      "modified": "2021-11-19"
-    },
-    {
       "id": "1e1bb65abfe64df9a49ec00df6ae03ad",
       "title": "Parcels - TMK Section",
       "type": "Feature Service",
       "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/28",
+      "owner": "HawaiiStateGIS",
+      "modified": "2021-11-19"
+    },
+    {
+      "id": "eb68e4eb00384e77add5848724d9d56c",
+      "title": "Parcels - TMK Plat",
+      "type": "Feature Service",
+      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/26",
       "owner": "HawaiiStateGIS",
       "modified": "2021-11-19"
     },
@@ -236,12 +236,12 @@
       "modified": "2023-12-17"
     },
     {
-      "id": "345d822d2e024178a829c039698211cd",
-      "title": "Department of Defense Lands",
+      "id": "26b8a1dc5e2540ad8ae97225d7147792",
+      "title": "Maui Island Plan 2012 - Growth Areas",
       "type": "Feature Service",
-      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/34",
+      "url": "https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/16",
       "owner": "HawaiiStateGIS",
-      "modified": "2025-12-19"
+      "modified": "2022-08-31"
     }
   ],
   "zoning_hits": [
@@ -279,11 +279,11 @@
     },
     {
       "id": "bf7b94302ba7453dbc1f5417017490a9",
-      "title": "Opportunity Zones",
+      "title": "Opportunity Zones 2.0",
       "type": "Feature Service",
       "url": "https://geodata.hawaii.gov/arcgis/rest/services/BusinessEconomy/MapServer/6",
       "owner": "HawaiiStateGIS",
-      "modified": "2025-11-25"
+      "modified": "2026-11-13"
     },
     {
       "id": "6848bfcbf8a24407a9034ff5e6165d09",
@@ -310,20 +310,20 @@
       "modified": "2026-08-18"
     },
     {
+      "id": "9f848a2d325a42688c18055ff8f9d85b",
+      "title": "Opportunity Zones 1.0  (OZ 1.0)",
+      "type": "Feature Service",
+      "url": "https://geodata.hawaii.gov/arcgis/rest/services/BusinessEconomy/MapServer/5",
+      "owner": "HawaiiStateGIS",
+      "modified": "2026-11-13"
+    },
+    {
       "id": "66a59db4bc31459298b28a94564de533",
       "title": "Fire Response Zones",
       "type": "Feature Service",
       "url": "https://geodata.hawaii.gov/arcgis/rest/services/EmergMgmtPubSafety/MapServer/6",
       "owner": "HawaiiStateGIS",
       "modified": "2026-04-20"
-    },
-    {
-      "id": "db829ab4b17a44649eadf0db0f7379ab",
-      "title": "Tsunami Evacuation Zones",
-      "type": "Feature Service",
-      "url": "https://geodata.hawaii.gov/arcgis/rest/services/Hazards/MapServer/2",
-      "owner": "HawaiiStateGIS",
-      "modified": "2025-11-20"
     }
   ],
   "geometry_sample": {
@@ -335,6 +335,13 @@
     },
     "supports_pagination": true,
     "max_record_count": 1000,
+    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
+    "coarsened": "bounding box on a 0.01-degree grid",
+    "source_vertices_per_feature": [
+      5,
+      5,
+      5
+    ],
     "simplified": null,
     "file": "data/sample/geo/hi_parcels.geojson",
     "features": 3,
@@ -344,14 +351,7 @@
       5,
       5
     ],
-    "output_crs": "EPSG:4326 (GeoJSON)",
-    "source_vertices_per_feature": [
-      5,
-      5,
-      5
-    ],
-    "redaction": "properties masked like the CSV (location_redaction); each outline replaced by its bounding box widened to a 0.01-degree grid",
-    "coarsened": "bounding box on a 0.01-degree grid"
+    "output_crs": "EPSG:4326 (GeoJSON)"
   },
   "location_redaction": {
     "blank": [
