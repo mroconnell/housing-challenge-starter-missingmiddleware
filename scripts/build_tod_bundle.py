@@ -90,18 +90,19 @@ REST = ("rest", "Rest of Wisconsin")
 SCALE_METRO = {"Milwaukee-Waukesha, WI": "milwaukee", "Madison, WI": "madison"}
 
 SCEN_TEXT = {
-    # Option D, the transit district mandate (owner 2026-11-02; AQ-071): every Wisconsin city with qualifying rail or
-    # rapid stops zones a by-right multifamily district on 15% of the lot acres within 1/4 mile of them.
+    # Option D, the transit district mandate (owner 2026-11-02; AQ-071): every Wisconsin city with qualifying rail,
+    # streetcar or commuter rail stations zones a by-right apartment district on over 15% of the lot acres within
+    # 1/4 mile of them (wording 2026-12-15; the lines are unchanged).
     "little": {
         "label": "Lower: the rezoned parcels' own gain only", "evidence": "edge test at district boundaries, 5 places",
         "info": "Just inside a district's boundary versus just outside it, before and after the rezoning, in the 5 places whose two sides were alike beforehand: about 88 extra new homes per 100 acres of district lots a year. Applied to a district of 15% of Wisconsin's land within ¼ mile of rail, streetcar and commuter rail stations, for five years: about {lo} extra homes over Years 1–5 (90% range about {lo_low} to {lo_high}). It counts only the rezoned lots' own gain, not any lift to nearby lots, so it is a floor. Fake boundaries drawn where nothing changed show about zero. The former lower line (the best lot model, {little}) is on How sure. From the 2026-12-07 data, before R1 to R4 and the Austin swap: the edge test was not rerun on the study-set run's counted tables. Land scale updated 2026-12-14.",
     },
     "typical": {
         "label": "Central: the average district place, across about 12% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops",
-        "info": "The 11 places' districts covered on average about 12% of the land within ¼ mile (from 2% to 26%), a little less than the law's 15%; this line keeps their effect as measured, without scaling it to 15%. Their average measured effect within ¼ mile of their reform stops, compared with similar stops without reform, before and after: about {effect} extra new homes per 100 acres of lots a year. Applied to Wisconsin's lots within ¼ mile of rail, streetcar and commuter rail stations (about {acres} lot acres, in Milwaukee and Kenosha; since 14 December 2026 bus rapid transit does not qualify) for five years: about {central} extra homes over Years 1–5 (range about {loo_low} to {loo_high}, leaving out one place at a time). No model we tried beat this average on places it had not seen, so by the rule set before the results it is the central line. Caution: those cities chose their district land themselves, often land builders already wanted; a state mandate may do less. Land beyond ¼ mile counts zero.",
+        "info": "The 11 places' districts covered on average about 12% of the lots within ¼ mile (from 2% to 26%) and 18% of the lot acres; the law asks for over 15% of the lot acres. This line keeps their effect as measured, without scaling it. Their average measured effect within ¼ mile of their reform stops, compared with similar stops without reform, before and after: about {effect} extra new homes per 100 acres of lots a year. Applied to Wisconsin's lots within ¼ mile of rail, streetcar and commuter rail stations (about {acres} lot acres, in Milwaukee and Kenosha; since 14 December 2026 bus rapid transit does not qualify) for five years: about {central} extra homes over Years 1–5 (range about {loo_low} to {loo_high}, leaving out one place at a time). No model we tried beat this average on places it had not seen, so by the rule set before the results it is the central line. Caution: those cities chose their district land themselves, often land builders already wanted; a state mandate may do less. Land beyond ¼ mile counts zero.",
     },
     "strong": {
-        "label": "Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops, scaled to the law's 15%",
+        "label": "Upper: the average district place, scaled up to 15% of lots within ¼ mile of transit", "evidence": "measured near 11 US places' stops, scaled to 15%",
         "info": "",  # filled by upper_info() from reference/tod_causal_lines.csv (AQ-075)
     },
 }
@@ -112,8 +113,8 @@ def upper_info() -> str:
     cl = SR.causal_table()
     up, x2, ta = cl.loc["upper_average_scaled_15"], cl.loc["causal_upper_2x2"], cl.loc["whatif_2x2_trend_adjusted"]
     k = lambda v: f"{whole(round(v, -1)):,}"  # noqa: E731
-    return ("Same 11 places as the central line. Their districts covered about 12% of the land within ¼ mile; the law asks for 15%. "
-            "This line scales their effect up to 15%, in step with how much land each place zoned. "
+    return ("Same 11 places as the central line. Their districts covered about 12% of the lots within ¼ mile; the law asks for over 15% of the lot acres. "
+            "This line scales their effect up to 15% of the lots, in step with how much land each place zoned. "
             f"That is about {whole(up.effect_per_100_acres)} extra new homes per 100 lot acres a year. "
             "Applied to Wisconsin's lots within ¼ mile of rail, streetcar and commuter rail stations, for five years: "
             f"about {k(up.extra_homes_2027_2031)} extra homes over Years 1–5 "
@@ -143,16 +144,35 @@ def trend_adjusted_text() -> str:
             f"acres a year before any reform (90% range {fk.lo90:.1f} to {fk.hi90:.1f}). Taking that out leaves {ta.value:.1f} a year: "
             f"about {n(ta.wisconsin)} homes over Years 1–5 (90% range {n(ta.wisconsin_lo90)} to {n(ta.wisconsin_hi90)}; "
             f"leaving out one place at a time, {n(ta.wisconsin_loo_low)} to {n(ta.wisconsin_loo_high)}).")
-# The modelled law (AQ-071; wording by the owner 2026-12-14: "let's call it 85 feet (7 storeys) and remove parking
-# minimums"), for the screens. Wording only: the lines and the 15% share are unchanged.
-LAW_TEXT = ("By-right apartment districts on 15% of the lot acres within ¼ mile of qualifying rail and rapid-bus stations. "
-            "The district allows up to 85 ft (7 stories) and has no parking minimums.")
-# "Qualifying", defined where it first appears, from missing_middleware/tod/transit.py on main (rail main line,
-# PR 51): rail, streetcar and commuter rail; bus rapid transit only at the strict BRT standard, which none meets.
-QUALIFYING = ("Qualifying means rail, streetcar and commuter rail stations (The Hop, Kenosha streetcar, Metra's Kenosha "
-              "station; commuter rail counted at the rail rate). Rapid-bus stations qualify only if they meet the strict "
-              "bus rapid transit standard, and none in Wisconsin do today, so Madison's Rapid Route A and Milwaukee's "
-              "CONNECT 1 do not count.")
+# The modelled law (AQ-071). Wording by the owner, 2026-12-15 14:42 UTC: "'rail and rapid-bus stations' become 'rail,
+# streetcar and commuter rail stations' works ... the word 'qualifying' might be important here so it's not an abandoned
+# rail station. Option A works but maybe we should say 'over 15%'" (earlier, 2026-12-14: "let's call it 85 feet
+# (7 storeys) and remove parking minimums"). Wording only: the lines and the modelled district are unchanged.
+LAW_TEXT = ("By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying rail, streetcar and "
+            "commuter rail stations. The district allows up to 85 ft (7 stories) and has no parking minimums.")
+# "Qualifying", defined where it first appears. Each clause follows the code on main: stops are NTM boarding stops
+# located in Wisconsin within 30 m of a rail route line of the same agency (missing_middleware/tod/transit.py is_rail,
+# scripts/build_tod_stops.py, column flag_rail = transit.MAIN_STOP_FLAG); rail = the NTM rail route types plus The Hop
+# and the Kenosha streetcar; Amtrak excluded (AQ-047 item 10); bus rapid transit (CN1, Route A) excluded
+# (BUS_RAPID_ROUTES); stops merged into stations where their 75 m buffers touch, i.e. within 150 m, and the 1/4 mile
+# measured from the station's centre (geom_extra_station.merge_within, build_tod_statewide_land_scale.py).
+QUALIFYING = ("A qualifying station is a passenger stop on a rail, light rail, streetcar or commuter rail line listed in "
+              "the federal National Transit Map. Closed, abandoned and freight-only stations are not listed there, and "
+              "Amtrak intercity stations do not count. Stops within 150 m of each other count as one station, with the "
+              "¼ mile measured from its centre. Bus stops do not count, including bus rapid transit such as Madison's "
+              "Rapid Route A and Milwaukee's CONNECT 1.")
+
+
+def share_method() -> str:
+    """'Over 15%' (owner 2026-12-15): the main estimate keeps the studied districts as they were. Lot and lot-acre
+    shares are the 11 places' means from set 1 (reference/tod_run_2026-12-11_lot_vs_acre_share.csv)."""
+    sh = pd.read_csv(REF / SR.SHARE_FILE).set_index("city")
+    keys = [SR.SHARE_CITY.get(p, p) for p in SR.place_effects()]
+    lots, acres = sh.loc[keys, "lot_share"].mean(), sh.loc[keys, "acre_share"].mean()
+    return (f"The main estimate uses the studied districts as they were: on average {lots * 100:.0f}% of the lots and "
+            f"{acres * 100:.0f}% of the lot acres within ¼ mile.")
+
+
 # How the studied rezonings handled parking (docs/tod/STUDY_PLACES_PARKING_2026-12-14.md).
 PARKING_METHOD = ("Most of the studied rezonings paired added height with parking cuts. 7 of the 11 places cut parking "
                   "minimums in the district at the same time (5 fully, 2 partly), and 2 more already had none near "
@@ -161,7 +181,8 @@ PARKING_METHOD = ("Most of the studied rezonings paired added height with parkin
                   "5 of the 11 fully removed them.")
 DISTRICT = {"share": 0.15, "radius": "¼ mile", "height_ft": 85, "stories": 7, "parking": "no parking minimums",
             "law": LAW_TEXT, "qualifying": QUALIFYING, "parking_method": PARKING_METHOD,
-            "text": LAW_TEXT + " " + QUALIFYING + " The city picks the land. The model treats the district as spread at random over that land."}
+            "text": LAW_TEXT + " " + QUALIFYING + " The city picks the land. The model treats the district as spread at random over that land. "
+                    + share_method()}
 # AQ-054: one median-line rule for every reform. A median line of real cases is shown only with at least
 # MEDIAN_MIN_CASES comparable cases; TOD's scenarios rest on one whole-city study each.
 MEDIAN_MIN_CASES = 4
@@ -414,7 +435,7 @@ TOD_SIDE_LINES = [
     ("edge", "Edge test, rezoned lots' own gain (5 places)", "tod_causal_lines.csv", "causal_lower_edge",
      "Only the gain on the rezoned lots themselves, just inside against just outside district boundaries. From the 2026-12-07 data, before R1 to R4 and the Austin swap; land scale updated 2026-12-14."),
     ("scaled15", "Average scaled to a 15% district (11 places)", "tod_causal_lines.csv", "upper_average_scaled_15",
-     "The same average, scaled up from the places' 12% of land to the law's 15%; bigger districts gained less per acre."),
+     "The same average, scaled up from the places' 12% of lots to 15%; bigger districts gained less per acre."),
     ("new_lines_2x2", "Rezoning near new transit lines, 2×2 (9 places)", "tod_causal_lines.csv", "causal_upper_2x2",
      "Rezoned stops on lines that were new at the time, against new-line stops that were not rezoned."),
     ("new_lines_trend", "Same minus the growth already under way before the reforms", "tod_causal_lines.csv", "whatif_2x2_trend_adjusted",
@@ -720,7 +741,7 @@ def build_howsure(sw: dict, areas: dict) -> dict:
         {"title": "Whether a required district does as well as a chosen one",
          "text": "The lines rest on 11 US places that chose to zone a district near some of their stops, often on land builders already wanted. A state mandate makes every city act, on land it may pick less well, so it may do less. Near Milwaukee's new streetcar, building rose by a similar amount with no rezoning, so part of the measured gain may come from new transit or booming neighborhoods rather than zoning."},
         {"title": "Whether a bigger district adds proportionally more",
-         "text": "The places' districts averaged about 12% of the land within ¼ mile; the law asks for 15%. The central line does not scale it. Among the 11 places the effect fell as the district share grew, so scaling up (the upper line, " + f"{whole(_cl.loc['upper_average_scaled_15', 'extra_homes_2027_2031']):,}" + ") leans on the smallest districts."},
+         "text": "The places' districts averaged about 12% of the lots and 18% of the lot acres within ¼ mile; the law asks for over 15% of the lot acres. The central line does not scale it. Among the 11 places the effect fell as the district share grew, so scaling up (the upper line, " + f"{whole(_cl.loc['upper_average_scaled_15', 'extra_homes_2027_2031']):,}" + ") leans on the smallest districts."},
         {"title": "How much comes from the new lines themselves",
          "text": "Stops on new lines gained about 18 extra homes per 100 lot acres a year with no rezoning (about 5,300 homes in Wisconsin over five years). That belongs to current law, not the law. Compared only with stops on lines of a similar age, the central falls to about 6,930. "
                  f"Rezoned stops on new lines were already gaining faster before any reform, so the new-lines reading ({whole(_cl.loc['causal_upper_2x2', 'extra_homes_2027_2031']):,}) "
@@ -1049,7 +1070,7 @@ def build_pilots(areas: dict, sw: dict) -> list:
         "city_baseline": mke["baseline"], "city_add": mke["add"], "city_add_years": mke["add_years"],
         "corridor": corridor(["Milwaukee County"], areas, sw),
         "method": "The district is spread at random over the land within ¼ mile of The Hop's stations, so all of Milwaukee's extra homes fall there.",
-        "zoning_note": "Existing zoning near stops does not change the district's size: the law asks for 15% of the land within ¼ mile, whatever is allowed there today.",
+        "zoning_note": "Existing zoning near stops does not change the district's size: the law asks for over 15% of the land within ¼ mile, whatever is allowed there today. The model uses 15%.",
     })
     mad = mt["Madison city"]
     out.append({

@@ -176,13 +176,13 @@ export function today(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
   <section class="card" data-testid="law-district"><h2>What the modelled law does</h2>
     <ul class="tod-points">
       <li>Who: every city with rail, streetcar or commuter rail stations.</li>
-      <li>Where: within ${esc(s.district.radius)} of qualifying rail and rapid-bus stations.</li>
-      <li>How much: ${sharePct(s.district.share)} of the lot acres there.</li>
+      <li>Where: within ${esc(s.district.radius)} of qualifying rail, streetcar and commuter rail stations.</li>
+      <li>How much: over ${sharePct(s.district.share)} of the lot acres there.</li>
       <li>What: apartments by right, up to ${int(s.district.height_ft)} ft (${int(s.district.stories)} stories).</li>
       <li>Parking: ${esc(s.district.parking)}.</li>
       <li>Which land: the city picks.</li>
     </ul>
-    <p class="small muted">${esc(s.district.text)} Land beyond ¼ mile counts zero. ${esc(RAPID_LINES)} The modelled law requires no affordable homes. ${esc(s.district.parking_method)} The 15% follows the ${int(s.district.places)} US places the numbers come from, whose districts covered about ${sharePct(s.district.places_mean_share)} of that land on average.</p></section>
+    <p class="small muted">${esc(s.district.text)} Land beyond ¼ mile counts zero. ${esc(RAPID_LINES)} The modelled law requires no affordable homes. ${esc(s.district.parking_method)} The 15% follows the ${int(s.district.places)} US places the numbers come from.</p></section>
   <section class="card"><h2>The transit lines that qualify</h2>
     <div class="table-wrap"><table class="data" data-testid="agencies-table"><caption>Qualifying stops by transit system (main case unless marked)</caption>
       <thead><tr><th scope="col">Transit system and lines</th><th scope="col" class="num">Rail or rapid stops</th><th scope="col" class="num">15-minute bus stops</th><th scope="col" class="num">20-minute bus stops (wider case only)</th></tr></thead>
@@ -223,7 +223,7 @@ export function todPolicyText(d: TodBundle["statewide"]["district"]): string {
 export function todSummaryInput(b: TodBundle, homes: WiHomes, env: ShellEnv): SummaryInput {
   const s = b.statewide, y = s.baseline.years;
   return {
-    id: "tod", title: "Transit-oriented density", law: `zones apartments by right, up to ${int(s.district.height_ft)} ft (${int(s.district.stories)} stories) with no parking minimums, on ${sharePct(s.district.share)} of the lot acres within ${s.district.radius} of qualifying rail and rapid-bus stations`,
+    id: "tod", title: "Transit-oriented density", law: `zones apartments by right, up to ${int(s.district.height_ft)} ft (${int(s.district.stories)} stories) with no parking minimums, on over ${sharePct(s.district.share)} of the lot acres within ${s.district.radius} of qualifying rail, streetcar and commuter rail stations`,
     modeled: [s.district.text, `A major transit stop here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}: land beyond it counts zero. ${RAPID_LINES}`, brtSentence(s), s.district.parking_method],
     // owner, 2026-11-11 20:23: the ADU Summary pattern (policy beside the estimate; modeled + benchmark under the chart)
     policy: todPolicyText(s.district), sentence: false, policyBeside: true,
@@ -322,7 +322,7 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
   const shMin = Math.min(...io.places.map((p) => p.share)), shMax = Math.max(...io.places.map((p) => p.share));
   main.innerHTML = `
   <h1>Where we expect the extra homes</h1>
-  <p class="lede" data-testid="where-intro">The law would require cities to zone an apartment district on ${sharePct(b.statewide.district.share)} of the land within ¼ mile of rail, streetcar or commuter rail stations. Most of that land is in ${landTop.slice(0, 2).map(landTxt).join(" and ")}.${landTop.length > 2 ? ` The rest is in ${landTop.slice(2, 4).map(landTxt).join(", ")}${landRest ? ` and ${landRest} smaller ${landRest === 1 ? "place" : "places"}` : ""}.` : ""} Each place gets the same share of the extra homes as its share of that land (in lot acres). Totals are Years 1–5.</p>
+  <p class="lede" data-testid="where-intro">The law would require cities to zone an apartment district on over ${sharePct(b.statewide.district.share)} of the land within ¼ mile of rail, streetcar or commuter rail stations. Most of that land is in ${landTop.slice(0, 2).map(landTxt).join(" and ")}.${landTop.length > 2 ? ` The rest is in ${landTop.slice(2, 4).map(landTxt).join(", ")}${landRest ? ` and ${landRest} smaller ${landRest === 1 ? "place" : "places"}` : ""}.` : ""} Each place gets the same share of the extra homes as its share of that land (in lot acres). Totals are Years 1–5.</p>
   <section class="card" data-testid="where-scenarios"><h2>Three scenarios</h2>
     <p>To build our projected range, we studied ${io.places.length} places that zoned a mapped apartment district within ¼ mile of their stops. Their districts covered about ${sharePct(io.mean_share)} of that land on average (from ${Math.round(shMin * 100)}% to ${Math.round(shMax * 100)}%). We also looked at ${io.out_broad.length} places that upzoned half or more of the land near their stops, but left them out, because the law zones a district, not most of the land.</p>
     <p>Pick a scenario to see the extra homes in each place:</p>
@@ -601,9 +601,9 @@ export function brief(b: TodBundle, main: HTMLElement): void {
     <p class="small">The projected range by year, Years 1–5: ${s.range90.years.map((y) => `${int(y.low)} to ${int(y.high)}`).join("; ")}. ${esc(s.range90.coverage)} These are homes in issued permits, not completed homes.</p>
     <p class="small" data-testid="brief-shared">${sharedLine(b)} Reforms overlap, so their extra homes are never added together.</p>
     <h2>Where</h2>
-    <p>${A.metros.map((m) => `${esc(m.name)} ${int(m.add.typical)}`).join("; ")} (central line). By place: ${top.map((m) => `${esc(m.name.replace(/ (city|village|town)$/, ""))} ${int(m.add.typical)}`).join(", ")}. Eau Claire and other mid-size cities get none: they have no rail or rapid transit stops.</p>
+    <p>${A.metros.map((m) => `${esc(m.name)} ${int(m.add.typical)}`).join("; ")} (central line). By place: ${top.map((m) => `${esc(m.name.replace(/ (city|village|town)$/, ""))} ${int(m.add.typical)}`).join(", ")}. Eau Claire and other mid-size cities get none: they have no rail, streetcar or commuter rail stations.</p>
     <h2>Why these numbers</h2>
-    <p>All three lines use our own lot data on ${int(s.district.places)} US places that zoned a district near some of their rail stations (about ${sharePct(s.district.places_mean_share)} of the land within ¼ mile, on average), compared with similar stops without reform. Central: the places' average effect, about ${dec(s.district.effect_per_100_acres, 1)} extra homes per 100 lot acres a year within ¼ mile, applied to Wisconsin's land there. Lower: the rezoned lots' own gain at district boundaries, a floor. Upper: the same average scaled up to the law's 15% of the land; bigger districts gained less per acre, so it is the upside. No model beat the plain average on places it had not seen. ${esc(s.district.parking_method)} Land beyond ¼ mile counts zero. The cities chose their district land; a state mandate may do less. The former lines for a broader law (Auckland, Los Angeles and others) are on How sure.</p>
+    <p>All three lines use our own lot data on ${int(s.district.places)} US places that zoned a district near some of their rail stations (about ${sharePct(s.district.places_mean_share)} of the land within ¼ mile, on average), compared with similar stops without reform. Central: the places' average effect, about ${dec(s.district.effect_per_100_acres, 1)} extra homes per 100 lot acres a year within ¼ mile, applied to Wisconsin's land there. Lower: the rezoned lots' own gain at district boundaries, a floor. Upper: the same average scaled up to 15% of the lots; bigger districts gained less per acre, so it is the upside. No model beat the plain average on places it had not seen. ${esc(s.district.parking_method)} Land beyond ¼ mile counts zero. The cities chose their district land; a state mandate may do less. The former lines for a broader law (Auckland, Los Angeles and others) are on How sure.</p>
     <h2>What it cannot tell you</h2>
     <p>${esc(s.timing_caveat)} The sizing has no Wisconsin test of its own. The model does not cover rents, displacement, ridership, or the law combined with the separate statewide parking reform, and it predicts nothing for any single lot.</p>
     <p class="small muted brief-foot">Run ${esc(b.manifest.run_id)} · ${esc(b.manifest.outcome.short)} · ${esc(b.manifest.repo_url)}</p>

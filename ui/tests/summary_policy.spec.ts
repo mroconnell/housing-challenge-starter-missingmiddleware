@@ -50,8 +50,9 @@ async function policyText(page: Page, id: string): Promise<string> {
   if (id === "middle") return constString("scenarios/middle/index.ts", "MIDDLE_POLICY_TEXT");
   if (id === "parking") return constString("scenarios/parking/index.ts", "PARKING_POLICY_TEXT");
   const d = (await json(page, "scenarios/tod/runs/", "statewide.json")).district;
-  // the owner's law text (2026-12-14)
-  expect(d.law).toBe("By-right apartment districts on 15% of the lot acres within ¼ mile of qualifying rail and rapid-bus stations. The district allows up to 85 ft (7 stories) and has no parking minimums.");
+  // the owner's law text (2026-12-15) and the definition of "qualifying" that follows it
+  expect(d.law).toBe("By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying rail, streetcar and commuter rail stations. The district allows up to 85 ft (7 stories) and has no parking minimums.");
+  expect(d.qualifying).toMatch(/^A qualifying station is a passenger stop on a rail, light rail, streetcar or commuter rail line listed in the federal National Transit Map\. /);
   return `${d.law} ${d.qualifying}`;
 }
 

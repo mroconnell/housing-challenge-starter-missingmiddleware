@@ -169,6 +169,30 @@ class TestTodBundle(unittest.TestCase):
         for k, v in (("little", 509.8), ("typical", 1317.6), ("strong", 1637.6)):
             self.assertAlmostEqual(tot[k], v, delta=0.05)
 
+    def test_law_wording_and_qualifying(self):
+        # owner Ryan, 2026-12-15 14:42 UTC: "rail, streetcar and commuter rail stations", "qualifying", "over 15%";
+        # the modelled district share stays 15% and the lines do not change
+        d = self.sw["district"]
+        self.assertEqual(d["law"], "By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying "
+                                   "rail, streetcar and commuter rail stations. The district allows up to 85 ft (7 stories) "
+                                   "and has no parking minimums.")
+        self.assertEqual(d["share"], 0.15)
+        q = d["qualifying"]
+        self.assertTrue(q.startswith("A qualifying station is a passenger stop on a rail, light rail, streetcar or "
+                                     "commuter rail line listed in the federal National Transit Map."))
+        self.assertLessEqual(len(re.findall(r"\.(?:\s|$)", q)), 4, "at most 4 sentences")
+        for clause in ("Amtrak intercity stations do not count", "within 150 m of each other count as one station",
+                       "Bus stops do not count"):
+            self.assertIn(clause, q)
+        self.assertNotIn("rapid-bus", d["law"] + q)
+        # where the method is explained: the main estimate keeps the studied districts as they were (set 1 means)
+        sh = pd.read_csv(REF / SR.SHARE_FILE).set_index("city")
+        keys = [SR.SHARE_CITY.get(p, p) for p in SR.place_effects()]
+        lots, acres = sh.loc[keys, "lot_share"].mean(), sh.loc[keys, "acre_share"].mean()
+        self.assertEqual((round(lots * 100), round(acres * 100)), (12, 18))
+        self.assertIn("The main estimate uses the studied districts as they were: on average 12% of the lots and 18% "
+                      "of the lot acres within ¼ mile.", d["text"])
+
     def test_eau_claire_pilot_adds_nothing(self):
         p = {x["slug"]: x for x in json.loads((self.d / "pilots.json").read_text())}
         self.assertEqual(p["eau-claire"]["city_homes_near"], 0)
@@ -177,7 +201,7 @@ class TestTodBundle(unittest.TestCase):
             c = p[slug]["corridor"]
             self.assertLessEqual(c["add"]["typical"], self.sw["scenarios"][1]["additional_total"])
             for pl in c["places"]:
-                # option D (AQ-071): the district is 15% of the place's land within 1/4 mile of rail and rapid stops
+                # option D (AQ-071): the modelled district is 15% of the place's land within 1/4 mile of qualifying stations
                 self.assertAlmostEqual(pl["district_acres"], 0.15 * pl["acres"], delta=1.0, msg=pl["name"])
                 self.assertEqual(pl["share_of_place"], 1.0, pl["name"])
 

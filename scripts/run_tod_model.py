@@ -214,8 +214,9 @@ def net_effects(cp: dict, reading: str = "per_upzoned_home") -> dict:
     ak = AUCKLAND_SHARE / cov(AUCKLAND_COVERAGE)
     lo, mid, hi = causal_line("causal_lower_edge"), optiond_line("optiond_average"), causal_line("upper_average_scaled_15")
     stock = mid["stock"]
-    # Option D, the transit district mandate (AQ-071): every Wisconsin city with qualifying rail or rapid stops zones a
-    # by-right multifamily district on 15% of the lot acres within 1/4 mile of them. Lines since AQ-072 (owner 2026-11-03
+    # Option D, the transit district mandate (AQ-071): every Wisconsin city with qualifying rail, streetcar or commuter
+    # rail stations zones a by-right apartment district on over 15% of the lot acres within 1/4 mile of them (owner's
+    # wording 2026-12-15; the model keeps the studied districts as they were and the 15% scaling below). Lines since AQ-072 (owner 2026-11-03
     # 00:17, "sure", to "lock in 3,958 / 10,028 / 13,451"; docs/tod/CAUSAL_FRAMEWORK_PLAN.md): lower = the edge test's
     # direct-effect floor, central = the D-11 plain average (unchanged). Upper since AQ-075 (owner 2026-11-03 11:52, "yes
     # to all three"): the D-11 average scaled to a 15% district (12,521, the option D upper before AQ-072); the 2x2
@@ -286,8 +287,8 @@ def auckland_effect(reading: str = "per_upzoned_home") -> M.NetEffect:
 
 
 def quarter_mile_acres(L: pd.DataFrame, muni: pd.DataFrame) -> pd.Series:
-    """Option D placement weights (AQ-071): each municipality's lot acres within 1/4 mile of rail and rapid stops
-    (every lot, eligible or not). The district is spread at random over that land (owner 2026-11-02: no site picking), so
+    """Option D placement weights (AQ-071): each municipality's lot acres within 1/4 mile of qualifying rail, streetcar
+    and commuter rail stations (rail and rapid stops before 2026-12-14; every lot, eligible or not). The district is spread at random over that land (owner 2026-11-02: no site picking), so
     each place's share of the statewide homes is its share of these acres.
 
     Since 2026-12-14 (owner Ryan, decision 2 of docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md) the acres come from
@@ -363,7 +364,7 @@ def run_net_sizing(L: pd.DataFrame, muni: pd.DataFrame, cp: dict, baseline: pd.D
         return out
 
     # Placement (AQ-071, option D): each place's share of the statewide homes = its share of Wisconsin's lot acres
-    # within 1/4 mile of rail and rapid stops (the district is spread at random over that land).
+    # within 1/4 mile of qualifying stations (the district is spread at random over that land).
     place = net_base(muni, baseline, "share_near_main")
     qa = quarter_mile_acres(L, muni)
     net = net_rows(place, stock, effects, qa)

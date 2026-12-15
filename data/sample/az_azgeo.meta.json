@@ -1,6 +1,6 @@
 {
   "source_id": "az_azgeo",
-  "fetched_at": "2026-12-14T20:20:20+00:00",
+  "fetched_at": "2026-12-15T19:37:04+00:00",
   "status": "ok",
   "error": null,
   "sample_rows": 5,
@@ -92,7 +92,7 @@
       "type": "Feature Service",
       "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Parcels_in_Yavapai_County/FeatureServer",
       "owner": "yavgis_developers",
-      "modified": "2026-12-14"
+      "modified": "2026-12-15"
     },
     {
       "id": "7d50bcc1d75242cc829014311fe2fed6",
