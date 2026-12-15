@@ -301,7 +301,7 @@
   },
   {
    "publisher": "City of Sun Prairie",
-   "used_for": "Sun Prairie ADU applications (How sure side case \"minus today's ADUs\")",
+   "used_for": "Sun Prairie ADU applications: used only in the How sure case \"minus today's ADUs\" (its current-law rate), not in the main numbers",
    "use": "sensitivity",
    "reforms": [
     "adu"
@@ -802,7 +802,7 @@
   },
   {
    "publisher": "City of Milwaukee",
-   "used_for": "Milwaukee property file: Milwaukee lots for the TOD land scale; permits: How sure side case \"minus today's ADUs\"",
+   "used_for": "Property file: read by the TOD land scale for Milwaukee lots (lot acres come from the statewide parcels); permits: only the ADU How sure case \"minus today's ADUs\"",
    "use": "model",
    "reforms": [
     "adu",
@@ -816,7 +816,7 @@
   },
   {
    "publisher": "City of Fitchburg",
-   "used_for": "Fitchburg permits (How sure side case \"minus today's ADUs\")",
+   "used_for": "Fitchburg permits: used only in the How sure case \"minus today's ADUs\" (its current-law rate), not in the main numbers",
    "use": "sensitivity",
    "reforms": [
     "adu"
