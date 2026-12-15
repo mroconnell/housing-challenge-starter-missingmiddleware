@@ -212,7 +212,7 @@ AGENCY_LINES = {
     "City of Eau Claire": "Eau Claire Transit: Routes 9 and 19 run every 20 minutes, so they count only in the wider definitions",
 }
 
-# The 2x2 readings rest on line opening years coded from agency pages for some stations, so they are How sure checks, not chart lines
+# The 2x2 readings and the line-age what-if rest on line opening years coded from agency pages for some stations, so they are How sure checks, not chart lines
 # (audit 2026-12-15; docs/tod/TOD_MANUAL_DATA_INVENTORY.md S2).
 HAND_YEARS = ("Check, not a scenario: some stations' opening years (Charlotte's 2018 Blue Line extension, Denver's 2016 A Line, Austin's 2010 MetroRail) are coded into the script from agency line histories, not read from a data file (LINE_CODES in scripts/run_tod_causal_line_age.py).")
 SENS_LABELS = {
@@ -220,7 +220,7 @@ SENS_LABELS = {
     ("law_addition", "upper_2x2"): ("Upzoning with new transit lines", "Near lines that were new when the reform came, rezoned stops against new-line stops not rezoned (7 and 9 places). The upper line for part of 3 November 2026, until its before-reform check failed. Those cities chose to rezone around their new stations. " + HAND_YEARS),
     ("law_addition", "upper_2x2_trend_adjusted"): ("Upzoning with new transit lines, minus the growth already under way before the reforms (fake-years check)", None),
     ("law_addition", "optiond_lower"): ("Former lower: the best lot model", "The lower line before 3 November 2026: a model of each lot's new homes with lot and place traits. No model beat the plain average on places it had not seen."),
-    ("law_addition", "line_age_matched"): ("Beside the central: compared with stops of a similar age", "Each reform stop compared only with stops on lines of a similar age, so new-line growth is not counted as the reform's. Denver and Charlotte fall most."),
+    ("law_addition", "line_age_matched"): ("Check: compared with stops of a similar age (some opening years coded from agency pages)", "Each reform stop compared only with stops on lines of a similar age, so new-line growth is not counted as the reform's. Denver and Charlotte fall most. " + HAND_YEARS),
     ("law_addition", "strong_range"): ("Upper line at the low and high ends of its range", "The 11 places' scaled average recomputed 11 times, each time leaving one place out."),
     ("law_addition", "little_range"): ("Lower line at the low and high ends of its range", "The 90% range of the edge test, from resampling stretches of boundary. Leaving out one place at a time gives about {lo_loo_low} to {lo_loo_high}."),
     ("law_addition", "district_10"): ("District of 10% instead of 15%", "The upper line's method (the places' pooled effect per share of land zoned) at a 10% district."),
@@ -250,7 +250,7 @@ TORNADO = {
         ("Upper line, one place left out: highest", "strong_range", "strong_high"),
         ("District of 10% of land instead of 15%", "district_10", "strong"),
         ("District of 25% of land instead of 15%", "district_25", "strong"),
-        ("Compared with stops on lines of similar age", "line_age_matched", "typical"),
+        ("Check: compared with stops on lines of similar age (some opening years coded from agency pages)", "line_age_matched", "typical"),
         ("Check: upzoning with new transit lines (some opening years coded from agency pages)", "upper_2x2", "strong"),
         ("Check: the same, minus growth under way before the reforms (some opening years coded from agency pages)", "upper_2x2_trend_adjusted", "strong"),
         ("Bus rapid transit added at the rail rate (post hoc)", "brt_served_at_rail_rate", "typical"),
@@ -746,7 +746,8 @@ def build_howsure(sw: dict, areas: dict) -> dict:
         {"title": "Whether a bigger district adds proportionally more",
          "text": "The places' districts averaged about 12% of the lots and 18% of the lot acres within ¼ mile; the law asks for over 15% of the lot acres. The central line does not scale it. Among the 11 places the effect fell as the district share grew, so scaling up (the upper line, " + f"{whole(_cl.loc['upper_average_scaled_15', 'extra_homes_2027_2031']):,}" + ") leans on the smallest districts."},
         {"title": "How much comes from the new lines themselves",
-         "text": "Stops on new lines gained about 18 extra homes per 100 lot acres a year with no rezoning (about 5,300 homes in Wisconsin over five years). That belongs to current law, not the law. Compared only with stops on lines of a similar age, the central falls to about 6,930. "
+         "text": "Stops on new lines gained about 18 extra homes per 100 lot acres a year with no rezoning (about 5,300 homes in Wisconsin over five years). That belongs to current law, not the law. Compared only with stops on lines of a similar age, the central falls to about "
+                 f"{whole(_cl.loc['beside_line_age_m3', 'extra_homes_2027_2031']):,} (a check: some opening years coded from agency pages). "
                  f"Rezoned stops on new lines were already gaining faster before any reform, so the new-lines reading ({whole(_cl.loc['causal_upper_2x2', 'extra_homes_2027_2031']):,}) "
                  f"shrinks to about {whole(_cl.loc['whatif_2x2_trend_adjusted', 'extra_homes_2027_2031']):,} once that is taken out. Massachusetts' district law shows no rise in its first year, and in Los Angeles a bigger density bonus at the tier lines did not add building."},
         {"title": "Whether a citywide upzoning would do the same",

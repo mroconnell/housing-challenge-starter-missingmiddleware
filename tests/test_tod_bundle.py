@@ -235,7 +235,7 @@ class TestTodBundle(unittest.TestCase):
         for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
             self.assertEqual(byid[k]["kind"], "current", k)
         self.assertNotIn("optiond_upper:strong", byid)
-        for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong"):
+        for k in ("upper_2x2:strong", "upper_2x2_trend_adjusted:strong", "line_age_matched:typical"):
             self.assertTrue(byid[k]["label"].startswith("Check:"), k)   # opening years coded from agency pages (audit 2026-12-15)
         for k in ("former_central_average_reform:typical", "former_little_station_area:little", "drift_central:typical"):
             self.assertNotIn(k, byid)
