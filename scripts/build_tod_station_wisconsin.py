@@ -176,10 +176,11 @@ def muni_of(px: np.ndarray, py: np.ndarray, cs: pd.DataFrame) -> np.ndarray:
     return cs.GEOID.values[out]
 
 
-def stations(cs: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Rail and rapid stops; platforms within 150 m are one station (as ntm_stations in the training builder)."""
+def stations(cs: pd.DataFrame, flag: str = "flag_a_rapid") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rail and rapid stops (or the stops of `flag`, e.g. flag_rail since 2026-12-14); platforms within 150 m are one
+    station (as ntm_stations in the training builder)."""
     s = pd.read_csv(REFERENCE / "tod_stops.csv", dtype={"stop_id": str, "ntd_id": str})
-    s = s[s.flag_a_rapid == 1]
+    s = s[s[flag] == 1]
     g = s[["agency", "stop_id"]].copy()
     g["x"], g["y"] = X.transform(s.lon.values, s.lat.values, 4326, CRS_M)
     g["muni"] = muni_of(g.x.values, g.y.values, cs)

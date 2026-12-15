@@ -23,7 +23,7 @@ const C = { rapid: "#7b3fb0", bus: "#17644f", wide: "#8a5a00", land: "#f3f3f1", 
 export function stationMap(d: MapData, o: MapOpts): string {
   const v = d.views.find((x) => x.id === o.view) ?? d.views[0];
   // rail-and-rapid map: fit the view to its rail and rapid stops (the view's bounds cover every bus stop too)
-  const rs = d.stops.filter((s) => s[2] === "r" && v.agencies.includes(s[3]));
+  const rs = d.stops.filter((s) => (s[2] === "r" || s[2] === "x") && v.agencies.includes(s[3]));
   const pad = 0.012;
   const [x0, y0, x1, y1] = o.rapidOnly && rs.length
     ? [Math.min(...rs.map((s) => s[0])) - pad * 1.4, Math.min(...rs.map((s) => s[1])) - pad, Math.max(...rs.map((s) => s[0])) + pad * 1.4, Math.max(...rs.map((s) => s[1])) + pad]
@@ -39,8 +39,8 @@ export function stationMap(d: MapData, o: MapOpts): string {
   const outlines = d.outlines.filter((f) => f.views.includes(v.id));
   const paths = outlines.map((f) => `<path d="${f.rings.map((rg) => rg.map((p, i) => `${i ? "L" : "M"}${X(p[0])},${Y(p[1])}`).join("") + "Z").join("")}" fill="${f.tod && !o.rapidOnly ? C.tod : C.land}" stroke="${C.line}" stroke-width="0.8"/>`).join("");
   const stops = d.stops.filter((s) => v.agencies.includes(s[3]) && inView([s[0], s[1]]));
-  const circles = (kind: "r" | "b" | "c", mi = d.radius_mi[kind]) => stops.filter((s) => s[2] === kind).map((s) => `<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="${R(mi)}"/>`).join("");
-  const dots = (kind: "r" | "b" | "c", r: number, fill: string) => stops.filter((s) => s[2] === kind).map((s) => `<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="${r}" fill="${fill}"/>`).join("");
+  const circles = (kind: "r" | "x" | "b" | "c", mi = d.radius_mi[kind]) => stops.filter((s) => s[2] === kind).map((s) => `<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="${R(mi)}"/>`).join("");
+  const dots = (kind: "r" | "x" | "b" | "c", r: number, fill: string) => stops.filter((s) => s[2] === kind).map((s) => `<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="${r}" fill="${fill}"/>`).join("");
   // labels at the centre of each named place's largest ring (inside the view)
   const lab: string[] = [];
   const seen = new Set<string>();
@@ -61,11 +61,10 @@ export function stationMap(d: MapData, o: MapOpts): string {
     <title id="${id}-t">${esc(o.title)}</title><desc id="${id}-d">${esc(o.desc)}</desc>
     <rect width="${W}" height="${H}" fill="#dce8ef"/>
     ${paths}
-    ${o.rapidOnly ? `<g fill="${C.rapid}" opacity="0.2">${circles("r")}</g><g fill="${C.rapid}" opacity="0.3">${circles("r", 0.25)}</g>${dots("r", 2.6, C.rapid)}` : `
+    ${o.rapidOnly ? `<g fill="${C.rapid}" opacity="0.2">${circles("r", 0.5)}${circles("x", 0.5)}</g><g fill="${C.rapid}" opacity="0.3">${circles("r", 0.25)}${circles("x", 0.25)}</g>${dots("r", 2.6, C.rapid)}${dots("x", 2.6, C.rapid)}` : `
     ${o.showWide ? `<g fill="${C.wide}" opacity="0.22">${circles("c")}</g>` : ""}
-    <g fill="${C.bus}" opacity="${o.emphasizeRapid ? 0.12 : 0.28}">${circles("b")}</g>
-    <g fill="${C.rapid}" opacity="0.3">${circles("r")}</g>
-    ${o.showWide ? dots("c", 2.4, C.wide) : ""}${dots("b", 1.3, C.bus)}${dots("r", 2.6, C.rapid)}`}
+    <g fill="${C.rapid}" opacity="0.35">${circles("r")}</g>
+    ${o.showWide ? dots("c", 2.4, C.wide) : ""}<g opacity="0.45">${dots("b", 1.1, C.bus)}${dots("x", 1.6, C.bus)}</g>${dots("r", 2.6, C.rapid)}`}
     ${lab.join("")}${sb}
   </svg></figure>`;
 }
@@ -82,8 +81,8 @@ export function rapidMapKey(): string {
 export function mapKey(showWide = false): string {
   const sw = (c: string, op: number) => `<svg width="18" height="14" aria-hidden="true" focusable="false"><rect width="18" height="14" rx="3" fill="${c}" opacity="${op}"/></svg>`;
   return `<ul class="legend" aria-label="Map key">
-    <li>${sw(C.rapid, 0.45)} Within ½ mile of a rail or rapid transit station</li>
-    <li>${sw(C.bus, 0.4)} Within ¼ mile of a stop on a bus route every 15 minutes</li>
+    <li>${sw(C.rapid, 0.45)} Within ¼ mile of a rail, streetcar or commuter rail station (qualifying)</li>
+    <li><svg width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="3" fill="${C.bus}" opacity="0.6"/></svg> Bus rapid transit or 15-minute bus stop (not qualifying)</li>
     ${showWide ? `<li>${sw(C.wide, 0.35)} Within ¼ mile of a stop on a bus route every 20 minutes (wider definition only)</li>` : ""}
     <li>${sw(C.tod, 1)} Places the model gives extra homes</li></ul>`;
 }

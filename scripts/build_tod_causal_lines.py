@@ -35,6 +35,7 @@ from missing_middleware.paths import REFERENCE  # noqa: E402
 
 SHARE = 0.15
 MAIN_2X2 = "main: D-11 + Milwaukee"
+PRETREND_SCALE = 1.2269   # land scale inside reference/tod_causal_line_age_pretrend.csv (its WI_FACTOR)
 
 
 def factor() -> tuple[float, float, float]:
@@ -60,7 +61,7 @@ def main() -> None:
                  "extra_homes_2027_2031": round(p.edge_effect_per_100_acres_per_year * f, 1),
                  "range_low": round(p.low * f, 1), "range_high": round(p.high * f, 1), "range_kind": "90% interval (boundary segments resampled)",
                  "loo_low": round(min(loo) * f, 1), "loo_high": round(max(loo) * f, 1),
-                 "note": f"edge test (T3), pooled 5 balance-passing places, 91 m; x 15% x {acres:,.1f} acres / 100 x 5 x {scale:.4f}"})
+                 "note": f"edge test (T3), pooled 5 balance-passing places, 91 m (2026-12-07 data); x 15% x {acres:,.1f} acres / 100 x 5 x {scale:.4f} (land scale updated 2026-12-14)"})
     # Upper: 2x2, rezoning alone + interaction = new/up - new/no
     d = pd.read_csv(REFERENCE / "tod_causal_line_age_2x2.csv")
     d = d[d.version == MAIN_2X2].set_index("name")
@@ -88,11 +89,14 @@ def main() -> None:
     pt = pd.read_csv(REFERENCE / "tod_causal_line_age_pretrend.csv")
     ta2 = pt[(pt.version == "trend-adjusted") & (pt["row"] == "upper")].iloc[0]
     fk = pt[(pt.version == "fake, same places") & (pt["row"] == "effect") & (pt["name"] == "law_near_new_lines")].iloc[0]
+    # that file's Wisconsin columns use the land scale of its run (1.2269, scripts/run_tod_causal_line_age_pretrend.py);
+    # rescaled to the current one (statewide land scale updated 2026-12-14)
+    rs = scale / PRETREND_SCALE
     rows.append({"line": "whatif_2x2_trend_adjusted", "effect_per_100_acres": round(float(ta2.value), 3),
-                 "extra_homes_2027_2031": round(float(ta2.wisconsin), 1),
-                 "range_low": round(float(ta2.wisconsin_lo90), 1), "range_high": round(float(ta2.wisconsin_hi90), 1),
+                 "extra_homes_2027_2031": round(float(ta2.wisconsin) * rs, 1),
+                 "range_low": round(float(ta2.wisconsin_lo90) * rs, 1), "range_high": round(float(ta2.wisconsin_hi90) * rs, 1),
                  "range_kind": "90% interval (paired place bootstrap)",
-                 "loo_low": round(float(ta2.wisconsin_loo_low), 1), "loo_high": round(float(ta2.wisconsin_loo_high), 1),
+                 "loo_low": round(float(ta2.wisconsin_loo_low) * rs, 1), "loo_high": round(float(ta2.wisconsin_loo_high) * rs, 1),
                  "note": f"T2b-PT: 2x2 near new lines minus the fake-years effect on the same places ({float(fk.value):.1f} per 100 lot "
                          f"acres a year, 90% {float(fk.lo90):.1f} to {float(fk.hi90):.1f}; the before-reform check failed); reference/tod_causal_line_age_pretrend.csv"})
     # Beside the central
