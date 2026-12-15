@@ -115,14 +115,33 @@ def main() -> None:
 
 def eleven_place_build_up() -> tuple[list[float], tuple[float, ...]]:
     """The 11 district places' yearly effects by year since reform, place-equal weight (reference/tod_first_year_check.csv,
-    scripts/run_tod_first_year_check.py; extra homes per 100 lot acres a year), and their shares of the five-year sum.
-    The net-effect lines' timing since owner 2026-11-11 00:07 (AQ log): used as measured, year 2's small negative included."""
+    scripts/run_tod_first_year_check.py; extra homes per 100 lot acres a year), and the lines' yearly shares.
+    Since 2026-12-15 (owner, "yeah run that"; docs/tod/SMOOTH_RAMP_PLAN_2026-12-15.md) the shares are the smoothed
+    ramp that won the leave-one-place-out test (reference/tod_smooth_ramp_check.csv, scripts/run_tod_smooth_ramp_check.py),
+    chosen after the measured ramp was seen. Timing only: the five-year totals do not use these shares."""
     t = pd.read_csv(REFERENCE / "tod_first_year_check.csv")
     t = t[t.section == "by year (place-equal weight)"].set_index("name")
     vals = [float(t.loc[f"year {k} after reform", "value"]) for k in M.YEARS]
     if set(t.places.astype(int)) != {11}:
         raise ValueError("the yearly build-up must come from the same 11 places as the range")
-    return vals, M.timing_from_yearly_effects(vals)
+    return vals, smooth_ramp_timing(vals)
+
+
+def smooth_ramp_timing(vals: list[float]) -> tuple[float, ...]:
+    """The winner of the smoothed-ramp test, fitted on all 10 places (Seattle one place). If the measured shares
+    win, the tool keeps the current 11-row shares (plan, audit fix 3)."""
+    sc = pd.read_csv(REFERENCE / "tod_smooth_ramp_check.csv")
+    w = sc[(sc.section == "score") & (sc.winner.astype(str) == "True")]
+    if len(w) != 1:
+        raise ValueError("the smoothed-ramp check must name exactly one winner")
+    w = w.iloc[0]
+    if w.candidate == "logistic":
+        return M.timing_logistic(float(w.m), float(w.s))
+    if w.candidate == "even":
+        return M.timing_from_profile([1.0] * len(M.YEARS))
+    if w.candidate == "straight_line":
+        return M.timing_from_profile([float(k) for k in M.YEARS])
+    return M.timing_from_yearly_effects(vals)
 
 
 def case_params() -> dict:
@@ -201,23 +220,23 @@ def net_effects(cp: dict, reading: str = "per_upzoned_home") -> dict:
     # direct-effect floor, central = the D-11 plain average (unchanged). Upper since AQ-075 (owner 2026-11-03 11:52, "yes
     # to all three"): the D-11 average scaled to a 15% district (12,521, the option D upper before AQ-072); the 2x2
     # near-new-lines reading (13,451) and the trend-adjusted 2x2 (5,624; its before-reform check failed) are what-ifs. All
-    # are statewide extra homes over 2027-2031 within 1/4 mile, timed by the 11 places' measured build-up (owner
-    # 2026-11-11; the New York pooled ramp before); no zero floors. The
+    # are statewide extra homes over 2027-2031 within 1/4 mile, timed by the smoothed build-up (logistic, owner 2026-12-15;
+    # the 11 places' measured build-up from 2026-11-11, the New York pooled ramp before); no zero floors. The
     # option D lower (824) is a what-if. Same in both readings (none is a published share).
     eff = {
         "little": (M.NetEffect(lo["central"] / stock, t11,
                                f"Edge test (T3) direct-effect floor, 5 balance-passing places: {lo['central']:,.1f} extra homes over 2027-2031 "
-                               f"(90% {lo['low']:,.1f} to {lo['high']:,.1f}), reference/tod_causal_lines.csv; 11-place build-up"),
+                               f"(90% {lo['low']:,.1f} to {lo['high']:,.1f}), reference/tod_causal_lines.csv; smoothed build-up"),
                    "Lower: the rezoned parcels' own gain only"),
         "typical": (M.NetEffect(mid["central"] / stock, t11,
                                 f"Average of the 11 district places' measured effect within 1/4 mile: {mid['central']:,.1f} "
                                 f"extra homes over 2027-2031 (range {mid['low']:,.1f} to {mid['high']:,.1f}), "
-                                f"reference/tod_run_2026-12-11_headline.csv (set 1); 11-place build-up"),
+                                f"reference/tod_run_2026-12-11_headline.csv (set 1); smoothed build-up"),
                     "Central: the average district place, across about 12% of lots within 1/4 mile of transit"),
         "strong": (M.NetEffect(hi["central"] / stock, t11,
                                f"Average district place scaled to a 15% district by the pooled ratio: {hi['central']:,.1f} extra homes over "
                                f"2027-2031 (leave one place out {hi['low']:,.1f} to {hi['high']:,.1f}), reference/tod_run_2026-12-11_place_effects.csv and "
-                               f"_lot_vs_acre_share.csv (set 1, pooled ratio); 11-place build-up"),
+                               f"_lot_vs_acre_share.csv (set 1, pooled ratio); smoothed build-up"),
                    "Upper: the average district place, scaled to 15% of lots within 1/4 mile of transit"),
     }
     # Reference line: the median of the three studies' net-effect values (each study counted once).
@@ -229,7 +248,7 @@ def net_effects(cp: dict, reading: str = "per_upzoned_home") -> dict:
 def stacy_effect(cp: dict) -> M.NetEffect:
     """Stacy et al. 2023 as the former typical line (AQ-055), kept as a labelled comparison."""
     return M.NetEffect(STACY_SHARE / STACY_COVERAGE, cp["timing_11"],
-                       "Stacy et al. 2023: 0.008 per loosening reform, years 3+ after; 11-place build-up")
+                       "Stacy et al. 2023: 0.008 per loosening reform, years 3+ after; smoothed build-up")
 
 
 def optiond_line(line: str) -> dict:
@@ -287,7 +306,7 @@ def quarter_mile_acres(L: pd.DataFrame, muni: pd.DataFrame) -> pd.Series:
 def la_toc_effect(cp: dict) -> M.NetEffect:
     """Los Angeles TOC (the little line before 2026-11-01), kept as a labelled what-if."""
     return M.NetEffect(LA_PP_SIX_YEARS * 5 / 6 / LA_COVERAGE, cp["timing_11"],
-                       "Los Angeles TOC: 0.04 pp over 6 years x 5/6 / 0.61 coverage; 11-place build-up")
+                       "Los Angeles TOC: 0.04 pp over 6 years x 5/6 / 0.61 coverage; smoothed build-up")
 
 
 
@@ -420,7 +439,7 @@ def run_net_sizing(L: pd.DataFrame, muni: pd.DataFrame, cp: dict, baseline: pd.D
           pd.concat([rng_rows["strong"]["low"].assign(scenario="strong_low"), rng_rows["strong"]["high"].assign(scenario="strong_high")]))
     add_s("law_addition", "little_range", "Lower (edge-test floor) at the low and high ends: 90% interval",
           pd.concat([rng_rows["little"]["low"].assign(scenario="little_low"), rng_rows["little"]["high"].assign(scenario="little_high")]))
-    ny = cp["timing_11"]  # what-if lines share the main lines' timing (the 11-place build-up)
+    ny = cp["timing_11"]  # what-if lines share the main lines' timing (the smoothed build-up)
     for share in (10, 25):
         o = optiond_line(f"optiond_scaled_{share}")
         add_s("law_addition", f"district_{share}", f"District {share}% of the 1/4-mile land instead of 15% (pooled ratio x {share / 100:.2f}; the option D upper method)",
