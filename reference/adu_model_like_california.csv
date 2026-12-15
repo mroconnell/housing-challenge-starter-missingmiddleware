@@ -1,7 +1,7 @@
 line,year,factor,baseline_units,additional_units
-like_california,1,1.7829,0.0,2878.0798
-like_california,2,1.7829,0.0,3720.2562
-like_california,3,1.7829,0.0,3882.0275
-like_california,4,1.7829,0.0,4828.993
-like_california,5,1.7829,0.0,4828.993
-like_california,2027-2031,1.7829,0.0,20138.3495
+like_california,1,1.7145,0.0,2940.4355
+like_california,2,1.7145,0.0,3779.441
+like_california,3,1.7145,0.0,3930.697
+like_california,4,1.7145,0.0,4895.015
+like_california,5,1.7145,0.0,4895.015
+like_california,2027-2031,1.7145,0.0,20440.6035

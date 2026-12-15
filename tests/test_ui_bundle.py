@@ -132,7 +132,7 @@ class TestUIBundle(unittest.TestCase):
         slugs = {p["slug"]: p for p in self.pilots}
         self.assertEqual(set(slugs), {"madison", "sun-prairie"})
         mad = slugs["madison"]
-        self.assertAlmostEqual(sum(mad["add"]["central"]), 503.00, delta=0.05)   # states-only main, nothing subtracted for today (2026-12-14; was 382.58); all inputs fetched by script 2026-12-11 (was 382.83); Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
+        self.assertAlmostEqual(sum(mad["add"]["central"]), 523.21, delta=0.05)   # no vacant-lot share 2026-12-15 (was 503.00); states-only main, nothing subtracted for today (2026-12-14; was 382.58); all inputs fetched by script 2026-12-11 (was 382.83); Vermont out 2026-12-10 (was 372.06); AQ-067 (AQ-066: 376.89; AQ-065: 110.81; Gate 3: 134.92)
         self.assertLess(sum(mad["add"]["lower"]), sum(mad["add"]["upper"]))      # AQ-066: Madison follows the scenarios
         self.assertEqual(sum(mad["base"]), 0)   # no Wisconsin baseline in the main (2026-12-14; was 74.11)
         self.assertEqual((mad["rules"], mad["measured"]), ([], None))   # no coded rules or permit window either

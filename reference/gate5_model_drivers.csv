@@ -2,8 +2,8 @@ term,role,coefficient_log_scale,se_cluster,rate_ratio_per_unit,rate_ratio_for_10
 value_dev,statewide rate (value-income-size fit),2.5904,0.0002,13.3349,1.28,log of the place's median home value relative to its state's homes-weighted mean
 income_dev,statewide rate (value-income-size fit),-2.9952,0.0007,0.05,0.7517,log of the place's median household income relative to its state's mean
 log_homes,statewide rate (value-income-size fit),0.082,0.0001,1.0855,1.0079,log of the place's one-unit detached homes (size)
-law,statewide rate (value-income-size fit),1.6861,0.3606,5.3984,,statewide law in force
-k1,statewide rate (value-income-size fit),-0.5175,0.2031,0.596,,first year after the law
-k2,statewide rate (value-income-size fit),-0.2609,0.0832,0.7704,,second year
-k3,statewide rate (value-income-size fit),-0.2183,0.0447,0.8039,,third year
-alloc_value_dev,"allocation across Wisconsin places (value-only fit, W_ALLOC)",0.95,0.0001,2.5856,1.0948,"log of the place's median home value relative to Wisconsin's homes-weighted mean, top-coded at California's largest gap (+1.01); the only term that spreads the statewide total across places"
+law,statewide rate (value-income-size fit),1.6783,0.3618,5.3565,,statewide law in force
+k1,statewide rate (value-income-size fit),-0.5097,0.2053,0.6007,,first year after the law
+k2,statewide rate (value-income-size fit),-0.2587,0.0845,0.7721,,second year
+k3,statewide rate (value-income-size fit),-0.2194,0.0439,0.803,,third year
+alloc_value_dev,"allocation across Wisconsin places (value-only fit, W_ALLOC)",0.95,0.0001,2.5857,1.0948,"log of the place's median home value relative to Wisconsin's homes-weighted mean, top-coded at California's largest gap (+1.01); the only term that spreads the statewide total across places"

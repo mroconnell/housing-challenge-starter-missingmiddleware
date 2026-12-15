@@ -1,4 +1,4 @@
 path,baseline_no_reform,with_law,net_added,net_share_of_all_homes_central,net_share_of_all_homes_as_published,held_out_rms_log_error,flags
-central,0.0,13076.069,13076.069,0.1066,0.11,0.2279,none
-lower,0.0,10647.3691,10647.3691,0.0868,0.0896,0.2279,none
-upper,0.0,20138.3721,20138.3721,0.1642,0.1695,0.2279,none
+central,0.0,13601.3326,13601.3326,0.1109,0.1145,0.2232,assembly districts do not add to the state (central); assembly districts do not add to the state (lower); assembly districts do not add to the state (upper); senate districts do not add to the state (central); senate districts do not add to the state (lower); senate districts do not add to the state (upper)
+lower,0.0,11152.4342,11152.4342,0.091,0.0939,0.2232,assembly districts do not add to the state (central); assembly districts do not add to the state (lower); assembly districts do not add to the state (upper); senate districts do not add to the state (central); senate districts do not add to the state (lower); senate districts do not add to the state (upper)
+upper,0.0,20440.5839,20440.5839,0.1667,0.172,0.2232,assembly districts do not add to the state (central); assembly districts do not add to the state (lower); assembly districts do not add to the state (upper); senate districts do not add to the state (central); senate districts do not add to the state (lower); senate districts do not add to the state (upper)

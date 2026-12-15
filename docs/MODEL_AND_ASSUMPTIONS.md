@@ -82,11 +82,16 @@ Written for this document from the final ADU packets: [Gate 3](gate3/README.md) 
 >   The 5 city series (Seattle, Portland, Austin, Denver, Minneapolis) are a sensitivity line, not the main.
 > - **Wisconsin.** No Wisconsin permit counts and no coded local ADU rules feed the main. Today's rate is set to 0 in
 >   every place, so the result counts every ADU the law produces; nothing is subtracted for ADUs Wisconsin would get anyway.
-> - **Result.** 13,076 ADU permits over Years 1–5 at typical adoption; 90% projected range 8,261 to 20,698.
+> - **No vacant-lot share (owner decision, 2026-12-15).** The state counts are no longer cut by 4.9% for ADUs built
+>   with a new house on an empty lot. The 4.9% is the median of 18 cities split by demolition records (Portland,
+>   Denver, Minneapolis and 15 California cities), so none of that city data now feeds the main. Cutting by 4.9% is a
+>   sensitivity case (13,076, the main from 2026-12-14 to 2026-12-15).
+> - **Result.** 13,601 ADU permits over Years 1–5 at typical adoption; 90% projected range 8,674 to 21,328.
+>   Lower (like Rhode Island and Oregon) 11,152; upper 20,441.
 >   Hold-out test: 5 of the 6 hidden states inside their range (Oregon outside); a small sample.
-> - **Sensitivities.** States and cities: 11,536. No vacant-lot share: 13,601. Minus today's ADUs (uses the Wisconsin
->   permit data and coded rules removed from the main): 12,403, with about 793 ADUs under today's rules; about 330 of
->   those are already inside the all-housing baseline.
+> - **Sensitivities.** States and cities: 11,982. With the vacant-lot share: 13,076. Minus today's ADUs (uses the
+>   Wisconsin permit data and coded rules removed from the main): 12,928, with about 793 ADUs under today's rules; about
+>   330 of those are already inside the all-housing baseline.
 > - **Removed from the tool.** The unknown-rules switch, the rate-basis trace, the baseline-only cases and the pilot
 >   pages' rules and current-law rate. Plan and results: [SEVEN_STATES_RERUN_PLAN.md](adu/SEVEN_STATES_RERUN_PLAN.md),
 >   [SEVEN_STATES_RERUN_RESULTS.md](adu/SEVEN_STATES_RERUN_RESULTS.md).
@@ -198,8 +203,8 @@ The main outside source is **Pew, "Accessory Dwelling Units Can Meaningfully Boo
 | Comparison-state homes by year | Each comparison rate divides permits by single-family homes in that year: ACS 2020–2024 homes moved back or forward by one-unit building permits | Before AQ-064 every year used 2020–2024 homes, so early years read a little low and 2025–2026 a little high. Reading every year against 2020–2024 homes gives a central of 11,042 (a sensitivity case). | AQ-064 |
 | Law years: one rule | A law year starts only where the state law changed that place's rules. Oregon's law years count from 2020 (2019 is a transition year). Seattle's 2024 counts as local rules only. | Most ADUs are finished the calendar year after their permit (63% of Austin's). Oregon's HB 2001 barred owner-on-site and parking rules from 2020. Seattle met HB 1337 before 2024. Coded as before, the central is 10,908. | AQ-065 |
 | Washington's law years | Counted from local compliance: estimate year 2026 (April 2025–March 2026) is year 1; 2024–2025 are left out | HB 1337 was enacted in July 2023, but cities had to adopt compliant rules only from 30 June 2025 (four largest counties) or later | AQ-061 |
-| Comparison counts cleaned to the same outcome | California: at most 2 ADUs per parcel, and ADUs on multifamily parcels removed (87,303 → 81,368 units in 2023–2025). Other series × 0.951 for vacant-lot ADUs. Minneapolis × 0.849 for duplex-lot ADUs (11 of 73 counted ADUs on two-family lots, 2021–2025, read from the city's permit data by script; was 0.873 from reading permit text). | The benchmark law covers single-family lots with existing homes only. 0.951 = 1 − 0.049, where 4.9% is the median vacant-lot share of ADUs in 17 cities with demolition records. | AQ-039, AQ-041 |
-| Ramp-up | The law's addition reaches 0.689, 0.909 and 0.960 of its full size in 2027, 2028 and 2029, and its full size from 2030 (central) | Measured in the pooled model's year-since-law terms | [Gate 3 packet](gate3/README.md), step 4 |
+| Comparison counts cleaned to the same outcome | California: at most 2 ADUs per parcel, and ADUs on multifamily parcels removed (87,303 → 81,368 units in 2023–2025). Other series: no cut for vacant-lot ADUs since 2026-12-15 (owner; was × 0.951). Minneapolis × 0.849 for duplex-lot ADUs (11 of 73 counted ADUs on two-family lots, 2021–2025, read from the city's permit data by script; was 0.873 from reading permit text). | The benchmark law covers single-family lots with existing homes only. 0.951 = 1 − 0.049, where 4.9% is the median vacant-lot share of ADUs in 17 cities with demolition records. | AQ-039, AQ-041 |
+| Ramp-up | The law's addition reaches 0.601, 0.772 and 0.803 of its full size in 2027, 2028 and 2029, and its full size from 2030 (central; no vacant-lot share, 2026-12-15; 0.596, 0.770 and 0.804 with it, 2026-12-14; 0.689, 0.909 and 0.960 before the states-only fit) | Measured in the pooled model's year-since-law terms | [Gate 3 packet](gate3/README.md), step 4 |
 | Madison | Follows the statewide model like every other place (AQ-066, 2026-11-01). Its central level is 1.857 permits per 1,000 single-family homes per year. | Madison's rules are not at the benchmark: parking rules and excluded neighbourhoods remain. California's 91 already-permissive cities rose from 0.40 permits per 1,000 single-family homes per year in 2016 to 5.33 in 2022 and 5.84 in 2025 (about 3-fold without Los Angeles). The former path of 9 similar cities in Washington and Oregon (0.452, 0.542, 0.601, 0.799 and 1.076 in 2027–2031) is a sensitivity case. | AQ-040, AQ-042, AQ-066; [MADISON_LIKE_CITIES.md](gate3/MADISON_LIKE_CITIES.md) |
 | Madison floor | No place's with-law rate is below 0.2345 permits per 1,000 single-family homes per year | Madison's 2022–2025 rate (40 permits ÷ 213.168 thousand home-years = 0.1876) divided by 0.8, because Madison's rules are about 80% of the benchmark | AQ-029, AQ-030, AQ-042 |
 | No negative additions | The addition is never below zero | A law that adds a right does not remove permits | Engine rule |
@@ -265,7 +270,7 @@ where *H* is the number of one-unit detached homes, *x* the current-law rate and
        - homes in 2–4 unit buildings;
        - households with 2+ vehicles.
      - **Result.** None improved the honest test enough to replace today's three. The best pair (homes per square mile + households of 4+ people) beat today's model by 0.2%, and households of 4+ people was in every pick. They are kept as a finding, not a model change (owner, 2026-12-02).
-3. **Ramp.** The addition is phased in at 0.689, 0.909 and 0.960 of its full size in 2027, 2028 and 2029, and is at full size from 2030 (central).
+3. **Ramp.** The addition is phased in at 0.601, 0.772 and 0.803 of its full size in 2027, 2028 and 2029, and is at full size from 2030 (central; 0.689, 0.909 and 0.960 before the states-only fit of 2026-12-14).
 4. **Scenarios.** The lower multiplies each place's central level by 0.6158 and the upper by 1.933. Each has its own ramp, recomputed the same way.
 5. **Sum and reconcile.** Areas are summed to counties and the state. Districts are shares of each municipality's result by where its single-family homes were in 2020 census blocks, with an explicit "not allocated" row (0.0 permits).
 

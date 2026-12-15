@@ -1,14 +1,14 @@
 line,year_since_law,forecast_year,n_states,states,median_rate,basis,carried_forward,with_law_total,baseline,additional
-8_state_median,1,2027,6,"WA 0.7696, MA 0.9234, OR 0.9511, RI 1.1261, ME 1.2393, CA 1.5165",1.0386,observed median,False,1910.5764,0.0,1910.5764
-8_state_median,2,2028,3,"OR 0.8777, UT 1.2998, CA 2.3876",1.0386,"carried forward from year 1 (2027): only OR, UT, CA has a year 2",True,1910.5764,0.0,1910.5764
-8_state_median,3,2029,3,"OR 0.8740, UT 1.1684, CA 2.9682",1.0386,"carried forward from year 1 (2027): only OR, UT, CA has a year 3",True,1910.5764,0.0,1910.5764
-8_state_median,4,2030,2,"UT 1.3857, CA 3.2528",1.0386,"carried forward from year 1 (2027): only UT, CA has a year 4",True,1910.5764,0.0,1910.5764
-8_state_median,5,2031,1,CA 3.4246,1.0386,carried forward from year 1 (2027): only CA has a year 5,True,1910.5764,0.0,1910.5764
-7_state_median,1,2027,5,,0.9511,observed median,False,1749.6141,0.0,1749.6141
-7_state_median,2,2028,2,,1.0887,observed median,False,2002.7388,0.0,2002.7388
-7_state_median,3,2029,2,,1.0212,observed median,False,1878.5679,0.0,1878.5679
-7_state_median,4,2030,1,,1.3857,observed median,False,2549.0908,0.0,2549.0908
-7_state_median,5,2031,0,,1.3857,carried forward from year 4,True,2549.0908,0.0,2549.0908
+8_state_median,1,2027,6,"WA 0.8093, MA 0.9709, OR 1.0001, RI 1.1841, ME 1.3032, CA 1.5165",1.0921,observed median,False,2008.9933,0.0,2008.9933
+8_state_median,2,2028,3,"OR 0.9229, UT 1.3667, CA 2.3876",1.0921,"carried forward from year 1 (2027): only OR, UT, CA has a year 2",True,2008.9933,0.0,2008.9933
+8_state_median,3,2029,3,"OR 0.9190, UT 1.2286, CA 2.9682",1.0921,"carried forward from year 1 (2027): only OR, UT, CA has a year 3",True,2008.9933,0.0,2008.9933
+8_state_median,4,2030,2,"UT 1.4571, CA 3.2528",1.0921,"carried forward from year 1 (2027): only UT, CA has a year 4",True,2008.9933,0.0,2008.9933
+8_state_median,5,2031,1,CA 3.4246,1.0921,carried forward from year 1 (2027): only CA has a year 5,True,2008.9933,0.0,2008.9933
+7_state_median,1,2027,5,,1.0001,observed median,False,1839.753,0.0,1839.753
+7_state_median,2,2028,2,,1.1448,observed median,False,2105.9386,0.0,2105.9386
+7_state_median,3,2029,2,,1.0738,observed median,False,1975.3292,0.0,1975.3292
+7_state_median,4,2030,1,,1.4571,observed median,False,2680.436,0.0,2680.436
+7_state_median,5,2031,0,,1.4571,carried forward from year 4,True,2680.436,0.0,2680.436
 7_state_median_as_reported,1,2027,5,,1.0001,observed median,False,1839.753,0.0,1839.753
 7_state_median_as_reported,2,2028,2,,1.1448,observed median,False,2105.9386,0.0,2105.9386
 7_state_median_as_reported,3,2029,2,,1.0738,observed median,False,1975.3292,0.0,1975.3292

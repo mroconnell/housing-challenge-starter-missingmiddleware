@@ -1,6 +1,6 @@
 area_id,baseline_units,additional_units,homes,x_basis,add_rate,base_rate,name
-muni:5505540750,0.0,0.018,1,none (main: no Wisconsin permit data),3.506,0.0,Lac La Belle village
-muni:5512548462,0.0,17.883,1020,none (main: no Wisconsin permit data),3.506,0.0,Manitowish Waters town
-muni:5502548750,0.0,9.537,544,none (main: no Wisconsin permit data),3.506,0.0,Maple Bluff village
-muni:5513340750,0.0,1.929,110,none (main: no Wisconsin permit data),3.506,0.0,Lac La Belle village
-muni:5513314225,0.0,4.751,271,none (main: no Wisconsin permit data),3.506,0.0,Chenequa village
+muni:5505540750,0.0,0.018,1,none (main: no Wisconsin permit data),3.647,0.0,Lac La Belle village
+muni:5513340750,0.0,2.006,110,none (main: no Wisconsin permit data),3.647,0.0,Lac La Belle village
+muni:5502573750,0.0,10.212,560,none (main: no Wisconsin permit data),3.647,0.0,Shorewood Hills village
+muni:5502548750,0.0,9.921,544,none (main: no Wisconsin permit data),3.647,0.0,Maple Bluff village
+muni:5512548462,0.0,18.601,1020,none (main: no Wisconsin permit data),3.647,0.0,Manitowish Waters town
