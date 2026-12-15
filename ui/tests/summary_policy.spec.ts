@@ -31,7 +31,7 @@ async function modeled(page: Page, id: string): Promise<string[]> {
   if (id === "middle") return [constString("scenarios/middle/index.ts", "MIDDLE_LAW_TEXT")];
   if (id === "tod") {
     const s = await json(page, "scenarios/tod/runs/", "statewide.json");
-    return [s.district.text, `A major transit stop here is a rail or rapid-bus stop, and the proximity threshold is ${s.district.radius}`];
+    return [s.district.text, `A major transit stop here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}`];   // rail main line, 2026-12-14
   }
   const m = await json(page, "scenarios/parking/runs/", "manifest.json");
   const w = await json(page, "scenarios/parking/runs/", "why.json");

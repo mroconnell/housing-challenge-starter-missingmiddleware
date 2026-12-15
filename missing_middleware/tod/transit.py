@@ -41,6 +41,11 @@ MADISON_NTD_ID = "50005"
 KENOSHA_NTD_ID = "50003"
 RAPID_ROUTES = frozenset({(MCTS_NTD_ID, "CN1"), (MADISON_NTD_ID, "A"), (KENOSHA_NTD_ID, "SC")})
 RAPID_AGENCIES = frozenset({HOP_NTD_ID})
+# Bus rapid transit routes among the rapid ones. Since 2026-12-14 (owner Ryan, 22:07 UTC; docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md)
+# the law's qualifying stations are rail, streetcar and commuter rail only (commuter rail counted at the rail rate):
+# MAIN_STOP_FLAG names the stop column that qualifies; flag_a_rapid (rail and rapid, the old definition) is kept.
+BUS_RAPID_ROUTES = frozenset({(MCTS_NTD_ID, "CN1"), (MADISON_NTD_ID, "A")})
+MAIN_STOP_FLAG = "flag_rail"
 EXCLUDED_AGENCY_PATTERN = re.compile(r"amtrak", re.I)
 
 
@@ -229,6 +234,12 @@ def is_rapid(ntd_id: str, route_type: str | None, short_name: str | None, agency
     ntd_id = (ntd_id or "").strip()
     return ((route_type or "").strip() in RAIL_ROUTE_TYPES or ntd_id in RAPID_AGENCIES
             or (ntd_id, (short_name or "").strip()) in RAPID_ROUTES)
+
+
+def is_rail(ntd_id: str, route_type: str | None, short_name: str | None, agency_name: str = "") -> bool:
+    """Rail, streetcar or commuter rail route: a rapid route that is not bus rapid transit (BUS_RAPID_ROUTES)."""
+    return (is_rapid(ntd_id, route_type, short_name, agency_name)
+            and ((ntd_id or "").strip(), (short_name or "").strip()) not in BUS_RAPID_ROUTES)
 
 
 def qualifies(peak_trips: float, n: int) -> bool:

@@ -169,8 +169,12 @@ class TestCompliance(unittest.TestCase):
     def test_madison_gtfs_never_referenced(self):
         import fetch_tod_transit as fetch
         self.assertNotIn(T.MADISON_NTD_ID, fetch.GTFS_FEEDS)
-        for p in (ROOT / "scripts" / "fetch_tod_transit.py", ROOT / "scripts" / "build_tod_stops.py",
-                  ROOT / "missing_middleware" / "tod" / "transit.py"):
+        # Since 2026-12-14 (AQ-082, owner: read-only use) the fetch script may fetch Madison's feed, but only through
+        # its own --only madison_gtfs step, outside the default run; the tool's stop builder and helpers never read it.
+        self.assertIn("cityofmadison", fetch.MADISON_GTFS)
+        src = (ROOT / "scripts" / "fetch_tod_transit.py").read_text().lower()
+        self.assertEqual(src.count("transitdata.cityofmadison.com/gtfs"), 1)  # the MADISON_GTFS constant only
+        for p in (ROOT / "scripts" / "build_tod_stops.py", ROOT / "missing_middleware" / "tod" / "transit.py"):
             text = p.read_text().lower()
             for marker in self.MADISON_GTFS_MARKERS:
                 with self.subTest(file=p.name, marker=marker):
@@ -202,16 +206,21 @@ class TestCommittedOutputs(unittest.TestCase):
 
     def test_ladder_is_ordered(self):
         h = self.summary["homes"]
-        self.assertLessEqual(h["rapid_half"], h["main"])
-        self.assertLessEqual(h["main"], h["high"])
-        self.assertLessEqual(h["main"], h["b_half"])
+        # since 2026-12-14 "main" is rail, streetcar and commuter rail within 1/4 mile, the narrowest definition; the
+        # former main case keeps its old place in the ladder
+        self.assertLessEqual(h["main"], h["rapid_half"])
+        old = h["main_rapid_bus_2026-12-14"]
+        self.assertLessEqual(h["rapid_half"], old)
+        self.assertLessEqual(old, h["high"])
+        self.assertLessEqual(old, h["b_half"])
         self.assertLessEqual(h["b_half"], h["c_half"])
         self.assertLessEqual(h["c_half"], h["any_half"])
         self.assertTrue((self.muni["homes_near_main"] <= self.muni["homes_2020"]).all())
 
     def test_stop_file_matches_summary(self):
         self.assertEqual(int(self.stops["flag_a_rapid"].sum()), int(self.summary.loc["rapid_half", "stops"]))
-        self.assertEqual(int(self.stops["flag_b_15min"].sum()), int(self.summary.loc["main", "stops"]))
+        self.assertEqual(int(self.stops["flag_rail"].sum()), int(self.summary.loc["main", "stops"]))
+        self.assertEqual(int(self.stops["flag_b_15min"].sum()), int(self.summary.loc["main_rapid_bus_2026-12-14", "stops"]))
         self.assertEqual(len(self.stops), int(self.summary.loc["high", "stops"]))
         self.assertTrue(self.muni["area_id"].str.match(r"^muni:55\d{8}$").all())
         # coordinates are rounded to 5 decimal places

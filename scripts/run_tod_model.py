@@ -6,7 +6,7 @@ docs/tod/MODEL.md and docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md).
 
 In:  reference/tod_near_stop_homes_by_muni.csv, housing_baseline_by_area.csv, housing_baseline_sensitivity_published.csv,
      adu_model_district_crosswalk.csv, tod_case_estimates.csv, tod_case_rates_by_year.csv, tod_first_year_check.csv,
-     tod_optiond_line.csv (central row from tod_run_2026-12-11_headline.csv, set 1), tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
+     tod_optiond_line.csv (central row from tod_run_2026-12-11_headline.csv, set 1), tod_statewide_land_scale.csv (placement), tod_causal_lines.csv, tod_definition_summary.csv, tod_scale_check.csv, tod_stops.csv
      raw (git-ignored): the station-area parcel outlines (V12, Milwaukee MPROP, Madison parcels) and 2020 census blocks,
      read through scripts/build_tod_station_areas.py's loaders; only lot land area, place and distance band are used.
 Out: Main sizing, citywide net effect (AQ-050; docs/tod/MODEL.md section 11):
@@ -268,9 +268,14 @@ def auckland_effect(reading: str = "per_upzoned_home") -> M.NetEffect:
 
 def quarter_mile_acres(L: pd.DataFrame, muni: pd.DataFrame) -> pd.Series:
     """Option D placement weights (AQ-071): each municipality's lot acres within 1/4 mile of rail and rapid stops
-    (band rapid_quarter of the lot layer, every lot, eligible or not). The district is spread at random over that land
-    (owner 2026-11-02: no site picking), so each place's share of the statewide homes is its share of these acres."""
-    a = L[L.band == "rapid_quarter"].groupby(["city", "county"], as_index=False).acres.sum()
+    (every lot, eligible or not). The district is spread at random over that land (owner 2026-11-02: no site picking), so
+    each place's share of the statewide homes is its share of these acres.
+
+    Since 2026-12-14 (owner Ryan, decision 2 of docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md) the acres come from
+    reference/tod_statewide_land_scale.csv, the same lot method as the statewide land scale; before, from the lot
+    layer's band rapid_quarter (the station-areas method). L is no longer read here."""
+    t = pd.read_csv(REFERENCE / "tod_statewide_land_scale.csv")
+    a = t[t.place != "Wisconsin (all places)"].rename(columns={"place": "city"})[["city", "county", "acres"]]
     k = a.merge(muni[["area_id", "name", "county"]], left_on=["city", "county"], right_on=["name", "county"], how="left")
     lost = float(k.loc[k.area_id.isna(), "acres"].sum())
     if lost > 0.01 * float(k.acres.sum()):
@@ -434,6 +439,13 @@ def run_net_sizing(L: pd.DataFrame, muni: pd.DataFrame, cp: dict, baseline: pd.D
     o = causal_line("beside_line_age_m3")
     add_s("law_addition", "line_age_matched", f"Beside the central: line-age matched (T2 M3), {o['central']:,.0f}",
           net_rows(place, stock, {"typical": (M.NetEffect(o["central"] / o["stock"], ny, "line-age matched"), "Line-age matched")}, qa))
+    # B sensitivity of the rail main line (owner 2026-12-14 22:07; docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md section 5):
+    # Route A and CONNECT 1 stops served by their own trips, at the rail rate; counts from scripts/report_tod_brt_tiers.py
+    b = pd.read_csv(REFERENCE / "tod_sensitivity_brt_at_rail_rate.csv").iloc[0]
+    desc = (f"Bus rapid transit added at the rail rate ({b.central:,.0f}; {b.range_low:,.0f} to {b.range_high:,.0f}): "
+            f"{b.label}; {b.post_hoc}; {b.reason}")
+    add_s("law_addition", "brt_served_at_rail_rate", desc,
+          net_rows(place, stock, {"typical": (M.NetEffect(b.central / o["stock"], ny, "BRT at the rail rate"), "BRT at the rail rate")}, qa))
     # Earlier lines kept as comparisons. The former central (average reform city at 71% coverage), the former little
     # (station-area lot model) and the drift rule are dropped (owner 2026-12-14): each used the team-coded zoning tables.
     add_s("law_addition", "former_strong_auckland", "Former strong line: Auckland (4.11% / 0.752 coverage), its own yearly profile",
