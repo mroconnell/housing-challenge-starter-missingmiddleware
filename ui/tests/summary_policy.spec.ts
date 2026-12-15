@@ -31,7 +31,7 @@ async function modeled(page: Page, id: string): Promise<string[]> {
   if (id === "middle") return [constString("scenarios/middle/index.ts", "MIDDLE_LAW_TEXT")];
   if (id === "tod") {
     const s = await json(page, "scenarios/tod/runs/", "statewide.json");
-    return [s.district.text, `A major transit stop here is a rail or rapid-bus stop, and the proximity threshold is ${s.district.radius}`];
+    return [s.district.text, `A major transit stop here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}`];   // rail main line, 2026-12-14
   }
   const m = await json(page, "scenarios/parking/runs/", "manifest.json");
   const w = await json(page, "scenarios/parking/runs/", "why.json");
@@ -50,7 +50,7 @@ async function policyText(page: Page, id: string): Promise<string> {
   if (id === "middle") return constString("scenarios/middle/index.ts", "MIDDLE_POLICY_TEXT");
   if (id === "parking") return constString("scenarios/parking/index.ts", "PARKING_POLICY_TEXT");
   const d = (await json(page, "scenarios/tod/runs/", "statewide.json")).district;
-  return `Requiring every Wisconsin city with rail or rapid-bus stops to zone ${Math.round(d.share * 100)}% of the land within ${d.radius} of those stops for apartments by right, at least ${d.min_homes_per_acre} homes per acre.`;
+  return `Requiring every Wisconsin city with rail, streetcar or commuter rail stations to zone ${Math.round(d.share * 100)}% of the land within ${d.radius} of those stations for apartments by right, at least ${d.min_homes_per_acre} homes per acre.`;
 }
 
 for (const id of ["adu", "middle", "tod"]) {

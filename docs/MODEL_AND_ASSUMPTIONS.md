@@ -22,7 +22,7 @@ The challenge asks for a baseline and at least three of five benchmark reforms. 
 | --- | --- | --- |
 | **Accessory dwelling units (ADUs)** | Allows one ADU on every lot with a single-family home, detached or attached, of at least 600 square feet, with no extra parking required. | A |
 | **Middle housing** | Allows 2–6 homes on every parcel now limited to one house, up to 3 stories, statewide. | Its locked plan ([WISCONSIN_PLAN_LOCKED.md](middle/WISCONSIN_PLAN_LOCKED.md)) |
-| **Transit-oriented density (TOD)** | Every city with qualifying rail or rapid-bus stops zones a by-right multifamily district (at least 15 homes per acre) on 15% of the lot acres within ¼ mile of those stops (option D, AQ-071). | C |
+| **Transit-oriented density (TOD)** | Every city with a rail, streetcar or commuter rail station zones a by-right multifamily district (at least 15 homes per acre) on 15% of the lot acres within ¼ mile of those stations (option D, AQ-071; rail only since 2026-12-14, AQ-083; commuter rail counted at the rail rate). | C |
 | **Parking requirement reduction** | Removes every minimum off-street parking requirement for housing, statewide. | B |
 
 Development fee reduction is not modelled. The parts below keep their original letters (A ADUs, B parking, C TOD).
@@ -35,7 +35,7 @@ All three reforms count **housing units in issued building permits**, at the dat
 | --- | --- | --- | --- |
 | ADUs | **Second homes on single-family lots**: ADUs plus single-family-to-duplex conversions on a lot that already has a home (AQ-032, AQ-039) | 793 permits statewide (today's rates, rising 7.3% a year; AQ-065) | Per 1,000 single-family (one-unit detached) homes: 1,839,569 homes (ACS 2020–2024, table B25024) |
 | Middle housing | **Extra homes in 2–4 unit buildings** (the range); other building sizes as side lines | 118,148 permits statewide (the shared all-housing baseline, v6) | Per 1,000 single-family homes (1,839,569) |
-| TOD | **All new housing units near major transit stops** | 15,343 permits in the station areas | Share of the 313,564 homes (2020 census) in the station areas |
+| TOD | **All new housing units near major transit stops** | 61 permits within ¼ mile of qualifying stations, 2027–2031 (since 2026-12-14; was 11,527 on the former stop definition) | Share of the 12,924 homes (2020 census) within ¼ mile of qualifying stations (was 313,627) |
 | Parking | **All new housing units**, every building size | 118,148 permits statewide, range 53,834 to 208,537 (aims at 90%; shared baseline v6, Census only, 2026-12-14). It held 12 of 12 Wisconsin checks and 88.3% of other-state checks for 2009–2020, a window chosen after the results. It missed the 2005–08 run-up to the crash, like every method tested. Only the statewide total was tested. | Per 1,000 existing homes of all types (ACS 2020–2024, table B25002) |
 
 The parking and TOD baselines come from one shared all-housing baseline built from the Census Building Permits Survey ([HOUSING_BASELINE.md](shared/HOUSING_BASELINE.md)). The ADU baseline comes from local permit records and coded local rules, because the Census survey does not say whether a new home was added to a lot that already had one. The [Policy Scenario Comparison](POLICY_SCENARIO_COMPARISON.md) puts all three on a common footing: additional permits over 2027–2031, as a share of the 125,081-permit all-housing baseline and per 1,000 existing Wisconsin homes.
@@ -529,6 +529,12 @@ Wisconsin legislators and staff asking whether a statewide parking repeal would 
 - **Not appropriate:** reading municipal figures as local forecasts; using them to judge a parking repeal's effect on rents or parking supply.
 
 ## Part C. Transit-oriented density (TOD)
+
+> **Update, 2026-12-14 (rail main line, AQ-083).** Only rail, streetcar and commuter rail stations qualify, within ¼ mile
+> everywhere. The figures in this part that predate it (central 10,230 and its range) are on the former stop
+> definition. Now: central 1,318 extra homes, Years 1–5 (range 493 to 2,157; leave one place out 972 to 1,576); lower
+> 510; upper 1,638. Bus rapid transit at the rail rate is a labelled post hoc sensitivity: about 9,739 (3,646 to
+> 15,941). See [docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md](tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md).
 
 > **Maintained by the TOD session.** This part is a word-for-word copy of [docs/tod/MODEL_AND_ASSUMPTIONS_TOD.md](tod/MODEL_AND_ASSUMPTIONS_TOD.md) at commit 935edaf (2026-10-27), with only its heading levels changed. Edit the master copy, not this one. Its links are rewritten to resolve from `docs/` by `scripts/sync_model_doc.py`. One change made after the TOD Gate 3 check awaits the owner's confirmation; it does not change the statewide totals: keeping the measured New York build-up unsmoothed. The 0.719 suburb scaling was dropped on 2026-12-14 with the team-coded zoning tables.
 

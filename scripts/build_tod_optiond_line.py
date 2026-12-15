@@ -51,11 +51,15 @@ def statewide_scale() -> tuple[float, float, float]:
     Since 2026-12-14 (owner Ryan, decision card; docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md) both acres come
     from the same lot method as the Wisconsin acres A (scripts/build_tod_statewide_land_scale.py ->
     reference/tod_statewide_land_scale.csv); before, from reference/tod_station_areas.csv (band rapid_quarter, 1.2269).
-    Returns (scale, state acres, two cities = A)."""
+    Since 2026-12-14 (rail main line, docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md) the scale is the statewide acres /
+    the run's A (4,874.093, the versions file), so wi_acres x scale = the statewide acres; with rail and rapid stops
+    this is the same number as before (A = part 1).
+    Returns (scale, state acres, two cities' in-city part 1)."""
     t = pd.read_csv(REFERENCE / "tod_statewide_land_scale.csv")
     w = t[t.place == "Wisconsin (all places)"].iloc[0]
+    V = pd.read_csv(REFERENCE / "tod_station_area_wisconsin_versions.csv").set_index("band").loc["0-1/4"]
     state, two = float(w.acres), float(w.acres_part1)
-    return state / two, state, two
+    return state / float(V.wi_acres), state, two
 
 
 def main() -> None:
@@ -83,13 +87,13 @@ def main() -> None:
                      "range_high": round(max(loo), 1), "places": len(q),
                      "mean_effect_per_100_acres": round(q.effect_per_100_acres.mean(), 2),
                      "mean_district_share": round(q.coverage_diff.mean(), 3), "wi_acres_quarter": round(V.wi_acres, 1),
-                     "statewide_scale": round(scale, 4), "note": note})
+                     "statewide_scale": round(scale, 6), "note": note})
     w = pd.read_csv(REFERENCE / LITTLE_FILE).drop_duplicates("band").set_index("band").loc["0-1/4"]
     r = scale / OLD_SCALE
     rows.append({"line": "optiond_little", "extra_homes_2027_2031": round(float(w.central) * r, 1),
                  "range_low": round(float(w.low) * r, 1), "range_high": round(float(w.high) * r, 1), "places": len(q),
                  "mean_effect_per_100_acres": float("nan"), "mean_district_share": float("nan"),
-                 "wi_acres_quarter": round(V.wi_acres, 1), "statewide_scale": round(scale, 4),
+                 "wi_acres_quarter": round(V.wi_acres, 1), "statewide_scale": round(scale, 6),
                  "note": f"best lot model (lot + place traits, 5 averaged fits), {LITTLE_FILE} x {scale:.4f} / {OLD_SCALE:.4f} "
                          f"(file used the 1/2-mile homes scale); range = each place left out"})
     out = pd.DataFrame(rows)

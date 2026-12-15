@@ -10,6 +10,11 @@ Out: reference/tod_stops.csv, reference/tod_near_stop_homes_by_muni.csv, referen
 
 Method and definitions: docs/tod/TRANSIT_PIPELINE.md and docs/tod/MAJOR_TRANSIT_STOP.md.
 
+Main case since 2026-12-14 (owner Ryan, 22:07 UTC; docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md): the law's qualifying
+stations are rail, streetcar and commuter rail (commuter rail counted at the rail rate), 1/4 mile; column flag_rail
+(transit.MAIN_STOP_FLAG). The former main case (rail and rapid 1/2 mile, 15-minute bus 1/4 mile) is kept as the
+definition row main_rapid_bus_2026-12-14; flag_a_rapid (rail and rapid) is kept for the "today" screen and sensitivities.
+
 Stops in Wisconsin (owner Ryan, 2026-12-14: "we should be basing it on stops in WI jurisdictions" and "use the
 national transit data for identifying stops geographically located in WI"; plan section "Stop layer fix" in
 docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md):
@@ -52,7 +57,8 @@ METRO_COUNTIES = ("079", "025")  # Milwaukee County, Dane County
 
 DEFINITIONS = [  # key, description, rapid radius, bus radius, bus threshold (None: no bus), all stops
     ("rapid_half", "(a) rail and rapid transit only, 1/2 mile", 0.5, None, None),
-    ("main", "Main case: rail and rapid 1/2 mile, 15-minute bus 1/4 mile", 0.5, 0.25, T.MAIN_N),
+    ("main", "Main case (law, since 2026-12-14): rail, streetcar and commuter rail stations, 1/4 mile; commuter rail counted at the rail rate", 0.25, None, None),
+    ("main_rapid_bus_2026-12-14", "Former main case (to 2026-12-14): rail and rapid 1/2 mile, 15-minute bus 1/4 mile", 0.5, 0.25, T.MAIN_N),
     ("high", "High case: rail and rapid 1/2 mile, 20-minute bus 1/4 mile", 0.5, 0.25, T.HIGH_N),
     ("b_half", "(b) rail and rapid plus 15-minute bus, all 1/2 mile", 0.5, 0.5, T.MAIN_N),
     ("c_half", "(c) rail and rapid plus 20-minute bus, all 1/2 mile", 0.5, 0.5, T.HIGH_N),
@@ -137,6 +143,8 @@ def main() -> None:
     routes["tph"], src, facts = route_frequencies(routes, manifest)
     routes["rapid"] = [T.is_rapid(n, t, s, names.get(n, "")) for n, t, s in
                        zip(routes["ntd_id"], routes["route_type"], routes["route_short_name"])]
+    routes["rail"] = [T.is_rail(n, t, s, names.get(n, "")) for n, t, s in
+                      zip(routes["ntd_id"], routes["route_type"], routes["route_short_name"])]
 
     sg = stops.reset_index(drop=True)
     sp = np.c_[G.transform(sg.stop_lon.astype(float).values, sg.stop_lat.astype(float).values, 4326, CRS_M)]
@@ -153,6 +161,7 @@ def main() -> None:
         return T.stops_near_routes(sp, sa, [rlines[i] for i in np.flatnonzero(mask)], routes["ntd_id"].values[mask])
 
     A = on(routes["rapid"].values)
+    Rl = on(routes["rail"].values)   # the law's qualifying stations since 2026-12-14 (T.MAIN_STOP_FLAG)
     B = on((routes["tph"] >= T.MAIN_N).values) | A
     C = on((routes["tph"] >= T.HIGH_N).values) | A
 
@@ -178,13 +187,14 @@ def main() -> None:
         "c_half": within(C, HALF),
         "any_half": within(allstops, HALF),
     }
-    masks["main"] = masks["rapid_half"] | within(B, QUARTER)
+    masks["main"] = within(Rl, QUARTER)
+    masks["main_rapid_bus_2026-12-14"] = masks["rapid_half"] | within(B, QUARTER)
     masks["high"] = masks["rapid_half"] | within(C, QUARTER)
     # Sensitivity: rail and rapid get the 1/4-to-1/2 mile outer ring only in cities of 35,000+ people.
     radii = np.where(np.isin(smun[A], list(big)), HALF, QUARTER)
     rapid_35k = T.blocks_within_variable(bp, sp[A], radii)
     masks["main_35k"] = rapid_35k | within(B, QUARTER)
-    stop_counts = {"rapid_half": int(A.sum()), "main": int(B.sum()), "high": int(C.sum()), "b_half": int(B.sum()),
+    stop_counts = {"rapid_half": int(A.sum()), "main": int(Rl.sum()), "main_rapid_bus_2026-12-14": int(B.sum()), "high": int(C.sum()), "b_half": int(B.sum()),
                    "c_half": int(C.sum()), "any_half": len(sp), "main_35k": int(B.sum())}
 
     # ---- reference/tod_stops.csv: every stop that qualifies under (c), the widest major-stop definition
@@ -193,12 +203,13 @@ def main() -> None:
     out["lat"] = out.pop("stop_lat").astype(float).round(5)
     out["lon"] = out.pop("stop_lon").astype(float).round(5)
     out["flag_a_rapid"], out["flag_b_15min"], out["flag_c_20min"] = A[C].astype(int), B[C].astype(int), C[C].astype(int)
+    out["flag_rail"] = Rl[C].astype(int)
     out["frequency_source"] = [src.get(n, NO_GTFS.get(n, DEFAULT_NO_GTFS)) for n in out["ntd_id"]]
     out = out.sort_values(["ntd_id", "stop_id"]).reset_index(drop=True)
     out.to_csv(REFERENCE / "tod_stops.csv", index=False)
 
     # ---- reference/tod_near_stop_homes_by_muni.csv
-    keys = ["main", "high", "rapid_half", "b_half", "c_half", "any_half", "main_35k"]
+    keys = ["main", "main_rapid_bus_2026-12-14", "high", "rapid_half", "b_half", "c_half", "any_half", "main_35k"]
     df = pd.DataFrame({"geoid": geoid, "homes": hu} | {k: hu * masks[k] for k in keys}).groupby("geoid").sum()
     cs_idx = cs.set_index("GEOID")
     muni = pd.DataFrame({

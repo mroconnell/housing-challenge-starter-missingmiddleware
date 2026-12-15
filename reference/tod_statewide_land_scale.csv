@@ -1,11 +1,5 @@
-place,county,lots,acres,acres_part1,acres_part2,acres_part3,statewide_scale,acres_old_stop_set,statewide_scale_old_stop_set,note
-Madison city,Dane County,5964,3475.292,3462.91,12.382,0.0,,,,
-Milwaukee city,Milwaukee County,3557,1470.185,1411.184,59.001,0.0,,,,
-Wauwatosa city,Milwaukee County,1233,526.444,0.0,0.0,526.444,,,,
-Kenosha city,Kenosha County,572,249.21,0.0,0.0,249.21,,,,
-Shorewood Hills village,Dane County,302,159.092,0.0,0.0,159.092,,,,
-Sun Prairie city,Dane County,84,92.319,0.0,0.0,92.319,,,,
-Burke town,Dane County,11,46.647,0.0,0.0,46.647,,,,
-Blooming Grove town,Dane County,14,2.107,0.0,0.0,2.107,,,,
-(unknown),Kenosha County,2,0.901,0.0,0.0,0.901,,,,
-Wisconsin (all places),,11739,6022.196,4874.093,71.383,1076.719,1.2356,6397.487,1.228,"statewide_scale = all Wisconsin lot acres within 402 m of a rail or rapid station / A (4,874.1, part 1); lot method of build_tod_station_wisconsin.py"
+place,county,lots,acres,acres_part1,acres_part2,acres_part3,statewide_scale,statewide_acres,stop_flag,acres_old_stop_set,statewide_scale_old_stop_set,note
+Milwaukee city,Milwaukee County,904,520.103,520.103,0.0,0.0,,,flag_rail,,,
+Kenosha city,Kenosha County,572,249.21,0.0,0.0,249.21,,,flag_rail,,,
+(unknown),Kenosha County,2,0.901,0.0,0.0,0.901,,,flag_rail,,,
+Wisconsin (all places),,1478,770.213,520.103,0.0,250.11,1.4809,770.213,flag_rail,807.758,1.507,"stations: flag_rail; statewide_acres = all Wisconsin lot acres within 402 m of a station (the lines use it); statewide_scale = that / part 1 (520.1, the two cities' in-city stations); lot method of build_tod_station_wisconsin.py"

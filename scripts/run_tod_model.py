@@ -439,6 +439,13 @@ def run_net_sizing(L: pd.DataFrame, muni: pd.DataFrame, cp: dict, baseline: pd.D
     o = causal_line("beside_line_age_m3")
     add_s("law_addition", "line_age_matched", f"Beside the central: line-age matched (T2 M3), {o['central']:,.0f}",
           net_rows(place, stock, {"typical": (M.NetEffect(o["central"] / o["stock"], ny, "line-age matched"), "Line-age matched")}, qa))
+    # B sensitivity of the rail main line (owner 2026-12-14 22:07; docs/tod/RAIL_MAIN_LINE_PLAN_2026-12-14.md section 5):
+    # Route A and CONNECT 1 stops served by their own trips, at the rail rate; counts from scripts/report_tod_brt_tiers.py
+    b = pd.read_csv(REFERENCE / "tod_sensitivity_brt_at_rail_rate.csv").iloc[0]
+    desc = (f"Bus rapid transit added at the rail rate ({b.central:,.0f}; {b.range_low:,.0f} to {b.range_high:,.0f}): "
+            f"{b.label}; {b.post_hoc}; {b.reason}")
+    add_s("law_addition", "brt_served_at_rail_rate", desc,
+          net_rows(place, stock, {"typical": (M.NetEffect(b.central / o["stock"], ny, "BRT at the rail rate"), "BRT at the rail rate")}, qa))
     # Earlier lines kept as comparisons. The former central (average reform city at 71% coverage), the former little
     # (station-area lot model) and the drift rule are dropped (owner 2026-12-14): each used the team-coded zoning tables.
     add_s("law_addition", "former_strong_auckland", "Former strong line: Auckland (4.11% / 0.752 coverage), its own yearly profile",
