@@ -131,7 +131,7 @@ test("TOD today shows homes per acre near rail and rapid stops from the bundle",
   const one = (v: number) => v.toFixed(1);
   await page.goto("#/tod/today");
   await expect(page.getByTestId("rapid-stops")).toHaveText(fmt(t.stops_total));
-  await expect(page.getByTestId("density-tiles")).toContainText("Milwaukee 106 · Madison 138 · Kenosha 22");
+  await expect(page.getByTestId("density-tiles")).toContainText("Milwaukee 106 · Madison 138 · Kenosha 23");
   await expect(page.getByTestId("hpa-half")).toHaveText(one(t.state.half.homes_per_acre));
   await expect(page.getByTestId("hpa-quarter")).toHaveText(one(t.state.quarter.homes_per_acre));
   await expect(page.getByTestId("hpa-half-five")).toHaveText(one(t.five_places.half.homes_per_acre));

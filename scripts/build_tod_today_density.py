@@ -65,7 +65,7 @@ INDUSTRIAL = {"bellevue_belred_2009"}
 WI_PLACES = {  # Wisconsin rail/rapid stops grouped by operating agency
     "Milwaukee (BRT and streetcar)": ["Milwaukee County", "City of Milwaukee"],
     "Madison (BRT)": ["City of Madison"],
-    "Kenosha (streetcar)": ["City of Kenosha"],
+    "Kenosha (streetcar and Metra)": ["City of Kenosha", "Northeast Illinois Regional Commuter Railroad Corporation"],   # Metra: stops located in WI (2026-12-14)
 }
 
 

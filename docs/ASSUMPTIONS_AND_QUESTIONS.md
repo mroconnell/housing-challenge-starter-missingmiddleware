@@ -989,6 +989,32 @@ The tool's "benchmark group" label for places with Madison-type rules is to be r
 
 Held-out RMS 0.130 → 0.136; the audit agreed that is no reason to keep a counting error. Washington's partial law year was also tested in the same round and left unchanged (round 4 results).
 
+## AQ-082 TOD: Madison Metro's GTFS used read-only (updates AQ-045 and question 24)
+
+**Status:** Adopted (owner Ryan, 2026-12-14). **Related:** AQ-045, office-hours question 24, [docs/tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md](tod/RAPID_BUS_STANDARD_PLAN_2026-12-14.md) (amendments 1 and 2).
+
+**Owner's ruling:** 21:48 UTC, "we are promoting public transportation. - I think we can do read only use"; 21:49 UTC, "yes", answering "Should I fetch Madison's timetable file for read-only use?".
+
+**Licence re-read on 2026-12-14** (http://transitdata.cityofmadison.com/MetroTransitDataTermsOfUse.pdf; 2 pages, 387,524 bytes; title "Transit Data Developer License Agreement and Terms of Use"). Its clauses, in summary, with short quotes:
+- **Grant:** "non-exclusive, non-transferable, limited and revocable rights to use, reproduce, and redistribute the Data".
+- **Terms of Use:** downloading or using the Data means agreeing to the terms.
+- **Limited License:** uses must assist riders or be "in furtherance of promoting public transportation".
+- **Ownership of Data:** all rights stay with the City. "Data" includes data "derived from" what the City sends.
+- **Identification of Data:** a credit line is optional. If used, it reads "Data provided under license granted by City of Madison, WI, Metro Transit."
+- **Disclaimer of Warranties / No Guarantee of Availability:** "as is"; the user bears the risk.
+- **Indemnification; Limitation on Liability:** the user indemnifies the City; the City is not liable.
+- **Severability; Applicable Law and Forum:** Wisconsin law and courts.
+- **Entire Agreement; No Waiver; Third Party Beneficiaries:** standard terms.
+- **Termination:** the City "reserves the right to modify, terminate or revoke this Agreement at any time."
+
+**What we do:**
+- `scripts/fetch_tod_transit.py --only madison_gtfs` fetches `mmt_gtfs.zip` at run time into `data/raw/tod_transit/gtfs/50005_madison.zip` (git-ignored), with its own manifest entry.
+- The feed is used read-only, for Route A's served stops and headways in the national BRT tier (a proposal tier).
+- No copy of the feed and no stop list derived from it is committed or published. Per-stop served-by flags stay in `data/processed/`. Only counts are published.
+- We give the optional credit line wherever those counts appear.
+
+**Still open:** the derived-data ownership clause, and revocation at any time. If the City revokes the licence, the counts are dropped and rebuilt without the feed.
+
 ## AQ-075 TOD: upper line back to the average scaled to a 15% district; the 2×2 readings become what-ifs
 
 **Status:** Adopted. **Added:** 2026-11-03. **Owner decision:** "good catch - yes to all three" (2026-11-03 11:52), after the pre-trend check on the 2×2 (T2b-PT) failed. Recorded in [CAUSAL_FRAMEWORK_PLAN.md](tod/CAUSAL_FRAMEWORK_PLAN.md) ("Owner decision, 2026-11-03 11:52") before the rebuild. **Related:** AQ-072 (upper replaced; lower and central unchanged), AQ-071 (the law, option D, unchanged). (AQ-073 and AQ-074 are parking entries.)
@@ -1180,6 +1206,8 @@ Kept here so the owner can take them to mentor office hours or the Administrator
     - Should we instead avoid the file, or ask the City for written permission?
 
     Until we have an answer, we do not use the file (AQ-045).
+
+    **Update 2026-12-14 (AQ-082):** the owner ruled read-only use acceptable ("we are promoting public transportation. - I think we can do read only use"; "yes"). The feed is fetched at run time and never committed. Only counts are published.
 25. **Federal National Transit Map as the stop source.** The U.S. DOT National Transit Map (BTS NTAD stops and routes, CC BY 3.0) compiles each agency's GTFS stops and route shapes. Is it acceptable to use it as the single, consistent stop source for every city, including Madison? Or do the original agency licences (such as Madison's derived-data clause) still apply to data taken from it? (AQ-045)
 
 **Parking and TOD (shared)**
@@ -1294,3 +1322,4 @@ All entries below were added on 2026-10-23 and remain **Open**.
 | 2026-11-05 | AQ-079 | Parking lines on the corrected 74-place sample (owner "yes", 23:16 UTC, message cmsg_01C3Z6G8h32D4UwCcjcGMM7qDFBUh6wyE3prmVMht1fLog, answering "Should we apply it?"): Canandaigua on the Town's permit series, Seabrook and Maumee removed (owner 15:50/15:54 UTC). Low end of the evidence −15,234 → −15,380 (measured average −1.14 → −1.15 permits per 1,000 existing homes a year); high end +19,818 → +19,649 (placebo-spread upper +1.49 → +1.47); central 0 and the median line (−1,557) unchanged. Commit f93b35cd; bundle parking-cc221ae2a0. |
 | 2026-11-11 | AQ-080 | TOD timing: the yearly split of every line and of the 90% range follows the build-up measured across the same 11 district places behind the range (place-equal yearly effects 25.6 / −5.2 / 85.9 / 42.3 / 19.1 extra homes per 100 lot acres a year in years 1–5, `reference/tod_first_year_check.csv`), i.e. shares 15.3% / −3.1% / 51.2% / 25.2% / 11.4% for 2027–2031, instead of the New York rezonings' build-up (9.8% / 9.3% / 26.4% / 47.9% / 6.6%). Owner "yeah", 2026-11-11 00:07. Year 2's small negative is used as measured (no zero floor). Five-year totals unchanged (range 3,922 to 16,335; side lines 10,028 / 3,958 / 12,521 / 13,451 / 5,624). New York timing kept as a What-if; the smoothed-2031 What-if stays. Peak year moves from 2030 to 2029. |
 | 2026-11-12 | AQ-081 | Parking reform taken off the tool (owner, 21:57:25 UTC, "Let’s take parking reform off the tool"; 21:58:35 UTC, "I like the idea of A so preserve a copy somewhere. But B for now"). Option B: no parking tab, intro row or "TOD and parking together" screen. Option A, a "studied, not modelled" page, is kept as a draft at docs/parking/PARKING_STUDIED_NOT_MODELLED.md. The tool with parking is preserved at git tag parking-ui-before-removal-2026-11-12. Reason: every parking test reads "we can't tell" (74 repeals; small projects; dose pooling of 98 places; trait models). The tool keeps three benchmark reforms (ADUs, middle housing, TOD). The shell edits are made by the TOD thread. Parking results stay in the docs for the record. |
+| 2026-12-14 | AQ-082 | TOD: Madison Metro GTFS used read-only (owner 21:48 "we are promoting public transportation. - I think we can do read only use"; 21:49 "yes"); licence re-read 2026-12-14; fetched at run time, no copy or derived stop list committed, counts only (updates AQ-045, question 24) |

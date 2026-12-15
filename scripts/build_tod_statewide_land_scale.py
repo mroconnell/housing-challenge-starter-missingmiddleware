@@ -14,7 +14,10 @@ EPSG:3071; every outline counts (public land too, as in A). Stops: reference/tod
 into stations as A does (75 m buffers); in-city and outside stations merged separately so A's stations stay exact.
 No team-coded zoning table is read. Nothing is fetched.
 
-    uv run --all-extras python scripts/build_tod_statewide_land_scale.py
+    uv run --all-extras python scripts/build_tod_statewide_land_scale.py [--tag NAME]
+
+--tag NAME writes the lot table as wi_lots_statewide_quarter_NAME.parquet (a new file; none is overwritten). Since the
+stop layer fix of 2026-12-14 (stops located in Wisconsin, any agency) the tool's table is built with --tag wi_location.
 
 Writes data/processed/tod_station_area/wi_lots_statewide_quarter.parquet (new file; lot rows, local only) and
 reference/tod_statewide_land_scale.csv (place rows and a statewide row; no parcel ids).
@@ -103,6 +106,13 @@ def other_lots() -> pd.DataFrame:
 
 
 def main() -> None:
+    import argparse
+    global OUT_LOTS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="")
+    tag = ap.parse_args().tag
+    if tag:
+        OUT_LOTS = OUT_LOTS.with_name(f"{OUT_LOTS.stem}_{tag}.parquet")
     st, so, raw = station_sets()
     C = city_lots()
     O = other_lots()

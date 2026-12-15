@@ -169,8 +169,12 @@ class TestCompliance(unittest.TestCase):
     def test_madison_gtfs_never_referenced(self):
         import fetch_tod_transit as fetch
         self.assertNotIn(T.MADISON_NTD_ID, fetch.GTFS_FEEDS)
-        for p in (ROOT / "scripts" / "fetch_tod_transit.py", ROOT / "scripts" / "build_tod_stops.py",
-                  ROOT / "missing_middleware" / "tod" / "transit.py"):
+        # Since 2026-12-14 (AQ-082, owner: read-only use) the fetch script may fetch Madison's feed, but only through
+        # its own --only madison_gtfs step, outside the default run; the tool's stop builder and helpers never read it.
+        self.assertIn("cityofmadison", fetch.MADISON_GTFS)
+        src = (ROOT / "scripts" / "fetch_tod_transit.py").read_text().lower()
+        self.assertEqual(src.count("transitdata.cityofmadison.com/gtfs"), 1)  # the MADISON_GTFS constant only
+        for p in (ROOT / "scripts" / "build_tod_stops.py", ROOT / "missing_middleware" / "tod" / "transit.py"):
             text = p.read_text().lower()
             for marker in self.MADISON_GTFS_MARKERS:
                 with self.subTest(file=p.name, marker=marker):

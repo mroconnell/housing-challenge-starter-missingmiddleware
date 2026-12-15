@@ -468,8 +468,8 @@ muni:5503163975,Poplar village,Douglas County,258,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,
 muni:5503174575,Solon Springs village,Douglas County,402,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5503174600,Solon Springs town,Douglas County,671,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5503178275,Summit town,Douglas County,571,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5503178650,Superior city,Douglas County,12593,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5503178660,Superior village,Douglas County,327,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5503178650,Superior city,Douglas County,12593,0,0,0,0,0,11854,0,0.0,0.0,0.0,0.0,0.0,0.9413,0.0
+muni:5503178660,Superior village,Douglas County,327,0,0,0,0,0,170,0,0.0,0.0,0.0,0.0,0.0,0.5199,0.0
 muni:5503178675,Superior town,Douglas County,952,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5503183512,Wascott town,Douglas County,1224,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5503309050,Boyceville village,Dunn County,494,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -796,7 +796,7 @@ muni:5505788525,Wonewoc town,Juneau County,284,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0
 muni:5505909635,Brighton town,Kenosha County,602,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5505909800,Bristol village,Kenosha County,2199,0,0,0,0,0,3,0,0.0,0.0,0.0,0.0,0.0,0.0014,0.0
 muni:5505928675,Genoa City village,Kenosha County,1,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5505939225,Kenosha city,Kenosha County,41663,3776,3776,3776,3776,3776,39942,3776,0.0906,0.0906,0.0906,0.0906,0.0906,0.9587,0.0906
+muni:5505939225,Kenosha city,Kenosha County,41663,3839,3839,3839,3839,3839,39942,3839,0.0921,0.0921,0.0921,0.0921,0.0921,0.9587,0.0921
 muni:5505960975,Paddock Lake village,Kenosha County,1293,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5505961175,Paris town,Kenosha County,573,0,0,0,0,0,2,0,0.0,0.0,0.0,0.0,0.0,0.0035,0.0
 muni:5505963300,Pleasant Prairie village,Kenosha County,9008,0,0,0,0,0,2814,0,0.0,0.0,0.0,0.0,0.0,0.3124,0.0
@@ -1493,14 +1493,14 @@ muni:5511185625,Westfield town,Sauk County,227,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0
 muni:5511187775,Winfield town,Sauk County,372,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511188150,Wisconsin Dells city,Sauk County,167,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511188775,Woodland town,Sauk County,415,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5511305200,Bass Lake town,Sawyer County,2028,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5511305200,Bass Lake town,Sawyer County,2028,0,0,0,0,0,55,0,0.0,0.0,0.0,0.0,0.0,0.0271,0.0
 muni:5511317225,Couderay village,Sawyer County,50,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5511317250,Couderay town,Sawyer County,261,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5511317250,Couderay town,Sawyer County,261,0,0,0,0,0,62,0,0.0,0.0,0.0,0.0,0.0,0.2375,0.0
 muni:5511320825,Draper town,Sawyer County,487,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511322625,Edgewater town,Sawyer County,739,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511324700,Exeland village,Sawyer County,116,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511333450,Hayward city,Sawyer County,1273,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-muni:5511333475,Hayward town,Sawyer County,2284,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+muni:5511333475,Hayward town,Sawyer County,2284,0,0,0,0,0,4,0,0.0,0.0,0.0,0.0,0.0,0.0018,0.0
 muni:5511336450,Hunter town,Sawyer County,1085,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511343400,Lenroot town,Sawyer County,1130,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 muni:5511350300,Meadowbrook town,Sawyer County,113,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

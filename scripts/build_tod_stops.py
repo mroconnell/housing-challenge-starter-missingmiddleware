@@ -9,6 +9,17 @@ In:  data/raw/tod_transit/ (NTM layers, GTFS feeds, manifest.json)
 Out: reference/tod_stops.csv, reference/tod_near_stop_homes_by_muni.csv, reference/tod_definition_summary.csv
 
 Method and definitions: docs/tod/TRANSIT_PIPELINE.md and docs/tod/MAJOR_TRANSIT_STOP.md.
+
+Stops in Wisconsin (owner Ryan, 2026-12-14: "we should be basing it on stops in WI jurisdictions" and "use the
+national transit data for identifying stops geographically located in WI"; plan section "Stop layer fix" in
+docs/tod/STATEWIDE_LAND_SCALE_PLAN_2026-12-14.md):
+- the stops are every NTM boarding stop located in Wisconsin (within 100 m of a 2024 county subdivision, the
+  shoreline-clipped Census file), whatever the agency's home state: the WI agencies' layer plus the NTM stops and
+  routes fetched by location (fetch_tod_transit.py --only ntm_wi_location). Stops of WI agencies outside Wisconsin
+  drop out.
+- rail and rapid are judged by the same rule as before (transit.is_rapid on the agency's NTM route lines, within 30 m);
+  Amtrak stays excluded.
+- location_type "Null" (the NTM's text for a missing value) counts as blank, a boarding point, as GTFS defines it.
 """
 from __future__ import annotations
 
@@ -49,24 +60,38 @@ DEFINITIONS = [  # key, description, rapid radius, bus radius, bus threshold (No
 ]
 
 
+WI_EDGE_M = 100.0       # a stop within this distance of a WI county subdivision is in Wisconsin
+LOC = {"stops": D / "ntm" / "wi_location_stops.json", "agencies": D / "ntm" / "wi_location_agencies.json",
+       "routes": D / "ntm" / "wi_location_routes.geojson"}
+
+
 def load_ntm():
     """Agency names, boarding stops and route rows. routes['line'] holds each route's line feature in EPSG:3071."""
     agencies = pd.DataFrame(json.loads((D / "ntm" / "agencies.json").read_text()))
+    agencies = pd.concat([agencies, pd.DataFrame(json.loads(LOC["agencies"].read_text()))], ignore_index=True)
     names = {}
     for _, a in agencies.iterrows():
         for k in ("NTD_ID", "NTAD_NTD_ID"):
             if a.get(k):
                 names[str(a[k])] = a["Agency_Name"]
     excluded = {i for i, n in names.items() if T.is_excluded_agency(n)}
-    stops = pd.DataFrame(json.loads((D / "ntm" / "stops.json").read_text()))
-    # Boarding points only: location_type 0 or blank (stations, entrances and 'Null' rows dropped).
+    stops = pd.concat([pd.DataFrame(json.loads((D / "ntm" / "stops.json").read_text())),
+                       pd.DataFrame(json.loads(LOC["stops"].read_text()))], ignore_index=True)
+    stops["ntd_id"] = stops["ntd_id"].astype(str)
+    stops = stops.drop_duplicates(subset=["ntd_id", "stop_id"])   # the two NTM files share no stop today (checked 2026-12-14)
+    # Boarding points only: location_type 0, blank or 'Null' (stations and entrances dropped).
     lt = stops["location_type"].fillna("").astype(str).str.strip()
-    stops = stops[lt.isin(["0", ""]) & ~stops["ntd_id"].isin(excluded)].copy()
-    rl = G.read_geojson(D / "ntm" / "routes.geojson").to_crs(CRS_M)
-    routes = rl.attrs.copy()
-    lines = np.empty(len(rl.polys), dtype=object)
-    lines[:] = rl.polys
-    routes["line"] = lines
+    stops = stops[lt.isin(["0", "", "Null"]) & ~stops["ntd_id"].isin(excluded)].copy()
+    parts = []
+    for f in (D / "ntm" / "routes.geojson", LOC["routes"]):
+        rl = G.read_geojson(f).to_crs(CRS_M)
+        r = rl.attrs.copy()
+        lines = np.empty(len(rl.polys), dtype=object)
+        lines[:] = rl.polys
+        r["line"] = lines
+        parts.append(r)
+    routes = pd.concat(parts, ignore_index=True)
+    routes["ntd_id"] = routes["ntd_id"].astype(str)
     routes = routes[~routes["ntd_id"].isin(excluded) & routes["line"].map(bool)].copy()
     for c in ("route_short_name", "route_long_name", "route_desc", "route_type"):
         routes[c] = routes[c].fillna("").astype(str).str.strip()
@@ -115,6 +140,12 @@ def main() -> None:
 
     sg = stops.reset_index(drop=True)
     sp = np.c_[G.transform(sg.stop_lon.astype(float).values, sg.stop_lat.astype(float).values, 4326, CRS_M)]
+    # stops located in Wisconsin only, whatever the agency's home state (owner 2026-12-14)
+    inwi = X.nearest_polygon(sp[:, 0], sp[:, 1], G.read_shapefile(COUSUB).to_crs(CRS_M).polys)[1] <= WI_EDGE_M
+    print("stops outside Wisconsin dropped:", pd.Series(sg.ntd_id[~inwi].map(names)).value_counts().to_dict())
+    print("stops in Wisconsin by agency outside the WI table:",
+          pd.Series(sg.ntd_id[inwi & sg.ntd_id.isin(set(pd.DataFrame(json.loads(LOC["stops"].read_text())).ntd_id.astype(str))).values].map(names)).value_counts().to_dict())
+    sg, sp = sg[inwi].reset_index(drop=True), sp[inwi]
     sa = sg["ntd_id"].values
     rlines = list(routes["line"])
 
