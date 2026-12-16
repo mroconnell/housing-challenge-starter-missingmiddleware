@@ -123,6 +123,18 @@ test("middle Why: In and out of the model lists 7 in and 7 out from evidence_sco
   await expect(page.locator("main")).not.toContainText(/85 of 100/);
 });
 
+test("middle Where: every geography adds up to the statewide range; the per-home view says it is flat (Ryan 2026-12-16)", async ({ page }) => {
+  await page.goto("#/middle/where");
+  for (const g of ["counties", "munis", "assembly", "senate"]) {
+    await page.locator(`input[name="geo"][value="${g}"]`).check();
+    await expect(page.getByTestId("reconcile")).toContainText("Checked:");
+    await expect(page.getByTestId("reconcile")).toContainText("−482 to 4,515");
+  }
+  await expect(page.getByTestId("rate-note")).toBeHidden();
+  await page.locator('input[name="measure"][value="rate"]').check();
+  await expect(page.getByTestId("rate-note")).toBeVisible();
+});
+
 test("middle Brief: the proposal box, the bundle's range in the effect, and every citation points at a listed source (Ryan 2026-12-16)", async ({ page }) => {
   const s = await statewide(page);
   await page.goto("#/middle/brief");

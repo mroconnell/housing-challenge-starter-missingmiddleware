@@ -1,7 +1,7 @@
 // The middle housing reform (2–6 homes per lot): screens over the bundle written by scripts/build_middle_bundle.py.
 // The browser only selects, sums and formats bundle values.
 import { ALL_HOUSING_BASELINE_2027_2031, num, rangeCardHTML, sideLinesHTML, type Range90, type SideLine } from "../../range";
-import { esc, int } from "../../format";
+import { esc } from "../../format";
 import { loadWiHomes, renderSummary, type SummaryInput, type WiHomes } from "../../summary";
 import { inOutCardHTML } from "../../inout";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
@@ -9,6 +9,7 @@ import { twoTestsHTML, type Check } from "../../checks";
 import type { MountedReform, ReformEntry, ReformModule, Route, ShellEnv } from "../types";
 import { assumptionLine, yearLabel } from "../../years";
 import { renderMiddleBrief } from "./brief";
+import { leaveMiddleWhere, renderMiddleWhere, type WhereData } from "./where";
 
 /** The modeled law, shown on Why and in the Summary's policy box. */
 /** "The policy" on the middle housing Summary: the owner's text, word for word (2026-11-11 20:23). */
@@ -36,16 +37,16 @@ interface Area extends Range { area_id: string; name: string; sf_homes: number }
 interface HowSure { bars: { id: string; label: string; chart?: string; central?: number; low?: number; high?: number; note?: string }[]; notes: string[]; checks?: Check[] }
 interface Why { evidence: { label: string; url: string }[]; cannot_tell: string[] }
 interface Manifest { run_id: string; outcome: { short: string; rate_units: string }; dates: { last_observed_year: number }; repo_url: string }
-export interface MiddleBundle { manifest: Manifest; statewide: Statewide; areas: Area[]; howsure: HowSure; why: Why; homes: WiHomes }
+export interface MiddleBundle { manifest: Manifest; statewide: Statewide; areas: Area[]; howsure: HowSure; why: Why; where: WhereData; homes: WiHomes }
 
 async function load(entry: ReformEntry): Promise<MiddleBundle> {
   const root = `${import.meta.env.BASE_URL}${entry.bundle_root}`;
   const get = async (p: string) => { const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
   const { run_id } = await get(`${root}latest.json`);
   const dir = `${root}${run_id}/`;
-  const [[manifest, statewide, areas, howsure, why], homes] = await Promise.all([Promise.all(
-    ["manifest", "statewide", "areas", "howsure", "why"].map((f) => get(`${dir}${f}.json`))), loadWiHomes()]);
-  return { manifest, statewide, areas, howsure, why, homes };
+  const [[manifest, statewide, areas, howsure, why, where], homes] = await Promise.all([Promise.all(
+    ["manifest", "statewide", "areas", "howsure", "why", "where"].map((f) => get(`${dir}${f}.json`))), loadWiHomes()]);
+  return { manifest, statewide, areas, howsure, why, where, homes };
 }
 
 // ---- helpers ----------------------------------------------------------------------------------
@@ -124,16 +125,11 @@ function details(b: MiddleBundle): string {
   <section class="card" aria-labelledby="h-mid-side"><h3 id="h-mid-side">Comparison scenarios</h3>${sideLinesHTML(chartLines, "extra homes, Years 1–5", "side-lines", "All but the last are drawn on the Summary chart; the all-building-sizes scenario is far above its scale. None changes the projected range.")}</section>`;
 }
 
+/** Where: the ADU-style map and table (Ryan, 2026-12-16); see ./where.ts. Lines are the projected range by year
+ *  (measured slow start) and the four-state result. */
 function where(b: MiddleBundle, main: HTMLElement): void {
-  const top = [...b.areas].sort((a, c) => c.sf_homes - a.sf_homes).slice(0, 25);
-  main.innerHTML = `
-  <h1>Where the extra homes would be</h1>
-  <p class="lede">Every place gets the same measured rate per single-family home, so each place's range is the statewide projected range times its share of Wisconsin's single-family homes. Nothing here is measured place by place.</p>
-  <section class="card"><h2>25 places with the most single-family homes</h2><div class="table-wrap"><table class="data">
-    <caption class="sr-only">Extra 2–4 unit homes, Years 1–5, projected range, by place</caption>
-    <thead><tr><th scope="col">Place</th><th scope="col" class="num">Single-family homes</th><th scope="col" class="num">Low end</th><th scope="col" class="num">High end</th></tr></thead>
-    <tbody>${top.map((a) => `<tr><th scope="row">${esc(a.name)}</th><td class="num">${int(a.sf_homes)}</td><td class="num">${num(a.lower)}</td><td class="num">${num(a.upper)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small muted">${b.areas.length.toLocaleString("en-US")} places in all. Single-family homes from ACS 2020–2024 (detached and attached).</p></section>`;
+  const R = b.statewide.range90;
+  renderMiddleWhere(b.where, { low: R.years.map((y) => y.low), high: R.years.map((y) => y.high), central: b.statewide.core.by_year.map((y) => y.central) }, main);
 }
 
 /** Middle housing's what-ifs split for How sure's two charts (docs/shared/HOWSURE_TORNADO_CLASSIFICATION.md). The
@@ -210,7 +206,9 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
       <p class="muted">Run <code>${esc(m.run_id)}</code> · <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p>`,
     extra: "",
     bind() { /* nothing to bind */ },
+    leave: () => leaveMiddleWhere(),
     render(path: string, params: URLSearchParams, main: HTMLElement) {
+      if (!path.startsWith("/where")) leaveMiddleWhere();
       if (path.startsWith("/where")) where(b, main);
       else if (path.startsWith("/how-sure")) howSure(b, main);
       else if (path.startsWith("/why")) why(b, main);

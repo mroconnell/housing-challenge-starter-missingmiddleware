@@ -1,5 +1,5 @@
 {
- "run_id": "middle-36ac654829",
+ "run_id": "middle-71c6faa8df",
  "scenario_id": "middle",
  "title": "Middle housing (2–6 homes per lot)",
  "outcome": {
@@ -31,7 +31,7 @@
  "inputs": [
   {
    "path": "scripts/build_middle_bundle.py",
-   "sha256": "20f115d75878e5c5c6f16fb3e9cac375bab958ed27d70f5d668301a2c8d44e28"
+   "sha256": "254d2b87f4f8fd14c4b49e49c6f0e0439a86a0ed51fcd52253ce00571c06a978"
   },
   {
    "path": "scripts/run_middle_wisconsin.py",
@@ -76,6 +76,18 @@
   {
    "path": "reference/middle_holdout_range.csv",
    "sha256": "8add5d6f5b0c7ae42f96a81be7da1ce411c116f79b9e322450a60971c7b3a97f"
+  },
+  {
+   "path": "reference/adu_model_district_crosswalk.csv",
+   "sha256": "2c43181a579645ac7925f6d96961afa5a234ba11d58975779340d2dc408dc7a8"
+  },
+  {
+   "path": "reference/housing_baseline_by_area.csv",
+   "sha256": "0dca14b84ebea16a7d7b767fbd68398d194fd94998ea0cb8a54a95adbd01fb5b"
+  },
+  {
+   "path": "reference/parking_model_by_county.csv",
+   "sha256": "0016b653f8694869911fc773f9a01a68a95949e93321e196f0223ae57ac5ecb5"
   }
  ],
  "baseline_version": "all-housing baseline v6",
@@ -83,6 +95,7 @@
   "statewide.json",
   "areas.json",
   "howsure.json",
-  "why.json"
+  "why.json",
+  "where.json"
  ]
 }

@@ -31,6 +31,7 @@ INPUTS = [
     "reference/middle_model_stronger_band.csv", "reference/middle_model_by_area.csv",
     "reference/middle_test1_summary.csv", "reference/housing_baseline_statewide_by_year.csv",
     "reference/middle_in_out.csv", "reference/middle_test1_states.csv", "reference/middle_holdout_check.csv", "reference/middle_holdout_range.csv",
+    "reference/adu_model_district_crosswalk.csv", "reference/housing_baseline_by_area.csv", "reference/parking_model_by_county.csv",
 ]
 
 
@@ -44,6 +45,57 @@ def whole(v) -> int:
 
 def doc(path: str, label: str) -> dict:
     return {"label": label, "url": DOC + path}
+
+
+def build_where(areas: pd.DataFrame) -> dict:
+    """Where map (Ryan, 2026-12-16): every area's share of Wisconsin's single-family homes, its current-law homes in
+    2-4 unit buildings (shared baseline v6, by area), and the same for counties and legislative districts. The browser
+    multiplies each share by the statewide lines, because the model spreads the law's addition by single-family homes
+    at the same rate everywhere. Districts reuse the ADU block crosswalk (2020 census blocks, 2024 districts)."""
+    homes_total = float(areas["homes"].sum())
+    hb = pd.read_csv(REF / "housing_baseline_by_area.csv")
+    hb = hb[hb["structure_type"].isin(["2units", "3_4units"])].groupby("area_id").agg(
+        base=("annual_central", "sum"), county_id=("county_id", "first"))
+    cn = pd.read_csv(REF / "parking_model_by_county.csv", dtype={"county_id": str}).set_index("county_id")["county_name"]
+    a = areas[["area_id", "name", "homes"]].copy()
+    a["county_id"] = a["area_id"].map(hb["county_id"]).astype("Int64").astype(str)
+    a["base"] = a["area_id"].map(hb["base"]).fillna(0.0)
+    a["county"] = a["county_id"].map(cn)
+    assert a["county"].notna().all(), "every area needs a county"
+    dup = a["name"].duplicated(keep=False)
+    a.loc[dup, "name"] = a.loc[dup, "name"] + " (" + a.loc[dup, "county"] + ")"
+    r2 = lambda v: round(float(v), 3)
+    munis = [{"id": x.area_id, "name": x.name, "county": x.county, "homes": int(x.homes), "base": r2(x.base)}
+             for x in a.itertuples()]
+    cg = a.groupby(["county_id", "county"], as_index=False).agg(homes=("homes", "sum"), base=("base", "sum"), n=("area_id", "size"))
+    counties = [{"id": x.county_id, "name": x.county, "homes": int(x.homes), "base": r2(x.base), "n_areas": int(x.n)}
+                for x in cg.sort_values("county").itertuples()]
+    cw = pd.read_csv(REF / "adu_model_district_crosswalk.csv", dtype={"assembly_district": str, "senate_district": str})
+    j = cw[["area_id", "assembly_district", "senate_district", "share"]].merge(a[["area_id", "name", "homes", "base"]], on="area_id")
+    j["h"] = j["homes"] * j["share"]
+    j["b"] = j["base"] * j["share"]
+    placed = float(j["h"].sum())
+    assert abs(placed - homes_total) < 0.5, f"districts place {placed} of {homes_total} single-family homes"
+    def level(col: str, prefix: str, label: str) -> list:
+        out = []
+        for d, g in j.groupby(col):
+            top = g.sort_values("h", ascending=False).head(5)
+            out.append({"id": f"{prefix}{d}", "name": f"{label} {d}", "homes": round(float(g["h"].sum()), 1), "base": r2(g["b"].sum()),
+                        "n_areas": int(g["area_id"].nunique()),
+                        "places": [{"name": t.name, "homes": round(float(t.h), 1), "share_of_place": round(float(t.share), 3)} for t in top.itertuples()],
+                        **({"assembly": sorted(g["assembly_district"].unique().tolist(), key=int)} if prefix == "sen:" else {})})
+        return sorted(out, key=lambda r: int(r["id"].split(":")[1]))
+    return {
+        "homes_total": int(homes_total), "base_total": r2(a["base"].sum()),
+        "counties": counties, "munis": munis,
+        "assembly": level("assembly_district", "asm:", "Assembly District"),
+        "senate": level("senate_district", "sen:", "Senate District"),
+        "district_method": ("Each city, village and town is split across the districts it touches in proportion to its "
+                            "single-family homes in each one, placed with 2020 census blocks (the same split as the ADU "
+                            "scenario). Senate districts are the sum of their three Assembly districts. Boundaries: the "
+                            "2024 legislative districts (2023 Wisconsin Act 94), Legislative Technology Services Bureau."),
+        "baseline_note": "Current-law homes in 2–4 unit buildings, from the shared baseline v6 (each place's 2023–2025 permits).",
+    }
 
 
 def build() -> Path:
@@ -261,13 +313,13 @@ def build() -> Path:
                 "vintages": {"census_permits": "2012–2025", "acs": "2020–2024", "baseline": BASELINE_VERSION},
                 "validation": {"core_five_year_central": core["central"]},
                 "repo_url": REPO_URL, "inputs": inputs, "baseline_version": BASELINE_VERSION,
-                "files": ["statewide.json", "areas.json", "howsure.json", "why.json"]}
+                "files": ["statewide.json", "areas.json", "howsure.json", "why.json", "where.json"]}
     if OUT_ROOT.exists():
         shutil.rmtree(OUT_ROOT)
     out = OUT_ROOT / run_id
     out.mkdir(parents=True)
     for name, obj in (("manifest.json", manifest), ("statewide.json", statewide), ("areas.json", area_rows),
-                      ("howsure.json", howsure), ("why.json", why)):
+                      ("howsure.json", howsure), ("why.json", why), ("where.json", build_where(areas))):
         (out / name).write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
     (OUT_ROOT / "latest.json").write_text(json.dumps({"run_id": run_id}) + "\n")
     return out
