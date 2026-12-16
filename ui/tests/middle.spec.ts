@@ -134,3 +134,17 @@ test("middle Where: every geography adds up to the statewide range; the per-home
   await page.locator('input[name="measure"][value="rate"]').check();
   await expect(page.getByTestId("rate-note")).toBeVisible();
 });
+
+test("middle Brief: the proposal box, the bundle's range in the effect, and every citation points at a listed source (Ryan 2026-12-16)", async ({ page }) => {
+  const s = await statewide(page);
+  await page.goto("#/middle/brief");
+  await expect(page.getByTestId("brief-headline")).toHaveText("Statewide middle housing law");
+  await expect(page.getByTestId("brief-effect")).toContainText(`${num(s.range90.low)} to ${num(s.range90.high)} extra homes in 2–4 unit buildings`);
+  const n = await page.getByTestId("brief-sources").locator("li").count();
+  expect(n).toBeGreaterThan(10);
+  for (const href of await page.locator("sup.cite a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) {
+    const k = Number(href.replace("#brief-src-", ""));
+    expect(k).toBeGreaterThanOrEqual(1);
+    expect(k).toBeLessThanOrEqual(n);
+  }
+});

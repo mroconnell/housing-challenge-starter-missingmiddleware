@@ -249,8 +249,9 @@ test("Wisconsin today shows only the baseline with no reform, how it is built, a
   await expect(page.getByTestId("wt-part-middle")).toContainText("8,422");
   await expect(page.getByTestId("wt-part-tod")).toContainText("61");
   await expect(page.getByTestId("wt-part-adu")).toContainText("793");
-  await expect(page.getByTestId("wt-part-adu")).toContainText("Shown only to illustrate");
-  await expect(page.getByTestId("wt-adu-note")).toContainText("not part of the modeled baseline");
+  await expect(page.getByTestId("wt-part-adu")).toContainText("Not modeled");
+  await expect(page.getByTestId("wt-adu-note")).toContainText("includes no estimate of ADU permits under current law");
+  await expect(page.getByTestId("wt-adu-context")).toContainText("for context only");
   for (const href of ["#/summary", "#/middle/summary", "#/tod/summary"]) await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
   // one h1; each reform's own heading sits under its section heading
   const hs = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6")].map((h) => Number(h.tagName[1])));

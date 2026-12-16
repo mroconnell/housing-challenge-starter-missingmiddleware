@@ -63,7 +63,7 @@ class TestIntroSources(unittest.TestCase):
         S = ROOT / "ui" / "src"
         calls = {
             "adu": (S / "screens" / "brief.ts", 'estimateCardHTML("adu", s.range90,'),
-            "middle": (S / "scenarios" / "middle" / "index.ts", 'estimateCardHTML("middle", { low: c.lower, high: c.upper }, unit)'),
+            "middle": (S / "scenarios" / "middle" / "brief.ts", 'estimateCardHTML("middle", R,'),   # the Brief moved to brief.ts (2026-12-16); R is read from the bundle
             "tod": (S / "scenarios" / "tod" / "screens.ts", 'estimateCardHTML("tod", s.range90,'),
             "parking": (S / "scenarios" / "parking" / "index.ts", 'estimateCardHTML("parking", R,'),
         }
