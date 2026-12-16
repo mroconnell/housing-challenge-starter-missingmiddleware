@@ -9,11 +9,11 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 const REFORMS = [
   { id: "adu", pre: "", done: ["Summary", "Where", "How sure", "Brief"], soon: [] as string[] },
-  { id: "middle", pre: "/middle", done: ["Summary", "How sure"], soon: ["Where", "Brief"] },
+  { id: "middle", pre: "/middle", done: ["Summary", "Where", "How sure"], soon: ["Brief"] },
   { id: "tod", pre: "/tod", done: ["Summary", "Where", "How sure"], soon: ["Brief"] },
 ];
-const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/how-sure", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
-const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/adu/why", "#/middle/where", "#/middle/why", "#/middle/brief",
+const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/where", "#/middle/how-sure", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
+const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/adu/why", "#/middle/why", "#/middle/brief",
   "#/tod/why", "#/tod/pilot/milwaukee-connect-1", "#/tod/brief"];
 
 /** True when an in-page address opens a finished page (mirrors the owner's list above). */
@@ -24,7 +24,7 @@ function allowed(href: string): boolean {
   const m = full.match(/^\/(middle|tod|adu)(\/.*)?$/);
   const id = m ? m[1] : "adu", path = m ? (m[2] || "/") : full;
   if (path === "/" || /^\/(summary|how-sure|compare)(\/|$)/.test(path)) return true;
-  if (/^\/where(\/|$)/.test(path)) return id !== "middle";
+  if (/^\/where(\/|$)/.test(path)) return true;   // middle housing's Where finished 2026-12-16
   if (/^\/brief(\/|$)/.test(path)) return id === "adu";   // the ADU Brief, finished 2026-12-16
   if (/^\/(why|pilot)(\/|$)/.test(path)) return false;
   return true;   // an unknown screen falls back to the Summary
@@ -95,7 +95,7 @@ test("direct addresses of greyed pages show the coming-soon note with links to t
   await page.getByTestId("coming-soon-summary").click();
   await expect(page).toHaveURL(/#\/tod\/summary$/);
   await expect(page.getByTestId("summary")).toHaveAttribute("data-reform", "tod");
-  await page.goto("#/middle/where");
+  await page.goto("#/middle/brief");
   await page.getByTestId("coming-soon-intro").click();
   await expect(page.getByTestId("intro")).toBeVisible();
   // an old "/today" address lands on Wisconsin today (the baseline, finished 2026-12-16)
