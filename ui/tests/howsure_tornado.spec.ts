@@ -48,6 +48,16 @@ for (const c of CASES) {
       await expect(page.getByTestId("method-range")).toHaveText(/^[\d,]+ to [\d,]+$/);
       await expect(page.getByTestId("ow-diff").first()).toHaveText(/our main estimate: ([+−]?[\d,]+ \([+−]?[\d.]+%\)|low end)/);
     }
+    if (c.prefix === "tod") {
+      // the same method card and plain what-if labels with hover boxes as ADU (owner 2026-12-16)
+      await expect(page.locator("main h1")).toHaveText("How we got this range and how sure we are");
+      await expect(page.locator("main h1 + [data-testid=tod-method]")).toHaveCount(1);
+      await expect(page.getByTestId("method-range")).toHaveText(/^[\d,]+ to [\d,]+$/);
+      await expect(page.getByTestId("tod-method-table").locator("tbody tr")).toHaveCount(5);
+      expect(await inputs.getByTestId("tn-tip-label").count()).toBeGreaterThan(1);
+      expect(await other.getByTestId("ow-tip-label").count()).toBe(await other.locator(".vs-row").count());
+      for (const part of [page.getByTestId("tod-method"), card]) await expect(part).not.toContainText(/former (central|lower|strong)|Upper line|Lower line|AQ-0|Gate \d/);
+    }
     await expect(card.getByRole("heading", { name: "What moves the projected range: model inputs" })).toBeVisible();
     await expect(card.getByRole("heading", { name: "Other ways to estimate it" })).toBeVisible();
     // the pivot: its plain label and value
