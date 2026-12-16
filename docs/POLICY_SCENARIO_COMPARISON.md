@@ -48,7 +48,7 @@ Each result is a measured effect rate from places that passed the law, multiplie
 - *Mechanics.* In each place, we compare new homes permitted within ¼ mile of the rezoned stations with new homes near similar stations that were not rezoned, before and after the rezoning. The 11 places' average effect is about 34 extra homes per 100 lot acres per year. Wisconsin has about 770 lot acres within ¼ mile of qualifying stations: The Hop in Milwaukee, the Kenosha streetcar and Metra's Kenosha station. About 34 homes per 100 acres per year, times 770 acres, times 5 years, gives 1,318 extra homes. Milwaukee gets about two-thirds of them and Kenosha about one-third.
 - *Timing.* The homes follow the build-up measured in the studied places, slow at first and peaking in the middle years. Timing changes the yearly path, not the five-year total.
 - *Range.* We ran the same method on 10,000 placebo sets, in which stations that got no rezoning were treated as if rezoned. The spread of those placebo results sets the range, 493 to 2,157.
-- *Why it is small.* The effect per acre is large, but Wisconsin has few qualifying stations, and bus stops, including bus rapid transit, do not qualify.
+- *Why it is small.* The effect per acre is large, but Wisconsin has few qualifying stations. Expanding the methodology to bus rapid transit stops would significantly affect the results, and it is recommended for a future study.
 
 # Which Assumptions Matter Most
 
