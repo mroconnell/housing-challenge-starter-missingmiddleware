@@ -52,10 +52,11 @@ function partsHTML(p: Parts): string {
     <tbody>
     ${row("Homes in 2–4 unit buildings (middle housing reform)", int(sumOf(M.central) / 5), int(sumOf(M.central)), `${int(sumOf(M.low))} to ${int(sumOf(M.high))}`, "Yes. A fixed share of the baseline, from Census permit counts.", "middle")}
     ${row("New homes within ¼ mile of qualifying rail, streetcar and commuter rail stations (TOD reform)", int(p.tod.total / 5), int(p.tod.total), `${int(p.tod.low)} to ${int(p.tod.high)}`, "Yes. Each place's share of the baseline, by its share of homes near those stations.", "tod")}
-    ${p.adu ? row("ADU permits (ADU reform), side case", int(p.adu.baseline / 5), int(p.adu.baseline), "Not measured", "<strong>No. Shown only to illustrate.</strong>", "adu") : ""}
+    ${p.adu ? row("ADU permits (ADU reform), for context only", int(p.adu.baseline / 5), int(p.adu.baseline), "Not measured", "<strong>No. Not modeled.</strong>", "adu") : ""}
     </tbody></table></div>
-    ${p.adu ? `<p class="small" data-testid="wt-adu-note"><strong>About the ADU row.</strong> This number is not part of the modeled baseline or of any main result. It comes from ADU permits in 11 Wisconsin cities and villages and the ADU rules of 37 places, data the main numbers do not use. Census permit counts do not mark which permits are ADUs. We assume about 42% of today's ADUs are already counted in the baseline homes above. That share is a judgment call; in California it ranged from none to about half.</p>` : ""}
-    <p class="small muted">Sources: each reform's own data files (middle housing and TOD statewide figures; the ADU side case from the ADU sensitivity cases). Rows are rounded.</p>`;
+    ${p.adu ? `<p class="small" data-testid="wt-adu-note"><strong>About the ADU row.</strong> The CBPS does not identify ADUs separately, and Wisconsin keeps no statewide record of ADU permits at this time. CBPS sometimes captures fewer than half of ADUs permitted; the ones it does capture are likely included in the 'all homes' baseline above. However, internal conversion ADUs may be coded as renovations and be missed in CBPS figures. The model therefore includes no estimate of ADU permits under current law.</p>
+    <p class="small" data-testid="wt-adu-context">During development, we compiled an exploratory estimate from local permit records in 11 places (Madison, Milwaukee, Green Bay, Sun Prairie, Fitchburg, Verona, Waunakee, Howard, Kaukauna, Neenah and Watertown) and the ADU rules of 37 places. We report it here for context only. It is not part of the baseline, the projected range, or any other result in this tool.</p>` : ""}
+    <p class="small muted">Sources: each reform's own data files (middle housing and TOD statewide figures). Rows are rounded.</p>`;
 }
 
 /** Render the page. */
@@ -111,7 +112,7 @@ export function renderWisconsinToday(main: HTMLElement): void {
 
   <section class="card" aria-labelledby="wt-parts-h" data-testid="wt-parts">
     <h2 id="wt-parts-h">The parts of the baseline that each reform changes</h2>
-    <p>The ${int(f.central)} homes above are homes of every kind. Each reform adds to one kind. This table shows how many homes of that kind Wisconsin would permit over Years 1–5 under current law.</p>
+    <p>The ${int(f.central)} homes above are home permits of every kind measured in the Census Building Permits Survey (CBPS). For each reform scenario, we narrow our focus to one subset of permits. This table estimates how many homes of that kind Wisconsin would permit over Years 1–5 under current law.</p>
     <div id="wt-parts-body"><p class="muted small">Loading…</p></div>
   </section>
 
