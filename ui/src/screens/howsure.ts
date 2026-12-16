@@ -93,6 +93,29 @@ const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"])
  *  2026-12-16: "thematically unrelated and duplicative"). It stays in the sensitivity table below. */
 const ADU_OFF_CHARTS = new Set(["comparison-state-counts-and-coding-as-at"]);
 
+/** Out-year what-ifs (owner 2026-12-16): the engine's yearly additions are the full level times each year's ramp share,
+ *  so holding Years 4–5 at the Year 3 level, or letting Year 5 rise 6% above Year 4 as California's rate did, is
+ *  arithmetic on the central path's own yearly numbers. Ids are prefixed "outyear:" (not bundle cases). */
+export const ADU_OUTYEAR_EXPLAIN = {
+  hold: "In the main model the law reaches full strength in Year 4 and holds it. Here uptake stops rising after Year 3, so Years 4 and 5 stay at the Year 3 level.",
+  rise: "California's rate kept rising after Year 4. Here Year 5 is 6% above Year 4.",
+};
+export function aduOutYears(ctx: Ctx): { hold: number; rise: number } | null {
+  const y = ctx.scen("central").additional_by_year;
+  if (!y || y.length !== 5) return null;
+  return { hold: y[0] + y[1] + 3 * y[2], rise: y[0] + y[1] + y[2] + y[3] + y[3] * 1.06 };
+}
+function aduOutYearRow(ctx: Ctx): InputRow[] {
+  const o = aduOutYears(ctx);
+  if (!o) return [];
+  return [{ ids: ["outyear:y3-hold", "outyear:y5-rise"], label: "How uptake moves after Year 3",
+    settings: [{ name: "Years 4 and 5 stay at the Year 3 level", value: o.hold }, { name: "Year 5 rises 6% above Year 4, as in California", value: o.rise }],
+    explain: `${ADU_OUTYEAR_EXPLAIN.hold} ${ADU_OUTYEAR_EXPLAIN.rise}` }];
+}
+
+/** Cases dropped from the tool entirely (owner 2026-12-16): the two-settings-at-once case repeats two inputs. */
+const ADU_DROPPED = new Set(["comparison-state-counts-and-coding-as-at"]);
+
 export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; pivot: number } {
   const u = ctx.b.uncertainty;
   const pivot = ctx.scen("central").additional_total;
@@ -103,6 +126,7 @@ export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; 
   const lab: Record<string, string> = Object.fromEntries(u.sensitivity_cases.map((c) => [c.id, c.label]));
   for (const v of ctx.b.unknown.variants) val[`unknown:${v.id}`] = v.additional_total.central;
   const inputs: InputRow[] = [
+    ...aduOutYearRow(ctx),
     ...ADU_INPUT_GROUPS.filter((g) => g.ids.every((id) => id in val)).map((g) => ({ ids: g.ids, label: g.label, settings: g.ids.map((id) => ({ name: g.names[id], value: val[id] })), explain: ADU_EXPLAIN[g.ids[0]] })),
     ...ADU_INPUT_SINGLE.filter((id) => id in val).map((id) => ({ ids: [id], label: ADU_INPUT_LABEL[id] ?? lab[id],
       settings: [{ name: ADU_INPUT_SETTING[id] ?? "with this change", value: val[id] }], note: ADU_INPUT_NOTE[id], explain: ADU_EXPLAIN[id] })),
@@ -152,7 +176,9 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
   const rng = (typ: number) => `${int(typ * LO)} to ${int(typ * HI)}`;
   const G = u.sensitivity_groups;
   const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + int(Math.abs(v));
-  const cases = u.sensitivity_cases.filter((c) => c.id !== "adopted" && c.group === "addition");
+  const shown = u.sensitivity_cases.filter((c) => !ADU_DROPPED.has(c.id));
+  const cases = shown.filter((c) => c.id !== "adopted" && c.group === "addition");
+  const oy = aduOutYears(ctx);
   const sorted = [...cases].sort((a, b) => Math.abs(b.difference_central) - Math.abs(a.difference_central));
   main.innerHTML = `
   <h1>How we got this range and how sure we are</h1>
@@ -175,12 +201,12 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
     <p class="muted">${esc(G.addition.intro)} The largest move: ${esc(sorted[0].label.toLowerCase())} (${sign(sorted[0].difference_central)} at typical adoption).</p>
     <div class="table-wrap"><table class="data" data-testid="sens-table"><caption>Cases that change the addition: added permits over Years 1–5, at typical adoption (the former central) and as a projected range</caption>
       <thead><tr><th scope="col">Case</th><th scope="col">What it means</th><th scope="col" class="num">At typical adoption</th><th scope="col" class="num">Its projected range</th><th scope="col" class="num">Change at typical adoption</th></tr></thead>
-      <tbody>${u.sensitivity_cases.filter((c) => c.group === "addition").map((c) => `<tr class="${c.id === "adopted" ? "hl-row" : ""}"><th scope="row">${esc(ADU_PLAIN_LABEL[c.id] ?? c.label)}</th><td class="small">${esc(ADU_EXPLAIN[c.id] ?? c.what)}</td><td class="num">${int(c.central)}</td><td class="num">${rng(c.central)}</td><td class="num">${c.difference_central === 0 ? "—" : sign(c.difference_central)}</td></tr>`).join("")}</tbody></table></div>
+      <tbody>${shown.filter((c) => c.group === "addition").map((c) => `<tr class="${c.id === "adopted" ? "hl-row" : ""}"><th scope="row">${esc(ADU_PLAIN_LABEL[c.id] ?? c.label)}</th><td class="small">${esc(ADU_EXPLAIN[c.id] ?? c.what)}</td><td class="num">${int(c.central)}</td><td class="num">${rng(c.central)}</td><td class="num">${c.difference_central === 0 ? "—" : sign(c.difference_central)}</td></tr>`).join("")}${oy ? ([["Years 4 and 5 stay at the Year 3 level", ADU_OUTYEAR_EXPLAIN.hold, oy.hold], ["Year 5 rises 6% above Year 4, as in California", ADU_OUTYEAR_EXPLAIN.rise, oy.rise]] as [string, string, number][]).map(([l, w, v]) => `<tr data-testid="sens-outyear"><th scope="row">${esc(l)}</th><td class="small">${esc(w)}</td><td class="num">${int(v)}</td><td class="num">${rng(v)}</td><td class="num">${sign(v - cen.additional_total)}</td></tr>`).join("") : ""}</tbody></table></div>
 
     <h3 data-testid="sens-group-local">(b) ${esc(G.local.title)}</h3>
     <p>${esc(G.local.intro)}</p>
-    ${u.sensitivity_cases.filter((c) => c.group === "local").map((c) => `<p class="small" data-testid="sens-local-case"><strong>${esc(c.label)}.</strong> ${esc(c.what)} At typical adoption ${int(c.central)} added permits (${c.difference_central === 0 ? "no change" : sign(c.difference_central)}).</p>`).join("")}
-    ${details("Technical names of the cases", `<ul class="small">${u.sensitivity_cases.map((c) => `<li><strong>${esc(c.label)}</strong>: ${esc(c.change_as_recorded)} (${esc(c.source)})</li>`).join("")}</ul>`)}
+    ${shown.filter((c) => c.group === "local").map((c) => `<p class="small" data-testid="sens-local-case"><strong>${esc(c.label)}.</strong> ${esc(c.what)} At typical adoption ${int(c.central)} added permits (${c.difference_central === 0 ? "no change" : sign(c.difference_central)}).</p>`).join("")}
+    ${details("Technical names of the cases", `<ul class="small">${shown.map((c) => `<li><strong>${esc(c.label)}</strong>: ${esc(c.change_as_recorded)} (${esc(c.source)})</li>`).join("")}</ul>`)}
   </section>
 
   <section class="card" aria-labelledby="h-rob">
