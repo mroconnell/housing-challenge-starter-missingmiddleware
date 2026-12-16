@@ -13,7 +13,7 @@ const ADU_INPUT_GROUPS: { label: string; ids: string[]; names: Record<string, st
     names: { "places-with-uncoded-rules-behave-like-pr": "like places that prohibit ADUs", "unknown:like_benchmark": "like places with Madison-type rules" } },
   { label: "Madison's current-law rate", ids: ["madison-s-current-law-rate---its-2026-pa", "madison-s-current-law-rate-from-2024-202", "madison-s-current-law-rate-without-the-t"],
     names: { "madison-s-current-law-rate---its-2026-pa": "its 2026 pace so far", "madison-s-current-law-rate-from-2024-202": "2024–2025 only", "madison-s-current-law-rate-without-the-t": "without the builder programme" } },
-  { label: "Scaling up states' counts for towns that did not report", ids: ["do-not-scale-up-states--counts-for-towns", "scale-up-for-non-reporting-towns-in-main"],
+  { label: "Don't scale up states' counts for towns that didn't report", ids: ["do-not-scale-up-states--counts-for-towns", "scale-up-for-non-reporting-towns-in-main"],
     names: { "do-not-scale-up-states--counts-for-towns": "no scaling up", "scale-up-for-non-reporting-towns-in-main": "Maine, Massachusetts, Rhode Island only" } },
 ];
 const ADU_INPUT_SINGLE = [
@@ -26,15 +26,16 @@ const ADU_INPUT_SINGLE = [
 ];
 /** Plain labels for the inputs (owner 2026-12-16: name the real assumption; no project stages, codes or dates). */
 export const ADU_PLAIN_LABEL: Record<string, string> = {
-  "comparison-state-counts-and-coding-as-at": "Two earlier data choices together",
+  "comparison-state-counts-and-coding-as-at": "Undo two data choices together",
   "states-and-cities--the-5-city-series-bac": "Add 5 big-city series to the 7 states",
   "vacant-lot-share-removed--state-counts-r": "Leave out ADUs built with a new house on an empty lot",
-  "every-comparison-year-read-against-2020-": "One fixed count of homes for every year",
-  "law-years-coded-as-before-aq-065--vermon": "Earlier coding of when each law began",
-  "madison-on-the-path-of-similar-cities-in": "Madison follows similar cities in Washington and Oregon",
-  "maine-s-reporting-share-as-a-homes-share": "Maine's reporting share counted by homes, not people",
-  "lower-scenario-at-the-10th-percentile-of": "Lower scenario at the 10th percentile of the state spread",
+  "every-comparison-year-read-against-2020-": "Use one fixed count of homes for every year",
+  "law-years-coded-as-before-aq-065--vermon": "Use the earlier coding of when each law began",
+  "madison-on-the-path-of-similar-cities-in": "Put Madison on the path of similar cities in Washington and Oregon",
+  "maine-s-reporting-share-as-a-homes-share": "Count Maine's reporting share by homes, not people",
+  "lower-scenario-at-the-10th-percentile-of": "Set the lower scenario at the 10th percentile of the state spread",
   "no-slow-start--full-effect-from-2027": "No slow start: full effect from Year 1",
+  "a-stricter-correction-for-california-s-a": "Use a stricter correction for California's ADUs on apartment properties",
   "minus-today-s-adus--wisconsin-permit-dat": "Minus today's ADUs, using Wisconsin permit data and coded local rules",
 };
 /** What each input changes, in plain words (shown on hover or focus, and in the table). */
