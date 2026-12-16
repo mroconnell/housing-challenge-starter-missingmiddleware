@@ -623,7 +623,7 @@ export function brief(b: TodBundle, main: HTMLElement): void {
         <h2>The proposal</h2>
         <p data-testid="brief-policy">${esc(d.law)}</p>
       </div>
-      ${estimateCardHTML("tod", R, "extra homes permitted near transit")}
+      ${estimateCardHTML("tod", s.range90, "extra homes permitted near transit")}
     </section>
 
     <h2>Summary</h2>
