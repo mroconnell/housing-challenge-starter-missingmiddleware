@@ -1,6 +1,6 @@
 # Policy Scenario Comparison
 
-This document compares how three statewide housing reforms (accessory dwelling units, middle housing and transit-oriented development) would change the number of homes Wisconsin permits over the first five years after each law takes effect (Years 1 to 5), relative to the current-law baseline.
+This document compares how three statewide housing reforms (accessory dwelling units, transit-oriented development and middle housing) would change the number of homes Wisconsin permits over the first five years after each law takes effect (Years 1 to 5), relative to the current-law baseline.
 
 # Scenarios Addressed
 
@@ -10,8 +10,8 @@ We compare Wisconsin's current law (the baseline) with three statewide reforms. 
 | --- | --- | --- |
 | Current law (baseline) | No change to state law | All homes in building permits, as the Census Building Permits Survey counts them |
 | Accessory dwelling units (ADUs) | Every lot with a single-family home may add one ADU, attached or detached, by ministerial approval. Cities must allow ADUs of up to at least 600 square feet, with no extra parking. | ADU permits |
-| Middle housing | Two to six homes are allowed on every parcel currently limited to one house, up to three stories. | Extra homes in buildings of 2 to 4 units |
 | Transit-oriented development (TOD) | By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying rail, streetcar and commuter rail stations. The district allows up to 85 feet (7 stories) and has no parking minimums. | Extra homes near qualifying stations |
+| Middle housing | Two to six homes are allowed on every parcel currently limited to one house, up to three stories. | Extra homes in buildings of 2 to 4 units |
 
 # Ranking of Results
 
@@ -36,13 +36,6 @@ Each result is a measured effect rate from places that passed the law, multiplie
 - *Range.* We hid each of 6 law states in turn and predicted it from the others. The size of those misses sets the range, 8,674 to 21,328 (0.64 to 1.57 times 13,601).
 - *Why it is large.* The law reaches every single-family lot in Wisconsin, and ADU permits rose sharply after every state law we studied.
 
-**Middle housing.**
-- *Data.* Census Building Permits Survey counts of homes in 2 to 4 unit buildings, by place, in the four states with statewide middle housing laws (Oregon, California, Maine and Vermont) and in comparison places in 8 states without such a law.
-- *Mechanics.* For each law state, we measure how permits for 2 to 4 unit homes changed after the law in its places, and subtract the change in similar places in the same region over the same years. The four states' average effect is about 0.23 extra homes per 1,000 single-family homes per year. Applied to Wisconsin's 1,839,569 single-family homes, that is about 410 extra homes a year at the full effect.
-- *Timing.* In the first year after the law, building of these homes dipped in Oregon and California. We apply that measured first-year dip, which lowers the five-year total from about 2,070 to 1,570.
-- *Range.* We ran the same method on 10,000 placebo groups of four states that passed no law. The spread of those placebo results sets the range, −482 to +4,515.
-- *Why it is small and uncertain.* The laws are recent, so we see at most four years of results. Small multi-unit buildings are slow to plan and finance. The placebo results are often as large as the real one, so the range includes zero. The count also leaves out 5 and 6 unit buildings, which the law allows. The Census Building Permits Survey groups them with every building of 5 or more units, so we cannot count them cleanly. Adding them at an estimated share (7% to 27% of 5+ unit homes) raises the main result from 1,570 to about 1,892.
-
 **TOD.**
 - *Data.* Permit, parcel and zoning records from the 11 places that rezoned land near some of their rail stations and left others without zoning reform, and station locations from the federal National Transit Map.
 - *Mechanics.* In each place, we compare new homes permitted within ¼ mile of the rezoned stations with new homes near similar stations that were not rezoned, before and after the rezoning. The 11 places' average effect is about 34 extra homes per 100 lot acres per year. Wisconsin has about 770 lot acres within ¼ mile of qualifying stations: The Hop in Milwaukee, the Kenosha streetcar and Metra's Kenosha station. About 34 homes per 100 acres per year, times 770 acres, times 5 years, gives 1,318 extra homes. Milwaukee gets about two-thirds of them and Kenosha about one-third.
@@ -50,9 +43,16 @@ Each result is a measured effect rate from places that passed the law, multiplie
 - *Range.* We ran the same method on 10,000 placebo sets, in which stations that got no rezoning were treated as if rezoned. The spread of those placebo results sets the range, 493 to 2,157.
 - *Why it is small.* The effect per acre is large, but Wisconsin has few qualifying stations. Expanding the methodology to bus rapid transit stops would significantly affect the results, and it is recommended for a future study.
 
+**Middle housing.**
+- *Data.* Census Building Permits Survey counts of homes in 2 to 4 unit buildings, by place, in the four states with statewide middle housing laws (Oregon, California, Maine and Vermont) and in comparison places in 8 states without such a law.
+- *Mechanics.* For each law state, we measure how permits for 2 to 4 unit homes changed after the law in its places, and subtract the change in similar places in the same region over the same years. The four states' average effect is about 0.23 extra homes per 1,000 single-family homes per year. Applied to Wisconsin's 1,839,569 single-family homes, that is about 410 extra homes a year at the full effect.
+- *Timing.* In the first year after the law, building of these homes dipped in Oregon and California. We apply that measured first-year dip, which lowers the five-year total from about 2,070 to 1,570.
+- *Range.* We ran the same method on 10,000 placebo groups of four states that passed no law. The spread of those placebo results sets the range, −482 to +4,515.
+- *Why it is small and uncertain.* The laws are recent, so we see at most four years of results. Small multi-unit buildings are slow to plan and finance. The placebo results are often as large as the real one, so the range includes zero. The count also leaves out 5 and 6 unit buildings, which the law allows. The Census Building Permits Survey groups them with every building of 5 or more units, so we cannot count them cleanly. Adding them at an estimated share (7% to 27% of 5+ unit homes) raises the main result from 1,570 to about 1,892.
+
 # Which Assumptions Matter Most
 
-The table lists the assumptions that move each result the most. Each row changes one assumption, reruns the estimate, and shows how far the result moves from the main estimate (ADU 13,601; middle housing 1,570; TOD 1,318).
+The table lists the assumptions that move each result the most. Each row changes one assumption, reruns the estimate, and shows how far the result moves from the main estimate (ADU 13,601; TOD 1,318; middle housing 1,570).
 
 | Reform | Assumption changed | New result, Years 1 to 5 | Change from the main estimate |
 | --- | --- | --- | --- |
@@ -60,12 +60,12 @@ The table lists the assumptions that move each result the most. Each row changes
 | ADU | Do not scale up states' counts for towns that did not report | 11,796 | −1,805 (−13%) |
 | ADU | Leave California out of the typical rate | 12,432 | −1,169 (−9%) |
 | ADU | Predict Wisconsin from California's cities only | 2,760 | −10,841 (−80%) |
-| Middle housing | Leave one law state out (each in turn) | 788 to 1,984 | −782 to +414 (−50% to +26%) |
-| Middle housing | Add townhouses and split-lot homes | 3,854 | +2,284 (+145%) |
-| Middle housing | Use Census filled-in permit counts, not reported counts only | −382 | −1,952 (−124%) |
 | TOD | A district on 10% or 25% of the land, not 15% | 1,092 or 2,729 | −226 (−17%) or +1,411 (+107%) |
 | TOD | Leave one place out (each in turn) | 972 to 1,576 | −346 to +258 (−26% to +20%) |
 | TOD | Count bus rapid transit stops at the rail rate | 9,739 | +8,421 (+639%) |
+| Middle housing | Leave one law state out (each in turn) | 788 to 1,984 | −782 to +414 (−50% to +26%) |
+| Middle housing | Add townhouses and split-lot homes | 3,854 | +2,284 (+145%) |
+| Middle housing | Use Census filled-in permit counts, not reported counts only | −382 | −1,952 (−124%) |
 
 Two inputs would most change the sizes behind the ranking. Counting bus rapid transit stops as qualifying stations would raise TOD to about 9,739 homes, above every middle housing estimate and inside the ADU range. We do not count them, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. A model fitted on California cities alone would cut the ADU result to 2,760, below the middle housing upper end. That model predicted Maine about three times too low, so we do not use it.
 
