@@ -75,6 +75,6 @@ Two inputs would most change the sizes behind the ranking. Counting bus rapid tr
 - **It cannot add the reforms together.** They overlap. TOD homes are part of the all-homes count. ADUs on lots near stations could fall under two laws at once.
 - **It cannot say whether new homes are moved from somewhere else.** We found no drop in building just outside the rezoned station areas. We cannot rule out moves across a whole region.
 - **It cannot say what happens after Year 5.** Middle housing and TOD effects may grow later. The middle housing range may narrow as more years of data arrive from the four law states.
-- **It cannot predict a single place.** Results for counties, municipalities and legislative districts share out the statewide result. They are not forecasts for one lot or one neighborhood.
+- **It cannot predict a single place.** Results for counties, municipalities and legislative districts share out the statewide result. They are not forecasts for any one neighborhood, lot or parcel.
 - **It cannot say how prices or rents will change.** The tool counts homes, not prices.
 - **Over-reading the middle housing result would be a mistake.** Its range includes zero. The evidence does not yet show whether the law changes the number of homes in small multi-unit buildings, though most of the range is above zero.
