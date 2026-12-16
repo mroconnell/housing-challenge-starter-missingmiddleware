@@ -13,7 +13,7 @@ export const FINISHED: Record<string, string[]> = {
 };
 
 /** The shared Wisconsin today page ("#/wisconsin-today"), with the header link and the Introduction's step 2 link. */
-const WISCONSIN_TODAY_FINISHED = false;
+const WISCONSIN_TODAY_FINISHED = true;   // owner 2026-12-16: the baseline with no reform
 
 /** Reviewer override: with localStorage "mm-show-unfinished" = "1" every page is shown as finished, so unfinished
  *  pages can still be reviewed and tested (ui/playwright.config.ts sets it for the content tests; finished.spec.ts

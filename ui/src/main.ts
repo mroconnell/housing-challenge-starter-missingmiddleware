@@ -23,7 +23,7 @@ import { esc } from "./format";
 import { aduReform } from "./scenarios/adu";
 import { loadCredits, renderCredits } from "./screens/credits";
 import { introLoading, loadIntro, renderIntro } from "./screens/intro";
-import { renderWisconsinToday, type TodayData } from "./screens/wisconsin_today";
+import { renderWisconsinToday } from "./screens/wisconsin_today";
 import { middleReform } from "./scenarios/middle";
 import { placeholderReform } from "./scenarios/placeholder";
 import { todReform } from "./scenarios/tod/index";
@@ -232,9 +232,8 @@ function isWiToday(): boolean {
   return (location.hash.replace(/^#/, "") || "/").split("?")[0].replace(/\/$/, "") === "/wisconsin-today";
 }
 
-/** The shared Wisconsin today page: the baseline, all housing, then one section per reform (each from its own bundle). */
+/** The shared Wisconsin today page: the all-housing baseline under current law, with no reform. */
 async function wisconsinToday(keepFocus: boolean): Promise<void> {
-  const params = new URLSearchParams(location.hash.split("?")[1] ?? "");
   const y = window.scrollY;
   const focused = document.activeElement as HTMLElement | null;
   const wasHere = lastKey === "wisconsin-today" && !!document.querySelector('[data-testid="wisconsin-today"]');
@@ -255,31 +254,14 @@ async function wisconsinToday(keepFocus: boolean): Promise<void> {
     lastKey = "wisconsin-today";
     return;
   }
-  const load = async (id: string): Promise<unknown> => {
-    const e = reformEntry(id);
-    if (!e || e.status !== "ready" || !MODULES[id]) return null;
-    try { return await dataFor(e, MODULES[id]); } catch { return null; }
-  };
-  const [adu, tod] = await Promise.all([load("adu"), load("tod")]);
-  if (!isWiToday()) return;   // the reader moved on while the bundles loaded
-  const d: TodayData = {
-    adu: adu ? (adu as { b: TodayData["adu"] }).b : null,
-    tod: tod as TodayData["tod"],
-  };
   const main = document.getElementById("main")!;
-  const pageEnv = (id: string): ShellEnv => {
-    const base = envFor(reformEntry(id)!);
-    return { ...base, replaceQuery(q) { const qs = q.toString(); history.replaceState(null, "", `#/wisconsin-today${qs ? `?${qs}` : ""}`); }, refresh: () => route(true) };
-  };
-  renderWisconsinToday(main, d, pageEnv, params);
+  renderWisconsinToday(main);
   labelScrollers(main);
   if (keepFocus && wasHere) {
     window.scrollTo(0, y);
     if (sel) (main.querySelector(sel) as HTMLElement | null)?.focus();
   } else {
-    const sec = params.get("section");
-    const target = sec ? document.getElementById(`wt-${sec}`) : null;
-    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     if (lastKey) main.focus({ preventScroll: true });
   }
   lastKey = "wisconsin-today";
@@ -333,14 +315,10 @@ async function route(keepFocus = false): Promise<void> {
     switched = true;
   }
   const { entry, m } = active;
-  // old addresses: "/today" opens this reform's section of Wisconsin today; "/compare" opens the Summary
+  // old addresses: "/today" opens the shared Wisconsin today page (the baseline); "/compare" opens the Summary
   const has = (p: string) => m.routes.some((r) => (r.match ?? r.path) === p || r.path === p);
   if (rawPath.startsWith("/today") && !has("/today") && active.mod !== placeholderReform) {
-    const q = new URLSearchParams();
-    q.set("section", entry.id);
-    const v = params.get("view");
-    if (v) q.set("view", v);
-    history.replaceState(null, "", `#/wisconsin-today?${q.toString()}`);
+    history.replaceState(null, "", "#/wisconsin-today");
     return route();
   }
   if (rawPath.startsWith("/compare") && !has("/compare") && has("/summary")) {

@@ -561,3 +561,6 @@ ul.sum-legend li > svg.key-sw { flex: 0 0 36px; margin-left: 5px; }
 .sens-table .sens-col-means { width: 38%; }
 .sens-table th.num, .sens-table td.num { white-space: nowrap; }
 .sens-table thead th.num { white-space: normal; min-width: 7ch; max-width: 12ch; }
+
+/* The Introduction's plain explanation of the baseline's 90% range (owner 2026-12-16). */
+.intro-90 { margin: 6px 0 6px; font-size: 0.95rem; }

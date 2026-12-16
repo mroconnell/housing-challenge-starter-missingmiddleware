@@ -47,21 +47,6 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await page.goto("#/tod/summary?preview=1");
   await expect(page.getByTestId("run-id")).toHaveText(b.run_id);
   await expect(page.getByTestId("outcome")).toHaveText(b.manifest.outcome.short);
-  // the former TOD "Wisconsin today" screen is TOD's part of the shared Wisconsin today page
-  await page.goto("#/wisconsin-today");
-  const tod = page.getByTestId("wt-section-tod");
-  await expect(tod.getByTestId("stock-homes")).toHaveText(fmt(sw.stock_homes));
-  await expect(tod.getByTestId("baseline-total")).toHaveText(fmt(sw.baseline.total));
-  await expect(tod.getByTestId("acs-homes")).toHaveText(fmt(sw.acs_homes));
-  // option D (AQ-071): the law is a by-right district on over 15% of the land within ¼ mile of qualifying rail,
-  // streetcar and commuter rail stations (owner's wording, 2026-12-15)
-  await expect(page.getByTestId("law-district")).toContainText("How much: over 15% of the lot acres there.");
-  await expect(page.getByTestId("law-district")).toContainText(sw.district.text);
-  // the owner's wording (2026-12-14): 85 ft (7 stories), no parking minimums; the studied places cut parking too
-  await expect(page.getByTestId("law-district")).toContainText("up to 85 ft (7 stories)");
-  await expect(page.getByTestId("law-district")).toContainText("Parking: no parking minimums.");
-  await expect(page.getByTestId("law-district")).toContainText(sw.district.parking_method);
-  await expect(page.getByTestId("law-district")).not.toContainText(/homes per acre|parking rules/);
   // the former Statewide comparison: the range card, side lines and yearly table are How sure's Details
   await page.goto("#/tod/how-sure");
   // the uniform range display: one 90% range, ends labelled, side lines below
@@ -135,56 +120,8 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await expect(page.getByTestId("brief-shared")).toContainText(fmt(sw.state_baseline_per_year));
 });
 
-test("TOD today shows homes per acre near rail and rapid stops from the bundle", async ({ page }) => {
-  const root = "scenarios/tod/runs/";
-  const { run_id } = await (await page.request.get(`${root}latest.json`)).json();
-  const t = await (await page.request.get(`${root}${run_id}/today.json`)).json();
-  const one = (v: number) => v.toFixed(1);
-  await page.goto("#/tod/today");
-  await expect(page.getByTestId("rapid-stops")).toHaveText(fmt(t.stops_total));
-  await expect(page.getByTestId("density-tiles")).toContainText("Milwaukee 106 · Madison 138 · Kenosha 23");
-  await expect(page.getByTestId("hpa-half")).toHaveText(one(t.state.half.homes_per_acre));
-  await expect(page.getByTestId("hpa-quarter")).toHaveText(one(t.state.quarter.homes_per_acre));
-  await expect(page.getByTestId("hpa-half-five")).toHaveText(one(t.five_places.half.homes_per_acre));
-  await expect(page.getByTestId("hpa-quarter-five")).toHaveText(one(t.five_places.quarter.homes_per_acre));
-  const wi = page.getByTestId("density-wi-table");
-  for (const x of t.systems) {
-    const row = wi.locator("tbody tr", { hasText: x.label });
-    await expect(row.locator("td")).toHaveText([String(x.half.stops), one(x.quarter.homes_per_acre), one(x.half.homes_per_acre)]);
-  }
-  const five = page.getByTestId("density-five-table");
-  for (const name of ["Austin, 2009", "Salt Lake City, 2010", "Saint Paul, 2011", "Seattle (Othello), 2012", "Seattle (Mount Baker), 2014", "Five places together"]) await expect(five).toContainText(name);
-  await expect(five.locator("tbody tr")).toHaveCount(6);
-  await expect(five).not.toContainText("_20");  // plain names, not case ids
-  // industrial rezones (BelRed) are off the screen's tables and tiles
-  for (const id of ["density-tiles", "density-wi-table", "density-five-table", "density-ring-table", "density-context"]) await expect(page.getByTestId(id)).not.toContainText("BelRed");
-  await expect(page.getByTestId("density-extra")).toHaveText(fmt(t.context.half.extra_homes_rounded));
-  await expect(page.getByTestId("density-context")).toContainText(`+${Math.round(t.context.half.extra_share * 100)}%`);
-  await expect(page.getByTestId("density-context")).toContainText("five places");
-  for (const c of t.caveats) await expect(page.getByTestId("density-caveats")).toContainText(c);
-  // second measure: near the stops compared with ½ to 1 mile away (raw density first, ring second)
-  const x1 = (v: number) => `${v.toFixed(1)}×`;
-  const ring = page.getByTestId("density-ring-table");
-  const ringRows: [string, any][] = [...t.systems.map((x: any) => [x.label, x]), ["Wisconsin, all", t.state],
-    ...t.reforms.map((x: any) => [`${x.area ? `${x.place} (${x.area})` : x.place}, ${x.year}`, x]), ["Five places together", t.five_places]];
-  await expect(ring.locator("tbody tr:not(:has(.tod-group))")).toHaveCount(ringRows.length);
-  for (const [name, x] of ringRows) {
-    await expect(ring.locator("tbody tr", { hasText: name }).first().locator("td")).toHaveText([one(x.ring.homes_per_acre), x1(x.vs_ring.quarter), x1(x.vs_ring.half)]);
-  }
-  await expect(page.getByTestId("ring-half-wi")).toHaveText(x1(t.state.vs_ring.half));
-  await expect(page.getByTestId("ring-half-five")).toHaveText(x1(t.five_places.vs_ring.half));
-  await expect(page.getByTestId("density-ring")).toContainText("nearby neighborhoods");
-  await expect(page.getByTestId("density-ratio")).toHaveCount(0);
-  const order = await page.evaluate(() => ["density-raw", "density-ring"].map((id) => document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().top));
-  expect(order[0]).toBeLessThan(order[1]);
-  // map: rail and rapid stops only, one view at a time
-  await page.getByRole("radio", { name: "Madison area" }).check();
-  await expect(page).toHaveURL(/view=madison/);
-  await expect(page.locator("figure.tod-map title")).toHaveText("Rail and rapid transit stops: Madison area");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow, "no sideways page scroll").toBeLessThanOrEqual(0);
-});
-
+// TOD's own "today" content (homes per acre near stops) left the tool on 2026-12-16, when Wisconsin today became
+// the baseline page only (owner). The bundle's today.json is still checked by tests/test_tod_bundle.py.
 test("TOD styles leave the ADU Where sort headers unchanged", async ({ page }) => {
   // the TOD stylesheet is bundled with every screen; it must not restyle ADU's sort buttons
   await page.goto("#/where");

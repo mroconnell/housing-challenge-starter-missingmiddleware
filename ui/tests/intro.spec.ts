@@ -27,7 +27,7 @@ const COPY = [
 ];
 const STEPS = [
   "Pick a state. Wisconsin",
-  "Set a baseline in Wisconsin. We estimate what the state would permit under current law. For Wisconsin that is about 118,148 homes over Years 1–5 (projected range, 90%: 53,834 to 208,537). Wisconsin Today",
+  "Set a baseline in Wisconsin. Wisconsin permitted 25,569 homes in 2025, and an average of 23,630 a year in 2023–2025. If no housing law changes, we expect that pace to hold: about 118,148 homes over Years 1–5. The projected range (90%) is 53,834 to 208,537 homes. What 90% means: we replayed this same forecast on past permits in the other 50 states, for every start year from 1992 to 2020. A range this wide held the real five-year total about 9 times in 10. For Wisconsin, it held all 12 forecasts made in 2009–2020. It missed the forecasts made in 2005–2008, just before the 2008 crash, as every method we tested did. Wisconsin today: the baseline, with no reform →",   // owner 2026-12-16
   "Define the proposed policies. ADU reform: the modelled law and what it adds Middle housing reform: what the modelled law adds TOD reform: the modelled law and the homes near transit today",
   "Look at cities and states outside Wisconsin to measure the effect of each proposed policy. Compare places where the reforms passed, and places that did not reform.",
   "Carry the effect to Wisconsin. We apply each measured effect to Wisconsin, producing a range of new permits we expect to see from each policy.",
@@ -87,9 +87,9 @@ test("the baseline equals its sources (no reform ranges on the Introduction)", a
   for (const id of ["adu", "middle", "tod", "parking"]) await expect(page.getByTestId(`intro-${id}-low`)).toHaveCount(0);
 });
 
-test("the Wisconsin Today link opens the shared Wisconsin today page", async ({ page }) => {
+test("the Introduction's baseline link opens Wisconsin today (the baseline)", async ({ page }) => {
   await page.goto("#/");
-  await page.getByRole("link", { name: "Wisconsin Today", exact: true }).click();
+  await page.getByTestId("intro-link-today").click();
   await expect(page).toHaveURL(/#\/wisconsin-today$/);
   await expect(page.locator("h1")).toHaveText("Wisconsin today");
   await expect(page.getByTestId("wt-baseline-total")).toBeVisible();
