@@ -13,20 +13,17 @@ We compare Wisconsin's current law (the baseline) with three statewide reforms. 
 | Middle housing | Two to six homes are allowed on every parcel now limited to one house, up to three stories. | Extra homes in buildings of 2 to 4 units |
 | Transit-oriented development (TOD) | By-right apartment districts on over 15% of the lot acres within ¼ mile of qualifying rail, streetcar and commuter rail stations. The district allows up to 85 feet (7 stories) and has no parking minimums. | Extra homes near qualifying stations |
 
-We also studied parking requirement reduction. We do not model it, because every test we ran was too noisy to tell whether it adds or removes homes. We did not study development fee reduction.
-
 # Ranking of Results
 
-The table ranks the three reforms by their modeled effect on homes permitted, compared with current law. Each projected range is set wide enough to catch the real answer 9 times out of 10, based on how results varied across real places. The ranges are not added together, because the reforms overlap.
+Under current law, Wisconsin would permit about 118,148 homes over Years 1 to 5 (projected range 53,834 to 208,537). That range was tested by forecasting 50 states and DC from their own past years: 88.3% of 600 tests fell inside it.
 
-| Rank | Scenario | Projected range, Years 1 to 5 | Share of the baseline (118,148 homes) | Confidence | How the range was set |
+Every reform result is incremental: the extra homes the law would add over Years 1 to 5, on top of what Wisconsin would permit under current law. We rank the three reforms first by how sure we are that the law itself causes those extra homes, and then by size. A reform whose range includes zero ranks last, however large its upper end. Each projected range is set wide enough to catch the real answer 9 times out of 10, based on how results varied across real places. The extra homes from different reforms are not added together, because the reforms overlap.
+
+| Rank | Scenario | Extra homes over current law, projected range, Years 1 to 5 | Extra homes as a share of the baseline (118,148 homes) | How sure we are that the law causes the homes | How the range was set |
 | --- | --- | --- | --- | --- | --- |
-| — | Current law (baseline) | 53,834 to 208,537 homes (central 118,148) | — | Medium. The range is wide because past five-year periods varied widely. | Forecasts of 50 states and DC from their own past years: 88.3% of 600 tests fell inside the range. |
-| 1 | ADU law | 8,674 to 21,328 ADU permits | 7.3% to 18.1% | Medium to high that the law adds homes. The size is uncertain. | The model predicted 6 statewide-law states it had not seen. 5 of the 6 fell inside the range. |
-| 2 | Middle housing | −482 to +4,515 extra homes | −0.4% to +3.8% | Low. The range includes zero. | The same method run on groups of states that passed no law. |
-| 3 | TOD | 493 to 2,157 extra homes | 0.4% to 1.8% | Medium that the law adds homes near stations. The total is small. | The same method run on stations that got no rezoning. |
-
-Two cautions apply to the ranking. First, ADU permits are not the same unit as homes in the Census count. The Census misses many ADUs, so part of the ADU range is homes that the baseline would never show. Second, the middle housing range overlaps both TOD and ADU ranges at its low end. We can say the ADU law is likely to add the most homes. We cannot say with confidence whether middle housing or TOD adds more.
+| 1 | TOD | 493 to 2,157 extra homes | 0.4% to 1.8% | Most sure. Each rezoned station is compared directly with similar stations in the same place that were not rezoned, and only 35 of 10,000 fake rezonings gave a result as big. | The same method run on stations that got no rezoning. |
+| 2 | ADU law | 8,674 to 21,328 extra ADU permits | 7.3% to 18.1% | Sure the law adds homes, less sure of the size. ADU permits rose sharply after every state law, but we compare each state with its own past, not with states that passed no law. | The model predicted 6 statewide-law states it had not seen. 5 of the 6 fell inside the range. |
+| 3 | Middle housing | −482 to +4,515 extra homes | −0.4% to +3.8% | Least sure. The range includes zero. | The same method run on groups of states that passed no law. |
 
 # What Drives the Differences
 
@@ -53,7 +50,7 @@ The table lists the assumptions that move each result the most. Each row changes
 | TOD | Leave one place out (each in turn) | 972 to 1,576 | 1,318 |
 | TOD | Count bus rapid transit stops at the rail rate | 9,739 | 1,318 |
 
-One change could flip the ranking of middle housing and TOD: counting bus rapid transit stops as qualifying stations. That one change would raise TOD to about 9,739 homes, above every middle housing estimate. We do not count bus rapid transit, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. No single change we tested moves the ADU result below the TOD or middle housing results, except a model fitted on California cities alone. That model predicted Maine about three times too low, so we do not use it.
+Two changes would most affect the comparison. Counting bus rapid transit stops as qualifying stations would raise TOD to about 9,739 homes, close to the ADU range. We do not count them, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. A model fitted on California cities alone would cut the ADU result to 2,760. That model predicted Maine about three times too low, so we do not use it.
 
 # What the Tool Cannot Say
 

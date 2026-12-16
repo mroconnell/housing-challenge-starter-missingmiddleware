@@ -35,8 +35,8 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
   return {
     routes: ROUTES,
     defaultPath: "/summary",
-    titleSuffix: "Wisconsin transit-oriented density law",
-    statusStrip: `<span><strong>Adopted model</strong> (27 October 2026)</span><span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span><span>Last observed year ${m.dates.last_observed_year}</span><span>Forecast Years 1–5</span><span data-testid="assumption-line">${esc(assumptionLine())}</span>`,
+    titleSuffix: "Wisconsin transit-oriented development law",
+    statusStrip: `<span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span><span>Last observed year ${m.dates.last_observed_year}</span><span>Forecast Years 1–5</span><span data-testid="assumption-line">${esc(assumptionLine())}</span>`,
     footer: `<p><strong>Outcome:</strong> <span data-testid="outcome">${esc(m.outcome.short)}</span></p>
       <p class="pill-key"><span class="pill pill-observed">Observed</span> counted in a published source. <span class="pill pill-calculated">Calculated</span> computed from observed inputs and stated rules. <span class="pill pill-assumed">Assumed</span> a judgment where no data decide it. A dash (—) means missing, never zero.</p>
       <p class="muted">Run <code>${esc(m.run_id)}</code> · Validation: ${m.validation.passed} checks passed, ${m.validation.failed} failed · <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p>`,

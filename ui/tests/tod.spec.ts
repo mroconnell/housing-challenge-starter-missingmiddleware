@@ -1,6 +1,7 @@
 // Transit-oriented density screens (owned by the TOD conductor). Opened through preview mode while the reform was in
 // development; "ready" since Gate 4 (AQ-053). Every expected number is read from the TOD bundle, never hard-coded.
 import { expect, test, type Page } from "@playwright/test";
+import { plainText } from "../src/plain";
 import registry from "../src/scenarios/registry.json" with { type: "json" };
 import { rewriteForecastText } from "../src/years";
 
@@ -54,11 +55,11 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await expect(page.getByTestId("range-card").getByTestId("range-low")).toHaveText(fmt(R.low));
   await expect(page.getByTestId("range-card").getByTestId("range-high")).toHaveText(fmt(R.high));
   await expect(page.getByTestId("table-range-low")).toHaveText(fmt(R.low));
-  for (const s of sw.side_lines.filter((x: { where: string }) => x.where === "chart")) await expect(page.getByTestId("side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  for (const s of sw.side_lines.filter((x: { where: string }) => x.where === "chart")) await expect(page.getByTestId("side-lines")).toContainText(`${plainText(s.label)}: ${fmt(s.value)}`);
   // the two 2x2 readings use opening years coded from agency pages: How sure checks, not chart lines (audit 2026-12-15)
   const checks = sw.side_lines.filter((x: { where: string }) => x.where === "howsure");
   expect(checks.map((x: { id: string }) => x.id)).toEqual(["new_lines_2x2", "new_lines_trend"]);
-  for (const s of checks) await expect(page.getByTestId("howsure-side-lines")).toContainText(`${s.label}: ${fmt(s.value)}`);
+  for (const s of checks) await expect(page.getByTestId("howsure-side-lines")).toContainText(`${plainText(s.label)}: ${fmt(s.value)}`);
   await expect(page.getByTestId("side-lines")).not.toContainText("2×2");
   // auditor 2026-11-02, spec: the record-year warning, checked at the range's high end
   for (const r of R.record_check_high.filter((x: { years_above_own_record: number[] }) => x.years_above_own_record.length))
@@ -84,13 +85,13 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   // the metro table says how many places have land where the law applies (owner, 2026-11-13)
   await expect(page.getByTestId("metro-table")).toContainText("1 place with homes within ¼ mile of a rail, streetcar or commuter rail station; 1 with lot land there, where the law applies");   // rail main line, 2026-12-14 (was 17 places; 2 with land)
   const scen = page.getByTestId("where-scenarios");
-  await expect(scen.locator("label")).toHaveText([
-    `Scenario 1 (${fmt(sc("little").additional_total)} extra homes)`,
-    `Scenario 2 (${fmt(sc("typical").additional_total)} extra homes)`,
-    `Scenario 3 (${fmt(sc("strong").additional_total)} extra homes)`,
+  await expect(scen.locator("label")).toHaveText([   // the Summary chart's names (2026-12-16; were Scenario 1–3)
+    `Edge test (${fmt(sc("little").additional_total)} extra homes)`,
+    `Average district place (${fmt(sc("typical").additional_total)} extra homes)`,
+    `Average scaled to a 15% district (${fmt(sc("strong").additional_total)} extra homes)`,
   ]);
   // switching the scenario changes the table and announces it
-  await page.getByRole("radio", { name: `Scenario 3, scaled to 15%: ${fmt(sc("strong").additional_total)} extra homes` }).check();
+  await page.getByRole("radio", { name: `Average scaled to a 15% district, scaled to 15%: ${fmt(sc("strong").additional_total)} extra homes` }).check();
   await expect(page.getByTestId("where-table")).toContainText(`statewide total ${fmt(sc("strong").additional_total)}`);
   await expect(page.getByTestId("announce")).toContainText(fmt(sc("strong").additional_total));
   // sorting by name puts the alphabetically first place on top
@@ -113,7 +114,7 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await page.goto("#/tod/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(sw.range90.low)} to ${fmt(sw.range90.high)}`);
   await page.goto("#/tod/brief");
-  await expect(page.getByTestId("brief-headline")).toHaveText("Statewide transit-oriented density law");
+  await expect(page.getByTestId("brief-headline")).toHaveText("Statewide transit-oriented development law");
   await expect(page.getByTestId("brief-policy")).toHaveText(sw.district.law);
   const effect = page.getByTestId("brief-effect");
   await expect(effect).toContainText(`about ${fmt(sc("typical").additional_total)} extra homes permitted`);
@@ -213,9 +214,9 @@ test("TOD Summary chart toggles between totals and extra homes only", async ({ p
   const toggle = page.getByTestId("toggle-show");
   await expect(toggle.getByLabel("Extra homes only")).toBeChecked();   // the default (owner, 2026-11-11 20:42)
   await toggle.getByLabel("Totals with current law").check();
-  await expect(page.locator("#sum-chart svg title")).toContainText("Homes near major transit stops each year");
+  await expect(page.locator("#sum-chart svg title")).toContainText("Homes near qualifying stations each year");
   await toggle.getByLabel("Extra homes only").check();
-  await expect(page.locator("#sum-chart svg title")).toContainText("Extra homes near major transit stops");
+  await expect(page.locator("#sum-chart svg title")).toContainText("Extra homes near qualifying stations");
 });
 
 test("TOD How sure: the district-share tornado and the other ways against the 90% range", async ({ page }) => {
@@ -276,7 +277,7 @@ for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/
     // bundle text is shown with its forecast period as "Years 1–5" (ui/src/years.ts)
     await expect(card.getByTestId("range-unit")).toContainText(rewriteForecastText(R.unit));
     await expect(card.getByTestId("range-method")).toContainText(rewriteForecastText(R.method));
-    await expect(card.getByTestId("range-coverage")).toContainText(rewriteForecastText(R.coverage));
+    await expect(card.getByTestId("range-coverage")).toContainText(plainText(rewriteForecastText(R.coverage)));
     await expect(card.getByTestId("range-shares")).toContainText(`${(R.low / 118148 * 100).toFixed(1)}% of the 118,148`);
     await expect(card.getByTestId("range-shares")).toContainText(`${(R.high / 118148 * 100).toFixed(1)}% of the 118,148`);
     if (R.caveat) {

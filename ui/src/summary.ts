@@ -18,7 +18,6 @@
 // and their legend entries stay).
 import type { ChartGeom } from "./charts";
 import { dec, esc, int } from "./format";
-import { HANDBOOK_BENCHMARK, HANDBOOK_SOURCE } from "./benchmarks";
 import { HOW_WE_COUNT, type ReformKey } from "./howwecount";
 import { BAND_COLOR, CURRENT_LAW_COLOR, drawRangeChart, num, SCENARIOS_HEADING, SCENARIOS_NOTE, sideStyle, yearShares, type Range90, type SideLine } from "./range";
 import type { ShellEnv } from "./scenarios/types";
@@ -169,11 +168,6 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
     <div class="sum-years" role="group" aria-label="Details for one year" data-testid="summary-years${sfx}"><span class="small muted" aria-hidden="true">Year details:</span>${YEARS.map((y) => `<button type="button" class="sum-year" data-year="${y}" aria-describedby="${popId}">${yearLabel(y)}</button>`).join("")}</div>`;
   };
 
-  const benchmarkPart = (h = "h3") => `<div class="policy-part" data-testid="policy-benchmark">
-      <${h}>The challenge's benchmark</${h}>
-      <blockquote class="policy-quote"><p data-testid="policy-quote">“${esc(HANDBOOK_BENCHMARK[o.id])}”</p></blockquote>
-      <p class="small muted policy-source" data-testid="policy-source">Source: ${esc(HANDBOOK_SOURCE)}</p>
-    </div>`;
   const modeledPart = (h = "h3") => `<div class="policy-part" data-testid="policy-modeled">
       <${h}>What we modeled</${h}>
       ${o.modeled.map((t) => `<p>${esc(t)}</p>`).join("")}
@@ -181,10 +175,9 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
   // With the owner's policy text on top, what we modeled and the benchmark sit in one card under the chart.
   const modeledCard = o.policy === undefined ? "" : `
   <section class="card summary-modeled" aria-labelledby="sum-modeled-h" data-testid="summary-modeled">
-    <h2 id="sum-modeled-h" class="sr-only">What we modeled, and the challenge's benchmark</h2>
+    <h2 id="sum-modeled-h" class="sr-only">What we modeled</h2>
     ${modeledPart("h3")}
-    ${benchmarkPart("h3")}
-    ${o.scopeLink ? `<p class="summary-scope-link" data-testid="summary-scope-link">${esc(o.scopeLink.text ?? "For the full list of states and cities included in or excluded from the model, see")} <a href="${esc(o.scopeLink.href)}">${esc(o.scopeLink.label)} →</a></p>` : ""}
+    ${""/* the scope link pointed to the Why tab, which is hidden (2026-12-16) */}
   </section>
 `;
 
@@ -196,8 +189,7 @@ export function renderSummary(main: HTMLElement, o: SummaryInput, env: ShellEnv,
   ${o.policyBeside ? `<div class="summary-top summary-top-beside" data-testid="summary-top">` : ""}
   <section class="card summary-policy" aria-labelledby="sum-policy-h" data-testid="summary-policy">
     <h2 id="sum-policy-h">The policy</h2>
-    ${o.policy !== undefined ? `<p data-testid="policy-text">${esc(o.policy)}</p>` : `${benchmarkPart("h3")}
-    ${modeledPart("h3")}`}
+    ${o.policy !== undefined ? `<p data-testid="policy-text">${esc(o.policy)}</p>` : `${modeledPart("h3")}`}
   </section>
 
   <section class="card range-card summary-range" aria-labelledby="sum-range-h" data-testid="summary-range">

@@ -39,7 +39,7 @@ test("ADU How sure: Hold Out Prediction, and fake places not possible", async ({
   // the hold-out sets the projected range
   await expect(page.getByTestId("adu-check-holdout-range")).toContainText(`${fmt(st.range90.low)} to ${fmt(st.range90.high)}`);
   await expect(page.getByTestId("adu-check-holdout-rms")).toContainText(fmt(ho.rms_miss as number));
-  await expect(page.getByTestId("adu-check-holdout-inside")).toContainText(`${ho.inside!.count} of ${ho.inside!.total} real places land inside their 90% range`);
+  await expect(page.getByTestId("adu-check-holdout-inside")).toContainText(`${ho.inside!.count} of ${ho.inside!.total} real places land inside their range`);
   const rows = page.getByTestId("adu-check-holdout-table").locator("tbody tr");
   await expect(rows).toHaveCount(ho.rows!.length);
   // one sign everywhere: the miss is actual minus predicted
@@ -78,7 +78,7 @@ test("TOD How sure: Hold Out Prediction and fake stops", async ({ page }) => {
     await expect(page.getByTestId("tod-check-holdout-inside")).toContainText("{{TOD_HOLDOUT_INSIDE_COUNT}} of {{TOD_HOLDOUT_N_PLACES}}");
   } else {
     await expect(page.getByTestId("tod-check-holdout-rms")).toContainText(fmt(h.rms_miss as number));
-    await expect(page.getByTestId("tod-check-holdout-inside")).toContainText(`${h.inside!.count} of ${h.inside!.total} real places land inside their 90% range`);
+    await expect(page.getByTestId("tod-check-holdout-inside")).toContainText(`${h.inside!.count} of ${h.inside!.total} real places land inside their range`);
   }
   await expect(page.getByTestId("tod-check-holdout-table").locator("tbody tr")).toHaveCount(h.rows!.length);
   // no placeholder outside the pending hold-out

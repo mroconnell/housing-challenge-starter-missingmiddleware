@@ -4,6 +4,7 @@
 // Wisconsin homes = total ÷ 2,778.572, totals or extra only, measured or flat timing) and no centre line.
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { plainText } from "../src/plain";
 
 const fmt = (v: number) => { const r = Math.round(v); return (r === 0 ? 0 : r).toLocaleString("en-US"); };
 const num = (v: number) => (Math.round(v) < 0 ? `−${fmt(-v)}` : fmt(v));
@@ -85,7 +86,7 @@ for (const id of ["adu", "middle", "tod"]) {
     for (const s of r.lines) {
       await svg.locator(`circle.sum-hit-side[data-side="${s.id}"][data-year="2031"]`).dispatchEvent("pointerover");
       await expect(pop).toBeVisible();
-      await expect(pop).toContainText(s.label);
+      await expect(pop).toContainText(plainText(s.label));
       await expect(pop.getByTestId("pop-side-value")).toHaveText(num(s.value!));
       await expect(pop).toContainText("Years 1–5");
       await expect(pop.getByTestId("pop-side-note")).toHaveText(s.note);
@@ -106,7 +107,7 @@ for (const id of ["adu", "middle", "tod"]) {
     await expect(pop.getByTestId("pop-low")).toHaveText(num(Math.min(y.low, y.high)));
     await expect(pop.getByTestId("pop-high")).toHaveText(num(Math.max(y.low, y.high)));
     await expect(pop.getByTestId("pop-current-law")).toHaveText("0");
-    for (const s of r.lines) await expect(pop.locator(`li[data-side="${s.id}"]`)).toContainText(`${s.label}: ${num(s.value! * (y.low / r.R.low))}`);
+    for (const s of r.lines) await expect(pop.locator(`li[data-side="${s.id}"]`)).toContainText(`${plainText(s.label)}: ${num(s.value! * (y.low / r.R.low))}`);
 
     // keyboard: the same details from focusable year buttons and side-line legend items
     if (!isMobile) {

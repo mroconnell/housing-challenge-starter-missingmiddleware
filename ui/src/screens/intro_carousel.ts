@@ -19,6 +19,7 @@ import { esc } from "../format";
 import { createMap, type GeoKind } from "../map";
 import { againstBandHTML, drawRangeChart } from "../range";
 import { defaultCountyView } from "./where";
+import { ADU_INPUT_GROUPS, ADU_OFF_CHARTS, ADU_OTHER_AS_RANGE, ADU_PLAIN_LABEL } from "./howsure";
 import { forecastTick, rewriteBundleText } from "../years";
 
 const ADVANCE_MS = 6000;
@@ -89,9 +90,11 @@ async function fillThumbs(root: HTMLElement): Promise<void> {
     fill(th("sens"), sSens, async () => {
       const s = await statePromise;
       const u = await getJSON<Uncertainty>(`${base}uncertainty.json`);
-      const cases = u.sensitivity_cases.filter((c) => c.id !== "adopted" && c.group === "addition")
+      // the same rows and the same plain what-if labels as the How sure charts (2026-12-16)
+      const grouped = Object.fromEntries(ADU_INPUT_GROUPS.flatMap((g) => g.ids.map((id) => [id, `${g.label}: ${g.names[id]}`])));
+      const cases = u.sensitivity_cases.filter((c) => !c.id.startsWith("adopted") && (c.group === "addition" || c.group === "local") && !ADU_OFF_CHARTS.has(c.id) && !ADU_OTHER_AS_RANGE.has(c.id))
         .sort((a, b) => Math.abs(b.difference_central) - Math.abs(a.difference_central));
-      th("sens").innerHTML = `<span class="ic-scale">${againstBandHTML(cases.map((c) => ({ label: c.label, value: c.central })), s.range90, "Added ADU permits over Years 1–5", "intro-thumb-sens")}</span>`;
+      th("sens").innerHTML = `<span class="ic-scale">${againstBandHTML(cases.map((c) => ({ label: grouped[c.id] ?? ADU_PLAIN_LABEL[c.id] ?? c.label, value: c.central })), s.range90, "Added ADU permits over Years 1–5", "intro-thumb-sens")}</span>`;
     }),
     fill(th("map"), sMap, async () => {
       const s = await statePromise;

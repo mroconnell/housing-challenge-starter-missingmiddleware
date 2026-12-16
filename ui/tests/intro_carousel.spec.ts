@@ -37,7 +37,8 @@ test("three slides render from the bundle, each one link to its screen", async (
   // 2: the Where map (MapLibre canvas)
   await expect(page.locator('[data-thumb="map"] canvas')).toHaveCount(1);
   // 3: How sure's what-ifs against the range, one row per case
-  const cases = unc.sensitivity_cases.filter((c: { id: string; group: string }) => c.id !== "adopted" && c.group === "addition");
+  // the same rows as the How sure charts: no "adopted" row, the one case kept off the charts, the one shown as a range
+  const cases = unc.sensitivity_cases.filter((c: { id: string; group: string }) => !c.id.startsWith("adopted") && (c.group === "addition" || c.group === "local") && !["comparison-state-counts-and-coding-as-at", "minus-adus-already-in-census-permit-coun"].includes(c.id));
   await expect(page.locator('[data-thumb="sens"] .vs-row')).toHaveCount(cases.length);
   // links and their names
   const links: [string, string, string][] = [

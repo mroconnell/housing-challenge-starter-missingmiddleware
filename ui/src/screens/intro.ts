@@ -8,7 +8,7 @@
 //     yearly central, low and high (shared baseline v5).
 // The baseline CSV is bundled at build time; tests/test_intro_sources.py and ui/tests/intro.spec.ts check the numbers.
 import baselineCsv from "../../../reference/housing_baseline_statewide_by_year.csv?raw";
-import { esc, int } from "../format";
+import { esc } from "../format";
 import { introCarouselHTML, mountIntroCarousel } from "./intro_carousel";
 import { forecastYears } from "../years";
 
@@ -82,8 +82,7 @@ export const INTRO_LINKS = {
 
 export function renderIntro(main: HTMLElement, n: IntroNumbers): void {
   const L = INTRO_LINKS;
-  const b = n.baseline;
-  const f = baselineFacts();
+  void n;   // the Introduction shows no numbers since 2026-12-16 (Ryan: a short table of contents)
   main.innerHTML = `
   <article class="intro" data-testid="intro">
   <h1 id="intro-h">What would housing reforms mean for new home permits in Wisconsin?</h1>
@@ -104,8 +103,7 @@ export function renderIntro(main: HTMLElement, n: IntroNumbers): void {
     <h2 id="intro-how-h">How we got there</h2>
     <ol class="intro-steps">
       <li data-testid="intro-step-1"><strong>Pick a state.</strong> <span class="intro-state" data-testid="intro-state">Wisconsin</span></li>
-      <li data-testid="intro-step-2"><strong>Set a baseline in Wisconsin.</strong> Wisconsin permitted ${int(f.lastValue)} homes in ${f.lastYear}, and an average of ${int(f.perYear)} a year in ${f.avgFrom}–${f.avgTo}. If no housing law changes, we expect that pace to hold: about <span data-testid="intro-baseline">${int(b.central)}</span> homes over Years 1–5. The projected range (90%) is <span data-testid="intro-baseline-range">${int(b.low)} to ${int(b.high)}</span> homes.
-        <p class="intro-90" data-testid="intro-90"><strong>What 90% means:</strong> we replayed this same forecast on past permits in the other ${TRACK_RECORD.otherStates} states, for every start year from 1992 to 2020. A range this wide held the real five-year total about 9 times in 10. For Wisconsin, it held all ${TRACK_RECORD.wiChecks} forecasts made in 2009–2020. It missed the forecasts made in 2005–2008, just before the 2008 crash, as every method we tested did.</p>
+      <li data-testid="intro-step-2"><strong>Set a baseline in Wisconsin.</strong> We project how many homes Wisconsin would permit over Years 1–5 if no housing law changes, and how sure we are of that number.
         <a href="${L.today}" data-testid="intro-link-today">Wisconsin today: the baseline, with no reform →</a></li>
       <li data-testid="intro-step-3"><strong>Define the proposed policies.</strong>
         <ul class="intro-reform-links" aria-label="The modelled law for each reform">

@@ -15,7 +15,7 @@ import { leaveMiddleWhere, renderMiddleWhere, type WhereData } from "./where";
 /** "The policy" on the middle housing Summary: the owner's text (2026-11-11 20:23), with the setback wording the owner set
  *  for the Brief on 2026-12-16 ("as long as they do not preclude the extra homes"). */
 export const MIDDLE_POLICY_TEXT = "Allowing 2–6 homes, up to three stories, on parcels now limited to one single-family home. Local setback and lot coverage rules still apply, as long as they do not preclude the extra homes.";
-export const MIDDLE_LAW_TEXT = "From 1 January of Year 1 (illustrative), any lot now limited to one home could have 2–6 homes, up to 3 stories, without special approval. Local setback and lot coverage rules still apply, as long as they do not preclude the extra homes.";
+export const MIDDLE_LAW_TEXT = "From 1 January of Year 1, any lot now limited to one home could have 2–6 homes, up to 3 stories, without special approval. Local setback and lot coverage rules still apply, as long as they do not preclude the extra homes.";
 
 // ---- bundle types --------------------------------------------------------------------------
 interface Range { lower: number; central: number; upper: number }

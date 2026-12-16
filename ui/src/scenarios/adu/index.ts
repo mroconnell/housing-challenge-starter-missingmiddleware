@@ -74,7 +74,6 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
     defaultPath: "/summary",
     titleSuffix: "Wisconsin ADU law",
     statusStrip: `
-        <span><strong>Adopted model</strong> (25 October 2026)</span>
         <span>Run <code data-testid="run-id">${esc(m.run_id)}</code></span>
         <span>Last observed year ${m.dates.last_observed_year}</span>
         <span>Forecast Years 1–5</span>
@@ -83,7 +82,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
     footer: `
       <p><strong>Outcome:</strong> ${esc(m.outcome.short)}</p>
       <p class="pill-key"><span class="pill pill-observed">Observed</span> ${esc(m.status_pills.observed.split(": ")[1])} <span class="pill pill-calculated">Calculated</span> ${esc(m.status_pills.calculated.split(": ")[1])} <span class="pill pill-assumed">Assumed</span> ${esc(m.status_pills.assumed.split(": ")[1])} A dash (—) means missing, with the reason; it never means zero.</p>
-      <p class="muted">Run <code>${esc(m.run_id)}</code> · ${esc(m.model_status)} · Validation: ${m.validation.passed} checks passed · <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p>`,
+      <p class="muted">Run <code>${esc(m.run_id)}</code> · Validation: ${m.validation.passed} checks passed · <a href="${esc(m.repo_url)}" target="_blank" rel="noopener">Source code and documentation<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a> · Apache-2.0</p>`,
     extra: `
   <dialog id="vint" aria-labelledby="vint-h">
     <h2 id="vint-h">Data vintages and run</h2>
