@@ -102,6 +102,17 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   // the two-settings-at-once case is on neither chart (owner 2026-12-16: duplicates two inputs with their own bars)
   expect([...bars, ...flat, ...other]).not.toContain("comparison-state-counts-and-coding-as-at");
   expect(bars).toContain("count-washington-s-law-years-from-enactm");
+  // the out-year what-ifs (owner 2026-12-16) share one input row, worked from the central path's own yearly numbers
+  const yrs: number[] = st.scenarios.find((x: { id: string }) => x.id === "central").additional_by_year;
+  const hold = yrs[0] + yrs[1] + 3 * yrs[2], rise = yrs[0] + yrs[1] + yrs[2] + yrs[3] * 2.06;
+  expect(bars).toContain("outyear:y3-hold");
+  expect(bars).toContain("outyear:y5-rise");
+  const oy = page.getByTestId("sens-outyear");
+  await expect(oy).toHaveCount(2);
+  await expect(oy.nth(0)).toContainText(Math.round(hold).toLocaleString("en-US"));
+  await expect(oy.nth(1)).toContainText(Math.round(rise).toLocaleString("en-US"));
+  // the two-settings-at-once case is gone from the sensitivity table too
+  await expect(page.getByTestId("sens-table")).not.toContainText("Undo two data choices together");
   // inputs carry a plain-words explanation on hover or focus (owner 2026-12-16)
   const tip = page.getByTestId("adu-inputs").getByTestId("tn-tip-label").first();
   await tip.focus();

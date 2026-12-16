@@ -51,6 +51,7 @@ export const ADU_EXPLAIN: Record<string, string> = {
   "law-years-coded-as-before-aq-065--vermon": "The main model counts a year as a law year only where the state law changed a place's rules. This case uses the earlier coding, which counted Oregon's law years from 2019 and Seattle's 2024 as a law year.",
   "madison-on-the-path-of-similar-cities-in": "Madison follows the path that similar cities in Washington and Oregon took after their state laws, instead of the statewide model that every other place follows. This changes Madison's number only, and through it the state total.",
   "maine-s-reporting-share-as-a-homes-share": "Maine's report covers towns holding 73% of its people. Those towns are mostly the larger ones, and they hold about 62% of Maine's single-family homes. This case scales Maine's 2025 count up by the homes share (0.62) instead of the people share (0.73).",
+  "predict-wisconsin-from-california-s-citi": "This fits a model on California's cities alone and applies it to Wisconsin. It predicts far fewer ADUs than our range. The main reason is home values. In California, ADUs are concentrated in high-value cities, and lower-value cities build few. The typical Wisconsin home is worth about $261,000, against about $729,000 in California, so this model predicts few ADUs almost everywhere in Wisconsin. Models that use California's home-value pattern predicted Maine, the market closest to Wisconsin, about 3 times too low. Our main model learns from 7 states, including Washington, Oregon and Maine, where home values are closer to Wisconsin's. It also compares each place with its own state's average home value, not with California's. That is why we do not use this model for the main range. It is related to the home-value cap: both deal with places outside California's experience. The cap stops 8 small, high-value Wisconsin villages and towns from being pushed too high. Their values sit further above Wisconsin's average than any California place sits above California's.",
   "no-slow-start--full-effect-from-2027": "In the main model the law builds up over its first years, as it did in other states. Here it is at full strength from Year 1.",
 };
 const ADU_INPUT_LABEL: Record<string, string> = ADU_PLAIN_LABEL;
@@ -65,12 +66,55 @@ const ADU_OTHER_NOTE: Record<string, string> = {
 };
 /** How-sure-only side lines that are other ways to estimate it. whatif_791 and whatif_2255 are already the
  *  "multiplies" and "California's cities" cases, so they are not repeated. */
+/** The ADU fake place tests we tried, and why neither meets the bar (owner 2026-12-16: "put any version of the fake
+ *  place we tried to run and why it failed to meet our standards"). Sources: docs/adu/PLACEBO_RESULTS.md (2026-10-27)
+ *  and docs/adu/FAKE_LAW_RANGE_PLAN.md (2026-12-07, feasibility checked before any count; audit confirmed). */
+function aduFakeTriedHTML(): string {
+  return `<section class="card" aria-labelledby="adu-fake-tried-h" data-testid="adu-fake-tried">
+    <h2 id="adu-fake-tried-h">The fake place tests we tried for ADUs</h2>
+    <p>We tried two versions. Neither met the standard we use for the other reforms, so neither sets or checks the projected range.</p>
+    <ol>
+      <li><strong>Fake law years (October 2026).</strong> We took cities with yearly ADU counts in years when their state had no ADU law, such as Austin, Denver and Minneapolis, and gave them fake law years. Places with a real strong state law rose more: +0.75 ADU permits per 1,000 single-family homes per year, against +0.25 for the median fake. That points the right way. But only 2 real series were in each group, and 16% of fake groups of the same size rose as much. So it shows direction only. It is not strong enough to be a test of the range.</li>
+      <li><strong>A range from fake law states, like middle housing's (December 2026).</strong> Before counting anything, we set a rule: at least 24 places with no new state law, each with at least 2 years of data before a fake law year and 3 after. Only 18 places in 5 states qualified, and most were Washington counties. California's county counts from 2012 to 2016, before its 2017 law, gave none, because 5 years cannot hold 2 years before, the law year and 3 years after. So the test was not run.</li>
+    </ol>
+    <p class="small muted">Why this is hard for ADUs: the Census permit survey does not count ADUs, so states without a law have no ADU numbers to compare. Details: docs/adu/PLACEBO_RESULTS.md and docs/adu/FAKE_LAW_RANGE_PLAN.md.</p>
+  </section>`;
+}
+
+/** Hover boxes for side lines in "Other ways to estimate it" (owner 2026-12-16). Numbers from the bundle's side line. */
+function aduSideExplain(id: string, x: { low?: number | null; high?: number | null }): string | undefined {
+  if (id !== "bias_corrected" || x.low == null || x.high == null) return undefined;
+  return `When we hid each of the 6 test states and predicted it from the others, the model guessed too high on average, by about 16%. This row moves the projected range down by that average miss, to ${int(x.low)} to ${int(x.high)}. We do not use it as our main range for two reasons. We set our method before seeing these results. And the same 6 states would both measure the miss and judge the fix, so no state is left to show that the fix helps. Next step: a nested calibration test. Each state is hidden in turn, and its correction is measured only on the other 5 states. We would adopt the correction only if it predicts better in at least 5 of the 6 states. The plan is written and locked, and the test has not been run yet.`;
+}
 const ADU_SIDE_OTHERS = ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected", "minus_overlap"];
 /** Sensitivity rows shown instead as a side line with its note (the overlap with the all-housing baseline, 2026-12-15). */
 const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"]);
 /** Cases left off both charts: the two-settings-at-once case repeats two inputs that have their own bars (owner
  *  2026-12-16: "thematically unrelated and duplicative"). It stays in the sensitivity table below. */
 const ADU_OFF_CHARTS = new Set(["comparison-state-counts-and-coding-as-at"]);
+
+/** Out-year what-ifs (owner 2026-12-16): the engine's yearly additions are the full level times each year's ramp share,
+ *  so holding Years 4–5 at the Year 3 level, or letting Year 5 rise 6% above Year 4 as California's rate did, is
+ *  arithmetic on the central path's own yearly numbers. Ids are prefixed "outyear:" (not bundle cases). */
+export const ADU_OUTYEAR_EXPLAIN = {
+  hold: "In the main model the law reaches full strength in Year 4 and holds it. Here uptake stops rising after Year 3, so Years 4 and 5 stay at the Year 3 level.",
+  rise: "California's rate kept rising after Year 4. Here Year 5 is 6% above Year 4.",
+};
+export function aduOutYears(ctx: Ctx): { hold: number; rise: number } | null {
+  const y = ctx.scen("central").additional_by_year;
+  if (!y || y.length !== 5) return null;
+  return { hold: y[0] + y[1] + 3 * y[2], rise: y[0] + y[1] + y[2] + y[3] + y[3] * 1.06 };
+}
+function aduOutYearRow(ctx: Ctx): InputRow[] {
+  const o = aduOutYears(ctx);
+  if (!o) return [];
+  return [{ ids: ["outyear:y3-hold", "outyear:y5-rise"], label: "How uptake moves after Year 3",
+    settings: [{ name: "Years 4 and 5 stay at the Year 3 level", value: o.hold }, { name: "Year 5 rises 6% above Year 4, as in California", value: o.rise }],
+    explain: `${ADU_OUTYEAR_EXPLAIN.hold} ${ADU_OUTYEAR_EXPLAIN.rise}` }];
+}
+
+/** Cases dropped from the tool entirely (owner 2026-12-16): the two-settings-at-once case repeats two inputs. */
+const ADU_DROPPED = new Set(["comparison-state-counts-and-coding-as-at"]);
 
 export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; pivot: number } {
   const u = ctx.b.uncertainty;
@@ -82,6 +126,7 @@ export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; 
   const lab: Record<string, string> = Object.fromEntries(u.sensitivity_cases.map((c) => [c.id, c.label]));
   for (const v of ctx.b.unknown.variants) val[`unknown:${v.id}`] = v.additional_total.central;
   const inputs: InputRow[] = [
+    ...aduOutYearRow(ctx),
     ...ADU_INPUT_GROUPS.filter((g) => g.ids.every((id) => id in val)).map((g) => ({ ids: g.ids, label: g.label, settings: g.ids.map((id) => ({ name: g.names[id], value: val[id] })), explain: ADU_EXPLAIN[g.ids[0]] })),
     ...ADU_INPUT_SINGLE.filter((id) => id in val).map((id) => ({ ids: [id], label: ADU_INPUT_LABEL[id] ?? lab[id],
       settings: [{ name: ADU_INPUT_SETTING[id] ?? "with this change", value: val[id] }], note: ADU_INPUT_NOTE[id], explain: ADU_EXPLAIN[id] })),
@@ -89,9 +134,9 @@ export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; 
   const used = new Set(inputs.flatMap((r) => r.ids));
   // Every remaining case of the former chart (the addition group, adopted model aside) is an other way.
   const others: OtherRow[] = u.sensitivity_cases.filter((c) => c.id !== "adopted-model--the-scenarios" && !used.has(c.id) && !ADU_OTHER_AS_RANGE.has(c.id) && !ADU_OFF_CHARTS.has(c.id) && (c.group === "addition" || c.group === "local"))
-    .map((c): OtherRow => ({ id: c.id, label: ADU_PLAIN_LABEL[c.id] ?? c.label, value: c.central, spread: spread(c.central), note: ADU_OTHER_NOTE[c.id] }))
+    .map((c): OtherRow => ({ id: c.id, label: ADU_PLAIN_LABEL[c.id] ?? c.label, value: c.central, spread: spread(c.central), note: ADU_OTHER_NOTE[c.id], explain: ADU_EXPLAIN[c.id] }))
     .concat(ADU_SIDE_OTHERS.map((id) => ctx.b.state.side_lines.find((x) => x.id === id)).filter((x) => x !== undefined)
-      .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, spread: x.value !== undefined && x.value !== null ? spread(x.value) : undefined, note: /post hoc/i.test(x.label) ? "post hoc" : undefined })))
+      .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, spread: x.value !== undefined && x.value !== null ? spread(x.value) : undefined, note: /post hoc/i.test(x.label) ? "post hoc" : undefined, explain: aduSideExplain(x.id, x) })))
     .sort((a, b) => (b.value ?? b.high!) - (a.value ?? a.high!));
   return { inputs, others, pivot };
 }
@@ -131,7 +176,9 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
   const rng = (typ: number) => `${int(typ * LO)} to ${int(typ * HI)}`;
   const G = u.sensitivity_groups;
   const sign = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + int(Math.abs(v));
-  const cases = u.sensitivity_cases.filter((c) => c.id !== "adopted" && c.group === "addition");
+  const shown = u.sensitivity_cases.filter((c) => !ADU_DROPPED.has(c.id));
+  const cases = shown.filter((c) => c.id !== "adopted" && c.group === "addition");
+  const oy = aduOutYears(ctx);
   const sorted = [...cases].sort((a, b) => Math.abs(b.difference_central) - Math.abs(a.difference_central));
   main.innerHTML = `
   <h1>How we got this range and how sure we are</h1>
@@ -144,6 +191,7 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
     inputsNote: "Each figure is at typical adoption.", othersNote: `The dark line on each row is that row's own range: its number × ${LO.toFixed(3)} to × ${HI.toFixed(3)}, the same spread as the projected range. "Outside" means the row's number falls outside the projected range.` }); })()}
 
   ${twoTestsHTML("adu", ctx.b.howsure.checks.map((c) => (c.id === "holdout" && !c.range ? { ...c, range: { low: R.low, high: R.high, unit: c.unit ?? R.unit } } : c)), [])}
+  ${aduFakeTriedHTML()}
 
   <section class="card" aria-labelledby="h-sens">
     <h2 id="h-sens">Sensitivity analysis: what moves the projected range</h2>
@@ -153,12 +201,12 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
     <p class="muted">${esc(G.addition.intro)} The largest move: ${esc(sorted[0].label.toLowerCase())} (${sign(sorted[0].difference_central)} at typical adoption).</p>
     <div class="table-wrap"><table class="data" data-testid="sens-table"><caption>Cases that change the addition: added permits over Years 1–5, at typical adoption (the former central) and as a projected range</caption>
       <thead><tr><th scope="col">Case</th><th scope="col">What it means</th><th scope="col" class="num">At typical adoption</th><th scope="col" class="num">Its projected range</th><th scope="col" class="num">Change at typical adoption</th></tr></thead>
-      <tbody>${u.sensitivity_cases.filter((c) => c.group === "addition").map((c) => `<tr class="${c.id === "adopted" ? "hl-row" : ""}"><th scope="row">${esc(ADU_PLAIN_LABEL[c.id] ?? c.label)}</th><td class="small">${esc(ADU_EXPLAIN[c.id] ?? c.what)}</td><td class="num">${int(c.central)}</td><td class="num">${rng(c.central)}</td><td class="num">${c.difference_central === 0 ? "—" : sign(c.difference_central)}</td></tr>`).join("")}</tbody></table></div>
+      <tbody>${shown.filter((c) => c.group === "addition").map((c) => `<tr class="${c.id === "adopted" ? "hl-row" : ""}"><th scope="row">${esc(ADU_PLAIN_LABEL[c.id] ?? c.label)}</th><td class="small">${esc(ADU_EXPLAIN[c.id] ?? c.what)}</td><td class="num">${int(c.central)}</td><td class="num">${rng(c.central)}</td><td class="num">${c.difference_central === 0 ? "—" : sign(c.difference_central)}</td></tr>`).join("")}${oy ? ([["Years 4 and 5 stay at the Year 3 level", ADU_OUTYEAR_EXPLAIN.hold, oy.hold], ["Year 5 rises 6% above Year 4, as in California", ADU_OUTYEAR_EXPLAIN.rise, oy.rise]] as [string, string, number][]).map(([l, w, v]) => `<tr data-testid="sens-outyear"><th scope="row">${esc(l)}</th><td class="small">${esc(w)}</td><td class="num">${int(v)}</td><td class="num">${rng(v)}</td><td class="num">${sign(v - cen.additional_total)}</td></tr>`).join("") : ""}</tbody></table></div>
 
     <h3 data-testid="sens-group-local">(b) ${esc(G.local.title)}</h3>
     <p>${esc(G.local.intro)}</p>
-    ${u.sensitivity_cases.filter((c) => c.group === "local").map((c) => `<p class="small" data-testid="sens-local-case"><strong>${esc(c.label)}.</strong> ${esc(c.what)} At typical adoption ${int(c.central)} added permits (${c.difference_central === 0 ? "no change" : sign(c.difference_central)}).</p>`).join("")}
-    ${details("Technical names of the cases", `<ul class="small">${u.sensitivity_cases.map((c) => `<li><strong>${esc(c.label)}</strong>: ${esc(c.change_as_recorded)} (${esc(c.source)})</li>`).join("")}</ul>`)}
+    ${shown.filter((c) => c.group === "local").map((c) => `<p class="small" data-testid="sens-local-case"><strong>${esc(c.label)}.</strong> ${esc(c.what)} At typical adoption ${int(c.central)} added permits (${c.difference_central === 0 ? "no change" : sign(c.difference_central)}).</p>`).join("")}
+    ${details("Technical names of the cases", `<ul class="small">${shown.map((c) => `<li><strong>${esc(c.label)}</strong>: ${esc(c.change_as_recorded)} (${esc(c.source)})</li>`).join("")}</ul>`)}
   </section>
 
   <section class="card" aria-labelledby="h-rob">

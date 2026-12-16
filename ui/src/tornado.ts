@@ -17,7 +17,8 @@ export interface Setting { name: string; value: number }
 export interface InputRow { ids: string[]; label: string; settings: Setting[]; note?: string; explain?: string }
 /** One "other way" row: a single total, or its own low and high. */
 /** `spread`: an optional range drawn around a single `value` (its low and high ends); "inside" still tests the value. */
-export interface OtherRow { id: string; label: string; value?: number; low?: number; high?: number; spread?: [number, number]; group?: string; note?: string }
+/** `explain`: a plain-words box on hover or focus, as on the inputs chart (owner 2026-12-16). */
+export interface OtherRow { id: string; label: string; value?: number; low?: number; high?: number; spread?: [number, number]; group?: string; note?: string; explain?: string }
 
 export interface TornadoBar { ids: string[]; label: string; low: number; high: number; lowName: string; highName: string; swing: number; note?: string; explain?: string }
 
@@ -96,8 +97,12 @@ export function otherWaysHTML(o: { prefix: string; rows: OtherRow[]; range: Rang
   const dt = (r: OtherRow) => (o.pivot !== undefined ? diffText(r, o.pivot, R.low, R.high) : "");
   const chartTxt = (r: OtherRow) => (r.value !== undefined ? num(r.value) : `${num(r.low!)} to ${num(r.high!)}`);
   const txt = (r: OtherRow) => (r.value !== undefined ? `${num(r.value)}${r.spread ? ` (${num(r.spread[0])} to ${num(r.spread[1])})` : ""}` : `${num(r.low!)} to ${num(r.high!)}`);
+  const tipId = (r: OtherRow) => `${esc(o.prefix)}-owtip-${esc(r.id).replace(/[^a-z0-9-]/gi, "")}`;
+  const label = (r: OtherRow) => r.explain
+    ? `<span class="vs-label tn-has-tip" tabindex="0" aria-describedby="${tipId(r)}" data-testid="ow-tip-label">${esc(r.label)} <span class="tn-tip-mark" aria-hidden="true">?</span><span class="tn-tip" role="tooltip" id="${tipId(r)}">${esc(r.explain)}</span></span>`
+    : `<span class="vs-label">${esc(r.label)}</span>`;
   const row = (r: OtherRow) => `<li class="vs-row ow-row" data-whatif="${esc(r.id)}">
-      <span class="vs-label">${esc(r.label)}</span>
+      ${label(r)}
       <span class="vs-track" aria-hidden="true"><span class="vs-band-fill" style="left:${P(R.low)}%;width:${P(R.high) - P(R.low)}%"></span><span class="vs-zero" style="left:${P(0)}%"></span>${r.value !== undefined
         ? `${r.spread ? `<span class="vs-spread" style="left:${P(r.spread[0])}%;width:${P(r.spread[1]) - P(r.spread[0])}%"></span>` : `<span class="vs-bar" style="left:${Math.min(P(0), P(r.value))}%;width:${Math.abs(P(r.value) - P(0))}%"></span>`}<span class="vs-dot${inside(r) ? "" : " out"}" style="left:${P(r.value)}%"></span>`
         : `<span class="vs-span${inside(r) ? "" : " out"}" style="left:${P(r.low!)}%;width:${P(r.high!) - P(r.low!)}%"></span>`}</span>
@@ -107,7 +112,7 @@ export function otherWaysHTML(o: { prefix: string; rows: OtherRow[]; range: Rang
   const list = (rs: OtherRow[]) => `<ul class="vs-band ow-rows" aria-label="${esc(o.unit)}">${rs.map(row).join("")}</ul>`;
   const table = `<div class="table-wrap"><table class="data" data-testid="${esc(o.prefix)}-other-table"><caption>${esc(o.unit)}: other ways to estimate it, against the projected range ${num(R.low)} to ${num(R.high)}</caption>
     <thead><tr><th scope="col">Other way</th><th scope="col" class="num">Total, Years 1–5</th>${o.pivot !== undefined ? `<th scope="col" class="num">Difference from our main estimate (${num(o.pivot)})</th>` : ""}<th scope="col">Against the projected range</th></tr></thead>
-    <tbody>${o.rows.map((r) => `<tr><th scope="row">${esc(r.label)}${r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ""}</th><td class="num">${txt(r)}</td>${o.pivot !== undefined ? `<td class="num">${dt(r)}</td>` : ""}<td>${inside(r) ? "inside" : "outside"}</td></tr>`).join("")}</tbody></table></div>`;
+    <tbody>${o.rows.map((r) => `<tr><th scope="row">${esc(r.label)}${r.explain ? `<br><span class="small muted">${esc(r.explain)}</span>` : r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ""}</th><td class="num">${txt(r)}</td>${o.pivot !== undefined ? `<td class="num">${dt(r)}</td>` : ""}<td>${inside(r) ? "inside" : "outside"}</td></tr>`).join("")}</tbody></table></div>`;
   return `<div class="ow" data-testid="${esc(o.prefix)}-other">
     <p class="small muted tn-legend"><span class="tn-key tn-key-band" aria-hidden="true"></span>Shaded: the projected range, ${num(R.low)} to ${num(R.high)}. A hollow dot sits outside it. The thin line is zero.${o.pivot !== undefined ? ` Under each total: how far it is from ${esc(o.pivotLabel ?? "our main estimate")}, ${num(o.pivot)}.` : ""}</p>
     ${groups.map((g) => `${g ? `<h3 class="ow-group">${esc(g)}</h3>` : ""}${list(o.rows.filter((r) => (r.group ?? "") === g))}`).join("")}
