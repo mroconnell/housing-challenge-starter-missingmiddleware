@@ -277,3 +277,15 @@ for (const [name, url, root] of [["ADU", "#/how-sure", "runs/"], ["TOD", "#/tod/
     }
   });
 }
+
+test("TOD Where map tints only the places the model gives extra homes, and draws no bus rapid transit as qualifying", async ({ page }) => {
+  const b = await bundle(page);
+  const areas = await (await page.request.get(`scenarios/tod/runs/${b.run_id}/areas.json`)).json();
+  const withHomes = (areas.munis as { name: string; add: { typical: number } }[]).filter((m) => m.add.typical > 0).map((m) => m.name);
+  expect(withHomes).not.toContain("Madison city");   // Madison has no qualifying station (rail main line, 2026-12-14)
+  await page.goto("#/tod/where?view=madison&preview=1");
+  // no Madison-area place is tinted: the bundle's older tod flag (rail and rapid stops) is not used for the tint
+  await expect(page.locator("figure.tod-map path[fill='#e3ece8']")).toHaveCount(0);
+  await expect(page.locator("ul.legend").first()).toContainText("Bus rapid transit or 15-minute bus stop (not qualifying)");
+});
+
