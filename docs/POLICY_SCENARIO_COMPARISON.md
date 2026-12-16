@@ -52,20 +52,20 @@ Each result is a measured effect rate from places that passed the law, multiplie
 
 # Which Assumptions Matter Most
 
-The table lists the assumptions that move each result the most. Each row changes one assumption, reruns the estimate, and shows how far the result moves from the main estimate (ADU 13,601; TOD 1,318; middle housing 1,570).
+The table lists the assumptions that move each result the most. Each row changes one assumption, reruns the estimate, and shows how far the result moves from the main estimate (ADU 13,601; TOD 1,318; middle housing 1,570). Within each reform, rows are sorted by the largest percent change, largest first.
 
 | Reform | Assumption changed | New result, Years 1 to 5 | Change from the main estimate |
 | --- | --- | --- | --- |
+| ADU | Predict Wisconsin from California's cities only | 2,760 | −10,841 (−80%) |
 | ADU | No slow start: the full effect from Year 1 | 16,286 | +2,685 (+20%) |
 | ADU | Do not scale up states' counts for towns that did not report | 11,796 | −1,805 (−13%) |
 | ADU | Leave California out of the typical rate | 12,432 | −1,169 (−9%) |
-| ADU | Predict Wisconsin from California's cities only | 2,760 | −10,841 (−80%) |
+| TOD | Count bus rapid transit stops at the rail rate | 9,739 | +8,421 (+639%) |
 | TOD | A district on 10% or 25% of the land, not 15% | 1,092 or 2,729 | −226 (−17%) or +1,411 (+107%) |
 | TOD | Leave one place out (each in turn) | 972 to 1,576 | −346 to +258 (−26% to +20%) |
-| TOD | Count bus rapid transit stops at the rail rate | 9,739 | +8,421 (+639%) |
-| Middle housing | Leave one law state out (each in turn) | 788 to 1,984 | −782 to +414 (−50% to +26%) |
 | Middle housing | Add townhouses and split-lot homes | 3,854 | +2,284 (+145%) |
 | Middle housing | Use Census filled-in permit counts, not reported counts only | −382 | −1,952 (−124%) |
+| Middle housing | Leave one law state out (each in turn) | 788 to 1,984 | −782 to +414 (−50% to +26%) |
 
 Two inputs would most change the sizes behind the ranking. Counting bus rapid transit stops as qualifying stations would raise TOD to about 9,739 homes, above every middle housing estimate and inside the ADU range. We do not count them, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. A model fitted on California cities alone would cut the ADU result to 2,760, below the middle housing upper end. That model predicted Maine about three times too low, so we do not use it.
 
