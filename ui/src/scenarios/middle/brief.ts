@@ -71,7 +71,7 @@ export function renderMiddleBrief(x: BriefInput, main: HTMLElement): void {
     <ol class="brief-list">
       <li>Allow 2 to 6 homes on any lot now limited to one single-family home, in buildings of up to three stories. These include duplexes, triplexes, fourplexes and townhouses.</li>
       <li>Require approval without special permission, such as a conditional use permit or a rezoning.</li>
-      <li>Keep local setback and lot coverage rules, on the assumption that they do not block the extra homes.</li>
+      <li>Allow local setback and lot coverage rules, as long as they do not preclude building the extra homes.</li>
     </ol>
 
     <h2>Existing law</h2>
@@ -89,7 +89,7 @@ export function renderMiddleBrief(x: BriefInput, main: HTMLElement): void {
       <li><em>Exclusions:</em> historic districts and hazard areas, and no demolition of rent-restricted homes or homes with tenants in recent years.${cite("sb9")}</li>
       <li><em>Lot splits:</em> splitting a lot lets a new home be sold, so the current owner need not pay to build it. Some laws require the owner to live on the lot for a set time.${cite("sb9-ahcd", "sb9")}</li>
     </ul>
-    <p>This proposal sets the number of homes (2 to 6), the height (three stories) and approval without special permission. It assumes setbacks and lot coverage do not block the homes, and it leaves the other terms open.</p>
+    <p>This proposal sets the number of homes (2 to 6), the height (three stories) and approval without special permission. It allows local setback and lot coverage rules only where they do not preclude the extra homes, and it leaves the other terms open.</p>
     <p><strong>Concerns about investors.</strong> Allowing more homes on a lot raises its value. Opponents worry that investors will buy lower-cost homes to redevelop them and push out residents.${cite("sb9-ahcd")} That concern was central to Milwaukee's debate.${cite("mke")} Similar fears were raised about ADUs in California. There, corporations owned 17% of housing but only 8% of ADUs were built on their property, which suggests the fears had not come true.${cite("sb9-ahcd")} Protections against demolishing tenant-occupied or rent-restricted homes are the usual response.${cite("sb9")}</p>
     <p><strong>Early results.</strong> Results so far are modest and slow. In Minneapolis, which allowed duplexes and triplexes on all residential lots, just 1% of the roughly 21,000 homes permitted from 2017 to 2022 were in buildings of 2 to 4 homes. Pew links this to other limits that stayed in place, such as 2.5-story height caps and low floor-area limits.${cite("pew-mpls")} In Portland, Oregon, more than 1,400 ADUs and middle housing homes were permitted from August 2021 to June 2024.${cite("pdx")} In California's first year, Los Angeles approved 38 of 211 applications, and the owner-occupancy rule for lot splits appeared to hold projects back.${cite("terner-2023")}</p>
     <p><strong>Arguments for and against.</strong> Supporters argue that small-scale building adds homes in established neighborhoods, eases rents and prices, and gives families a way to build wealth or house relatives.${cite("sb9-ahcd")} In a 2023 national survey, 58% of adults supported allowing multiple homes per lot.${cite("pew-survey")} Opponents argue that a state rule overrides local control and the public process behind local plans and zoning, and that it may speed up gentrification.${cite("sb9-ahcd")}</p>
