@@ -40,7 +40,14 @@ for (const c of CASES) {
     await expect(other).toBeVisible();
     // both charts come before every other card on the page, and before Details
     const card = page.getByTestId(`${c.prefix}-whatifs`);
-    expect(await card.evaluate((el) => !el.previousElementSibling || el.previousElementSibling.matches("h1, p.lede"))).toBe(true);
+    // (ADU, owner 2026-12-16: the method card "How we got this range" and a terms line sit between the h1 and the charts)
+    expect(await card.evaluate((el) => !el.previousElementSibling || el.previousElementSibling.matches("h1, p.lede, p.muted"))).toBe(true);
+    if (c.prefix === "adu") {
+      await expect(page.locator("main h1")).toHaveText("How we got this range and how sure we are");
+      await expect(page.locator("main h1 + [data-testid=adu-method]")).toHaveCount(1);
+      await expect(page.getByTestId("method-range")).toHaveText(/^[\d,]+ to [\d,]+$/);
+      await expect(page.getByTestId("ow-diff").first()).toHaveText(/our main estimate: ([+−]?[\d,]+ \([+−]?[\d.]+%\)|low end)/);
+    }
     await expect(card.getByRole("heading", { name: "What moves the projected range: model inputs" })).toBeVisible();
     await expect(card.getByRole("heading", { name: "Other ways to estimate it" })).toBeVisible();
     // the pivot: its plain label and value

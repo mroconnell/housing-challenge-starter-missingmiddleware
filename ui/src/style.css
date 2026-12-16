@@ -381,6 +381,8 @@ ul.side-lines svg { vertical-align: middle; }
 /* How sure: the model-inputs tornado and the other-ways chart (src/tornado.ts) */
 ul.vs-band, ul.tn-rows { list-style: none; padding: 0; }
 .vs-span { position: absolute; top: 5px; height: 8px; border-radius: 4px; background: #17644f; }
+.vs-spread { position: absolute; top: 7px; height: 4px; background: #4b5450; border-radius: 2px; }
+.vs-diff { display: block; font-size: 0.85em; color: #4b5450; }
 .vs-span.out { background: #fff; border: 2px solid #b0501a; top: 3px; }
 .tn-rows { display: grid; gap: 6px; margin: 10px 0 0; }
 .tn-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 1.6fr); gap: 8px; align-items: center; font-size: 0.92rem; }

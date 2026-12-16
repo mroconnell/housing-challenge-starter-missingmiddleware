@@ -15,7 +15,8 @@ export interface Setting { name: string; value: number }
 /** One input row. `ids` are the original what-ifs it draws (more than one when they are settings of the same input). */
 export interface InputRow { ids: string[]; label: string; settings: Setting[]; note?: string }
 /** One "other way" row: a single total, or its own low and high. */
-export interface OtherRow { id: string; label: string; value?: number; low?: number; high?: number; group?: string; note?: string }
+/** `spread`: an optional range drawn around a single `value` (its low and high ends); "inside" still tests the value. */
+export interface OtherRow { id: string; label: string; value?: number; low?: number; high?: number; spread?: [number, number]; group?: string; note?: string }
 
 export interface TornadoBar { ids: string[]; label: string; low: number; high: number; lowName: string; highName: string; swing: number; note?: string }
 
@@ -63,27 +64,45 @@ export function tornadoHTML(o: {
   </div>`;
 }
 
-export function otherWaysHTML(o: { prefix: string; rows: OtherRow[]; range: Range90; unit: string; note?: string }): string {
+/** Signed whole number with a true minus ("+6,840", "−1,203", "0"). */
+const signed = (v: number) => { const r = Math.round(v); return r > 0 ? `+${num(r)}` : r < 0 ? `−${num(-r)}` : "0"; };
+
+/** How far a row's number sits from the main estimate (owner 2026-12-16: "how much each row differs from our champion
+ *  model"): "+6,840 (+50%)"; a row that is itself a range gives the change at each end. */
+export function diffText(r: OtherRow, pivot: number, lowEnd?: number, highEnd?: number): string {
+  const p = (v: number, base: number) => {
+    const x = ((v - base) / (base || 1)) * 100, a = Math.abs(x);
+    const s = a < 1 ? a.toFixed(1) : String(Math.round(a));
+    return `${Number(s) === 0 ? "" : x > 0 ? "+" : "−"}${s}%`;
+  };
+  if (r.value !== undefined) return `${signed(r.value - pivot)} (${p(r.value, pivot)})`;
+  if (lowEnd !== undefined && highEnd !== undefined) return `low end ${signed(r.low! - lowEnd)}, high end ${signed(r.high! - highEnd)}`;
+  return "";
+}
+
+export function otherWaysHTML(o: { prefix: string; rows: OtherRow[]; range: Range90; unit: string; note?: string; pivot?: number; pivotLabel?: string }): string {
   const R = o.range;
-  const vals = o.rows.flatMap((r) => (r.value !== undefined ? [r.value] : [r.low!, r.high!]));
+  const vals = o.rows.flatMap((r) => (r.value !== undefined ? [r.value, ...(r.spread ?? [])] : [r.low!, r.high!]));
   const min = Math.min(0, R.low, ...vals), max = Math.max(R.high, ...vals);
   const P = (x: number) => ((x - min) / (max - min || 1)) * 100;
   const inside = (r: OtherRow) => (r.value !== undefined ? r.value >= R.low && r.value <= R.high : r.low! >= R.low && r.high! <= R.high);
-  const txt = (r: OtherRow) => (r.value !== undefined ? num(r.value) : `${num(r.low!)} to ${num(r.high!)}`);
+  const dt = (r: OtherRow) => (o.pivot !== undefined ? diffText(r, o.pivot, R.low, R.high) : "");
+  const chartTxt = (r: OtherRow) => (r.value !== undefined ? num(r.value) : `${num(r.low!)} to ${num(r.high!)}`);
+  const txt = (r: OtherRow) => (r.value !== undefined ? `${num(r.value)}${r.spread ? ` (${num(r.spread[0])} to ${num(r.spread[1])})` : ""}` : `${num(r.low!)} to ${num(r.high!)}`);
   const row = (r: OtherRow) => `<li class="vs-row ow-row" data-whatif="${esc(r.id)}">
       <span class="vs-label">${esc(r.label)}</span>
       <span class="vs-track" aria-hidden="true"><span class="vs-band-fill" style="left:${P(R.low)}%;width:${P(R.high) - P(R.low)}%"></span><span class="vs-zero" style="left:${P(0)}%"></span>${r.value !== undefined
-        ? `<span class="vs-bar" style="left:${Math.min(P(0), P(r.value))}%;width:${Math.abs(P(r.value) - P(0))}%"></span><span class="vs-dot${inside(r) ? "" : " out"}" style="left:${P(r.value)}%"></span>`
+        ? `${r.spread ? `<span class="vs-spread" style="left:${P(r.spread[0])}%;width:${P(r.spread[1]) - P(r.spread[0])}%"></span>` : `<span class="vs-bar" style="left:${Math.min(P(0), P(r.value))}%;width:${Math.abs(P(r.value) - P(0))}%"></span>`}<span class="vs-dot${inside(r) ? "" : " out"}" style="left:${P(r.value)}%"></span>`
         : `<span class="vs-span${inside(r) ? "" : " out"}" style="left:${P(r.low!)}%;width:${P(r.high!) - P(r.low!)}%"></span>`}</span>
-      <span class="vs-val"><span class="sr-only">${esc(r.label)}: </span>${txt(r)}${inside(r) ? "" : ` <span class="vs-out">outside<span class="sr-only"> the projected range</span></span>`}</span>
+      <span class="vs-val"><span class="sr-only">${esc(r.label)}: </span>${chartTxt(r)}${inside(r) ? "" : ` <span class="vs-out">outside<span class="sr-only"> the projected range</span></span>`}${o.pivot !== undefined ? `<span class="vs-diff" data-testid="ow-diff"><span class="sr-only">, compared with our main estimate: </span>${dt(r)}</span>` : ""}</span>
     </li>`;
   const groups = [...new Set(o.rows.map((r) => r.group ?? ""))];
   const list = (rs: OtherRow[]) => `<ul class="vs-band ow-rows" aria-label="${esc(o.unit)}">${rs.map(row).join("")}</ul>`;
   const table = `<div class="table-wrap"><table class="data" data-testid="${esc(o.prefix)}-other-table"><caption>${esc(o.unit)}: other ways to estimate it, against the projected range ${num(R.low)} to ${num(R.high)}</caption>
-    <thead><tr><th scope="col">Other way</th><th scope="col" class="num">Total, Years 1–5</th><th scope="col">Against the projected range</th></tr></thead>
-    <tbody>${o.rows.map((r) => `<tr><th scope="row">${esc(r.label)}${r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ""}</th><td class="num">${txt(r)}</td><td>${inside(r) ? "inside" : "outside"}</td></tr>`).join("")}</tbody></table></div>`;
+    <thead><tr><th scope="col">Other way</th><th scope="col" class="num">Total, Years 1–5</th>${o.pivot !== undefined ? `<th scope="col" class="num">Difference from our main estimate (${num(o.pivot)})</th>` : ""}<th scope="col">Against the projected range</th></tr></thead>
+    <tbody>${o.rows.map((r) => `<tr><th scope="row">${esc(r.label)}${r.note ? `<br><span class="small muted">${esc(r.note)}</span>` : ""}</th><td class="num">${txt(r)}</td>${o.pivot !== undefined ? `<td class="num">${dt(r)}</td>` : ""}<td>${inside(r) ? "inside" : "outside"}</td></tr>`).join("")}</tbody></table></div>`;
   return `<div class="ow" data-testid="${esc(o.prefix)}-other">
-    <p class="small muted tn-legend"><span class="tn-key tn-key-band" aria-hidden="true"></span>Shaded: the projected range, ${num(R.low)} to ${num(R.high)}. A hollow dot sits outside it. The thin line is zero.</p>
+    <p class="small muted tn-legend"><span class="tn-key tn-key-band" aria-hidden="true"></span>Shaded: the projected range, ${num(R.low)} to ${num(R.high)}. A hollow dot sits outside it. The thin line is zero.${o.pivot !== undefined ? ` Under each total: how far it is from ${esc(o.pivotLabel ?? "our main estimate")}, ${num(o.pivot)}.` : ""}</p>
     ${groups.map((g) => `${g ? `<h3 class="ow-group">${esc(g)}</h3>` : ""}${list(o.rows.filter((r) => (r.group ?? "") === g))}`).join("")}
     <p class="tn-axis small muted" aria-hidden="true"><span>${num(Math.round(min))}</span><span>${num(Math.round(max))}</span></p>
     ${o.note ? `<p class="small muted">${esc(o.note)}</p>` : ""}
@@ -103,6 +122,6 @@ export function howSureChartsHTML(o: {
     ${tornadoHTML({ prefix: o.prefix, rows: o.inputs, pivot: o.pivot, pivotName: o.pivotName, pivotLabel: o.pivotLabel, range: o.range, unit: o.unit })}
     <h2 class="tn-h2-second" id="h-${esc(o.prefix)}-other">Other ways to estimate it</h2>
     <p>Each row is a different method or a robustness check, with its own total drawn against the projected range; none of them changes the range.</p>
-    ${otherWaysHTML({ prefix: o.prefix, rows: o.others, range: o.range, unit: o.unit, note: o.othersNote })}
+    ${otherWaysHTML({ prefix: o.prefix, rows: o.others, range: o.range, unit: o.unit, note: o.othersNote, pivot: o.pivot })}
   </section>`;
 }

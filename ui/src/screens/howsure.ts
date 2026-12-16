@@ -44,6 +44,9 @@ const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"])
 export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; pivot: number } {
   const u = ctx.b.uncertainty;
   const pivot = ctx.scen("central").additional_total;
+  // Each single-number row also gets its own range: the same spread as the projected range (owner 2026-12-16)
+  const R = ctx.b.state.range90, LO = R.low / pivot, HI = R.high / pivot;
+  const spread = (v: number): [number, number] => [v * LO, v * HI];
   const val: Record<string, number> = Object.fromEntries(u.sensitivity_cases.map((c) => [c.id, c.central]));
   const lab: Record<string, string> = Object.fromEntries(u.sensitivity_cases.map((c) => [c.id, c.label]));
   for (const v of ctx.b.unknown.variants) val[`unknown:${v.id}`] = v.additional_total.central;
@@ -55,11 +58,38 @@ export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; 
   const used = new Set(inputs.flatMap((r) => r.ids));
   // Every remaining case of the former chart (the addition group, adopted model aside) is an other way.
   const others: OtherRow[] = u.sensitivity_cases.filter((c) => c.id !== "adopted-model--the-scenarios" && !used.has(c.id) && !ADU_OTHER_AS_RANGE.has(c.id) && (c.group === "addition" || c.group === "local"))
-    .map((c): OtherRow => ({ id: c.id, label: c.label, value: c.central, note: ADU_OTHER_NOTE[c.id] }))
+    .map((c): OtherRow => ({ id: c.id, label: c.label, value: c.central, spread: spread(c.central), note: ADU_OTHER_NOTE[c.id] }))
     .concat(ADU_SIDE_OTHERS.map((id) => ctx.b.state.side_lines.find((x) => x.id === id)).filter((x) => x !== undefined)
-      .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, note: /post hoc/i.test(x.label) ? "post hoc" : undefined })))
+      .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, spread: x.value !== undefined && x.value !== null ? spread(x.value) : undefined, note: /post hoc/i.test(x.label) ? "post hoc" : undefined })))
     .sort((a, b) => (b.value ?? b.high!) - (a.value ?? a.high!));
   return { inputs, others, pivot };
+}
+
+/** The top of How sure (owner 2026-12-16): how the range was built, framed as a 90% hold-out range, in the words of
+ *  the slides and the scenario write-up (deck slide 12; deck/scenario_writeups_2026-12-15.md). */
+export function aduMethodHTML(ctx: Ctx): string {
+  const R = ctx.b.state.range90;
+  const typ = ctx.scen("central").additional_total;
+  const ho = ctx.b.howsure.checks.find((c) => c.id === "holdout");
+  const ins = ho?.inside;
+  const out = (ho?.rows ?? []).filter((r) => !r.inside).map((r) => r.state);
+  const logMiss = (ho as { rms_log_miss?: number } | undefined)?.rms_log_miss;
+  const pctMiss = logMiss !== undefined ? Math.round(logMiss * 100) : null;
+  const rows: [string, string][] = [
+    ["Places studied", "7 states with statewide ADU laws: California, Washington, Oregon, Massachusetts, Maine, Rhode Island and Utah."],
+    ["Data", "ADU permit counts come from the reports these 7 states publish. Every count is fetched by script."],
+    ["Modeling", "One pooled model predicts each place's ADU rate once the law is in force, in ADU permits per 1,000 single-family homes per year. It uses home value, household income and the number of homes. Each Wisconsin place gets its own rate. The law builds up over its first three years."],
+    ["Testing", `We hid each of the ${ins?.total ?? 6} test states in turn and predicted it from the others.${pctMiss !== null ? ` The typical miss was about ${pctMiss}%.` : ""} ${ins ? `${ins.count} of ${ins.total} states fell inside the range` : ""}${out.length ? `; ${out.join(" and ")} fell outside` : ""}. California stays in the fit but is not a test state. A 98-variable test failed to predict better than the simple model. A fake place test is not possible, because states without a law publish no ADU counts.`],
+    ["Apply to Wisconsin", `We apply each place's rate to its single-family homes, ${int(ctx.b.state.homes.value)} in all, and add up to the state. The typical result is ${int(typ)} ADU permits. The range runs from that number × ${dec(R.low / typ, 3)} to × ${dec(R.high / typ, 3)}.`],
+  ];
+  return `<section class="card range-card" aria-labelledby="h-adu-method" data-testid="adu-method">
+    <h2 id="h-adu-method">The projected range (90%): <span data-testid="method-range">${num(R.low)} to ${num(R.high)}</span> ADU permits, Years 1–5</h2>
+    <p>We aim for a range that holds the real answer 9 times in 10. For ADUs it is a <strong>90% hold-out range</strong>: it is set from how far the model missed states it had not seen.</p>
+    <div class="table-wrap"><table class="data" data-testid="adu-method-table"><caption>How we got the ADU range</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">What we did</th></tr></thead>
+      <tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+    <p><strong>How sure we are.</strong> The whole range is above zero, so the evidence points to more ADU permits. The rest of this page shows what moves the number, other ways to estimate it, and the two tests.</p>
+  </section>`;
 }
 
 export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
@@ -74,13 +104,14 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
   const cases = u.sensitivity_cases.filter((c) => c.id !== "adopted" && c.group === "addition");
   const sorted = [...cases].sort((a, b) => Math.abs(b.difference_central) - Math.abs(a.difference_central));
   main.innerHTML = `
-  <h1>How sure are we?</h1>
-  <p class="lede">How much of the projected range rests on observed facts, and how much it moves when one assumption changes. Three terms: the <strong>projected range</strong> (90%) comes from how far the model missed states it had not seen; a <strong>sensitivity case</strong> changes one assumption and reruns the model; a <strong>robustness check</strong> tests a method by predicting states the model did not see. Every addition below is a projected range: the figure at typical adoption (the former central) times the statewide range's ends.</p>
+  <h1>How we got this range and how sure we are</h1>
+  ${aduMethodHTML(ctx)}
+  <p class="muted">Terms used below: a <strong>sensitivity case</strong> changes one assumption and reruns the model; a <strong>robustness check</strong> tests a method by predicting states the model did not see. Each single number below is shown with its own range: that number × ${LO.toFixed(3)} to × ${HI.toFixed(3)}, the same spread as the projected range.</p>
 
 
   ${(() => { const w = aduWhatIfs(ctx); return howSureChartsHTML({ prefix: "adu", unit: "Added ADU permits, Years 1–5", range: R,
     pivot: w.pivot, pivotName: "as used", pivotLabel: `The number the projected range is built on: ${int(w.pivot)} (typical adoption)`, inputs: w.inputs, others: w.others,
-    inputsNote: "Each figure is at typical adoption." }); })()}
+    inputsNote: "Each figure is at typical adoption.", othersNote: `The dark line on each row is that row's own range: its number × ${LO.toFixed(3)} to × ${HI.toFixed(3)}, the same spread as the projected range. "Outside" means the row's number falls outside the projected range.` }); })()}
 
   ${twoTestsHTML("adu", ctx.b.howsure.checks.map((c) => (c.id === "holdout" && !c.range ? { ...c, range: { low: R.low, high: R.high, unit: c.unit ?? R.unit } } : c)), [])}
 
