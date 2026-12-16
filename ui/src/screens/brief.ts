@@ -49,7 +49,7 @@ export function renderBrief(ctx: Ctx, main: HTMLElement): void {
         <h2>The proposal</h2>
         <p data-testid="brief-policy">${esc(ADU_POLICY_TEXT)}</p>
       </div>
-      ${estimateCardHTML("adu", R, "extra ADU permits")}
+      ${estimateCardHTML("adu", s.range90, "extra ADU permits")}
     </section>
 
     <h2>Summary</h2>
