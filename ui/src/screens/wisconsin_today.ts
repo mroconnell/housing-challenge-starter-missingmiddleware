@@ -1,161 +1,88 @@
-// The shared "Wisconsin today" page (route "#/wisconsin-today"), at the shell level like the Introduction (owner,
-// 2026-11-11). Section 1 is the shared all-housing baseline under current law, read from the same reference CSVs as
-// the Introduction; then all housing in Wisconsin; then one section per reform, in the fixed order ADUs, Middle
-// housing, TOD, each reusing that reform's existing "today" content from its own bundle.
+// The shared "Wisconsin today" page (route "#/wisconsin-today"), at the shell level like the Introduction. Since
+// 2026-12-16 (owner: "Make Wisconsin today link to a baseline scenario without reform. Simple is best.") it shows only
+// the shared all-housing baseline: how many homes Wisconsin would permit over Years 1–5 under current law, how the
+// number is built, and what its projected range (90%) means. Every figure is read from
+// reference/housing_baseline_statewide_by_year.csv (bundled at build time, as on the Introduction).
 //
-// Headings: the page has one h1 and an h2 per section; each reform's content is shifted down so its own h1 becomes
-// an h3 under the section's h2.
-//
-// Parking reform is off the tool for now (owner, 2026-11-12), so it has no section here; the last version with one
-// is the git tag parking-ui-before-removal-2026-11-12.
+// The page used to carry one section per reform; those sections, and "?section=<reform>" scrolling, are gone. Old
+// "#/<reform>/today" addresses still open this page (ui/src/main.ts).
 import { legendHTML, xyChart } from "../charts";
-import type { Bundle } from "../data";
-import { esc, int, pct, pill } from "../format";
-import { today as todToday } from "../scenarios/tod/screens";
-import type { TodBundle } from "../scenarios/tod/types";
-import type { ShellEnv } from "../scenarios/types";
-import { aduTodayHTML, allHousingHTML, drawAllHousingCharts } from "./today";
-import { baselineFromCsv, baselineYearsFromCsv } from "./intro";
+import { int, pill } from "../format";
+import { baselineFacts, baselineYearsFromCsv, TRACK_RECORD } from "./intro";
 import { forecastLabel, forecastTick, yearLabel } from "../years";
 
-/** Each reform's loaded bundle, or null when it could not load (that section then says "not yet available"). */
-export interface TodayData { adu: Bundle | null; tod: TodBundle | null }
-
-/** Shift every heading inside `root` down by `by` levels (h1 → h3 with by = 2), keeping attributes and children. */
-function demote(root: HTMLElement, by: number): void {
-  root.querySelectorAll<HTMLElement>("h1,h2,h3,h4,h5").forEach((h) => {
-    const lvl = Math.min(6, Number(h.tagName[1]) + by);
-    const n = document.createElement(`h${lvl}`);
-    for (const a of [...h.attributes]) n.setAttribute(a.name, a.value);
-    while (h.firstChild) n.appendChild(h.firstChild);
-    h.replaceWith(n);
-  });
-}
-
-const NA = (what: string) => `<p class="muted" data-testid="not-available">${esc(what)}: not yet available.</p>`;
-
-export const SECTIONS: { id: "adu" | "middle" | "tod"; title: string }[] = [
-  { id: "adu", title: "Accessory dwelling units (ADUs)" },
-  { id: "middle", title: "Middle housing" },
-  { id: "tod", title: "Transit-oriented density (TOD)" },
-];
-
-/** Render the page. `envFor` gives each reform's links and query handling; `params` is the page's query. */
-export function renderWisconsinToday(main: HTMLElement, d: TodayData, envFor: (id: string) => ShellEnv, params: URLSearchParams): void {
-  const b = baselineFromCsv();
+/** Render the page. */
+export function renderWisconsinToday(main: HTMLElement): void {
+  const f = baselineFacts();
   const by = baselineYearsFromCsv();
   const proj = by.projected.filter((r) => !r.bridge);
   const lastObs = by.observed[by.observed.length - 1];
+  const T = TRACK_RECORD;
   main.innerHTML = `
   <article class="wi-today" data-testid="wisconsin-today">
   <h1>Wisconsin today</h1>
-  <p class="lede">Where Wisconsin's housing stands now, and how many homes it would permit under current law, before any reform. Then, for each reform, what Wisconsin looks like today on the thing that reform changes.</p>
+  <p class="lede">How many homes Wisconsin would permit over Years 1–5 if no housing law changes. This is the baseline. Every reform in this tool is measured against it.</p>
 
   <section class="card range-card" aria-labelledby="wt-base-h" data-testid="wt-baseline">
     <h2 id="wt-base-h">Homes permitted under current law, Years 1–5</h2>
-    <p class="range-ends"><span class="range-end"><span class="range-end-label">About</span><span class="range-end-num" data-testid="wt-baseline-total">${int(b.central)}</span></span></p>
-    <p class="range-unit">homes of all kinds permitted in Wisconsin over Years 1–5 under current law (projected range, 90%: <span data-testid="wt-baseline-range">${int(b.low)} to ${int(b.high)}</span>)</p>
-    <p class="small">This is the shared baseline every reform is compared with. It holds each place at its 2023–2025 average. Its projected range comes from how far five-year totals strayed from such forecasts in the other 50 states, 1992–2020. ${pill("calculated")}</p>
+    <p class="range-ends"><span class="range-end"><span class="range-end-label">About</span><span class="range-end-num" data-testid="wt-baseline-total">${int(f.central)}</span></span></p>
+    <p class="range-unit">homes of all kinds permitted in Wisconsin over Years 1–5 under current law (projected range, 90%: <span data-testid="wt-baseline-range">${int(f.low)} to ${int(f.high)}</span>) ${pill("calculated")}</p>
     <div class="chart-box" id="wt-base-chart"></div>
-    ${legendHTML([{ name: "Observed homes permitted (Milwaukee's apartments estimated)", color: "#4b5450", width: 2 }, { name: "Current law (projected range shaded)", color: "#17644f", dash: "7 5" }])}
-    <details><summary>Show the data</summary>
-      <div class="table-wrap"><table class="data" data-testid="wt-baseline-table"><caption>Homes permitted in Wisconsin, all sizes: observed, then current law with its projected range</caption>
-        <thead><tr><th scope="col">Year</th><th scope="col">Kind</th><th scope="col" class="num">Homes permitted</th><th scope="col" class="num">Low end</th><th scope="col" class="num">High end</th></tr></thead>
-        <tbody>${by.observed.map((r) => `<tr><th scope="row">${r.year}</th><td>Observed</td><td class="num">${int(r.value)}</td><td class="num">—</td><td class="num">—</td></tr>`).join("")}
-        ${by.projected.map((r) => `<tr><th scope="row">${forecastLabel(r.year)}</th><td>${r.bridge ? "Current law (bridge year, no reform)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
-        <tr><th scope="row">Years 1–5</th><td>Current law</td><td class="num">${int(b.central)}</td><td class="num">${int(b.low)}</td><td class="num">${int(b.high)}</td></tr></tbody></table></div>
-      <p class="small muted">Sources: reference/housing_baseline_statewide_by_year.csv and reference/housing_baseline_band.csv (shared baseline v5). The five-year figures are the sums of the yearly rows. A dash means no range: observed years are counts.</p>
-    </details>
+    ${legendHTML([{ name: "Observed homes permitted (Census)", color: "#4b5450", width: 2 }, { name: "Current law (projected range shaded)", color: "#17644f", dash: "7 5" }])}
   </section>
 
-  <section class="wt-section" aria-labelledby="wt-all-h" data-testid="wt-section-all">
-    <h2 class="section-h" id="wt-all-h">All housing in Wisconsin</h2>
-    <div id="wt-all">${d.adu ? allHousingHTML(d.adu.state) : NA("All-housing figures")}</div>
+  <section class="card" aria-labelledby="wt-how-h" data-testid="wt-how">
+    <h2 id="wt-how-h">How we get this number</h2>
+    <ol>
+      <li><strong>Count homes permitted.</strong> The Census Building Permits Survey counts every home in a building permit. Wisconsin permitted <span data-testid="wt-last">${int(f.lastValue)}</span> homes in ${f.lastYear}.</li>
+      <li><strong>Take the recent pace.</strong> Wisconsin averaged <span data-testid="wt-per-year">${int(f.perYear)}</span> homes a year in ${f.avgFrom}–${f.avgTo}.</li>
+      <li><strong>Hold that pace for five years.</strong> ${int(f.perYear)} homes a year × 5 years = ${int(f.central)} homes over Years 1–5.</li>
+    </ol>
+    <p class="small">We tested 9 simple forecast rules on the past permits of all 50 states and DC. Trend lines did worst, because past trends did not continue. The flat 3-year average did about as well as the best rule and is the simplest, so we use it.</p>
   </section>
 
-  ${SECTIONS.map((s) => `<section class="wt-section" aria-labelledby="wt-${s.id}-h" data-testid="wt-section-${s.id}" id="wt-${s.id}">
-    <h2 class="section-h" id="wt-${s.id}-h">${esc(s.title)}</h2>
-    <div class="wt-body" id="wt-${s.id}-body"></div>
-  </section>`).join("")}
+  <section class="card" aria-labelledby="wt-90-h" data-testid="wt-90">
+    <h2 id="wt-90-h">What the projected range (90%) means</h2>
+    <p>No one knows exactly how many homes Wisconsin will permit. The range shows how far off a forecast like this one has been in the past.</p>
+    <ol>
+      <li><strong>We replayed the same rule in the past.</strong> For each of the other ${T.otherStates} states, and for each start year from 1992 to 2020, we made the same 3-year-average forecast. Then we compared it with the homes that state actually permitted over the next five years.</li>
+      <li><strong>We set the ends to catch 9 cases in 10.</strong> The low end is ${f.lowX.toFixed(3)} times the forecast and the high end is ${f.highX.toFixed(3)} times the forecast. A range this wide held the real five-year total in about 90% of past cases. For Wisconsin that gives ${int(f.low)} to ${int(f.high)} homes.</li>
+    </ol>
+    <p><strong>Track record.</strong> For forecasts made in 2009–2020, the range held Wisconsin's real five-year total in ${T.wiHits} of ${T.wiChecks} checks. It held ${Math.round(T.otherShare * 100)}% of checks in the other ${T.otherStates} states.</p>
+    <p><strong>What it does not cover.</strong> A crash like 2008. Every method we tested missed the forecasts made in 2005–2008.</p>
+  </section>
+
+  <section class="card" aria-labelledby="wt-data-h">
+    <h2 id="wt-data-h">The numbers year by year</h2>
+    <div class="table-wrap"><table class="data" data-testid="wt-baseline-table"><caption>Homes permitted in Wisconsin, all sizes: observed, then current law with its projected range</caption>
+      <thead><tr><th scope="col">Year</th><th scope="col">Kind</th><th scope="col" class="num">Homes permitted</th><th scope="col" class="num">Low end</th><th scope="col" class="num">High end</th></tr></thead>
+      <tbody>${by.observed.map((r) => `<tr><th scope="row">${r.year}</th><td>Observed</td><td class="num">${int(r.value)}</td><td class="num">—</td><td class="num">—</td></tr>`).join("")}
+      ${by.projected.map((r) => `<tr><th scope="row">${forecastLabel(r.year)}</th><td>${r.bridge ? "Current law (bridge year, no reform)" : "Current law"}</td><td class="num">${int(r.central)}</td><td class="num">${int(r.low)}</td><td class="num">${int(r.high)}</td></tr>`).join("")}
+      <tr><th scope="row">Years 1–5</th><td>Current law</td><td class="num">${int(f.central)}</td><td class="num">${int(f.low)}</td><td class="num">${int(f.high)}</td></tr></tbody></table></div>
+    <p class="small muted">Source: Census Building Permits Survey, Wisconsin state file, as published. Stored in reference/housing_baseline_statewide_by_year.csv. The five-year figures are the sums of the yearly rows. A dash means no range: observed years are counts. Method and tests: docs/shared/HOUSING_BASELINE.md.</p>
+  </section>
+
+  <section class="card" aria-labelledby="wt-next-h">
+    <h2 id="wt-next-h">What each reform adds</h2>
+    <p>Each reform estimates extra homes on top of this baseline.</p>
+    <ul class="intro-reform-links" aria-label="What each reform adds to the baseline">
+      <li><a href="#/summary">ADU reform</a></li>
+      <li><a href="#/middle/summary">Middle housing reform</a></li>
+      <li><a href="#/tod/summary">TOD reform</a></li>
+    </ul>
+  </section>
   </article>`;
 
-  // Section 1 chart: observed, then current law with its range
-  const proj6 = by.projected;
   xyChart(main.querySelector<HTMLElement>("#wt-base-chart")!, {
     title: `Homes permitted in Wisconsin each year, ${by.observed[0].year} to ${yearLabel(proj[proj.length - 1].year)}: observed, then current law`,
-    desc: `Observed ${by.observed[0].year}–${lastObs.year}: from ${int(Math.min(...by.observed.map((r) => r.value)))} to ${int(Math.max(...by.observed.map((r) => r.value)))} homes a year (${int(lastObs.value)} in ${lastObs.year}). Current law: about ${int(proj[0].central)} a year (projected range ${int(proj[0].low)} to ${int(proj[0].high)}), ${int(b.central)} over Years 1–5. The table below has every value.`,
-    yLabel: "Homes permitted per year", xTicks: [...by.observed.map((r) => r.year), ...proj6.map((r) => r.year)],
+    desc: `Observed ${by.observed[0].year}–${lastObs.year}: from ${int(Math.min(...by.observed.map((r) => r.value)))} to ${int(Math.max(...by.observed.map((r) => r.value)))} homes a year (${int(lastObs.value)} in ${lastObs.year}). Current law: about ${int(proj[0].central)} a year (projected range ${int(proj[0].low)} to ${int(proj[0].high)}), ${int(f.central)} over Years 1–5. The table below has every value.`,
+    yLabel: "Homes permitted per year", xTicks: [...by.observed.map((r) => r.year), ...by.projected.map((r) => r.year)],
     xFormat: (x: number) => (window.innerWidth < 600 && (x - by.observed[0].year) % 4 !== 0 ? "" : forecastTick(x)),
     series: [
       { name: "Observed", values: by.observed.map((r) => ({ x: r.year, y: r.value })), color: "#4b5450", width: 2, marker: "circle" },
-      { name: "Current law", values: [{ x: lastObs.year, y: lastObs.value }, ...proj6.map((r) => ({ x: r.year, y: r.central }))], color: "#17644f", dash: "7 5" },
+      { name: "Current law", values: [{ x: lastObs.year, y: lastObs.value }, ...by.projected.map((r) => ({ x: r.year, y: r.central }))], color: "#17644f", dash: "7 5" },
     ],
-    band: { name: "Current-law range", lo: proj6.map((r) => ({ x: r.year, y: r.low })), hi: proj6.map((r) => ({ x: r.year, y: r.high })), color: "#17644f" },
-    vline: { x: 2026.5, label: "Years 1–5" },
-  });
-  if (d.adu) drawAllHousingCharts(main.querySelector<HTMLElement>("#wt-all")!, d.adu.state);
-
-  // ADUs: current law, current local rules, recent ADU permits
-  const aduEl = main.querySelector<HTMLElement>("#wt-adu-body")!;
-  aduEl.innerHTML = d.adu ? aduTodayHTML(d.adu, envFor("adu").link) : NA("ADU figures");
-
-  // Middle housing: recent permits for homes in 2–4 unit buildings (Census, from the shared permits series)
-  const midEl = main.querySelector<HTMLElement>("#wt-middle-body")!;
-  midEl.innerHTML = d.adu ? middleTodayHTML(d.adu, envFor("middle").link) : NA("Recent 2–4 unit permits");
-  if (d.adu) drawMiddleChart(midEl, d.adu);
-
-  // TOD: its own Wisconsin today content (density near stops, the stops and lines that qualify)
-  const todEl = main.querySelector<HTMLElement>("#wt-tod-body")!;
-  if (d.tod) { todToday(d.tod, envFor("tod"), params, todEl); demote(todEl, 2); } else todEl.innerHTML = NA("TOD figures");
-}
-
-/** Middle housing today: homes in 2–4 unit buildings permitted each year (Census Building Permits Survey). */
-function middleTodayHTML(b: Bundle, link: (p: string) => string): string {
-  const bps = b.state.bps.filter((r) => r["2_4"] !== null);
-  const last = bps[bps.length - 1];
-  const recent = bps.slice(-5);
-  const avg = recent.reduce((a, r) => a + (r["2_4"] ?? 0), 0) / recent.length;
-  return `
-  <p class="muted">Middle housing here means homes in buildings of 2 to 4 units, the measure the middle housing range uses. These are counted when the building permit is issued.</p>
-  <div class="tiles tiles-3">
-    <section class="tile tile-accent" aria-labelledby="t-mid-last">
-      <h3 id="t-mid-last" class="tile-label">Homes in 2–4 unit buildings permitted in ${last.year}</h3>
-      <p class="tile-num" data-testid="wt-middle-last">${int(last["2_4"])}</p>
-      <p class="tile-sub">of ${int(last.total)} homes of all sizes (${pct((last["2_4"] ?? 0) / (last.total || 1), 1)}) ${pill("observed")}</p>
-      <p class="tile-note">${esc(last.source ?? "")}, ${esc(last.vintage ?? "")}.</p>
-    </section>
-    <section class="tile" aria-labelledby="t-mid-avg">
-      <h3 id="t-mid-avg" class="tile-label">Average a year, ${recent[0].year}–${last.year}</h3>
-      <p class="tile-num" data-testid="wt-middle-avg">${int(avg)}</p>
-      <p class="tile-sub">homes in 2–4 unit buildings a year ${pill("calculated")}</p>
-      <p class="tile-note">The mean of the ${recent.length} years' counts.</p>
-    </section>
-    <section class="tile" aria-labelledby="t-mid-sf">
-      <h3 id="t-mid-sf" class="tile-label">Single-family homes the law would reach</h3>
-      <p class="tile-num">${int(b.state.homes.value)}</p>
-      <p class="tile-sub">single-family homes ${pill("observed")}</p>
-      <p class="tile-note">The middle housing rate is per 1,000 of these homes. ACS 2020–2024.</p>
-    </section>
-  </div>
-  <section class="card" aria-labelledby="h-mid-years">
-    <h3 id="h-mid-years">Homes in 2–4 unit buildings permitted each year</h3>
-    <div class="chart-box" id="wt-mid-chart"></div>
-    ${legendHTML([{ name: "Homes in 2–4 unit buildings permitted", color: "#17644f", kind: "bar" }])}
-    <details><summary>Show the data</summary><div class="table-wrap"><table class="data" data-testid="wt-middle-table"><caption>Homes permitted in Wisconsin in 2–4 unit buildings, and their share of all homes permitted, by year</caption>
-      <thead><tr><th scope="col">Year</th><th scope="col" class="num">Homes in 2–4 unit buildings</th><th scope="col" class="num">All homes</th><th scope="col" class="num">Share</th></tr></thead>
-      <tbody>${bps.map((r) => `<tr><th scope="row">${r.year}</th><td class="num">${int(r["2_4"])}</td><td class="num">${int(r.total)}</td><td class="num">${pct((r["2_4"] ?? 0) / (r.total || 1), 1)}</td></tr>`).join("")}</tbody></table></div></details>
-    <p class="small muted">Census Building Permits Survey, state totals, as published (the same series as All housing above). The Census files townhouses, side-by-side duplexes and split-lot homes as 1-unit homes, so these counts miss part of middle housing.</p>
-  </section>
-  <p><a class="button" href="${link("/summary")}">What a statewide middle housing law would add →</a></p>`;
-}
-
-function drawMiddleChart(root: HTMLElement, b: Bundle): void {
-  const bps = b.state.bps.filter((r) => r["2_4"] !== null);
-  xyChart(root.querySelector<HTMLElement>("#wt-mid-chart")!, {
-    title: `Homes in 2–4 unit buildings permitted in Wisconsin, ${bps[0].year} to ${bps[bps.length - 1].year}`,
-    desc: `From ${int(Math.min(...bps.map((r) => r["2_4"] ?? Infinity)))} to ${int(Math.max(...bps.map((r) => r["2_4"] ?? 0)))} homes a year. The table below has every value.`,
-    yLabel: "Homes per year", xTicks: bps.map((r) => r.year), height: 220,
-    bars: { name: "Homes in 2–4 unit buildings", color: "#17644f", values: bps.map((r) => ({ x: r.year, y: r["2_4"] })) },
-    series: [],
+    band: { name: "Current-law range", lo: by.projected.map((r) => ({ x: r.year, y: r.low })), hi: by.projected.map((r) => ({ x: r.year, y: r.high })), color: "#17644f" },
+    vline: { x: lastObs.year + 1.5, label: "Years 1–5" },
   });
 }

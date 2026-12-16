@@ -30,10 +30,6 @@ test("every screen loads without errors and shows the run id", async ({ page }) 
 test("headline numbers match the bundle", async ({ page }) => {
   const b = await bundle(page);
   const sc = Object.fromEntries(b.state.scenarios.map((s: { id: string }) => [s.id, s]));
-  await page.goto("#/wisconsin-today");
-  await expect(page.getByTestId("today-baseline")).toHaveText(fmt(b.state.baseline.total));
-  await expect(page.getByTestId("today-central")).toHaveCount(0);   // no centre line: the Summary has the range
-  await expect(page.getByTestId("sf-homes")).toHaveText(fmt(b.state.homes.value));
   // ordering of the adopted values (the values themselves are checked against reference/adu_model_*.csv in tests/test_ui_bundle.py)
   expect(sc.lower.additional_total).toBeLessThan(sc.central.additional_total);
   expect(sc.central.additional_total).toBeLessThan(sc.upper.additional_total);
@@ -313,19 +309,6 @@ test("keyboard: district view", async ({ page, isMobile }) => {
   await page.locator('button[data-sel="asm:79"]').focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#detail-h")).toHaveText("Assembly District 79");
-});
-
-test("Wisconsin today labels general production apart from ADU permits", async ({ page }) => {
-  const b = await bundle(page);
-  await page.goto("#/wisconsin-today");
-  await expect(page.getByTestId("production-rate")).toContainText("9.0");
-  await expect(page.getByTestId("production-rate")).toContainText("per 1,000 housing units");
-  await expect(page.locator("#t-vac")).toContainText("including seasonal");
-  await expect(page.locator("main")).toContainText("five-year average");
-  await expect(page.getByTestId("wt-section-adu")).toContainText("ADU permits expected under current law");
-  await page.getByTestId("wt-section-all").getByText("Show the data").nth(1).click();
-  await expect(page.getByTestId("bps-table")).toContainText("census_bps_state");
-  expect(b.state.production_rate.numerator).toBe(25569);
 });
 
 test("How sure's Details explain why types of place differ, with the numbers one click away", async ({ page }) => {

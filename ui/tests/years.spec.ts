@@ -112,7 +112,7 @@ for (const r of ROUTES) {
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto(r);
     await expect(page.locator("main h1").first()).toBeVisible();
-    if (r !== "#/wisconsin-today") await expect(page.getByTestId("assumption-line").first()).toHaveText(ASSUMPTION);
+    if (r !== "#/wisconsin-today" && r !== "#/") await expect(page.getByTestId("assumption-line").first()).toHaveText(ASSUMPTION);
     if (r === "#/") {   // the carousel's previews load once it scrolls into view
       await page.getByTestId("intro-carousel").scrollIntoViewIfNeeded();
       await expect(page.locator('[data-thumb="range"][data-ready]')).toBeAttached({ timeout: 15_000 });
@@ -136,9 +136,9 @@ for (const r of ROUTES) {
   });
 }
 
-test("the intro and the header strip carry the one assumption line", async ({ page }) => {
+test("the header strip carries the one assumption line; the intro has none (owner 2026-12-16)", async ({ page }) => {
   await page.goto("#/");
-  await expect(page.getByTestId("assumption-line")).toHaveText(ASSUMPTION);
+  await expect(page.getByTestId("assumption-line")).toHaveCount(0);
   await expect(page.locator(".intro-lede")).toContainText("over the first five years after each reform (Years 1–5).");
   await expect(page.locator(".intro-lede")).not.toContainText("2027");
   for (const pre of ["", "/middle", "/tod"]) {

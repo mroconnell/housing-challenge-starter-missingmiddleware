@@ -14,13 +14,13 @@ const REFORMS = [
 ];
 const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/middle/summary", "#/middle/how-sure", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
 const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/brief", "#/adu/why", "#/middle/where", "#/middle/why", "#/middle/brief",
-  "#/tod/why", "#/tod/pilot/milwaukee-connect-1", "#/tod/brief", "#/wisconsin-today", "#/wisconsin-today?section=tod"];
+  "#/tod/why", "#/tod/pilot/milwaukee-connect-1", "#/tod/brief"];
 
 /** True when an in-page address opens a finished page (mirrors the owner's list above). */
 function allowed(href: string): boolean {
   const full = (href.replace(/^#/, "") || "/").split("?")[0];
   if (full === "/" || full === "") return true;
-  if (/^\/wisconsin-today\/?$/.test(full) || /^\/(adu|middle|tod)?\/?today/.test(full) || /^\/today/.test(full)) return false;
+  if (/^\/wisconsin-today\/?$/.test(full) || /^\/(adu|middle|tod)?\/?today/.test(full) || /^\/today/.test(full)) return true;   // finished 2026-12-16
   const m = full.match(/^\/(middle|tod|adu)(\/.*)?$/);
   const id = m ? m[1] : "adu", path = m ? (m[2] || "/") : full;
   if (path === "/" || /^\/(summary|how-sure|compare)(\/|$)/.test(path)) return true;
@@ -69,15 +69,12 @@ for (const r of REFORMS) {
   });
 }
 
-test("the header's Wisconsin today is greyed, and the Introduction's step 2 link is plain text", async ({ page }) => {
+test("the header's Wisconsin today and the Introduction's step 2 link open the baseline page (finished 2026-12-16)", async ({ page }) => {
   await page.goto("#/");
   const head = page.getByTestId("head-today");
-  await expect(head).toContainText("coming soon");
-  await expect(head).not.toHaveAttribute("href");
-  await expect(head).toHaveAttribute("aria-disabled", "true");
-  const step2 = page.getByTestId("intro-step-2");
-  await expect(step2).toContainText("Wisconsin Today");
-  await expect(step2.locator("a")).toHaveCount(0);
+  await expect(head).not.toContainText("coming soon");
+  await expect(head).toHaveAttribute("href", "#/wisconsin-today");
+  await expect(page.getByTestId("intro-step-2").getByTestId("intro-link-today")).toHaveAttribute("href", "#/wisconsin-today");
 });
 
 test("direct addresses of greyed pages show the coming-soon note with links to the Summary and the Introduction", async ({ page }) => {
@@ -100,9 +97,9 @@ test("direct addresses of greyed pages show the coming-soon note with links to t
   await page.goto("#/middle/where");
   await page.getByTestId("coming-soon-intro").click();
   await expect(page.getByTestId("intro")).toBeVisible();
-  // an old "/today" address lands on the Wisconsin today note
+  // an old "/today" address lands on Wisconsin today (the baseline, finished 2026-12-16)
   await page.goto("#/tod/today");
-  await expect(page.getByTestId("coming-soon")).toBeVisible();
+  await expect(page.getByTestId("wisconsin-today")).toBeVisible();
 });
 
 test("finished pages open normally, with no coming-soon note", async ({ page }) => {

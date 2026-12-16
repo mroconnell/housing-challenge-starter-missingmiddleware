@@ -124,7 +124,7 @@ test("a11y: the brief's district tables are captioned and reconcile", async ({ p
 
 test("a11y structure: Wisconsin today", async ({ page }) => {
   await page.goto("#/wisconsin-today");
-  await expect(page.getByTestId("wt-section-tod")).toBeVisible();
+  await expect(page.getByTestId("wt-90")).toBeVisible();
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
   const dom = await page.evaluate(() => {
     const hs = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => Number(h.tagName[1]));

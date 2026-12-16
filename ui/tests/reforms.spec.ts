@@ -71,20 +71,15 @@ test("every reform has the same tabs in the same order; a reform without one omi
   expect((await page.locator("nav.tabs a").allTextContents()).map((t) => t.replace(/^\s*\d+\s*/, "").trim())).toEqual(["Summary", "Where", "How sure", "Why", "Brief"]);   // no pilots; Brief holds the estimate card (owner 2026-11-12)
 });
 
-test("old addresses keep working: /compare opens Summary, /today opens the reform's part of Wisconsin today", async ({ page }) => {
+test("old addresses keep working: /compare opens Summary, /today opens Wisconsin today (the baseline)", async ({ page }) => {
   for (const [pre, id] of [["", "adu"], ["/middle", "middle"], ["/tod", "tod"]]) {
     await page.goto(`#${pre}/compare?timing=flat`);
     await expect(page).toHaveURL(new RegExp(`#${pre}/summary\\?timing=flat$`));
     await expect(page.getByTestId("summary")).toHaveAttribute("data-reform", id);
     await page.goto(`#${pre}/today`);
-    await expect(page).toHaveURL(new RegExp(`#/wisconsin-today\\?section=${id}$`));
+    await expect(page).toHaveURL(/#\/wisconsin-today$/);
     await expect(page.getByTestId("wisconsin-today")).toBeVisible();
-    await expect(page.getByTestId(`wt-section-${id}`)).toBeInViewport();
   }
-  // the TOD map view carries over
-  await page.goto("#/tod/today?view=madison");
-  await expect(page).toHaveURL(/#\/wisconsin-today\?section=tod&view=madison$/);
-  await expect(page.locator('input[name="tod-today-view"][value="madison"]')).toBeChecked();
 });
 
 test("the header links to Wisconsin today from every page", async ({ page }) => {

@@ -216,7 +216,7 @@ const csv = (name: string) => {
   return lines.map((l) => Object.fromEntries(cols.map((c, i) => [c, l.split(",")[i]])));
 };
 
-test("Wisconsin today shows the baseline, then all housing and the three reforms in order (parking is off the tool)", async ({ page }) => {
+test("Wisconsin today shows only the baseline with no reform, how it is built, and what 90% means (owner 2026-12-16)", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
@@ -232,22 +232,18 @@ test("Wisconsin today shows the baseline, then all housing and the three reforms
   expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([118148, 53834, 208537]);
   await expect(page.locator("#wt-base-chart svg")).toBeVisible();
   await expect(page.getByTestId("wt-baseline-table").locator("tbody tr").last()).toContainText(fmt(central));
-  // sections in the fixed order, each with its reform's own content
-  const order = await page.locator("[data-testid^=wt-section-]").evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
-  expect(order).toEqual(["wt-section-all", "wt-section-adu", "wt-section-middle", "wt-section-tod"]);
-  await expect(page.locator('[data-testid="wt-section-parking"], #wt-parking')).toHaveCount(0);
-  const adu = await json(page, "runs/", "state.json");
-  await expect(page.getByTestId("wt-section-adu").getByTestId("today-baseline")).toHaveText(fmt(adu.baseline.total));
-  await expect(page.getByTestId("today-adu-rules").locator("tfoot")).toContainText(fmt(adu.homes.value));
-  await expect(page.getByTestId("today-adu-permits")).toContainText("Madison");
-  const last = adu.bps[adu.bps.length - 1];
-  await expect(page.getByTestId("wt-middle-last")).toHaveText(fmt(last["2_4"]));
-  await expect(page.getByTestId("wt-middle-table").locator("tbody tr")).toHaveCount(adu.bps.filter((b: { "2_4": number | null }) => b["2_4"] !== null).length);
-  await expect(page.getByTestId("wt-section-tod").getByTestId("density-tiles")).toBeVisible();
-  await expect(page.getByTestId("not-available")).toHaveCount(0);
-  // each section links on to that reform's Summary
-  for (const [sec, href] of [["adu", "#/summary"], ["middle", "#/middle/summary"], ["tod", "#/tod/summary"]])
-    await expect(page.getByTestId(`wt-section-${sec}`).locator(`a[href="${href}"]`)).toHaveCount(1);
+  // only the baseline: no reform sections (owner 2026-12-16: "a baseline scenario without reform. Simple is best.")
+  await expect(page.locator("[data-testid^=wt-section-]")).toHaveCount(0);
+  const all = csv("housing_baseline_statewide_by_year.csv").filter((r) => r.structure_type === "all");
+  const obs = all.filter((r) => r.kind === "observed_adjusted_for_milwaukee");
+  await expect(page.getByTestId("wt-last")).toHaveText(fmt(Number(obs[obs.length - 1].central)));
+  await expect(page.getByTestId("wt-per-year")).toHaveText(fmt(Number(proj[0].central)));
+  const last3 = obs.slice(-3).reduce((a, r) => a + Number(r.central), 0) / 3;
+  expect(Math.round(last3)).toBe(Math.round(Number(proj[0].central)));   // the flat 3-year average
+  await expect(page.getByTestId("wt-90")).toContainText("0.456 times the forecast");
+  await expect(page.getByTestId("wt-90")).toContainText("1.765 times the forecast");
+  await expect(page.getByTestId("wt-90")).toContainText("12 of 12");
+  for (const href of ["#/summary", "#/middle/summary", "#/tod/summary"]) await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
   // one h1; each reform's own heading sits under its section heading
   const hs = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6")].map((h) => Number(h.tagName[1])));
   expect(hs.filter((l) => l === 1)).toHaveLength(1);
