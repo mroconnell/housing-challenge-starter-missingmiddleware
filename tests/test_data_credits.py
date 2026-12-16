@@ -62,10 +62,14 @@ class TestUsesMatchTheCode(unittest.TestCase):
         cls.rows = B.load()
 
     def test_unfinished_tabs_are_greyed(self):
-        # checks shown only on Why, Pilots or Brief do not count as shown numbers
-        f = src("ui/tests/finished.spec.ts")
-        for tab in ('"Why"', '"Pilots"', '"Brief"'):
-            self.assertIn(tab, f[f.index('id: "adu"'):f.index('id: "middle"')])
+        # checks shown only on Why or Pilots do not count as shown numbers: both stay unfinished and out of the tab row
+        # (owner, 2026-12-16); the ADU Brief is finished and repeats only numbers shown on Summary and How sure
+        f = src("ui/src/finished.ts")
+        adu = f[f.index("adu: ["):f.index("middle: [")]
+        for tab in ('"/why"', '"/pilot"'):
+            self.assertNotIn(tab, adu)
+            self.assertIn(tab, f[f.index("HIDDEN_TABS"):])
+        self.assertIn('"/brief"', adu)
 
     def test_adu_main_fit_uses_no_wisconsin_permits_but_the_side_case_does(self):
         sens = src("reference/adu_model_sensitivities.csv")

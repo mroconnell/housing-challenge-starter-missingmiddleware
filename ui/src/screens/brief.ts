@@ -1,99 +1,85 @@
-import { LAW_TEXT, type Ctx } from "../app";
-import { PATHS, sum, type District } from "../data";
-import { dec, esc, int, pct } from "../format";
+// The ADU Brief (owner, 2026-12-16): one printed page, in the tone of a legislative committee analysis. A box at the
+// top holds the proposal and its projected range (the same words as the Summary's "The policy" box, and the range read
+// from the bundle). Then the summary of the proposal, existing law, background with sources, prior Wisconsin bills,
+// the projected effect, and the numbered sources. It is an independent analysis, not an official legislative document.
+import type { Ctx } from "../app";
+import { esc, int } from "../format";
 import { estimateCardHTML } from "../estimate";
-import { num, sideValue } from "../range";
+import { ADU_POLICY_TEXT } from "./compare";
+
+/** Wisconsin residents, 2020 Census (P1 total population), used only to put the estimate in Pew's per-resident units. */
+const WI_POPULATION_2020 = 5_893_718;
+
+/** The numbered sources, in the order the text first cites them. */
+const SOURCES: { id: string; text: string; url: string }[] = [
+  { id: "fnma", text: "Fannie Mae, Selling Guide B2-3-04, Special Property Eligibility Considerations; and Accessory Dwelling Units (HomeReady rental income).", url: "https://selling-guide.fanniemae.com/sel/b2-3-04/special-property-eligibility-considerations" },
+  { id: "fhlmc", text: "Freddie Mac, Accessory Dwelling Units (ADU rental income as qualifying income, Guide Chapter 5306).", url: "https://sf.freddiemac.com/accessory-dwelling-units" },
+  { id: "aarp-survey", text: "AARP, “ADUs Make Housing More Affordable for Older Adults — When They’re Allowed” (2024 Home and Community Preferences Survey).", url: "https://www.aarp.org/advocacy/adus-affordable-housing-older-adults.html" },
+  { id: "pew", text: "The Pew Charitable Trusts (Horowitz, Staveski and Rodnyansky), “Accessory Dwelling Units Can Meaningfully Boost Housing Supply,” October 2026.", url: "https://www.pew.org/en/research-and-analysis/reports/2026/10/accessory-dwelling-units-can-meaningfully-boost-housing-supply" },
+  { id: "aarp-act", text: "AARP, Accessory Dwelling Units: Model State Act and Local Ordinance, 2021 edition.", url: "https://www.aarp.org/livable-communities/housing/info-2021/adu-model-state-act-and-local-ordinance.html" },
+  { id: "alec", text: "American Legislative Exchange Council, Accessory Dwelling Units Act (model policy), 2023.", url: "https://alec.org/model-policy/accessory-dwelling-units-act/" },
+  { id: "ab449", text: "Wisconsin Legislature, 2025 Assembly Bill 449, relating to local regulation of accessory dwelling units.", url: "https://docs.legis.wisconsin.gov/2025/proposals/ab449" },
+  { id: "sb247", text: "Wisconsin Legislature, 2025 Senate Bill 247, relating to local and private regulation of accessory dwelling units.", url: "https://docs.legis.wisconsin.gov/2025/proposals/sb247" },
+];
+const N: Record<string, number> = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
+/** A citation mark: "[4]", linked to the source list. */
+const cite = (...ids: string[]) => `<sup class="cite">[${ids.map((id) => `<a href="#brief-src-${N[id]}" aria-label="Source ${N[id]}">${N[id]}</a>`).join(", ")}]</sup>`;
 
 export function renderBrief(ctx: Ctx, main: HTMLElement): void {
-  const m = ctx.b.manifest, s = ctx.b.state, u = ctx.b.uncertainty;
-  const cen = ctx.scen("central");
-  const L = s.labels;
-  const counties = [...ctx.b.areas.counties].sort((a, b) => sum(b.add.central) - sum(a.add.central));
-  const top = counties.slice(0, 10);
-  const rest = counties.slice(10);
-  const drivers = [...u.sensitivity_cases.filter((c) => c.id !== "adopted" && c.group === "addition")].sort((a, b) => Math.abs(b.difference_central) - Math.abs(a.difference_central)).slice(0, 3);
+  const m = ctx.b.manifest, s = ctx.b.state, R = s.range90;
+  const perRes = (v: number) => int(v / 5 / (WI_POPULATION_2020 / 100_000));
 
   main.innerHTML = `
   <div class="brief-tools no-print">
-    <p>A three-page summary for a hearing or a colleague: two pages of findings and sources, then one page with every legislative district. It carries the same numbers, ranges and run id as the tool.</p>
+    <p>A one-page analysis for a hearing or a colleague. It carries the same numbers as the rest of the tool.</p>
     <button type="button" class="button" id="print">Print or save as PDF</button>
   </div>
-  <article class="brief" aria-labelledby="brief-h">
+  <article class="brief brief-legis" aria-labelledby="brief-h" data-testid="brief">
     <header class="brief-head">
-      <p class="eyebrow">Policy brief · Wisconsin · accessory dwelling units</p>
-      <h1 id="brief-h" data-testid="brief-headline">A statewide ADU law could add ${num(s.range90.low)} to ${num(s.range90.high)} second-home (ADU) permits over Years 1–5 (projected range, 90%)</h1>
-      <p class="brief-sub">On top of about ${int(s.baseline.total)} without statewide reform. Comparison scenarios: ${s.side_lines.filter((x) => x.where === "chart").map((x) => `${esc(x.label.charAt(0).toLowerCase() + x.label.slice(1))}, ${sideValue(x)}`).join("; ")}. ${esc(s.range90.caveat ?? "")}</p>
+      <p class="eyebrow">Policy analysis · State of Wisconsin</p>
+      <h1 id="brief-h" data-testid="brief-headline">Statewide accessory dwelling unit (ADU) law</h1>
+      <dl class="brief-meta">
+        <div><dt>Subject</dt><dd>Local regulation of accessory dwelling units</dd></div>
+        <div><dt>Prepared by</dt><dd>Missing Middleware. An independent analysis, not an official legislative document.</dd></div>
+      </dl>
     </header>
-    ${estimateCardHTML("adu", s.range90, "extra ADU permits")}
 
-    <h2>What the law changes</h2>
-    <p>${LAW_TEXT} Today most Wisconsin places restrict or prohibit ADUs, or have rules that have not been coded. The model estimates permits, not completed homes, for areas, never for individual lots.</p>
+    <section class="brief-box" aria-label="The proposal and its projected effect" data-testid="brief-box">
+      <div class="brief-box-policy">
+        <h2>The proposal</h2>
+        <p data-testid="brief-policy">${esc(ADU_POLICY_TEXT)}</p>
+      </div>
+      ${estimateCardHTML("adu", s.range90, "extra ADU permits")}
+    </section>
 
-    <h2>The numbers</h2>
-    <div class="table-wrap"><table class="data" data-testid="brief-table"><caption>Second-home permits on single-family lots, Years 1–5</caption>
-      <thead><tr><th scope="col">Scenario</th><th scope="col">What it means</th><th scope="col" class="num">Added permits</th><th scope="col" class="num">Total with the ${int(s.baseline.total)} baseline</th></tr></thead>
-      <tbody><tr><th scope="row">${esc(L.baseline)}</th><td>Current law, no statewide ADU law</td><td class="num">—</td><td class="num">${int(s.baseline.total)}</td></tr>
-      ${PATHS.map((p) => { const sc = ctx.scen(p); return `<tr><th scope="row">${esc(sc.chart_label)}</th><td><strong>${esc(sc.title)}.</strong> ${esc(sc.text)}</td><td class="num">${int(sc.additional_total)}</td><td class="num">${int(sc.with_law_total)}</td></tr>`; }).join("")}
-      <tr><th scope="row">${esc(L.reference)}</th><td>${esc(s.reference_line.info)}</td><td class="num">${int(s.reference_line.additional_total)}</td><td class="num">${int(s.reference_line.additional_total + s.baseline.total)}</td></tr></tbody></table></div>
-    <p class="small">Central scenario by year, Years 1–5: ${cen.additional_by_year.map((v) => int(v)).join(", ")} added permits, about ${int(cen.additional_total / 5)} a year on average. Wisconsin has ${int(s.homes.value)} single-family homes; without statewide reform the model expects ${dec(s.baseline.rate_per_1000_per_year)} second-home permits per 1,000 of them per year in Years 1–5, and with the law the central scenario reaches ${dec(cen.with_law_rate_by_year[4])} by Year 5. These are scenarios, not confidence intervals.</p>
+    <h2>Summary</h2>
+    <p data-testid="brief-summary">This proposal would require all jurisdictions in Wisconsin to allow the ministerial development of accessory dwelling units (ADUs), and would place restrictions on the conditions that local governments may impose. Specifically, this proposal would:</p>
+    <ol class="brief-list">
+      <li>Require every city, village, town and county to approve one ADU, detached or semi-detached, on any parcel with an existing single-family home, by ministerial review against objective standards, without a discretionary hearing.</li>
+      <li>Prohibit a local government from limiting an ADU to less than 600 square feet.</li>
+      <li>Prohibit a local government from requiring additional off-street parking for an ADU.</li>
+      <li>Prohibit a local government from requiring that the owner live on the property.</li>
+    </ol>
 
-    <h2>Where</h2>
-    <div class="table-wrap"><table class="data"><caption>Ten counties with the most added permits (central scenario), Years 1–5</caption>
-      <thead><tr><th scope="col">County</th><th scope="col" class="num">Single-family homes</th><th scope="col" class="num">${esc(L.baseline)}</th><th scope="col" class="num">Added, central scenario (lower to strong adoption)</th></tr></thead>
-      <tbody>${top.map((c) => `<tr><th scope="row">${esc(c.name)}</th><td class="num">${int(c.homes)}</td><td class="num">${int(sum(c.base))}</td><td class="num">${int(sum(c.add.central))} <span class="muted">(${int(sum(c.add.lower))} to ${int(sum(c.add.upper))})</span></td></tr>`).join("")}
-      <tr><th scope="row">Other ${rest.length} counties</th><td class="num">${int(rest.reduce((a, c) => a + c.homes, 0))}</td><td class="num">${int(rest.reduce((a, c) => a + sum(c.base), 0))}</td><td class="num">${int(rest.reduce((a, c) => a + sum(c.add.central), 0))}</td></tr></tbody>
-      <tfoot><tr><th scope="row">Wisconsin</th><td class="num">${int(counties.reduce((a, c) => a + c.homes, 0))}</td><td class="num">${int(counties.reduce((a, c) => a + sum(c.base), 0))}</td><td class="num">${int(counties.reduce((a, c) => a + sum(c.add.central), 0))}</td></tr></tfoot></table></div>
-    <p class="small">Checked: the 72 counties add up to the statewide figures. No area is left unallocated.</p>
+    <h2>Existing law</h2>
+    <p>Current law does not require local governments to allow ADUs. Each city, village, town and county decides whether to allow them, and on what terms, through its own zoning ordinance.</p>
 
-    <h2>How sure</h2>
-    <ul>
-      <li>The range shows how much statewide-law states differ, not statistical certainty.</li>
-      <li>Biggest drivers of the addition (sensitivity cases, change in the central ${int(cen.additional_total)}): ${drivers.map((d) => `${esc(d.label)} ${d.difference_central > 0 ? "+" : "−"}${int(Math.abs(d.difference_central))}`).join("; ")}.</li>
-      <li>Robustness check: predicting 7 held-out states, the adopted method had the lowest error (${dec(u.robustness.rows[0].a, 3)} root-mean-square log error), but within noise: keeping California in beat leaving it out in only ${pct(u.robustness.a_win_share)} of 5,000 resamples, and as the best of several configurations tried on the same 7 states, its error is optimistic.</li>
-      <li>Madison already allows ADUs much like the benchmark law, and follows the path of 9 similar cities in Washington and Oregon, so the law adds less there per 1,000 homes than in its suburbs. This is being reviewed.</li>
-    </ul>
+    <h2>Background</h2>
+    <p>An ADU is a smaller, independent home on the same lot as a single-family house. Fannie Mae describes an ADU as “an additional living area independent of the primary dwelling” that may be added to, created within, or detached from a one-unit home.${cite("fnma")} ADUs are also called accessory apartments, in-law suites, garage apartments or backyard cottages. Both Fannie Mae and Freddie Mac let a buyer count rental income from an ADU toward qualifying for a mortgage, under set conditions.${cite("fnma", "fhlmc")} Older homeowners also show interest: one in four homeowners age 50 and older have thought about building an ADU on their property.${cite("aarp-survey")}</p>
+    <p>Local rules largely decide how many ADUs are built. In 2025, U.S. cities of 100,000 or more people with permissive ADU rules issued 81 ADU permits per 100,000 residents, more than 11 times the rate of cities with restrictive rules and more than 75 times the rate of cities with no ADU ordinance. Outside California, permissive cities issued 26 per 100,000, more than three times the restrictive rate. In permissive cities, ADUs were 19% of all homes permitted (4.5% outside California).${cite("pew")} State law is the main reason city rules are permissive: 131 of the 158 permissive cities (83%) are in states with strong statewide ADU laws. As of August 2026, 22 states had ADU laws that limit local rules, and 17 of them require ADUs to be allowed by right in single-family zones. U.S. ADU permits rose from 4,962 in 2016 to 61,655 in 2025.${cite("pew")}</p>
+    <p>Model state laws with similar terms come from groups across the political spectrum. AARP's Model State Act and Local Ordinance limits local barriers to ADUs.${cite("aarp-act")} The American Legislative Exchange Council's Accessory Dwelling Units Act requires ministerial approval within 30 days, with no added parking and no owner-occupancy requirement.${cite("alec")}</p>
 
-    <h2>Limitations</h2>
-    <ul>${m.limitations.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+    <h2>Prior legislation</h2>
+    <p>2025 Assembly Bill 449 related to local regulation of ADUs. The Assembly Committee on Housing and Real Estate recommended it for passage, as amended, on October 3, 2025. It failed to pass on March 23, 2026.${cite("ab449")} 2025 Senate Bill 247 related to local and private regulation of ADUs. It was referred to the Senate Committee on Insurance, Housing, Rural Issues and Forestry.${cite("sb247")}</p>
+
+    <h2>Projected effect</h2>
+    <p data-testid="brief-effect">Missing Middleware projects that this proposal would lead to ${int(R.low)} to ${int(R.high)} extra ADU permits statewide over its first five years in force (projected range, 90%). Permits start lower in Year 1 and rise as homeowners and builders respond. The projection is based on seven states with statewide ADU laws: California, Washington, Oregon, Massachusetts, Maine, Rhode Island and Utah. When each of six of these states was hidden in turn and predicted from the others, five of the six fell inside the range. The range equals about ${perRes(R.low)} to ${perRes(R.high)} ADU permits per 100,000 Wisconsin residents per year. That is above Pew's rate for permissive cities outside California (26) and below its rate for all permissive cities (81).${cite("pew")} The projection counts permits, not finished homes, and it does not estimate rents or prices.</p>
 
     <h2>Sources</h2>
-    <p class="small">${m.vintages.map((v) => `${esc(v.what)}: ${esc(v.vintage)}.`).join(" ")}</p>
-    ${districtPage(ctx)}
-    <p class="small brief-foot">Run <code>${esc(m.run_id)}</code> · ${esc(m.model_status)} · Outcome: ${esc(m.outcome.short)} · Missing Middleware, ${esc(m.repo_url)}</p>
+    <ol class="brief-sources small" data-testid="brief-sources">
+      ${SOURCES.map((x, i) => `<li id="brief-src-${i + 1}">${esc(x.text)} <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https:\/\//, ""))}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join("")}
+    </ol>
+    <p class="small brief-foot">Run <code>${esc(m.run_id)}</code> · ${esc(m.repo_url.replace(/^https:\/\//, ""))} · Per-resident rates use the 2020 Census population, ${int(WI_POPULATION_2020)}.</p>
   </article>`;
   main.querySelector("#print")!.addEventListener("click", () => window.print());
-}
-
-/** Brief page 3: every Assembly and Senate district (central scenario), compact, with the reconciliation line and caveats. */
-function districtPage(ctx: Ctx): string {
-  const D = ctx.b.districts, cen = ctx.scen("central"), base = ctx.b.state.baseline.total;
-  const add = (d: District) => sum(d.add.central);
-  const rate = (d: District) => (add(d) / d.homes / 5) * 1000;
-  // narrow columns: a short visible heading, the full heading for screen readers (the key above the tables spells it out)
-  const short = (vis: string, full: string) => `<th scope="col" class="num"><span aria-hidden="true">${esc(vis)}</span><span class="sr-only">${esc(full)}</span></th>`;
-  const block = (rows: District[], level: "Assembly" | "Senate", per: number) => {
-    const chunks = [0, 1, 2].map((i) => rows.slice(i * per, (i + 1) * per)).filter((c) => c.length);
-    return `<div class="dist-grid">${chunks.map((c) => `<table class="data dist-table" data-testid="brief-${level.toLowerCase()}-table"><caption>${level} districts ${c[0].district}–${c[c.length - 1].district}</caption>
-      <thead><tr><th scope="col">District</th>${short("Homes", "Single-family homes")}${short("Added", "Added permits, Years 1–5")}${short("Per 1,000/yr", "Added permits per 1,000 single-family homes per year")}</tr></thead>
-      <tbody>${c.map((d) => `<tr><th scope="row">${esc(d.district)}</th><td class="num">${int(d.homes)}</td><td class="num">${int(add(d))}</td><td class="num">${dec(rate(d))}</td></tr>`).join("")}</tbody></table>`).join("")}</div>`;
-  };
-  const asm = D.levels.assembly, sen = D.levels.senate;
-  const recon = (lv: typeof asm) => ({ add: lv.rows.reduce((a, d) => a + add(d), 0) + add(lv.unallocated), base: lv.rows.reduce((a, d) => a + sum(d.base), 0) + sum(lv.unallocated.base) });
-  const ra = recon(asm), rs = recon(sen);
-  const ok = [ra, rs].every((r) => Math.abs(r.add - cen.additional_total) < 1 && Math.abs(r.base - base) < 1);
-  const sorted = [...asm.rows].sort((a, b) => add(b) - add(a));
-  const med = (xs: number[]) => { const v = [...xs].sort((a, b) => a - b); const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
-  const byRate = [...asm.rows].sort((a, b) => rate(b) - rate(a));
-  return `<section class="brief-districts" aria-labelledby="brief-dist-h" data-testid="brief-districts">
-    <h2 id="brief-dist-h">By legislative district</h2>
-    <p>Permits added by the law over Years 1–5 in the central scenario, and the same as a yearly rate per 1,000 single-family homes. Assembly districts range from ${int(add(sorted[sorted.length - 1]))} added permits (District ${esc(sorted[sorted.length - 1].district)}) to ${int(add(sorted[0]))} (District ${esc(sorted[0].district)}); the median district gets ${int(med(asm.rows.map(add)))}. By rate, District ${esc(byRate[0].district)} is highest (${dec(rate(byRate[0]))} per 1,000 homes per year) and District ${esc(byRate[byRate.length - 1].district)} lowest (${dec(rate(byRate[byRate.length - 1]))}).</p>
-    <p class="small"><strong>Read with care.</strong> ${esc(D.caveat)} Districts have about equal populations but very different numbers of single-family homes (${int(D.homes_range[0])} to ${int(D.homes_range[1])}), so compare the rate as well as the count. Each district's lower and strong adoption figures are on the tool's Where screen.</p>
-    <p class="small"><strong>Key.</strong> Homes: single-family homes in the district. Added: permits added by the law, Years 1–5, central scenario. Per 1,000/yr: added permits per 1,000 single-family homes per year.</p>
-    <h3 class="small-h">Assembly districts (99)</h3>
-    ${block(asm.rows, "Assembly", 33)}
-    <h3 class="small-h">Senate districts (33)</h3>
-    ${block(sen.rows, "Senate", 11)}
-    <p class="small" data-testid="brief-district-reconcile">${ok ? "Checked:" : "Check failed:"} The 99 Assembly districts add up to ${int(ra.add)} added and ${int(ra.base)} baseline permits, and the 33 Senate districts to ${int(rs.add)} and ${int(rs.base)}, including a "not allocated to a district" row of ${dec(add(asm.unallocated), 1)} permits; the statewide figures are ${int(cen.additional_total)} and ${int(base)}. Each Senate district is the sum of its three Assembly districts. Rows are rounded; totals add the unrounded values.</p>
-    <p class="small muted">Boundaries: ${esc(D.boundaries)}. The full method is under "How district figures are made" on the tool's Where screen.</p>
-  </section>`;
 }

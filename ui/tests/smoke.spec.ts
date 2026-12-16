@@ -172,10 +172,10 @@ test("no horizontal scrolling on any screen", async ({ page }) => {
 test("brief carries the headline numbers", async ({ page }) => {
   const b = await bundle(page);
   await page.goto("#/brief");
-  await expect(page.getByTestId("brief-headline")).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)}`);
-  await expect(page.getByTestId("brief-headline")).toContainText("projected range");
-  const t = page.getByTestId("brief-table");
-  for (const s of b.state.scenarios) await expect(t).toContainText(fmt(s.additional_total));
+  // the one-page brief (owner, 2026-12-16): the range in the box and in the projected effect
+  await expect(page.getByTestId("brief-headline")).toHaveText("Statewide accessory dwelling unit (ADU) law");
+  await expect(page.getByTestId("brief-effect")).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)} extra ADU permits`);
+  await expect(page.getByTestId("brief-effect")).toContainText("projected range, 90%");
   await expect(page.locator(".brief")).toContainText(b.run_id);
 });
 
@@ -212,9 +212,6 @@ test("chart key, tables and brief use the bundle's labels", async ({ page }) => 
   await expect(legend).not.toContainText("Typical adoption");
   await page.goto("#/how-sure");
   await expect(page.getByTestId("compare-table")).toContainText(L.baseline);
-  await page.goto("#/brief");
-  for (const s of b.state.scenarios) await expect(page.getByTestId("brief-table")).toContainText(s.chart_label);
-  await expect(page.getByTestId("brief-table")).toContainText(L.reference);
 });
 
 test("map defaults and county labels", async ({ page }) => {

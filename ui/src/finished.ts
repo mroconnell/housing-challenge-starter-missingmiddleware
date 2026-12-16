@@ -7,10 +7,14 @@ import { esc } from "./format";
 import { reformEntry, REGISTRY } from "./scenarios/types";
 
 export const FINISHED: Record<string, string[]> = {
-  adu: ["/summary", "/where", "/how-sure"],
+  adu: ["/summary", "/where", "/how-sure", "/brief"],   // owner 2026-12-16: the one-page Brief
   middle: ["/summary", "/how-sure"],
   tod: ["/summary", "/where", "/how-sure"],
 };
+
+/** Tabs left out of the tab row for every reform (owner, 2026-12-16: "hide/nix the buttons for Why and pilots").
+ *  Their pages stay unfinished: a direct address shows the "coming soon" note. The other tabs are renumbered. */
+export const HIDDEN_TABS = ["/why", "/pilot"];
 
 /** The shared Wisconsin today page ("#/wisconsin-today"), with the header link and the Introduction's step 2 link. */
 const WISCONSIN_TODAY_FINISHED = true;   // owner 2026-12-16: the baseline with no reform

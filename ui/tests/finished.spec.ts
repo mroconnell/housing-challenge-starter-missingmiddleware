@@ -1,6 +1,6 @@
 // Unfinished pages (owner, 2026-11-12 22:01; the list is ui/src/finished.ts). Clickable: the Introduction, each reform's
-// Summary and How sure, and the ADU and TOD Where tabs. Greyed: Middle housing Where, every Why, Pilots and Brief tab,
-// and the shared Wisconsin today page. Greyed tabs stay in the row, dimmed with "coming soon", and are not links; a
+// Summary and How sure, the ADU and TOD Where tabs, the ADU Brief and Wisconsin today. Greyed: Middle housing Where and
+// the Middle housing and TOD Brief tabs. Why and Pilots are left out of the tab row (owner, 2026-12-16). Greyed tabs stay in the row, dimmed with "coming soon", and are not links; a
 // direct address shows "This page is coming soon" with links to the Summary and the Introduction; nothing links to them.
 // This spec runs without the reviewer override the other specs use (playwright.config.ts).
 import { expect, test, type Page } from "@playwright/test";
@@ -8,12 +8,12 @@ import { expect, test, type Page } from "@playwright/test";
 test.use({ storageState: { cookies: [], origins: [] } });
 
 const REFORMS = [
-  { id: "adu", pre: "", done: ["Summary", "Where", "How sure"], soon: ["Why", "Pilots", "Brief"] },
-  { id: "middle", pre: "/middle", done: ["Summary", "How sure"], soon: ["Where", "Why", "Brief"] },
-  { id: "tod", pre: "/tod", done: ["Summary", "Where", "How sure"], soon: ["Why", "Pilots", "Brief"] },
+  { id: "adu", pre: "", done: ["Summary", "Where", "How sure", "Brief"], soon: [] as string[] },
+  { id: "middle", pre: "/middle", done: ["Summary", "How sure"], soon: ["Where", "Brief"] },
+  { id: "tod", pre: "/tod", done: ["Summary", "Where", "How sure"], soon: ["Brief"] },
 ];
-const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/middle/summary", "#/middle/how-sure", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
-const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/brief", "#/adu/why", "#/middle/where", "#/middle/why", "#/middle/brief",
+const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/how-sure", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
+const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/adu/why", "#/middle/where", "#/middle/why", "#/middle/brief",
   "#/tod/why", "#/tod/pilot/milwaukee-connect-1", "#/tod/brief"];
 
 /** True when an in-page address opens a finished page (mirrors the owner's list above). */
@@ -25,7 +25,8 @@ function allowed(href: string): boolean {
   const id = m ? m[1] : "adu", path = m ? (m[2] || "/") : full;
   if (path === "/" || /^\/(summary|how-sure|compare)(\/|$)/.test(path)) return true;
   if (/^\/where(\/|$)/.test(path)) return id !== "middle";
-  if (/^\/(why|pilot|brief)(\/|$)/.test(path)) return false;
+  if (/^\/brief(\/|$)/.test(path)) return id === "adu";   // the ADU Brief, finished 2026-12-16
+  if (/^\/(why|pilot)(\/|$)/.test(path)) return false;
   return true;   // an unknown screen falls back to the Summary
 }
 

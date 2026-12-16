@@ -12,13 +12,13 @@
 // working ("#/adu/" opens its first screen); other reforms are prefixed with their id ("#/tod/summary"). The query
 // part ("?per=1000") belongs to the reform.
 //
-// Every reform has the same tabs in the same order (Summary · Where · How sure · Why · Pilots · Brief; a reform
-// without one omits it). Old addresses keep working: a reform's "/compare" (the former Statewide comparison) opens
+// Every reform has the same tabs in the same order (Summary · Where · How sure · Brief; a reform without one omits it;
+// Why and Pilots are left out of the row, ui/src/finished.ts HIDDEN_TABS). Old addresses keep working: a reform's "/compare" (the former Statewide comparison) opens
 // its Summary, and its "/today" opens that reform's section of the shared Wisconsin today page.
 import "./style.css";
 import "./scenarios/shell.css";
 import { labelScrollers } from "./app";
-import { COMING_SOON, comingSoonHTML, isFinished, watchUnfinishedLinks, wisconsinTodayFinished } from "./finished";
+import { COMING_SOON, comingSoonHTML, HIDDEN_TABS, isFinished, watchUnfinishedLinks, wisconsinTodayFinished } from "./finished";
 import { esc } from "./format";
 import { aduReform } from "./scenarios/adu";
 import { loadCredits, renderCredits } from "./screens/credits";
@@ -110,6 +110,11 @@ function picker(current: ReformEntry): string {
   return pickerList((r) => `#${prefixOf(r.id)}/`, current);
 }
 
+/** The tabs shown in the row: every route but the hidden ones (ui/src/finished.ts), numbered 1, 2, 3 in order. */
+function shownRoutes(routes: Route[]): Route[] {
+  return routes.filter((r) => !HIDDEN_TABS.includes(r.match ?? r.path)).map((r, i) => ({ ...r, n: i + 1 }));
+}
+
 /** One screen tab. An unfinished page (ui/src/finished.ts) stays in the row, dimmed and labelled "coming soon", but is
  *  not a link: no href, aria-disabled, and reachable by keyboard so its label is heard. */
 function tabHTML(e: ReformEntry, pre: string, r: Route): string {
@@ -130,7 +135,7 @@ function shell(e: ReformEntry, m: MountedReform): void {
       ${todayLink()}
     </div>
     <div class="wrap">${picker(e)}</div>
-    <nav class="tabs" aria-label="Screens"><div class="wrap"><ol>${m.routes.map((r) => tabHTML(e, pre, r)).join("")}</ol></div></nav>
+    <nav class="tabs" aria-label="Screens"><div class="wrap"><ol>${shownRoutes(m.routes).map((r) => tabHTML(e, pre, r)).join("")}</ol></div></nav>
   </header>
   <div class="status-strip no-print" role="note" aria-label="Model run status">
     <div class="wrap">${isPreview(e) ? '<span class="preview-flag" data-testid="preview-flag"><strong>Preview</strong>: not yet reviewed; numbers may change</span>' : ""}${m.statusStrip}</div>
