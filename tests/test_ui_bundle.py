@@ -26,6 +26,14 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
+ONE_RATE_ID = "one-rate-for-every-place"   # from reference/adu_one_rate.csv, not adu_model_sensitivities.csv
+
+
+def recorded(cases):
+    """The sensitivity cases recorded in adu_model_sensitivities.csv (all but the one-rate case)."""
+    return [c for c in cases if c["id"] != ONE_RATE_ID]
+
+
 class TestUIBundle(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -116,17 +124,28 @@ class TestUIBundle(unittest.TestCase):
                     self.assertTrue(y["reason"])
         # the reference file leaves these blank; the bundle must keep them null, not 0
         sens = {r["change"]: r for r in rows("adu_model_sensitivities.csv")}
-        for c in self.unc["sensitivity_cases"]:
+        for c in recorded(self.unc["sensitivity_cases"]):
             blank = sens[c["change_as_recorded"]]["lower_additional_5yr"] == ""
             self.assertEqual(c["lower"] is None, blank, c["label"])
 
     def test_sensitivities_equal_reference(self):
         ref = {r["change"]: r for r in rows("adu_model_sensitivities.csv")}
-        self.assertEqual(len(ref), len(self.unc["sensitivity_cases"]))
-        for c in self.unc["sensitivity_cases"]:
+        self.assertEqual(len(ref), len(recorded(self.unc["sensitivity_cases"])))
+        for c in recorded(self.unc["sensitivity_cases"]):
             r = ref[c["change_as_recorded"]]
             self.assertAlmostEqual(c["central"], float(r["central_additional_5yr"]), places=1)
             self.assertAlmostEqual(c["difference_central"], float(r["difference_central"]), places=1)
+
+    def test_one_rate_case(self):
+        # no place variables in the fit (scripts/run_adu_one_rate.py): the bundle equals reference/adu_one_rate.csv
+        one = rows("adu_one_rate.csv")
+        c = next(c for c in self.unc["sensitivity_cases"] if c["id"] == ONE_RATE_ID)
+        self.assertEqual((c["group"], c["kind"]), ("addition", "engine"))
+        for p in ("lower", "central", "upper"):
+            self.assertAlmostEqual(c[p], float(one[1][f"{p}_additional_5yr"]), places=1)
+        adopted = next(c for c in self.unc["sensitivity_cases"] if c["id"].startswith("adopted"))
+        self.assertAlmostEqual(float(one[0]["central_additional_5yr"]), adopted["central"], delta=0.1)
+        self.assertLess(float(one[0]["holdout_rms_log_miss"]), float(one[1]["holdout_rms_log_miss"]))
 
     def test_pilots(self):
         slugs = {p["slug"]: p for p in self.pilots}
@@ -196,11 +215,11 @@ class TestUIBundle(unittest.TestCase):
         # builder's sensitivities with the no-reform trend taken out, AQ-065)
         # retired 2026-12-14 (owner): no Wisconsin baseline in the main, so no baseline-only cases
         self.assertEqual(self.unc["baseline_only"], [])
-        self.assertEqual(len(rows("adu_model_sensitivities.csv")), len(self.unc["sensitivity_cases"]))
+        self.assertEqual(len(rows("adu_model_sensitivities.csv")), len(recorded(self.unc["sensitivity_cases"])))
         groups = {"none (adopted)": "addition", "statewide addition": "addition", "baseline only": "baseline",
                   "local distribution": "local", "local distribution only": "local"}   # AQ-061 value top-code case
         ref = {r["change"]: r for r in rows("adu_model_sensitivities.csv")}
-        for c in self.unc["sensitivity_cases"]:
+        for c in recorded(self.unc["sensitivity_cases"]):
             self.assertEqual(c["group"], groups[ref[c["change_as_recorded"]]["moves"]], c["label"])
             self.assertEqual(c["what"], ref[c["change_as_recorded"]]["description"])
         # every baseline-only case in the effects table is also a recorded sensitivity case

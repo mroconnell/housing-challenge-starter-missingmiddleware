@@ -49,7 +49,7 @@ PATHS = ["lower", "central", "upper"]
 INPUTS = [
     "scripts/build_ui_bundle.py", "reference/adu_model_params.json", "reference/adu_model_statewide.csv", "reference/adu_model_statewide_by_year.csv", "reference/adu_causal_a3_range.csv", "reference/adu_causal_a3_by_state.csv", "reference/adu_model_like_california.csv", "reference/adu_market_drift_summary.csv", "reference/adu_market_drift_decision.csv",
     "reference/adu_model_by_county.csv", "reference/adu_model_by_context.csv", "reference/adu_model_by_rights_basis.csv",
-    "reference/adu_model_sensitivities.csv", "reference/adu_model_reference_lines.csv",
+    "reference/adu_model_sensitivities.csv", "reference/adu_one_rate.csv", "reference/adu_model_reference_lines.csv",
     "reference/pooled_revision_adoption_line.csv", "reference/pooled_revision_stage2_levels.csv",
     "reference/adu_model_reference_line_by_year.csv",
     "reference/pooled_revision_g3f2.csv", "reference/eligible_basis_g3f2.csv",
@@ -990,6 +990,22 @@ def build_uncertainty(areas: list) -> dict:
                       "upper": r(row.upper_additional_5yr, 1), "difference_central": r(row.difference_central, 1),
                       "baseline": r(row.baseline_5yr, 1), "kind": row.kind, "source": row.source,
                       "missing_reason": None if not pd.isna(row.lower_additional_5yr) else "central only"})
+    # One rate for every place (owner 2026-12-16): the adopted fit with no place variables (scripts/run_adu_one_rate.py).
+    one = pd.read_csv(REF / "adu_one_rate.csv")
+    adopted_c = float(sens[sens.moves.eq("none (adopted)")].central_additional_5yr.iloc[0])
+    if abs(float(one.central_additional_5yr.iloc[0]) - adopted_c) > 0.5:
+        raise SystemExit("reference/adu_one_rate.csv adopted row does not match adu_model_sensitivities.csv: rerun scripts/run_adu_one_rate.py")
+    o = one.iloc[1]
+    cases.append({"id": "one-rate-for-every-place", "group": "addition",
+                  "label": "One rate for every place (no place facts)",
+                  "what": ("The main model sets each place's rate from its median home value, median household income "
+                           "and number of single-family homes. Here every place gets the same rate. Hold-out miss "
+                           f"{float(o.holdout_rms_log_miss):.3f} on the log scale, against {float(one.holdout_rms_log_miss.iloc[0]):.3f} for the main model."),
+                  "change_as_recorded": o.case,
+                  "lower": r(o.lower_additional_5yr, 1), "central": r(o.central_additional_5yr, 1),
+                  "upper": r(o.upper_additional_5yr, 1), "difference_central": r(o.central_additional_5yr - adopted_c, 1),
+                  "baseline": cases[0]["baseline"], "kind": "engine",
+                  "source": "reference/adu_one_rate.csv (scripts/run_adu_one_rate.py)", "missing_reason": None})
 
     # Baseline-only cases and the local-effects note left with today's rates (2026-12-14).
     baseline_only, local = [], None
