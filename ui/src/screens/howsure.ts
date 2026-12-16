@@ -22,7 +22,7 @@ const ADU_INPUT_SINGLE = [
   "law-years-coded-as-before-aq-065--vermon", "maine-s-reporting-share-as-a-homes-share",
   "states-and-cities--the-5-city-series-bac", "vacant-lot-share-removed--state-counts-r",
   "no-slow-start--full-effect-from-2027", "rural-places-and-small-communities-held-", "let-small-high-value-villages-keep-their",
-  "no-ramp-for-recently-liberalized-places-", "milwaukee-rises-to-madison-s-rate-after-", "wisconsin-s-baseline-rises-like-no-law-p",
+  "no-ramp-for-recently-liberalized-places-", "one-rate-for-every-place", "milwaukee-rises-to-madison-s-rate-after-", "wisconsin-s-baseline-rises-like-no-law-p",
 ];
 /** Plain labels for the inputs (owner 2026-12-16: name the real assumption; no project stages, codes or dates). */
 export const ADU_PLAIN_LABEL: Record<string, string> = {
@@ -37,6 +37,7 @@ export const ADU_PLAIN_LABEL: Record<string, string> = {
   "no-slow-start--full-effect-from-2027": "No slow start: full effect from Year 1",
   "a-stricter-correction-for-california-s-a": "Use a stricter correction for California's ADUs on apartment properties",
   "minus-today-s-adus--wisconsin-permit-dat": "Minus today's ADUs, using Wisconsin permit data and coded local rules",
+  "one-rate-for-every-place": "One rate for every place (no place facts)",
 };
 /** What each input changes, in plain words (shown on hover or focus, and in the table). */
 export const ADU_EXPLAIN: Record<string, string> = {
@@ -53,6 +54,7 @@ export const ADU_EXPLAIN: Record<string, string> = {
   "maine-s-reporting-share-as-a-homes-share": "Maine's report covers towns holding 73% of its people. Those towns are mostly the larger ones, and they hold about 62% of Maine's single-family homes. This case scales Maine's 2025 count up by the homes share (0.62) instead of the people share (0.73).",
   "predict-wisconsin-from-california-s-citi": "This fits a model on California's cities alone and applies it to Wisconsin. It predicts far fewer ADUs than our range. The main reason is home values. In California, ADUs are concentrated in high-value cities, and lower-value cities build few. The typical Wisconsin home is worth about $261,000, against about $729,000 in California, so this model predicts few ADUs almost everywhere in Wisconsin. Models that use California's home-value pattern predicted Maine, the market closest to Wisconsin, about 3 times too low. Our main model learns from 7 states, including Washington, Oregon and Maine, where home values are closer to Wisconsin's. It also compares each place with its own state's average home value, not with California's. That is why we do not use this model for the main range. It is related to the home-value cap: both deal with places outside California's experience. The cap stops 8 small, high-value Wisconsin villages and towns from being pushed too high. Their values sit further above Wisconsin's average than any California place sits above California's.",
   "no-slow-start--full-effect-from-2027": "In the main model the law builds up over its first years, as it did in other states. Here it is at full strength from Year 1.",
+  "one-rate-for-every-place": "The main model sets each place's rate from its median home value, median household income and number of single-family homes. Here every place gets the same rate.",
 };
 const ADU_INPUT_LABEL: Record<string, string> = ADU_PLAIN_LABEL;
 const ADU_INPUT_SETTING: Record<string, string> = { "comparison-state-counts-and-coding-as-at": "earlier choices" };

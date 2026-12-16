@@ -1,0 +1,3 @@
+case,within_terms,allocation_terms,lower_additional_5yr,central_additional_5yr,upper_additional_5yr,holdout_rms_log_miss,t_multiplier,holdout_inside,holdout_states,log_miss_WA,log_miss_OR,log_miss_RI,log_miss_MA,log_miss_ME,log_miss_UT,difference_central
+"adopted (value, income, homes)",value_dev|income_dev|log_homes|law|local|k1|k2|k3,value_dev|law|local|k1|k2|k3,11152.3397,13601.3453,20440.6035,0.2232,2.015,5,6,0.2598,0.4116,-0.0334,0.2296,-0.0617,0.0673,0.0
+one rate for every place (no place facts),law|local|k1|k2|k3,law|local|k1|k2|k3,11330.9052,14136.1044,22545.5278,0.2942,2.015,5,6,0.3447,0.5447,-0.0993,0.1522,-0.1911,0.1847,534.7592
