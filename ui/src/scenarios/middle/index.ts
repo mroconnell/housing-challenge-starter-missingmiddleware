@@ -2,13 +2,13 @@
 // The browser only selects, sums and formats bundle values.
 import { ALL_HOUSING_BASELINE_2027_2031, num, rangeCardHTML, sideLinesHTML, type Range90, type SideLine } from "../../range";
 import { esc, int } from "../../format";
-import { estimateCardHTML } from "../../estimate";
 import { loadWiHomes, renderSummary, type SummaryInput, type WiHomes } from "../../summary";
 import { inOutCardHTML } from "../../inout";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
 import { twoTestsHTML, type Check } from "../../checks";
 import type { MountedReform, ReformEntry, ReformModule, Route, ShellEnv } from "../types";
 import { assumptionLine, yearLabel } from "../../years";
+import { renderMiddleBrief } from "./brief";
 
 /** The modeled law, shown on Why and in the Summary's policy box. */
 /** "The policy" on the middle housing Summary: the owner's text, word for word (2026-11-11 20:23). */
@@ -187,15 +187,13 @@ function why(b: MiddleBundle, main: HTMLElement): void {
   <section class="card"><h2>Evidence</h2><ul class="plain">${b.why.evidence.map((d) => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a></li>`).join("")}</ul></section>`;
 }
 
-/** The Brief: the estimate card. The range is the bundle's core (lower, upper), homes in 2–4 unit buildings; its unit
- *  is core.label without "(predicted range)". */
+/** The Brief (Ryan, 2026-12-16): one printed page laid out as the ADU Brief; see ./brief.ts. */
 function brief(b: MiddleBundle, main: HTMLElement): void {
-  const c = b.statewide.core;
-  const unit = `extra ${c.label.replace(/\s*\(.*?\)\s*$/, "").replace(/^./, (x) => x.toLowerCase())}`;
-  main.innerHTML = `
-  <h1>Brief: a statewide middle housing law for Wisconsin</h1>
-  ${estimateCardHTML("middle", { low: c.lower, high: c.upper }, unit)}
-  <p class="small muted">Run ${esc(b.manifest.run_id)}.</p>`;
+  const s = b.statewide, ho = b.howsure.checks?.find((c) => c.id === "holdout") as { inside?: { count: number; total: number } } | undefined;
+  renderMiddleBrief({ policy: MIDDLE_POLICY_TEXT, runId: b.manifest.run_id, repoUrl: b.manifest.repo_url,
+    range: { low: s.range90.low, high: s.range90.high }, central: s.core.central,
+    sfHomes: b.areas.reduce((t, a) => t + a.sf_homes, 0),
+    base24Total: s.baseline_2_4_by_year.central.reduce((t, v) => t + v, 0), holdout: ho?.inside }, main);
 }
 
 // ---- module -----------------------------------------------------------------------------------

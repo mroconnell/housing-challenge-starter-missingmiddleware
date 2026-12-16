@@ -122,3 +122,17 @@ test("middle Why: In and out of the model lists 7 in and 7 out from evidence_sco
   await expect(box.getByTestId("in-out-source")).toHaveText(`Source: ${sc.source}`);
   await expect(page.locator("main")).not.toContainText(/85 of 100/);
 });
+
+test("middle Brief: the proposal box, the bundle's range in the effect, and every citation points at a listed source (Ryan 2026-12-16)", async ({ page }) => {
+  const s = await statewide(page);
+  await page.goto("#/middle/brief");
+  await expect(page.getByTestId("brief-headline")).toHaveText("Statewide middle housing law");
+  await expect(page.getByTestId("brief-effect")).toContainText(`${num(s.range90.low)} to ${num(s.range90.high)} extra homes in 2–4 unit buildings`);
+  const n = await page.getByTestId("brief-sources").locator("li").count();
+  expect(n).toBeGreaterThan(10);
+  for (const href of await page.locator("sup.cite a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) {
+    const k = Number(href.replace("#brief-src-", ""));
+    expect(k).toBeGreaterThanOrEqual(1);
+    expect(k).toBeLessThanOrEqual(n);
+  }
+});

@@ -9,11 +9,11 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 const REFORMS = [
   { id: "adu", pre: "", done: ["Summary", "Where", "How sure", "Brief"], soon: [] as string[] },
-  { id: "middle", pre: "/middle", done: ["Summary", "How sure"], soon: ["Where", "Brief"] },
+  { id: "middle", pre: "/middle", done: ["Summary", "How sure", "Brief"], soon: ["Where"] },
   { id: "tod", pre: "/tod", done: ["Summary", "Where", "How sure"], soon: ["Brief"] },
 ];
-const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/how-sure", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
-const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/adu/why", "#/middle/where", "#/middle/why", "#/middle/brief",
+const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/how-sure", "#/middle/brief", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
+const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/adu/why", "#/middle/where", "#/middle/why",
   "#/tod/why", "#/tod/pilot/milwaukee-connect-1", "#/tod/brief"];
 
 /** True when an in-page address opens a finished page (mirrors the owner's list above). */
@@ -25,7 +25,7 @@ function allowed(href: string): boolean {
   const id = m ? m[1] : "adu", path = m ? (m[2] || "/") : full;
   if (path === "/" || /^\/(summary|how-sure|compare)(\/|$)/.test(path)) return true;
   if (/^\/where(\/|$)/.test(path)) return id !== "middle";
-  if (/^\/brief(\/|$)/.test(path)) return id === "adu";   // the ADU Brief, finished 2026-12-16
+  if (/^\/brief(\/|$)/.test(path)) return id === "adu" || id === "middle";   // the ADU Brief, finished 2026-12-16; middle housing's the same day
   if (/^\/(why|pilot)(\/|$)/.test(path)) return false;
   return true;   // an unknown screen falls back to the Summary
 }
