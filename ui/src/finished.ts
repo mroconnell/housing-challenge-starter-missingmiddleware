@@ -8,7 +8,7 @@ import { reformEntry, REGISTRY } from "./scenarios/types";
 
 export const FINISHED: Record<string, string[]> = {
   adu: ["/summary", "/where", "/how-sure", "/brief"],   // owner 2026-12-16: the one-page Brief
-  middle: ["/summary", "/how-sure"],
+  middle: ["/summary", "/where", "/how-sure"],   // owner 2026-12-16: the ADU-style Where map
   tod: ["/summary", "/where", "/how-sure"],
 };
 
