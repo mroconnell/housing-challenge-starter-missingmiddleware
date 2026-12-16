@@ -2,6 +2,7 @@
 // reform: the model-inputs tornado is sorted by swing, its pivot is the number the 90% range is built on, and every
 // what-if of the former single chart appears in exactly one of the two charts. Expected values come from the bundles.
 import { expect, test, type Page } from "@playwright/test";
+import { plainText } from "../src/plain";
 
 const fmt = (v: number) => (Math.round(v) < 0 ? `−${Math.abs(Math.round(v)).toLocaleString("en-US")}` : Math.round(v).toLocaleString("en-US"));
 async function get(page: Page, path: string) { return (await page.request.get(path)).json(); }
@@ -142,7 +143,7 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   const want: Record<string, string> = { drift_main: "14,538", drift_heat_only: "13,570", drift_equal_weight: "13,893", ca_high: "20,441", bias_corrected: "7,854 to 17,607" }; // no vacant-lot share 2026-12-15 (was 13,977 / 13,045 / 13,356 / 20,138 / 7,496 to 16,813); states-only main 2026-12-14 (was 11,578 / 10,729 / 11,009 / 21,516 / 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 11,592 / 10,743 / 11,022 / 21,540 / 7,218 to 14,073)
   for (const [id, v] of Object.entries(want)) {
     const r = page.getByTestId("adu-other").locator(`[data-whatif="side:${id}"]`);
-    await expect(r).toContainText(st.side_lines.find((s: { id: string }) => s.id === id).label);
+    await expect(r).toContainText(plainText(st.side_lines.find((s: { id: string }) => s.id === id).label));
     await expect(r).toContainText(v);
   }
   // the corrected range is a bar from its low to its high, not a dot

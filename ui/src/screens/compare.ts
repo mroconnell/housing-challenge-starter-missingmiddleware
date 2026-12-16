@@ -64,7 +64,7 @@ export function aduDetailsHTML(ctx: Ctx): string {
 
   <section class="card" aria-labelledby="h-tbl">
     <h3 id="h-tbl">Permits by year</h3>
-    <p class="summary" data-testid="compare-summary">Over Years 1–5, the law adds <strong>${num(R.low)} to ${num(R.high)}</strong> ADU permits (projected range) on top of <strong>${int(base.total)}</strong> without statewide reform (range ${int(base.low_total)} to ${int(base.high_total)}).</p>
+    <p class="summary" data-testid="compare-summary">Over Years 1–5, the law adds <strong>${num(R.low)} to ${num(R.high)}</strong> ADU permits (projected range)${base.total > 0 ? ` on top of <strong>${int(base.total)}</strong> without statewide reform (range ${int(base.low_total)} to ${int(base.high_total)})` : ". This counts every ADU permitted under the law. The ADUs Wisconsin permits today are part of the all-homes baseline on the Wisconsin today page, so the current-law columns here are zero"}.</p>
     <div class="table-wrap">
     <table class="data" data-testid="compare-table"><caption>Second-home (ADU) permits by year: current law, and the law's extra permits as a projected range</caption>
       <thead><tr><th scope="col">Year</th><th scope="col" class="num">${esc(L.baseline)}</th><th scope="col" class="num">Current law: low</th><th scope="col" class="num">Current law: high</th><th scope="col" class="num">Extra with the law: low end</th><th scope="col" class="num">Extra with the law: high end</th></tr></thead>

@@ -27,7 +27,7 @@ const COPY = [
 ];
 const STEPS = [
   "Pick a state. Wisconsin",
-  "Set a baseline in Wisconsin. Wisconsin permitted 25,569 homes in 2025, and an average of 23,630 a year in 2023–2025. If no housing law changes, we expect that pace to hold: about 118,148 homes over Years 1–5. The projected range (90%) is 53,834 to 208,537 homes. What 90% means: we replayed this same forecast on past permits in the other 50 states, for every start year from 1992 to 2020. A range this wide held the real five-year total about 9 times in 10. For Wisconsin, it held all 12 forecasts made in 2009–2020. It missed the forecasts made in 2005–2008, just before the 2008 crash, as every method we tested did. Wisconsin today: the baseline, with no reform →",   // owner 2026-12-16
+  "Set a baseline in Wisconsin. We project how many homes Wisconsin would permit over Years 1–5 if no housing law changes, and how sure we are of that number. Wisconsin today: the baseline, with no reform →",
   "Define the proposed policies. ADU reform: the modelled law and what it adds Middle housing reform: what the modelled law adds TOD reform: the modelled law and the homes near transit today",
   "Look at cities and states outside Wisconsin to measure the effect of each proposed policy. Compare places where the reforms passed, and places that did not reform.",
   "Carry the effect to Wisconsin. We apply each measured effect to Wisconsin, producing a range of new permits we expect to see from each policy.",
@@ -72,18 +72,13 @@ test("the root address opens the Introduction with the approved copy", async ({ 
   await expect(page.getByTestId("intro-state")).toHaveText("Wisconsin");
 });
 
-test("the baseline equals its sources (no reform ranges on the Introduction)", async ({ page }) => {
+test("the Introduction shows no baseline or reform numbers (a short table of contents, 2026-12-16)", async ({ page }) => {
   await page.goto("#/");
-  const tod = await bundle(page, "scenarios/tod/runs/", "statewide.json");
-  // each figure is the sum of the stored yearly rows, as docs/shared/HOUSING_BASELINE.md publishes it
-  const proj = csv("housing_baseline_statewide_by_year.csv")
-    .filter((r) => r.structure_type === "all" && r.kind === "projected" && Number(r.year) >= 2027 && Number(r.year) <= 2031);
-  const sum = (k: string) => Math.round(proj.reduce((a, r) => a + Number(r[k]), 0) * 10) / 10;
-  const central = sum("central"), lowSum = sum("low"), highSum = sum("high");
-  await expect(page.getByTestId("intro-baseline")).toHaveText(fmt(central));
-  await expect(page.getByTestId("intro-baseline-range")).toHaveText(`${fmt(lowSum)} to ${fmt(highSum)}`);
-  expect([Math.round(central), Math.round(lowSum), Math.round(highSum)]).toEqual([118148, 53834, 208537]);
-  expect(Math.round(central)).toBe(Math.round(tod.state_baseline_total));
+  await expect(page.getByTestId("intro-step-2")).toBeVisible();
+  await expect(page.getByTestId("intro-baseline")).toHaveCount(0);
+  await expect(page.getByTestId("intro-baseline-range")).toHaveCount(0);
+  await expect(page.getByTestId("intro-90")).toHaveCount(0);
+  await expect(page.getByTestId("intro-step-2")).not.toContainText("118,148");
   for (const id of ["adu", "middle", "tod", "parking"]) await expect(page.getByTestId(`intro-${id}-low`)).toHaveCount(0);
 });
 
@@ -106,7 +101,7 @@ test("step 3's links, in order, word for word, each open that reform's Summary d
   const cases: Record<string, [string, string]> = {
     "intro-link-adu": ["Accessory dwelling units", "Allowing one ADU (detached or semi-detached) on parcels with existing single-family buildings."],
     "intro-link-middle": ["Missing middle housing", "Allowing 2–6 homes, up to three stories, on parcels now limited to one single-family home."],
-    "intro-link-tod": ["Transit-oriented density", "By-right apartment districts on over 15% of the lot acres"],
+    "intro-link-tod": ["Transit-oriented development", "By-right apartment districts on over 15% of the lot acres"],
   };
   for (const [id, name, url] of LINKS) {
     await page.goto("#/");
@@ -201,7 +196,7 @@ test("header pills: three in one even row on any screen, full names as accessibl
   });
   await expect(nav.getByRole("link", { name: "Accessory dwelling units" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Missing middle housing" })).toBeVisible();
-  await expect(nav.getByRole("link", { name: "Transit-oriented density" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Transit-oriented development" })).toBeVisible();
   await expect(nav.getByRole("link")).toHaveCount(3);
   const g = await geo();
   expect(g.overflow).toBeLessThanOrEqual(0);

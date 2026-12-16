@@ -1,16 +1,9 @@
 // The Summary tab's policy box, full-width chart and "Enlarge chart" overlay (owner, 2026-11-11), for the three reforms (parking is off the tool since 2026-11-12).
-// The benchmark quotes are the handbook's words (Participant Handbook, "Benchmark Policy Scenarios", page 3), typed
-// here as read from the PDF so a change to ui/src/benchmarks.ts fails this test; tests/test_handbook_benchmarks.py
-// checks the same strings against the PDF text itself. "What we modeled" is read from where each reform states it.
+// "What we modeled" is read from where each reform states it. The Summary quotes no outside benchmark text (2026-12-16).
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { plainText } from "../src/plain";
 
-const HANDBOOK: Record<string, string> = {
-  adu: "Model the effect of allowing one ADU on parcels with existing single-family buildings. Assume detached and semi-detached ADUs of at least 600 square feet are allowed, and no additional parking is required.",
-  middle: "Model the effect of allowing 2–6 dwelling units on parcels currently restricted to single-family use, with building heights up to three stories. … Teams may assume that setback and lot coverage requirements do not constrain the development of 2–6 units on a parcel currently restricted to single-family use.",
-  tod: "Model the effect of increasing allowable residential density near major transit stops through higher building heights and/or increased floor area ratios. Teams should define major transit stops and justify their transit proximity threshold. Teams may assume that parking requirements are reduced or eliminated.",
-  parking: "Model the effects of reducing or eliminating minimum parking requirements for new residential development. Specify assumptions about developer-provided parking in the absence of mandates.",
-};
 const PRE: Record<string, string> = { adu: "", middle: "/middle", tod: "/tod", parking: "/parking" };
 
 const src = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
@@ -57,7 +50,7 @@ async function policyText(page: Page, id: string): Promise<string> {
 }
 
 for (const id of ["adu", "middle", "tod"]) {
-  test(`${id} Summary: the owner's policy text, then range, chart, what we modeled with the benchmark, links`, async ({ page }) => {
+  test(`${id} Summary: the owner's policy text, then range, chart, what we modeled, links`, async ({ page }) => {
     await page.goto(`#${PRE[id]}/summary`);
     const policy = await policyText(page, id);
     const box = page.getByTestId("summary-policy");
@@ -75,13 +68,12 @@ for (const id of ["adu", "middle", "tod"]) {
     await expect(mod.getByRole("heading", { name: "What we modeled" })).toBeVisible();
     for (const t of await modeled(page, id)) await expect(mod).toContainText(t);
     if (id === "tod") await expect(mod).toContainText("The Hop");
-    const bench = card.getByTestId("policy-benchmark");
-    await expect(bench.getByRole("heading", { name: "The challenge's benchmark" })).toBeVisible();
-    await expect(bench.getByTestId("policy-quote")).toHaveText(`“${HANDBOOK[id]}”`);
-    await expect(bench.getByTestId("policy-source")).toContainText("Participant Handbook");
-    await expect(bench.getByTestId("policy-source")).toContainText("Benchmark Policy Scenarios");
+    // no contest benchmark quote and no handbook citation (2026-12-16): only what we modeled, in our own words
+    await expect(card.getByTestId("policy-benchmark")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("Handbook");
+    await expect(page.locator("main")).not.toContainText("challenge");
     const parts = await card.locator("[data-testid^=policy-]").evaluateAll((els) => els.filter((e) => e.classList.contains("policy-part")).map((e) => e.getAttribute("data-testid")));
-    expect(parts).toEqual(["policy-modeled", "policy-benchmark"]);
+    expect(parts).toEqual(["policy-modeled"]);
     // order: heading, the policy + estimate row (policy first), chart, what we modeled, links
     const top = page.getByTestId("summary-top");
     expect(await top.locator(":scope > section").evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")))).toEqual(["summary-policy", "summary-range"]);
@@ -91,21 +83,8 @@ for (const id of ["adu", "middle", "tod"]) {
     // nothing else visible below the chart but this card and the links (the dialog is closed)
     const after = await page.locator("article.summary-page > .summary-chart-card ~ *").evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).map((e) => e.getAttribute("data-testid")));
     expect(after).toEqual(["summary-modeled", "summary-links"]);
-    // the link to the list of places on Why: every reform has one
-    const scope = card.getByTestId("summary-scope-link");
-    if (id === "adu") {
-      await expect(scope).toHaveText("For the full list of states and cities included in or excluded from the model, see Why → In and out of the model →");
-      await expect(scope.locator("a")).toHaveAttribute("href", "#/why?section=adu-in-out");
-    } else if (id === "parking") {
-      await expect(scope).toHaveText("For the full list of the 74 places that removed parking minimums and were studied, see Why → All 74 places →");
-      await expect(scope.locator("a")).toHaveAttribute("href", "#/parking/why?section=parking-places");
-    } else if (id === "tod") {
-      await expect(scope).toHaveText("For the 11 places behind the range, and the places left out, see Why → In and out of the model →");
-      await expect(scope.locator("a")).toHaveAttribute("href", "#/tod/why?section=tod-in-out");
-    } else if (id === "middle") {
-      await expect(scope).toHaveText("For the full list of states and places included in or excluded from the model, see Why → In and out of the model →");
-      await expect(scope.locator("a")).toHaveAttribute("href", "#/middle/why?section=middle-in-out");
-    } else await expect(scope).toHaveCount(0);
+    // no link to the hidden Why tab
+    await expect(card.getByTestId("summary-scope-link")).toHaveCount(0);
   });
 
   test(`${id} Summary: policy and estimate side by side at 1280 px, stacked at 375 px with no sideways scroll`, async ({ page }) => {
@@ -159,13 +138,6 @@ test("ADU Why: In and out of the model lists the 7 states in and 20 out (5 citie
   await expect(box.getByTestId("madison-like-check")).toContainText("A check, not used for the rate");
 });
 
-test("ADU Summary link opens Why at the in/out list", async ({ page }) => {
-  await page.goto("#/summary");
-  await page.getByTestId("summary-scope-link").locator("a").click();
-  await expect(page).toHaveURL(/#\/why\?section=adu-in-out$/);
-  await expect(page.locator("#adu-in-out")).toBeInViewport();
-});
-
 // The TOD Why card: the 11 D-11 places (effects average 34.21 extra homes per 100 lot acres a year, the central's
 // per-acre effect), the 5 edge-check places, and the places left out with a reason each.
 test("TOD Why: In and out of the model lists 11 places averaging 34.21, 5 edge places, and the places left out", async ({ page }) => {
@@ -188,13 +160,6 @@ test("TOD Why: In and out of the model lists 11 places averaging 34.21, 5 edge p
   for (const n of ["Los Angeles TOC 2017", "San Diego 2021", "Chicago 2022", "Bellevue BelRed 2009", "Honolulu 2017", "Seattle Roosevelt 2012", "Madison", "Toronto", "Ottawa"])
     await expect(out).toContainText(n);
   for (const t of await out.locator("li").allInnerTexts()) expect(t).toMatch(/^.+: .+$/);
-});
-
-test("TOD Summary link opens Why at the in/out card", async ({ page }) => {
-  await page.goto("#/tod/summary");
-  await page.getByTestId("summary-scope-link").locator("a").click();
-  await expect(page).toHaveURL(/#\/tod\/why\?section=tod-in-out$/);
-  await expect(page.locator("#tod-in-out")).toBeInViewport();
 });
 
 // The parking Summary checks were removed with parking (owner, 2026-11-12); see git tag parking-ui-before-removal-2026-11-12.
@@ -305,7 +270,7 @@ for (const id of ["adu", "middle"]) {
 const HEADING: Record<string, string> = {
   adu: "ADU permits each year, Years 1–5",
   middle: "Homes in 2–4 unit buildings each year, Years 1–5",
-  tod: "Homes permitted near major transit stops each year, Years 1–5",
+  tod: "Homes permitted near qualifying stations each year, Years 1–5",
   parking: "Homes permitted each year, Years 1–5",
 };
 
@@ -372,7 +337,7 @@ test("ADU Summary legend: the owner's labels, numbers from the bundle, no Typica
   // Typical adoption stays listed on How sure → Details, with the bundle's own label
   const typ = (st.side_lines as { id: string; label: string }[]).find((s) => s.id === "typical")!;
   await page.goto("#/how-sure");
-  await expect(page.getByTestId("summary-hidden-lines")).toContainText(`${typ.label}: ${n(v("typical"))}`);
+  await expect(page.getByTestId("summary-hidden-lines")).toContainText(`${plainText(typ.label)}: ${n(v("typical"))}`);
   await expect(page.getByTestId("summary-hidden-lines")).toContainText("The projected range is built around typical adoption.");
 });
 

@@ -100,15 +100,13 @@ test("middle Summary: current law is homes in 2–4 unit buildings, with the own
   await expect(page.locator('[data-testid="side-lines"] [data-side="all"]')).toContainText(num(side("all")));
 });
 
-test("middle Why: In and out of the model lists 7 in and 7 out from evidence_scope, and the Summary links to it", async ({ page }) => {
+test("middle Why: In and out of the model lists 7 in and 7 out from evidence_scope", async ({ page }) => {
   const s = await statewide(page);
   const sc = s.evidence_scope as { in: { name: string; kind: string; role: string }[]; out: { name: string; reason: string }[]; source: string };
   expect(sc.in).toHaveLength(7);
   expect(sc.out).toHaveLength(7);
   expect(sc.in.filter((x) => x.role === "test only")).toHaveLength(1);
-  await page.goto("#/middle/summary");
-  await page.getByTestId("summary-scope-link").locator("a").click();
-  await expect(page).toHaveURL(/#\/middle\/why\?section=middle-in-out$/);
+  await page.goto("#/middle/why?section=middle-in-out");
   const box = page.locator("#middle-in-out");
   await expect(box).toBeInViewport();
   await expect(box.getByRole("heading", { level: 2 })).toHaveText("In and out of the model");

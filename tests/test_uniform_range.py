@@ -47,7 +47,7 @@ class TestTodRange(unittest.TestCase):
         self.assertIn("10,000 sets of fake reforms", self.R["method"])
         self.assertIn("not widened", self.R["coverage"])
         self.assertIn("3,922 to 16,335", self.R["coverage"])
-        self.assertEqual(self.R["unit"], "extra homes permitted near major transit stops, Wisconsin, Years 1–5")
+        self.assertEqual(self.R["unit"], "extra homes permitted near qualifying stations, Wisconsin, Years 1–5")
 
     def test_yearly_band_follows_the_central_profile(self):
         typ = next(s for s in self.sw["scenarios"] if s["id"] == "typical")

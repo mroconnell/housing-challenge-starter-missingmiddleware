@@ -8,7 +8,7 @@ import { twoTestsHTML } from "../checks";
 /** How sure's two what-if charts (docs/shared/HOWSURE_TORNADO_CLASSIFICATION.md). Inputs: what-ifs that change one
  *  input of the main model; several what-ifs that are settings of the same input share a row. Everything else in the
  *  former chart (the "addition" cases) is an other way to estimate it. Any case not listed below falls to "Other ways". */
-const ADU_INPUT_GROUPS: { label: string; ids: string[]; names: Record<string, string> }[] = [
+export const ADU_INPUT_GROUPS: { label: string; ids: string[]; names: Record<string, string> }[] = [
   { label: "Places whose local rules we have not coded", ids: ["places-with-uncoded-rules-behave-like-pr", "unknown:like_benchmark"],
     names: { "places-with-uncoded-rules-behave-like-pr": "like places that prohibit ADUs", "unknown:like_benchmark": "like places with Madison-type rules" } },
   { label: "Madison's current-law rate", ids: ["madison-s-current-law-rate---its-2026-pa", "madison-s-current-law-rate-from-2024-202", "madison-s-current-law-rate-without-the-t"],
@@ -90,10 +90,10 @@ function aduSideExplain(id: string, x: { low?: number | null; high?: number | nu
 }
 const ADU_SIDE_OTHERS = ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected", "minus_overlap"];
 /** Sensitivity rows shown instead as a side line with its note (the overlap with the all-housing baseline, 2026-12-15). */
-const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"]);
+export const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"]);
 /** Cases left off both charts: the two-settings-at-once case repeats two inputs that have their own bars (owner
  *  2026-12-16: "thematically unrelated and duplicative"). It stays in the sensitivity table below. */
-const ADU_OFF_CHARTS = new Set(["comparison-state-counts-and-coding-as-at"]);
+export const ADU_OFF_CHARTS = new Set(["comparison-state-counts-and-coding-as-at"]);
 
 /** Out-year what-ifs (owner 2026-12-16): the engine's yearly additions are the full level times each year's ramp share,
  *  so holding Years 4–5 at the Year 3 level, or letting Year 5 rise 6% above Year 4 as California's rate did, is

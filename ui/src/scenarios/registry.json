@@ -30,15 +30,15 @@
     },
     {
       "id": "tod",
-      "label": "Transit-oriented density",
+      "label": "Transit-oriented development",
       "short_label": "TOD",
-      "subtitle": "Wisconsin transit-oriented density law · statewide estimates",
+      "subtitle": "Wisconsin transit-oriented development law · statewide estimates",
       "status": "ready",
       "bundle_root": "scenarios/tod/runs/",
       "owner": "TOD conductor",
       "benchmark": "Increase allowable residential density near major transit stops via greater heights and/or floor area ratios. Define \"major transit stop\" and justify your proximity threshold. You may assume parking requirements are reduced or eliminated.",
       "plan_doc": {
-        "label": "Transit-oriented density: Gate 4 packet",
+        "label": "Transit-oriented development: method packet",
         "path": "docs/tod/GATE4_PACKET.md"
       }
     }

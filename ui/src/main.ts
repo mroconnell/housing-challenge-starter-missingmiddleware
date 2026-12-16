@@ -28,6 +28,7 @@ import { middleReform } from "./scenarios/middle";
 import { placeholderReform } from "./scenarios/placeholder";
 import { todReform } from "./scenarios/tod/index";
 import { prepareBundle } from "./years";
+import { startPlainText } from "./plain";
 import { REGISTRY, reformEntry, type MountedReform, type ReformEntry, type ReformModule, type Route, type ShellEnv } from "./scenarios/types";
 
 /** Code for each reform id; a reform without its own module (or not yet "ready") gets the holding page. */
@@ -390,6 +391,7 @@ function fail(e: Error): void {
   document.body.innerHTML = `<main class="wrap"><h1>The tool could not load its data</h1><p>${esc(e.message)}</p><p>Run <code>bash scripts/run_tool.sh</code> from the repository root.</p></main>`;
 }
 
+startPlainText();
 watchUnfinishedLinks();
 window.addEventListener("hashchange", () => { route().catch(fail); });
 route().catch(fail);

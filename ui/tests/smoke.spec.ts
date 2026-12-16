@@ -1,6 +1,7 @@
 // Smoke tests for the Gate 4 ADU tool: headline numbers equal the bundle, scenario switching,
 // map/table reconciliation, pilots, keyboard access and the mobile layout.
 import { expect, test, type Page } from "@playwright/test";
+import { plainText } from "../src/plain";
 
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -394,7 +395,7 @@ test("ADU How sure and Where carry the 90% range, its coverage note and the How-
   await expect(card.getByTestId("range-coverage")).toContainText(R.coverage);
   const hs = b.state.side_lines.filter((s: { where: string }) => s.where === "howsure");
   await expect(page.getByTestId("howsure-side-lines").locator("li")).toHaveCount(hs.length);
-  for (const s of hs) await expect(page.getByTestId("howsure-side-lines")).toContainText(s.label);
+  for (const s of hs) await expect(page.getByTestId("howsure-side-lines")).toContainText(plainText(s.label));
   await expect(page.getByTestId("howsure-side-lines")).toContainText("7,854 to 17,607"); // no vacant-lot share 2026-12-15 (was 7,496 to 16,813); states-only main 2026-12-14 (was 7,225 to 14,021); De Pere and Pleasant Prairie out 2026-12-11 (was 7,218 to 14,073)
   await page.goto("#/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(R.low)} to ${fmt(R.high)}`);
