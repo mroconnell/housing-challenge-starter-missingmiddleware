@@ -123,13 +123,16 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   for (const m of b.areas.munis.filter((x: { add: { typical: number } }) => x.add.typical > 0)) await expect(effect).toContainText(`about ${fmt(m.add.typical)}`);
   await expect(effect).toContainText("Madison would get 0");
   await expect(effect).toContainText("not finished homes");
+  const fake = sw.range90.coverage.match(/(\d[\d,]*) of (\d[\d,]*) fake sets were as big as the real result/);
+  expect(fake).not.toBeNull();
+  await expect(page.getByTestId("brief-own")).toContainText(`only ${fake![1]} of ${fake![2]} placebo tests were as large`);
   await expect(page.getByTestId("brief")).toContainText(b.run_id);
 });
 
 test("TOD Brief: the one-page analysis has the proposal box, numbered sources and working citation links", async ({ page }) => {
   await page.goto("#/tod/brief");
   await expect(page.getByTestId("brief-box").getByTestId("brief-estimate")).toBeVisible();
-  for (const h of ["Summary", "Existing law", "Background", "Prior legislation", "Projected effect", "Sources"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  for (const h of ["Summary", "Existing law", "Background", "Prior legislation", "Other states and research", "Projected effect", "Sources"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
   const items = page.getByTestId("brief-sources").locator("li");
   const n = await items.count();
   expect(n).toBeGreaterThan(5);

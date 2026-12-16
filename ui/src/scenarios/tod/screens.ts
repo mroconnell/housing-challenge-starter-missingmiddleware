@@ -579,19 +579,17 @@ const TOD_SOURCES: BriefSource[] = [
   { id: "madison", text: "Madison Mayor Satya Rhodes-Conway, statement on the TOD overlay ordinance, January 18, 2023.", url: "https://www.wispolitics.com/2023/madison-mayor-rhodes-conway-statement-on-transit-oriented-development/" },
   { id: "sb79-floor", text: "California Senate Rules Committee, Senate Floor Analyses, SB 79, as amended September 5, 2025.", url: TOD_SB79_ANALYSES },
   { id: "cnt", text: "Center for Neighborhood Technology, “Affordable Housing Near Transit Will Help California Combat Climate Change,” 2014.", url: "https://cnt.org/node/223" },
-  { id: "sb79-housing", text: "California Senate Committee on Housing, analysis of SB 79 (2025–26), hearing date April 22, 2025.", url: TOD_SB79_ANALYSES },
-  { id: "chapple", text: "Chapple and Song, “Can New Housing Supply Mitigate Displacement and Exclusion?,” Journal of the American Planning Association 91(1) (2025).", url: "https://ideas.repec.org/a/taf/rjpaxx/v91y2025i1p1-15.html" },
+  { id: "ab50", text: "Wisconsin Legislature, 2025 Assembly Bill 50.", url: "https://docs.legis.wisconsin.gov/2025/proposals/ab50" },
   { id: "hcd", text: "California Department of Housing and Community Development, SB 79.", url: "https://www.hcd.ca.gov/planning-and-research/sb79-tod" },
   { id: "ma", text: "Massachusetts General Laws, chapter 40A, section 3A (MBTA Communities).", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A" },
   { id: "co", text: "Colorado General Assembly, HB24-1313 (2024).", url: "https://leg.colorado.gov/bills/hb24-1313" },
   { id: "wa", text: "Washington State Legislature, HB 1491 (2025) (RCW 36.70A.840).", url: "https://app.leg.wa.gov/billsummary?BillNumber=1491&Year=2025&Initiative=false" },
   { id: "bc", text: "British Columbia, Local Government Transit-Oriented Areas Regulation, B.C. Reg. 263/2023.", url: "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/263_2023" },
   { id: "urban", text: "Freemark, Lo and Su, “Mandating Density Near Transit,” Urban Institute, December 15, 2025.", url: "https://www.urban.org/research/publication/mandating-density-near-transit" },
-  { id: "freemark", text: "Freemark, “Upzoning Chicago,” Urban Affairs Review (2020).", url: "https://urbanaffairsreview.squarespace.com/uar-archive/2019/03/29/upzoning-chicago-impacts-of-a-zoning-reform-on-property-values-and-housing-construction" },
   { id: "auckland", text: "Greenaway-McGrevy and Phillips, “The impact of upzoning on housing construction in Auckland,” Journal of Urban Economics 136 (2023).", url: "https://ideas.repec.org/a/eee/juecon/v136y2023ics0094119023000244.html" },
   { id: "kestelman", text: "Kestelman, Essays on Housing Policy, Harvard PhD dissertation (2025), chapter 1.", url: "https://dash.harvard.edu/handle/1/42719786" },
   { id: "manville", text: "Manville, Monkkonen, Gray and Phillips, “Does Discretion Delay Development?,” Journal of the American Planning Association 89(3).", url: "https://planning.org/blog/9272821/discretionary-vs-by-right-approval-which-is-faster/" },
-  { id: "ab50", text: "Wisconsin Legislature, 2025 Assembly Bill 50.", url: "https://docs.legis.wisconsin.gov/2025/proposals/ab50" },
+  { id: "freemark", text: "Freemark, “Upzoning Chicago,” Urban Affairs Review (2020).", url: "https://urbanaffairsreview.squarespace.com/uar-archive/2019/03/29/upzoning-chicago-impacts-of-a-zoning-reform-on-property-values-and-housing-construction" },
 ];
 const { cite: todCite, items: todSourceItems } = briefSources(TOD_SOURCES);
 
@@ -603,6 +601,8 @@ export function brief(b: TodBundle, main: HTMLElement): void {
   const gets = b.areas.munis.filter((x) => x.add.typical > 0).sort((x, y) => y.add.typical - x.add.typical);
   const madison = b.areas.munis.find((x) => x.name === "Madison city");
   const hold = b.howsure.checks?.find((c) => c.id === "holdout");
+  // the fake-stops (placebo) count, read from the range note: "35 of 10,000 fake sets were as big as the real result"
+  const fake = R.coverage.match(/(\d[\d,]*) of (\d[\d,]*) fake sets were as big as the real result/);
   const c = todCite;
   main.innerHTML = `
   <div class="brief-tools no-print">
@@ -630,23 +630,31 @@ export function brief(b: TodBundle, main: HTMLElement): void {
     <h2>Summary</h2>
     <p data-testid="brief-summary">This proposal would require local governments to zone land near qualifying stations for apartments by right. Specifically, it would:</p>
     <ol class="brief-list">
-      <li>Require a by-right apartment district, approved by ministerial review without a discretionary hearing, on over ${sharePct(d.share)} of the lot acres within ${esc(d.radius)} of each qualifying station.</li>
+      <li>Require a by-right apartment district on over ${sharePct(d.share)} of the lot acres within ${esc(d.radius)} of each qualifying station. Projects in the district that meet its standards are approved without a discretionary hearing.</li>
       <li>Allow buildings in the district up to ${int(d.height_ft)} feet (${int(d.stories)} stories), with no parking minimums.</li>
-      <li>Define a qualifying station as a passenger stop on a rail, light rail, streetcar or commuter rail line in the federal National Transit Map; Amtrak intercity stations and bus stops, including bus rapid transit, do not count.</li>
+      <li>Define a qualifying station as a passenger stop on a rail, light rail, streetcar or commuter rail line in the federal National Transit Map.</li>
     </ol>
 
     <h2>Existing law</h2>
     <p>Current law does not require local governments to allow apartments near transit stations; each city, village, town and county zones through its own ordinance. The city zoning power, s. 62.23 (7), does not mention transit stations.${c("wi-6223")} Madison adopted its own transit-oriented overlay in 2023 for more housing near high-capacity transit.${c("madison")}</p>
 
     <h2>Background</h2>
-    <p>Transit-oriented development (TOD) zoning allows more homes near stations, often with taller buildings, fewer parking rules and by-right approval. The case for and against it is much the same in any state. Supporters argue that restrictive zoning makes apartments near transit illegal, and that allowing them means more riders and less driving.${c("sb79-floor")} One study of household travel data found that lower-income households within ½ mile of transit drove about 25–30% fewer miles than those elsewhere, and nearly 50% fewer within ¼ mile of frequent transit.${c("cnt")} Opponents argue that a state rule overrides local plans, that by-right projects skip local review of environmental and health effects, and that higher land values near stations can price out affordable housing developers and displace low-income tenants.${c("sb79-housing")} Research on displacement is mixed: new market-rate housing slightly eased displacement pressure in Los Angeles but may worsen out-migration of low-income households in the hottest markets.${c("chapple")}</p>
-    <p>California's SB 79 (2025), in effect from July 1, 2026, allows up to 75 feet within ¼ mile of heavy rail stops and 65 feet near light rail and bus rapid transit.${c("hcd", "sb79-floor")} Massachusetts requires each MBTA community to zone a district for multi-family housing as of right at 15 units per acre or more.${c("ma")} Colorado's HB24-1313 sets transit-area goals based on 40 homes per acre.${c("co")} Washington's HB 1491 sets a minimum average floor area ratio of 3.5 near rail stations.${c("wa")} British Columbia allows up to 20 storeys near some rail stations.${c("bc")} All these laws were enacted since 2020 and set a base density that localities can exceed.${c("urban")} Research on production is mixed. In Chicago, upzoning near rail stations raised property values but brought “no perceptible uptick in new housing-unit permitting” within five years.${c("freemark")} Auckland, which upzoned about three quarters of its residential land, saw strong evidence that upzoning stimulated construction.${c("auckland")} In Los Angeles, transit-oriented incentives brought a sharp rise in proposals but little change in housing permitted,${c("kestelman")} though by-right projects there were permitted 60 days faster than discretionary ones.${c("manville")}</p>
+    <p>Transit-oriented development (TOD) zoning allows more homes near stations, often with taller buildings and fewer parking rules. Restrictive zoning makes apartments near transit illegal, and allowing them means more riders and less driving.${c("sb79-floor")} One study of household travel data found that lower-income households within ½ mile of transit drove about 25–30% fewer miles than those elsewhere, and nearly 50% fewer within ¼ mile of frequent transit.${c("cnt")}</p>
 
     <h2>Prior legislation</h2>
     <p>No Wisconsin bill from the 2019 to 2025 sessions was found that would require zoning near transit. The Governor's 2025 budget bill, AB 50, would have let local governments choose to rezone for workforce housing near major transit corridors; it failed on March 23, 2026.${c("ab50")}</p>
 
+    <h2>Other states and research</h2>
+    <p>California's SB 79 (2025), in effect from July 1, 2026, allows up to 75 feet within ¼ mile of heavy rail and 65 feet near light rail and bus rapid transit.${c("hcd", "sb79-floor")} Massachusetts requires each MBTA community to zone a district for multi-family housing as of right at 15 units per acre or more.${c("ma")} Colorado's HB24-1313 sets transit-area goals based on 40 homes per acre.${c("co")} Washington's HB 1491 sets a minimum average floor area ratio of 3.5 near rail stations.${c("wa")} British Columbia allows up to 20 storeys near some rail stations.${c("bc")} All these laws were enacted since 2020 and set a base density that localities can exceed.${c("urban")} Research on production is mixed:</p>
+    <ul class="brief-list">
+      <li>Auckland, which upzoned about three quarters of its residential land, saw strong evidence that upzoning stimulated construction.${c("auckland")}</li>
+      <li>In Los Angeles, transit-oriented incentives brought a sharp increase in proposed homes, but only a modest number were new homes that would not have been built anyway: about 562 citywide over six years.${c("kestelman")} By-right projects there were permitted 60 days faster than discretionary ones.${c("manville")}</li>
+      <li>In Chicago, upzoning near stations raised property values but brought “no perceptible uptick in new housing-unit permitting” within five years.${c("freemark")}</li>
+      ${fake ? `<li data-testid="brief-own">Our own analysis of ${int(d.places)} U.S. places found more homes permitted within ${esc(d.radius)} of rezoned rail stations than near similar stations that were not rezoned, a gain unlikely to be chance (only ${fake[1]} of ${fake[2]} placebo tests were as large).</li>` : ""}
+    </ul>
+
     <h2>Projected effect</h2>
-    <p data-testid="brief-effect">Missing Middleware projects that this proposal would lead to about ${int(t.additional_total)} extra homes permitted near qualifying stations over Years 1–5 (projected range, 90%: ${num(R.low)} to ${num(R.high)}). That is about ${sharePct(t.share_of_state_baseline)} of the ${int(s.state_baseline_total)} homes Wisconsin is expected to permit statewide under current law over Years 1–5. ${gets.map((x) => `${esc(placeName(x.name).replace(/ \(city\)$/, ""))} would get about ${int(x.add.typical)}`).join(" and ")}.${madison ? ` Madison would get ${int(madison.add.typical)}: its rapid service is bus rapid transit, which does not qualify.` : ""} The method compares rail stations in ${int(d.places)} U.S. places that were rezoned with similar stations that were not, and applies the average effect per lot acre to Wisconsin's about ${int(lotAcres)} lot acres within ${esc(d.radius)} of qualifying stations.${hold?.inside ? ` When each study place was hidden in turn and predicted from the others, ${int(Number(hold.inside.count))} of ${int(Number(hold.inside.total))} fell inside the 90% range.` : ""} The projection counts permits, not finished homes, and it does not estimate rents or prices.</p>
+    <p data-testid="brief-effect">Missing Middleware projects that this proposal would lead to about ${int(t.additional_total)} extra homes permitted near qualifying stations over Years 1–5 (projected range, 90%: ${num(R.low)} to ${num(R.high)}). That is about ${sharePct(t.share_of_state_baseline)} of the ${int(s.state_baseline_total)} homes Wisconsin is expected to permit statewide under current law over Years 1–5. ${gets.map((x) => `${esc(placeName(x.name).replace(/ \(city\)$/, ""))} would get about ${int(x.add.typical)}`).join(" and ")}.${madison ? ` Madison would get ${int(madison.add.typical)}: its rapid service is bus rapid transit, which does not qualify.` : ""} The projection applies the average effect per lot acre in those ${int(d.places)} places to Wisconsin's about ${int(lotAcres)} lot acres within ${esc(d.radius)} of qualifying stations.${hold?.inside ? ` When each study place was hidden in turn and predicted from the others, ${int(Number(hold.inside.count))} of ${int(Number(hold.inside.total))} fell inside the 90% range.` : ""} The projection counts permits, not finished homes, and it does not estimate rents or prices.</p>
 
     <h2>Sources</h2>
     <ol class="brief-sources small" data-testid="brief-sources">
