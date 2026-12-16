@@ -51,6 +51,7 @@ export const ADU_EXPLAIN: Record<string, string> = {
   "law-years-coded-as-before-aq-065--vermon": "The main model counts a year as a law year only where the state law changed a place's rules. This case uses the earlier coding, which counted Oregon's law years from 2019 and Seattle's 2024 as a law year.",
   "madison-on-the-path-of-similar-cities-in": "Madison follows the path that similar cities in Washington and Oregon took after their state laws, instead of the statewide model that every other place follows. This changes Madison's number only, and through it the state total.",
   "maine-s-reporting-share-as-a-homes-share": "Maine's report covers towns holding 73% of its people. Those towns are mostly the larger ones, and they hold about 62% of Maine's single-family homes. This case scales Maine's 2025 count up by the homes share (0.62) instead of the people share (0.73).",
+  "predict-wisconsin-from-california-s-citi": "This fits a model on California's cities alone and applies it to Wisconsin. It predicts far fewer ADUs than our range. The main reason is home values. In California, ADUs are concentrated in high-value cities, and lower-value cities build few. The typical Wisconsin home is worth about $261,000, against about $729,000 in California, so this model predicts few ADUs almost everywhere in Wisconsin. Models that use California's home-value pattern predicted Maine, the market closest to Wisconsin, about 3 times too low. Our main model learns from 7 states, including Washington, Oregon and Maine, where home values are closer to Wisconsin's. It also compares each place with its own state's average home value, not with California's. That is why we do not use this model for the main range. It is related to the home-value cap: both deal with places outside California's experience. The cap stops 8 small, high-value Wisconsin villages and towns from being pushed too high. Their values sit further above Wisconsin's average than any California place sits above California's.",
   "no-slow-start--full-effect-from-2027": "In the main model the law builds up over its first years, as it did in other states. Here it is at full strength from Year 1.",
 };
 const ADU_INPUT_LABEL: Record<string, string> = ADU_PLAIN_LABEL;
@@ -65,6 +66,26 @@ const ADU_OTHER_NOTE: Record<string, string> = {
 };
 /** How-sure-only side lines that are other ways to estimate it. whatif_791 and whatif_2255 are already the
  *  "multiplies" and "California's cities" cases, so they are not repeated. */
+/** The ADU fake place tests we tried, and why neither meets the bar (owner 2026-12-16: "put any version of the fake
+ *  place we tried to run and why it failed to meet our standards"). Sources: docs/adu/PLACEBO_RESULTS.md (2026-10-27)
+ *  and docs/adu/FAKE_LAW_RANGE_PLAN.md (2026-12-07, feasibility checked before any count; audit confirmed). */
+function aduFakeTriedHTML(): string {
+  return `<section class="card" aria-labelledby="adu-fake-tried-h" data-testid="adu-fake-tried">
+    <h2 id="adu-fake-tried-h">The fake place tests we tried for ADUs</h2>
+    <p>We tried two versions. Neither met the standard we use for the other reforms, so neither sets or checks the projected range.</p>
+    <ol>
+      <li><strong>Fake law years (October 2026).</strong> We took cities with yearly ADU counts in years when their state had no ADU law, such as Austin, Denver and Minneapolis, and gave them fake law years. Places with a real strong state law rose more: +0.75 ADU permits per 1,000 single-family homes per year, against +0.25 for the median fake. That points the right way. But only 2 real series were in each group, and 16% of fake groups of the same size rose as much. So it shows direction only. It is not strong enough to be a test of the range.</li>
+      <li><strong>A range from fake law states, like middle housing's (December 2026).</strong> Before counting anything, we set a rule: at least 24 places with no new state law, each with at least 2 years of data before a fake law year and 3 after. Only 18 places in 5 states qualified, and most were Washington counties. California's county counts from 2012 to 2016, before its 2017 law, gave none, because 5 years cannot hold 2 years before, the law year and 3 years after. So the test was not run.</li>
+    </ol>
+    <p class="small muted">Why this is hard for ADUs: the Census permit survey does not count ADUs, so states without a law have no ADU numbers to compare. Details: docs/adu/PLACEBO_RESULTS.md and docs/adu/FAKE_LAW_RANGE_PLAN.md.</p>
+  </section>`;
+}
+
+/** Hover boxes for side lines in "Other ways to estimate it" (owner 2026-12-16). Numbers from the bundle's side line. */
+function aduSideExplain(id: string, x: { low?: number | null; high?: number | null }): string | undefined {
+  if (id !== "bias_corrected" || x.low == null || x.high == null) return undefined;
+  return `When we hid each of the 6 test states and predicted it from the others, the model guessed too high on average, by about 16%. This row moves the projected range down by that average miss, to ${int(x.low)} to ${int(x.high)}. We do not use it as our main range for two reasons. We set our method before seeing these results. And the same 6 states would both measure the miss and judge the fix, so no state is left to show that the fix helps. Next step: a nested calibration test. Each state is hidden in turn, and its correction is measured only on the other 5 states. We would adopt the correction only if it predicts better in at least 5 of the 6 states. The plan is written and locked, and the test has not been run yet.`;
+}
 const ADU_SIDE_OTHERS = ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected", "minus_overlap"];
 /** Sensitivity rows shown instead as a side line with its note (the overlap with the all-housing baseline, 2026-12-15). */
 const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"]);
@@ -89,9 +110,9 @@ export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; 
   const used = new Set(inputs.flatMap((r) => r.ids));
   // Every remaining case of the former chart (the addition group, adopted model aside) is an other way.
   const others: OtherRow[] = u.sensitivity_cases.filter((c) => c.id !== "adopted-model--the-scenarios" && !used.has(c.id) && !ADU_OTHER_AS_RANGE.has(c.id) && !ADU_OFF_CHARTS.has(c.id) && (c.group === "addition" || c.group === "local"))
-    .map((c): OtherRow => ({ id: c.id, label: ADU_PLAIN_LABEL[c.id] ?? c.label, value: c.central, spread: spread(c.central), note: ADU_OTHER_NOTE[c.id] }))
+    .map((c): OtherRow => ({ id: c.id, label: ADU_PLAIN_LABEL[c.id] ?? c.label, value: c.central, spread: spread(c.central), note: ADU_OTHER_NOTE[c.id], explain: ADU_EXPLAIN[c.id] }))
     .concat(ADU_SIDE_OTHERS.map((id) => ctx.b.state.side_lines.find((x) => x.id === id)).filter((x) => x !== undefined)
-      .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, spread: x.value !== undefined && x.value !== null ? spread(x.value) : undefined, note: /post hoc/i.test(x.label) ? "post hoc" : undefined })))
+      .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, spread: x.value !== undefined && x.value !== null ? spread(x.value) : undefined, note: /post hoc/i.test(x.label) ? "post hoc" : undefined, explain: aduSideExplain(x.id, x) })))
     .sort((a, b) => (b.value ?? b.high!) - (a.value ?? a.high!));
   return { inputs, others, pivot };
 }
@@ -144,6 +165,7 @@ export function renderHowSure(ctx: Ctx, main: HTMLElement): void {
     inputsNote: "Each figure is at typical adoption.", othersNote: `The dark line on each row is that row's own range: its number × ${LO.toFixed(3)} to × ${HI.toFixed(3)}, the same spread as the projected range. "Outside" means the row's number falls outside the projected range.` }); })()}
 
   ${twoTestsHTML("adu", ctx.b.howsure.checks.map((c) => (c.id === "holdout" && !c.range ? { ...c, range: { low: R.low, high: R.high, unit: c.unit ?? R.unit } } : c)), [])}
+  ${aduFakeTriedHTML()}
 
   <section class="card" aria-labelledby="h-sens">
     <h2 id="h-sens">Sensitivity analysis: what moves the projected range</h2>
