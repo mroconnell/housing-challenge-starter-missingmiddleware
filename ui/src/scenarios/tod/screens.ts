@@ -27,6 +27,8 @@ const more = (summary: string, html: string) => `<details class="more"><summary>
 const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const scen = (b: TodBundle, id: ScenId) => b.statewide.scenarios.find((s) => s.id === id)!;
 const signed = (v: number, d = 3) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${dec(Math.abs(v), d)}`;
+/** The places the model gives extra homes (main estimate above zero), by name, for the map tint. */
+const homePlaces = (b: TodBundle) => b.areas.munis.filter((m) => m.add.typical > 0).map((m) => m.name);
 const placeName = (n: string) => n.replace(/ (city|village|town)$/, " ($1)");
 /** AQ-054 shared unit: one plain line per scenario against the statewide all-housing baseline, never added to other reforms. */
 function sharedLine(b: TodBundle): string {
@@ -123,7 +125,7 @@ function densityToday(b: TodBundle, view: string): string {
   </div>
   <section class="card" aria-labelledby="h-density-map"><h3 id="h-density-map">Where the stops are</h3>
     <form id="tod-today-view"><fieldset class="seg"><legend>Map area</legend>${TODAY_VIEWS.map(([v, l]) => `<label><input type="radio" name="tod-today-view" value="${v}" ${view === v ? "checked" : ""}> ${l}</label>`).join("")}</fieldset></form>
-    ${stationMap(b.map, { view, rapidOnly: true, labels: ["Milwaukee city", "Wauwatosa city", "Madison city", "Kenosha city"], title: `Rail and rapid transit stops: ${TODAY_VIEWS.find(([v]) => v === view)![1]}`, desc: "Dots are rail and rapid transit stops. The darker circle is land within ¼ mile, the paler ring ¼ to ½ mile. The tables below give homes per acre of land in these circles." })}
+    ${stationMap(b.map, { view, rapidOnly: true, labels: ["Milwaukee city", "Wauwatosa city", "Madison city", "Kenosha city"], title: `Rail, streetcar and commuter rail stations: ${TODAY_VIEWS.find(([v]) => v === view)![1]}`, desc: "Dots are rail, streetcar and commuter rail stations. The circle is land within ¼ mile." })}
     ${rapidMapKey()}
   </section>
 ${TODAY_MEASURES.map((m) => (m === "raw" ? rawBlock : ringBlock)).join("")}
@@ -341,7 +343,7 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
     <p class="small muted">Metro areas as the federal government defines them (Milwaukee, Waukesha, Ozaukee and Washington counties; Dane, Columbia, Green and Iowa counties).</p></section>
   <section class="card"><h2>Station areas on a map</h2>
     <form id="tod-where-view"><fieldset class="seg"><legend>Map area</legend>${VIEWS.map(([v, l]) => `<label><input type="radio" name="tod-view" value="${v}" ${view === v ? "checked" : ""}> ${l}</label>`).join("")}</fieldset></form>
-    ${stationMap(b.map, { view, labels, title: `Station areas: ${VIEWS.find(([v]) => v === view)![1]}`, desc: `Shaded circles show land within ¼ mile of rail, streetcar or commuter rail stations. Bus rapid transit and 15-minute bus stops are pale dots: they do not qualify. Tinted places are those the model gives extra homes. The table below has the numbers by place.` })}
+    ${stationMap(b.map, { view, labels, homes: homePlaces(b), title: `Station areas: ${VIEWS.find(([v]) => v === view)![1]}`, desc: `Shaded circles show land within ¼ mile of rail, streetcar or commuter rail stations. Bus rapid transit and 15-minute bus stops are pale dots: they do not qualify. Tinted places are those the model gives extra homes. The table below has the numbers by place.` })}
     ${mapKey()}
     <p class="small muted">Stops from the federal National Transit Map. Place outlines are simplified. The map shows where the law would apply, not where homes will be built.</p></section>
   <section class="card"><h2>By place and district</h2>
@@ -536,7 +538,7 @@ export function pilot(b: TodBundle, env: ShellEnv, slug: string, main: HTMLEleme
     <section class="card"><h2>The corridor</h2>
       <p>${esc(p.line)}: ${stops}.</p>
       <p class="small" data-testid="pilot-method">${esc(p.method ?? "")}</p>
-      ${stationMap(b.map, { view: p.view, labels, emphasizeRapid: true, title: `${p.title}: station areas`, desc: `Purple circles are land within ¼ mile of the corridor's qualifying stations; bus stops are pale dots (not qualifying). The tables below have the numbers.` })}
+      ${stationMap(b.map, { view: p.view, labels, homes: homePlaces(b), emphasizeRapid: true, title: `${p.title}: station areas`, desc: `Purple circles are land within ¼ mile of the corridor's qualifying stations; bus stops are pale dots (not qualifying). The tables below have the numbers.` })}
       ${mapKey()}</section>
     <section class="card"><h2>Land near the corridor's stations</h2>
       <div class="table-wrap"><table class="data" data-testid="pilot-places"><caption>Land within ¼ mile of rail, streetcar or commuter rail stations, by place, and the extra homes placed there (central line, Years 1–5)</caption>
@@ -569,7 +571,7 @@ export function pilot(b: TodBundle, env: ShellEnv, slug: string, main: HTMLEleme
   <div class="note-box" role="note" data-testid="pilot-reason"><p><strong>Why zero.</strong> ${esc(p.reason ?? "")}</p></div>
   <section class="card"><h2>Eau Claire's bus stops</h2>
     <p>${stops}. If the law counted buses every 20 minutes, ${int(p.homes_near_high)} Eau Claire homes (${sharePct((p.homes_near_high ?? 0) / p.city_homes)}) on about ${int(p.high_case_acres)} acres would be near a qualifying stop. The statewide effect of that wider definition is on <a href="${env.link("/how-sure")}">How sure</a>.</p>
-    ${stationMap(b.map, { view: p.view, labels: ["Eau Claire city"], showWide: true, title: "Eau Claire: stops on 20-minute bus routes", desc: `Brown circles show land within ¼ mile of stops on Eau Claire's 20-minute routes, which count only under the wider definition. No stop qualifies in the main case.` })}
+    ${stationMap(b.map, { view: p.view, labels: ["Eau Claire city"], homes: homePlaces(b), showWide: true, title: "Eau Claire: stops on 20-minute bus routes", desc: `Brown circles show land within ¼ mile of stops on Eau Claire's 20-minute routes, which count only under the wider definition. No stop qualifies in the main case.` })}
     ${mapKey(true)}
     <p class="small muted">The lesson for other mid-size Wisconsin cities: a law tied to 15-minute service reaches only places that already run it. No bus route outside the Milwaukee and Madison areas was found to run every 15 minutes (Green Bay's schedule could not be tested).</p></section>`;
 }

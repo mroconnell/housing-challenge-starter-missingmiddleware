@@ -12,8 +12,12 @@ export interface MapOpts {
   showWide?: boolean;
   /** Draw the bus station areas paler, so the rail and rapid corridor stands out. */
   emphasizeRapid?: boolean;
-  /** Rail and rapid stations only: ½-mile and ¼-mile circles, no bus stops, and no tint for places the model gives homes. */
+  /** Qualifying stations only (rail, streetcar and commuter rail): the ¼-mile circle, no bus stops, and no tint for
+   *  places the model gives homes. Bus rapid transit stops ("x") do not qualify since 2026-12-14, so they are not drawn. */
   rapidOnly?: boolean;
+  /** Outline names of the places the model gives extra homes. When given, only these are tinted; without it, the
+   *  bundle's older tod flag is used (it still marks the Madison-area places from the rail-and-rapid version). */
+  homes?: string[];
   title: string;
   desc: string;
 }
@@ -22,8 +26,8 @@ const C = { rapid: "#7b3fb0", bus: "#17644f", wide: "#8a5a00", land: "#f3f3f1", 
 
 export function stationMap(d: MapData, o: MapOpts): string {
   const v = d.views.find((x) => x.id === o.view) ?? d.views[0];
-  // rail-and-rapid map: fit the view to its rail and rapid stops (the view's bounds cover every bus stop too)
-  const rs = d.stops.filter((s) => (s[2] === "r" || s[2] === "x") && v.agencies.includes(s[3]));
+  // qualifying-stations map: fit the view to its rail stations (the view's bounds cover every bus stop too)
+  const rs = d.stops.filter((s) => s[2] === "r" && v.agencies.includes(s[3]));
   const pad = 0.012;
   const [x0, y0, x1, y1] = o.rapidOnly && rs.length
     ? [Math.min(...rs.map((s) => s[0])) - pad * 1.4, Math.min(...rs.map((s) => s[1])) - pad, Math.max(...rs.map((s) => s[0])) + pad * 1.4, Math.max(...rs.map((s) => s[1])) + pad]
@@ -37,7 +41,7 @@ export function stationMap(d: MapData, o: MapOpts): string {
   const R = (mi: number) => ((mi / 69.05) * sc).toFixed(1);
   const inView = (p: [number, number]) => p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1;
   const outlines = d.outlines.filter((f) => f.views.includes(v.id));
-  const paths = outlines.map((f) => `<path d="${f.rings.map((rg) => rg.map((p, i) => `${i ? "L" : "M"}${X(p[0])},${Y(p[1])}`).join("") + "Z").join("")}" fill="${f.tod && !o.rapidOnly ? C.tod : C.land}" stroke="${C.line}" stroke-width="0.8"/>`).join("");
+  const paths = outlines.map((f) => `<path d="${f.rings.map((rg) => rg.map((p, i) => `${i ? "L" : "M"}${X(p[0])},${Y(p[1])}`).join("") + "Z").join("")}" fill="${(o.homes ? o.homes.includes(f.name ?? "") : f.tod) && !o.rapidOnly ? C.tod : C.land}" stroke="${C.line}" stroke-width="0.8"/>`).join("");
   const stops = d.stops.filter((s) => v.agencies.includes(s[3]) && inView([s[0], s[1]]));
   const circles = (kind: "r" | "x" | "b" | "c", mi = d.radius_mi[kind]) => stops.filter((s) => s[2] === kind).map((s) => `<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="${R(mi)}"/>`).join("");
   const dots = (kind: "r" | "x" | "b" | "c", r: number, fill: string) => stops.filter((s) => s[2] === kind).map((s) => `<circle cx="${X(s[0])}" cy="${Y(s[1])}" r="${r}" fill="${fill}"/>`).join("");
@@ -61,7 +65,7 @@ export function stationMap(d: MapData, o: MapOpts): string {
     <title id="${id}-t">${esc(o.title)}</title><desc id="${id}-d">${esc(o.desc)}</desc>
     <rect width="${W}" height="${H}" fill="#dce8ef"/>
     ${paths}
-    ${o.rapidOnly ? `<g fill="${C.rapid}" opacity="0.2">${circles("r", 0.5)}${circles("x", 0.5)}</g><g fill="${C.rapid}" opacity="0.3">${circles("r", 0.25)}${circles("x", 0.25)}</g>${dots("r", 2.6, C.rapid)}${dots("x", 2.6, C.rapid)}` : `
+    ${o.rapidOnly ? `<g fill="${C.rapid}" opacity="0.35">${circles("r", 0.25)}</g>${dots("r", 2.6, C.rapid)}` : `
     ${o.showWide ? `<g fill="${C.wide}" opacity="0.22">${circles("c")}</g>` : ""}
     <g fill="${C.rapid}" opacity="0.35">${circles("r")}</g>
     ${o.showWide ? dots("c", 2.4, C.wide) : ""}<g opacity="0.45">${dots("b", 1.1, C.bus)}${dots("x", 1.6, C.bus)}</g>${dots("r", 2.6, C.rapid)}`}
@@ -69,13 +73,12 @@ export function stationMap(d: MapData, o: MapOpts): string {
   </svg></figure>`;
 }
 
-/** Key for the rail-and-rapid-only map (stationMap with rapidOnly). */
+/** Key for the qualifying-stations map (stationMap with rapidOnly). */
 export function rapidMapKey(): string {
   const sw = (op: number) => `<svg width="18" height="14" aria-hidden="true" focusable="false"><rect width="18" height="14" rx="3" fill="${C.rapid}" opacity="${op}"/></svg>`;
   return `<ul class="legend" aria-label="Map key">
-    <li><svg width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4" fill="${C.rapid}"/></svg> Rail or rapid transit stop</li>
-    <li>${sw(0.5)} Within ¼ mile</li>
-    <li>${sw(0.25)} ¼ to ½ mile</li></ul>`;
+    <li><svg width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4" fill="${C.rapid}"/></svg> Rail, streetcar or commuter rail station</li>
+    <li>${sw(0.5)} Within ¼ mile</li></ul>`;
 }
 
 export function mapKey(showWide = false): string {
