@@ -51,7 +51,3 @@ net_effect,baseline_only,baseline_high,baseline high (all-housing baseline v4),l
 net_effect,baseline_only,baseline_high,baseline high (all-housing baseline v4),typical,0.1019,106.9748,1317.6,890.7788,0.0,33.1654,163.8526,483.6706,477.7252,159.1862
 net_effect,baseline_only,baseline_high,baseline high (all-housing baseline v4),strong,0.1267,106.9748,1637.6,1107.1185,0.0,41.2202,203.6468,601.1377,593.7483,197.8471
 net_effect,baseline_only,baseline_high,baseline high (all-housing baseline v4),reference_line,0.008,106.9748,103.392,69.8994,0.0,2.6025,12.8575,37.9536,37.4871,12.4913
-net_effect,baseline_only,census_as_published,Census as published for Milwaukee city,little,0.0394,60.6133,509.8,344.6562,0.0,12.8322,63.3971,187.1397,184.8393,61.5916
-net_effect,baseline_only,census_as_published,Census as published for Milwaukee city,typical,0.1019,60.6133,1317.6,890.7788,0.0,33.1654,163.8526,483.6706,477.7252,159.1862
-net_effect,baseline_only,census_as_published,Census as published for Milwaukee city,strong,0.1267,60.6133,1637.6,1107.1185,0.0,41.2202,203.6468,601.1377,593.7483,197.8471
-net_effect,baseline_only,census_as_published,Census as published for Milwaukee city,reference_line,0.008,60.6133,103.392,69.8994,0.0,2.6025,12.8575,37.9536,37.4871,12.4913

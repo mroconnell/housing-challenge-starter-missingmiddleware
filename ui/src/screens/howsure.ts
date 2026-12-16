@@ -37,7 +37,9 @@ const ADU_OTHER_NOTE: Record<string, string> = {
 };
 /** How-sure-only side lines that are other ways to estimate it. whatif_791 and whatif_2255 are already the
  *  "multiplies" and "California's cities" cases, so they are not repeated. */
-const ADU_SIDE_OTHERS = ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected"];
+const ADU_SIDE_OTHERS = ["drift_main", "drift_heat_only", "drift_equal_weight", "ca_high", "bias_corrected", "minus_overlap"];
+/** Sensitivity rows shown instead as a side line with its note (the overlap with the all-housing baseline, 2026-12-15). */
+const ADU_OTHER_AS_RANGE = new Set(["minus-adus-already-in-census-permit-coun"]);
 
 export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; pivot: number } {
   const u = ctx.b.uncertainty;
@@ -52,7 +54,7 @@ export function aduWhatIfs(ctx: Ctx): { inputs: InputRow[]; others: OtherRow[]; 
   ];
   const used = new Set(inputs.flatMap((r) => r.ids));
   // Every remaining case of the former chart (the addition group, adopted model aside) is an other way.
-  const others: OtherRow[] = u.sensitivity_cases.filter((c) => c.id !== "adopted-model--the-scenarios" && !used.has(c.id) && (c.group === "addition" || c.group === "local"))
+  const others: OtherRow[] = u.sensitivity_cases.filter((c) => c.id !== "adopted-model--the-scenarios" && !used.has(c.id) && !ADU_OTHER_AS_RANGE.has(c.id) && (c.group === "addition" || c.group === "local"))
     .map((c): OtherRow => ({ id: c.id, label: c.label, value: c.central, note: ADU_OTHER_NOTE[c.id] }))
     .concat(ADU_SIDE_OTHERS.map((id) => ctx.b.state.side_lines.find((x) => x.id === id)).filter((x) => x !== undefined)
       .map((x) => ({ id: `side:${x.id}`, label: x.label, value: x.value, low: x.low, high: x.high, note: /post hoc/i.test(x.label) ? "post hoc" : undefined })))
