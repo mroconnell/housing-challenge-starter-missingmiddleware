@@ -175,6 +175,9 @@ function midExplain(id: string, y1: string): string | undefined {
   };
   return E[id];
 }
+/** Rows left off the page: the ratio conversion was built on an old baseline and has no slow Year 1, so it is not
+ *  like-for-like (owner 2026-12-16: drop it). The 2026-12-16 snapshot in docs/paper/ keeps its value. */
+const MID_OFF_CHARTS = new Set(["m2_ratio"]);
 export function middleWhatIfs(b: MiddleBundle): { inputs: InputRow[]; others: OtherRow[]; pivot: number } {
   const pivot = b.statewide.core.central;
   const yc = b.statewide.core.by_year.map((y) => y.central);
@@ -195,7 +198,7 @@ export function middleWhatIfs(b: MiddleBundle): { inputs: InputRow[]; others: Ot
   // The 5–6 unit row is one row: its central with the "stronger" share band as its own line (the two were the same
   // estimate shown twice; owner 2026-12-16).
   const band = b.howsure.bars.find((x) => x.id === "stronger");
-  const others: OtherRow[] = b.howsure.bars.filter((x) => !isMidInput(x) && x.id !== "stronger")
+  const others: OtherRow[] = b.howsure.bars.filter((x) => !isMidInput(x) && x.id !== "stronger" && !MID_OFF_CHARTS.has(x.id))
     .map((x) => ({ id: x.id, label: lab(x), value: x.central, low: x.low, high: x.high, explain: ex(x.id), note: ex(x.id) ? undefined : x.note,
       spread: x.id === "five_six" && band?.low !== undefined && band.high !== undefined ? [band.low, band.high] as [number, number] : undefined }))
     .sort((a, z) => (z.value ?? z.high!) - (a.value ?? a.high!));

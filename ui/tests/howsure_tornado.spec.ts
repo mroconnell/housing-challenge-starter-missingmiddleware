@@ -67,7 +67,7 @@ for (const c of CASES) {
     expect(new Set(all).size).toBe(all.length);
     // (except the ADU two-settings-at-once case, off both charts since 2026-12-16; it stays in the sensitivity table)
     // (and the middle housing "stronger" share band, drawn since 2026-12-16 as the 5–6 unit row's own line)
-    const offCharts = c.prefix === "adu" ? ["comparison-state-counts-and-coding-as-at"] : c.prefix === "mid" ? ["stronger"] : [];
+    const offCharts = c.prefix === "adu" ? ["comparison-state-counts-and-coding-as-at"] : c.prefix === "mid" ? ["stronger", "m2_ratio"] : [];
     for (const id of original) expect(all.filter((x) => x === id), id).toHaveLength(offCharts.includes(id) ? 0 : 1);
     // the table fallbacks hold every row
     await inputs.getByText("Show as a table").click();
@@ -155,7 +155,7 @@ test("Middle housing How sure: the bundle's input what-ifs are bars around 1,570
   for (const [id, v] of Object.entries(want)) await expect(page.getByTestId("mid-inputs").locator(`.tn-row[data-whatif="${id}"]`), id).toContainText(v);
   await expect(page.getByTestId("mid-inputs")).toContainText("failed the fake-years check");
   expect(await ids(page, "mid-inputs", "[data-whatif]")).toHaveLength(7);
-  expect(await ids(page, "mid-other", "[data-whatif]")).toHaveLength(3);
+  expect(await ids(page, "mid-other", "[data-whatif]")).toHaveLength(2);
   // the 5–6 unit row carries the former "stronger" share band as its own line
   await expect(page.getByTestId("mid-other").locator('[data-whatif="five_six"] .vs-spread')).toHaveCount(1);
 });
