@@ -129,12 +129,35 @@ test("keyboard: skip link, tab navigation and scenario radios", async ({ page, i
   await expect(page.getByTestId("toggle-show").getByLabel("Totals with current law")).toBeChecked();
   await expect(page.getByTestId("toggle-show").getByLabel("Totals with current law")).toBeFocused();
   await expect(page).toHaveURL(/show=totals/);
-  // sortable table headers are buttons
+  // sortable table headers are buttons; wait for the map (its load rebuilds the table) so the press is not racing it
   await page.goto("#/where");
+  await expect(page.locator("#map canvas")).toBeAttached({ timeout: 20_000 });
+  const homesTh = page.getByTestId("where-table").locator("th", { has: page.locator('button.sort[data-k="homes"]') });
+  await expect(homesTh).toHaveAttribute("aria-sort", "none");   // default sort is the map value, not homes
   const sortBtn = page.locator('button.sort[data-k="homes"]');
   await sortBtn.focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator('th[aria-sort="descending"] button[data-k="homes"]')).toHaveCount(1);
+  await expect(homesTh).toHaveAttribute("aria-sort", "descending");
+  await expect(sortBtn).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(homesTh).toHaveAttribute("aria-sort", "ascending");
+});
+
+test("where: focus in the table survives the map finishing loading", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard test runs on desktop");
+  // hold the map geometry until a table button has focus, then let it load (it rebuilds the table)
+  let release!: () => void;
+  const held = new Promise<void>((r) => (release = r));
+  await page.route("**/geo_*.json", async (route) => { await held; await route.continue(); });
+  await page.goto("#/where");
+  const sortBtn = page.locator('button.sort[data-k="homes"]');
+  await sortBtn.focus();
+  await expect(page.locator("#map canvas")).toHaveCount(0);
+  release();
+  await expect(page.locator("#map canvas")).toBeAttached({ timeout: 20_000 });
+  await expect(sortBtn).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("where-table").locator("th", { has: sortBtn })).toHaveAttribute("aria-sort", "descending");
 });
 
 test("no horizontal scrolling on any screen", async ({ page }) => {

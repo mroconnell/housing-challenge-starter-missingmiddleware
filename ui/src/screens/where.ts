@@ -408,6 +408,12 @@ function districtDetail(ctx: Ctx, el: HTMLElement, r: Row): void {
 }
 
 function table(ctx: Ctx, main: HTMLElement): void {
+  // The table is rebuilt whenever data changes, including when the map's geometry finishes loading after the
+  // first paint. Keep keyboard focus on the same control, or a key press made meanwhile lands on <body> and is lost.
+  const act = document.activeElement;
+  const keep = act instanceof HTMLButtonElement && main.querySelector("#tbl")?.contains(act)
+    ? act.dataset.k ? `button.sort[data-k="${act.dataset.k}"]` : act.dataset.sel ? `button[data-sel="${CSS.escape(act.dataset.sel)}"]` : act.id ? `#${act.id}` : null
+    : null;
   const NB = ctx.b.state.baseline.counted === false;   // main since 2026-12-14: no baseline column
   const all = rows(ctx);
   const q = ws.q.trim().toLowerCase();
@@ -461,6 +467,7 @@ function table(ctx: Ctx, main: HTMLElement): void {
   }));
   main.querySelector<HTMLButtonElement>("#show-all")?.addEventListener("click", () => { ws.showAll = true; table(ctx, main); });
   labelScrollers(main);
+  if (keep) main.querySelector<HTMLElement>(`#tbl ${keep}`)?.focus();
 }
 
 function noHomes(r: Row): string {
