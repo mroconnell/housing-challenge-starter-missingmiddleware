@@ -118,7 +118,7 @@ class TestSharedSummarySources(unittest.TestCase):
         for f in (INTRO, ROOT / "ui" / "src" / "estimate.ts"):
             self.assertNotIn("We hid 7 of the states", f.read_text())   # the copy lives in howwecount.ts only
         # TOD's line is the owner's text of 2026-11-11 20:33 as changed at 20:37, word for word
-        self.assertIn("tod: \"Extra homes permitted near transit. We compared permits within ¼ mile of rail and rapid-bus stops in 11 places that adopted upzoning near transit. In each place, we found some stops with an upzoned apartment district nearby, and other similar stops in the same transit network that weren't rezoned. We looked at permits before and after the reforms, across both kinds of stops. The whole range is above zero, so the evidence points to extra homes permitted.\"", hwc)
+        self.assertIn("tod: \"Extra homes permitted near transit. We compared permits within ¼ mile of rail stations in 11 places that adopted upzoning near transit. In each place, we found some stops with an upzoned apartment district nearby, and other similar stops in the same transit network that weren't rezoned. We looked at permits before and after the reforms, across both kinds of stops. The whole range is above zero, so the evidence points to extra homes permitted.\"", hwc)
 
     @unittest.skipUnless((PUB / "runs" / "latest.json").exists(), "bundles not built")
     def test_per_1000_base(self):

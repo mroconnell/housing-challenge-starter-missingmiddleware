@@ -1,6 +1,6 @@
 // Unfinished pages (owner, 2026-11-12 22:01; the list is ui/src/finished.ts). Clickable: the Introduction, each reform's
-// Summary and How sure, the ADU and TOD Where tabs, the ADU Brief and Wisconsin today. Greyed: Middle housing Where and
-// the Middle housing and TOD Brief tabs. Why and Pilots are left out of the tab row (owner, 2026-12-16). Greyed tabs stay in the row, dimmed with "coming soon", and are not links; a
+// Summary, Where, How sure and Brief, and Wisconsin today. Greyed: every Why and Pilots page, which are also left out
+// of the tab row (owner, 2026-12-16). Greyed tabs stay in the row, dimmed with "coming soon", and are not links; a
 // direct address shows "This page is coming soon" with links to the Summary and the Introduction; nothing links to them.
 // This spec runs without the reviewer override the other specs use (playwright.config.ts).
 import { expect, test, type Page } from "@playwright/test";
@@ -10,11 +10,11 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const REFORMS = [
   { id: "adu", pre: "", done: ["Summary", "Where", "How sure", "Brief"], soon: [] as string[] },
   { id: "middle", pre: "/middle", done: ["Summary", "Where", "How sure", "Brief"], soon: [] as string[] },
-  { id: "tod", pre: "/tod", done: ["Summary", "Where", "How sure"], soon: ["Brief"] },
+  { id: "tod", pre: "/tod", done: ["Summary", "Where", "How sure", "Brief"], soon: [] as string[] },
 ];
-const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/where", "#/middle/how-sure", "#/middle/brief", "#/tod/summary", "#/tod/where", "#/tod/how-sure"];
+const ACTIVE = ["#/", "#/summary", "#/where", "#/how-sure", "#/brief", "#/middle/summary", "#/middle/where", "#/middle/how-sure", "#/middle/brief", "#/tod/summary", "#/tod/where", "#/tod/how-sure", "#/tod/brief"];
 const GREYED = ["#/why", "#/pilot/madison", "#/pilot/sun-prairie", "#/adu/why", "#/middle/why",
-  "#/tod/why", "#/tod/pilot/milwaukee-connect-1", "#/tod/brief"];
+  "#/tod/why", "#/tod/pilot/milwaukee-connect-1"];
 
 /** True when an in-page address opens a finished page (mirrors the owner's list above). */
 function allowed(href: string): boolean {
@@ -25,7 +25,7 @@ function allowed(href: string): boolean {
   const id = m ? m[1] : "adu", path = m ? (m[2] || "/") : full;
   if (path === "/" || /^\/(summary|how-sure|compare)(\/|$)/.test(path)) return true;
   if (/^\/where(\/|$)/.test(path)) return true;   // middle housing's Where finished 2026-12-16
-  if (/^\/brief(\/|$)/.test(path)) return id === "adu" || id === "middle";   // the ADU Brief, finished 2026-12-16; middle housing's the same day
+  if (/^\/brief(\/|$)/.test(path)) return true;   // every Brief finished 2026-12-16 (ADU, middle housing, TOD)
   if (/^\/(why|pilot)(\/|$)/.test(path)) return false;
   return true;   // an unknown screen falls back to the Summary
 }
@@ -89,13 +89,14 @@ test("direct addresses of greyed pages show the coming-soon note with links to t
     await expect(note.getByTestId("coming-soon-intro")).toHaveAttribute("href", "#/");
     await expect(note.getByTestId("coming-soon-summary")).toHaveAttribute("href", /\/summary$/);
   }
-  await page.goto("#/tod/brief");
+  await page.goto("#/tod/why");
   // a hash change keeps the previous greyed page on screen until the router redraws: wait for the TOD link before clicking
   await expect(page.getByTestId("coming-soon-summary")).toHaveAttribute("href", "#/tod/summary");
   await page.getByTestId("coming-soon-summary").click();
   await expect(page).toHaveURL(/#\/tod\/summary$/);
   await expect(page.getByTestId("summary")).toHaveAttribute("data-reform", "tod");
-  await page.goto("#/tod/brief");
+  await page.goto("#/middle/why");
+  await expect(page.getByTestId("coming-soon-summary")).toHaveAttribute("href", "#/middle/summary");
   await page.getByTestId("coming-soon-intro").click();
   await expect(page.getByTestId("intro")).toBeVisible();
   // an old "/today" address lands on Wisconsin today (the baseline, finished 2026-12-16)

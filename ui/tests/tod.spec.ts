@@ -113,11 +113,36 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   await page.goto("#/tod/where");
   await expect(page.getByTestId("where-range-note")).toContainText(`${fmt(sw.range90.low)} to ${fmt(sw.range90.high)}`);
   await page.goto("#/tod/brief");
-  await expect(page.getByTestId("brief-headline")).toContainText(`${fmt(sw.range90.low)} to ${fmt(sw.range90.high)}`);
-  await expect(page.getByTestId("brief")).toContainText(fmt(sc("typical").additional_total));
+  await expect(page.getByTestId("brief-headline")).toHaveText("Statewide transit-oriented density law");
+  await expect(page.getByTestId("brief-policy")).toHaveText(sw.district.law);
+  const effect = page.getByTestId("brief-effect");
+  await expect(effect).toContainText(`about ${fmt(sc("typical").additional_total)} extra homes permitted`);
+  await expect(effect).toContainText(`${fmt(sw.range90.low)} to ${fmt(sw.range90.high)}`);
+  await expect(effect).toContainText("projected range, 90%");
+  await expect(effect).toContainText(`of the ${fmt(sw.state_baseline_total)} homes`);
+  for (const m of b.areas.munis.filter((x: { add: { typical: number } }) => x.add.typical > 0)) await expect(effect).toContainText(`about ${fmt(m.add.typical)}`);
+  await expect(effect).toContainText("Madison would get 0");
+  await expect(effect).toContainText("not finished homes");
+  const fake = sw.range90.coverage.match(/(\d[\d,]*) of (\d[\d,]*) fake sets were as big as the real result/);
+  expect(fake).not.toBeNull();
+  await expect(page.getByTestId("brief-own")).toContainText(`only ${fake![1]} of ${fake![2]} placebo tests were as large`);
   await expect(page.getByTestId("brief")).toContainText(b.run_id);
-  await expect(page.getByTestId("brief-shared")).toContainText(`about ${fmt(sc("typical").per_year)}`);
-  await expect(page.getByTestId("brief-shared")).toContainText(fmt(sw.state_baseline_per_year));
+});
+
+test("TOD Brief: the one-page analysis has the proposal box, numbered sources and working citation links", async ({ page }) => {
+  await page.goto("#/tod/brief");
+  await expect(page.getByTestId("brief-box").getByTestId("brief-estimate")).toBeVisible();
+  for (const h of ["Summary", "Existing law", "Background", "Prior legislation", "Other states and research", "Projected effect", "Sources"]) await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  const items = page.getByTestId("brief-sources").locator("li");
+  const n = await items.count();
+  expect(n).toBeGreaterThan(5);
+  const cited = new Set<string>();
+  for (const a of await page.locator("sup.cite a").all()) {
+    const id = (await a.getAttribute("href"))!.slice(1);
+    await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+    cited.add(id);
+  }
+  expect(cited.size).toBe(n);   // every source is cited, and every citation has a source
 });
 
 // TOD's own "today" content (homes per acre near stops) left the tool on 2026-12-16, when Wisconsin today became
