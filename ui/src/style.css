@@ -571,3 +571,41 @@ ul.sum-legend li > svg.key-sw { flex: 0 0 36px; margin-left: 5px; }
 
 /* The Introduction's plain explanation of the baseline's 90% range (owner 2026-12-16). */
 .intro-90 { margin: 6px 0 6px; font-size: 0.95rem; }
+
+/* The one-page ADU Brief (owner, 2026-12-16): legislative committee analysis tone */
+.brief-legis h1 { font-size: 1.6rem; }
+.brief-legis h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.brief-legis .brief-box h2 { border: 0; margin: 0 0 6px; padding: 0; }
+.brief-meta { display: grid; gap: 2px; margin: 6px 0 10px; font-size: 0.92rem; }
+.brief-meta div { display: flex; gap: 8px; }
+.brief-meta dt { font-weight: 700; min-width: 7.5em; }
+.brief-meta dd { margin: 0; }
+.brief-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; border: 2px solid var(--ink); border-radius: 6px; padding: 12px 14px; margin: 10px 0 4px; }
+.brief-box .estimate-card { margin: 0; }
+@media (max-width: 700px) { .brief-box { grid-template-columns: minmax(0, 1fr); } }
+.brief-list { padding-left: 1.4em; margin: 4px 0; }
+.brief-list li { margin: 2px 0; }
+.brief-sources { padding-left: 1.6em; }
+.brief-sources li { margin: 1px 0; overflow-wrap: anywhere; }
+sup.cite { font-size: 0.7em; line-height: 0; }
+sup.cite a { text-decoration: none; }
+@media print {
+  @page { size: letter; margin: 0.35in 0.5in; }
+  .brief-legis { font-size: 8.3pt; line-height: 1.2; }
+  .brief-legis h1 { font-size: 13pt; margin: 0 0 2px; }
+  .brief-legis h2 { font-size: 8.8pt; margin: 5px 0 2px; }
+  .brief-legis .eyebrow { margin: 0; font-size: 8pt; }
+  .brief-meta { font-size: 8.2pt; margin: 2px 0 4px; }
+  .brief-box { padding: 6px 9px; gap: 10px; margin: 4px 0 2px; break-inside: avoid; }
+  .brief-legis .estimate-card { padding: 6px 8px; box-shadow: none; }
+  .brief-legis .estimate-card h2 { font-size: 8.8pt; margin: 0 0 3px; }
+  .brief-legis .estimate-num { font-size: 13pt; }
+  .brief-legis .estimate-how { font-size: 7.6pt; margin: 3px 0 0; }
+  .brief-legis p, .brief-legis ol { margin: 2px 0; }
+  .brief-legis .brief-sources { font-size: 6.8pt; line-height: 1.18; columns: 2; column-gap: 16px; }
+  .brief-legis .brief-sources li { break-inside: avoid; }
+  .brief-legis .estimate-ends { flex-wrap: nowrap; gap: 4px 18px; margin: 0 0 3px; }
+  .brief-legis .estimate-end-label { display: block; }
+  .brief-legis .brief-box p { margin: 0; }
+  .brief-legis .brief-foot { font-size: 7pt; padding-top: 3px; }
+}

@@ -52,14 +52,16 @@ for (const r of registry.reforms.filter((x) => x.status === "in_development")) {
 }
 
 test("every reform has the same tabs in the same order; a reform without one omits it", async ({ page }) => {
-  const ORDER = ["Summary", "Where", "How sure", "Why", "Pilots", "Brief"];
+  const ORDER = ["Summary", "Where", "How sure", "Brief"];   // Why and Pilots are left out of the row (owner, 2026-12-16)
   for (const [id, pre] of [["adu", ""], ["middle", "/middle"], ["tod", "/tod"]]) {
     await page.goto(`#${pre}/summary`);
     await expect(page.getByTestId("summary")).toHaveAttribute("data-reform", id);
     const tabs = (await page.locator("nav.tabs a").allTextContents()).map((t) => t.replace(/^\s*\d+\s*/, "").trim());
     expect(tabs, id).toEqual(ORDER.filter((t) => tabs.includes(t)));
     expect(tabs[0], `${id}: Summary is first`).toBe("Summary");
-    for (const t of ["Summary", "Where", "How sure", "Why"]) expect(tabs, `${id} has ${t}`).toContain(t);
+    for (const t of ["Summary", "Where", "How sure", "Brief"]) expect(tabs, `${id} has ${t}`).toContain(t);
+    for (const t of ["Why", "Pilots"]) expect(tabs, `${id}: no ${t} tab`).not.toContain(t);
+    expect((await page.locator("nav.tabs .tab-n").allTextContents()).map((n) => n.trim()), `${id}: tabs numbered in order`).toEqual(tabs.map((_, i) => String(i + 1)));
     expect(tabs, `${id}: no Wisconsin today tab`).not.toContain("Wisconsin today");
     expect(tabs, `${id}: no Statewide comparison tab`).not.toContain("Statewide comparison");
     // the bare reform address lands on Summary
@@ -68,7 +70,7 @@ test("every reform has the same tabs in the same order; a reform without one omi
   }
   await page.goto("#/middle/summary");
   await expect(page.getByTestId("summary")).toHaveAttribute("data-reform", "middle");
-  expect((await page.locator("nav.tabs a").allTextContents()).map((t) => t.replace(/^\s*\d+\s*/, "").trim())).toEqual(["Summary", "Where", "How sure", "Why", "Brief"]);   // no pilots; Brief holds the estimate card (owner 2026-11-12)
+  expect((await page.locator("nav.tabs a").allTextContents()).map((t) => t.replace(/^\s*\d+\s*/, "").trim())).toEqual(["Summary", "Where", "How sure", "Brief"]);   // no pilots, Why hidden; Brief holds the estimate card (owner 2026-11-12)
 });
 
 test("old addresses keep working: /compare opens Summary, /today opens Wisconsin today (the baseline)", async ({ page }) => {

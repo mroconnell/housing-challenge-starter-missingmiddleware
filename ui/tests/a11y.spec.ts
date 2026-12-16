@@ -111,15 +111,16 @@ test("a11y: switches announce the new numbers in a polite live region", async ({
   await expect(live).toContainText("Existing single-family homes");
 });
 
-test("a11y: the brief's district tables are captioned and reconcile", async ({ page }) => {
+test("a11y: the one-page brief has the proposal box, numbered sources and working citation links", async ({ page }) => {
   await page.goto("#/brief");
-  await expect(page.getByTestId("brief-assembly-table")).toHaveCount(3);
-  await expect(page.getByTestId("brief-senate-table")).toHaveCount(3);
-  await expect(page.getByTestId("brief-assembly-table").locator("tbody tr")).toHaveCount(99);
-  await expect(page.getByTestId("brief-senate-table").locator("tbody tr")).toHaveCount(33);
-  await expect(page.getByRole("table", { name: "Assembly districts 1–33" })).toBeVisible();
-  await expect(page.getByRole("columnheader", { name: "Added permits per 1,000 single-family homes per year" }).first()).toBeAttached();
-  await expect(page.getByTestId("brief-district-reconcile")).toContainText("Checked:");
+  await expect(page.getByTestId("brief-box")).toBeVisible();
+  await expect(page.getByTestId("brief-box").getByTestId("brief-estimate")).toBeVisible();
+  const items = page.getByTestId("brief-sources").locator("li");
+  await expect(items).toHaveCount(8);
+  for (const a of await page.locator("sup.cite a").all()) {
+    const id = (await a.getAttribute("href"))!.slice(1);
+    await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+  }
 });
 
 test("a11y structure: Wisconsin today", async ({ page }) => {
