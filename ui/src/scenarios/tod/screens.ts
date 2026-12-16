@@ -372,6 +372,71 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
   }));
 }
 
+/** Plain what-if labels for How sure (owner 2026-12-16, as on ADU: say what we would change; no project stages, codes
+ *  or dates). Keyed by the bundle row id; a tornado row id is "<id>:<line>", so its part before the colon is the key,
+ *  except the main lines and the leave-one-out ends, which have their own keys. Any id not listed keeps its bundle label. */
+export const TOD_PLAIN_LABEL: Record<string, string> = {
+  "main:little": "Count only the rezoned lots' own gain (edge test)",
+  "main:strong": "Scale the average up to a district on 15% of the lot acres",
+  "typical_range:typical_low": "Leave out one study place: lowest result",
+  "typical_range:typical_high": "Leave out one study place: highest result",
+  "strong_range:strong_low": "Scale to 15%, leaving out one place: lowest result",
+  "strong_range:strong_high": "Scale to 15%, leaving out one place: highest result",
+  "little_range:little_low": "Edge test: low end of its own 90% range",
+  "little_range:little_high": "Edge test: high end of its own 90% range",
+  typical_range: "Leave out one study place at a time (main estimate)",
+  strong_range: "Leave out one study place at a time (scaled to 15%)",
+  little_range: "The edge test's own 90% range",
+  district: "Make the district 10% or 25% of the lot acres, not 15%",
+  district_10: "Make the district 10% of the lot acres, not 15%",
+  district_25: "Make the district 25% of the lot acres, not 15%",
+  line_age_matched: "Compare only with stations on lines of a similar age",
+  upper_2x2: "Compare only stations on lines that were new at the time",
+  upper_2x2_trend_adjusted: "Compare only new-line stations, minus growth already under way",
+  brt_served_at_rail_rate: "Count bus rapid transit stations at the rail rate",
+  optiond_lower: "Use a lot-by-lot model instead of the plain average",
+  former_strong_auckland: "Use Auckland's citywide upzoning instead",
+  la_toc_little: "Use Los Angeles's transit program instead",
+  stacy_typical: "Use the average zoning loosening in US cities instead",
+  ramp_new_york: "Use the New York rezonings' build-up for timing",
+  ramp_year5_alt: "Use the New York build-up, with a smoother Year 5",
+  no_suburbs: "Give all the homes to Milwaukee and Madison",
+  rapid_only: "Count rail and bus rapid transit within ½ mile as near stops",
+  high: "Count stops with a bus every 20 minutes as near stops",
+  b_half: "Count every 15-minute bus stop out to ½ mile",
+  baseline_low: "Use the low current-law path",
+  baseline_high: "Use the high current-law path",
+};
+/** What each what-if changes, in plain words: the hover and focus box on the charts, and "What it means" in the tables. */
+export const TOD_EXPLAIN: Record<string, string> = {
+  "main:little": "Compares lots just inside the district boundary with lots just outside it, in the 5 places where the two sides were alike before the rezoning. It counts only the gain on the rezoned lots themselves, not on other lots near the station.",
+  "main:strong": "The study districts covered about 12% of the lots near their stations. The law asks for over 15% of the lot acres, so this scales the average gain up to 15%. Among the 11 places, the gain per acre fell as the district grew, so this may overstate.",
+  typical_range: "The 11 places' average recomputed 11 times, each time leaving one place out. It shows how much any one place drives the main estimate.",
+  strong_range: "The average scaled to 15%, recomputed 11 times, each time leaving one place out.",
+  little_range: "The edge test's own 90% range, from resampling stretches of district boundary.",
+  district: "The law zones over 15% of the lot acres near each station. This asks what happens if the district were 10% or 25% instead. It was run only on the reading scaled to 15%, not on the main estimate. The places' gain per acre fell as their districts grew, so 25% may overstate.",
+  district_10: "The scaled-to-15% method run at a district on 10% of the lot acres.",
+  district_25: "The same at 25% of the lot acres. The places' gain per acre fell as their districts grew, so this may overstate.",
+  line_age_matched: "Each rezoned station is compared only with stations on lines of a similar age, so growth from a new line is not counted as the rezoning's. Denver and Charlotte fall most. A few lines' opening years come from agency web pages, not a data file, so this is a check, not a scenario.",
+  upper_2x2: "Near lines that were new when the rezoning came, rezoned stations against new-line stations that were not rezoned (7 and 9 places). Those cities chose to rezone around their new stations, and those stations were already gaining faster before the rezoning, so this reads high. A check, not a scenario.",
+  upper_2x2_trend_adjusted: "The new-lines reading, with the faster growth those stations already had before any rezoning taken out. A check, not a scenario.",
+  brt_served_at_rail_rate: "Adds Madison's Rapid Route A and Milwaukee's CONNECT 1, at the stops their own buses serve, using the gain measured at rail stations. It is left out of the range because no studied place had bus rapid transit. This rule was chosen after the numbers were seen.",
+  optiond_lower: "An earlier method: a model of each lot's new homes, using traits of the lot and the place. No such model beat the plain average at predicting places it had not seen, so the tool uses the average.",
+  former_strong_auckland: "Auckland, New Zealand, upzoned three-quarters of its residential land in 2016. This applies its measured gain per upzoned home to Wisconsin. A citywide upzoning is not the same as a district near stations.",
+  la_toc_little: "Los Angeles's Transit Oriented Communities program (2017) added 0.04 percentage points to the city's housing growth over six years. It required affordable homes, which the modelled law does not.",
+  stacy_typical: "A study of 1,136 US cities found about 0.8% more addresses after a zoning loosening (Stacy and others, 2023). Most of those reforms were about accessory dwellings and lot sizes, not transit.",
+  ramp_new_york: "Spreads the homes over the years like the build-up measured after New York's rezonings: most homes in Year 4, few in Year 5. Only the timing changes. The five-year total stays the same.",
+  ramp_year5_alt: "The New York build-up, with Year 5 set to the average of Years 3–5 instead of its measured drop. Only the timing changes. The five-year total stays the same.",
+  no_suburbs: "Places outside the two cities, such as Kenosha, get none of the extra homes. Madison has no qualifying station, so Milwaukee gets them all. The statewide total stays the same.",
+  rapid_only: "Changes which homes count as near stops: bus rapid transit stations too, out to ½ mile. That changes the current-law count near stops. The law's extra homes stay the same, because the district is still within ¼ mile of rail, streetcar and commuter rail stations.",
+  high: "Adds bus routes that come every 20 minutes, within ¼ mile, to the area counted as near stops. That changes the current-law count. The law's extra homes stay the same.",
+  b_half: "Bus stops with a bus every 15 minutes get the same ½ mile as stations, in the area counted as near stops. That changes the current-law count. The law's extra homes stay the same.",
+  baseline_low: "Current law near stops at the low end of its own range, built from all states' past five-year swings. Only current law changes. The law's extra homes stay the same.",
+  baseline_high: "Current law near stops at the high end of its own range. Only current law changes. The law's extra homes stay the same.",
+};
+const todLabel = (id: string, fallback: string) => TOD_PLAIN_LABEL[id] ?? TOD_PLAIN_LABEL[id.split(":")[0]] ?? fallback;
+const todExplain = (id: string): string | undefined => TOD_EXPLAIN[id] ?? TOD_EXPLAIN[id.split(":")[0]];
+
 /** TOD's what-ifs split for How sure's two charts. Inputs: the district share (10% or 25% of land instead of 15%) and
  *  the timing, stop-rule and current-law what-ifs, which leave the five-year total where it is. Every other row of
  *  the bundle's tornado (lines, their ranges, leave-one-out ends, the 2x2 readings, earlier methods) is an other way. */
@@ -381,34 +446,76 @@ export function todWhatIfs(b: TodBundle): { inputs: InputRow[]; others: OtherRow
   const byId = Object.fromEntries(T.rows.map((r) => [r.id, r]));
   const strong = scen(b, "strong").additional_total;
   const inputs: InputRow[] = [];
-  if (TOD_INPUT_IDS.every((id) => byId[id])) inputs.push({ ids: TOD_INPUT_IDS, label: "Share of land near stops in the district (15% used)",
-    settings: [{ name: "10% of land", value: byId["district_10:strong"].extra }, { name: "25% of land", value: byId["district_25:strong"].extra }],
-    note: `Run on the upper line only (${int(strong)} at 15%); not yet run on the 11-place average.` });
+  if (TOD_INPUT_IDS.every((id) => byId[id])) inputs.push({ ids: TOD_INPUT_IDS, label: TOD_PLAIN_LABEL.district, explain: TOD_EXPLAIN.district,
+    settings: [{ name: "10% of lot acres", value: byId["district_10:strong"].extra }, { name: "25% of lot acres", value: byId["district_25:strong"].extra }],
+    note: `Run on the reading scaled to 15% only (${int(strong)} at 15%); not run on the main estimate.` });
   // Timing, stop-rule and current-law what-ifs: the law's extra homes over Years 1–5 at the 11-place average.
   const flat = H.groups.flatMap((g) => g.rows.filter((r) => (g.id === "law_addition" ? r.id.startsWith("ramp_") : g.id !== "law_addition") && r.add.typical !== undefined)
-    .map((r) => ({ ids: [r.id], label: r.label, settings: [{ name: "with this change", value: r.add.typical! }] })));
+    .map((r) => ({ ids: [r.id], label: todLabel(r.id, r.label), explain: todExplain(r.id), settings: [{ name: "with this change", value: r.add.typical! }] })));
   inputs.push(...flat);
+  // Each single number also gets its own range: the same spread as the projected range (as on ADU, owner 2026-12-16)
+  const R = b.statewide.range90, LO = R.low / pivot, HI = R.high / pivot;
   const others: OtherRow[] = T.rows.filter((r) => !TOD_INPUT_IDS.includes(r.id)).sort((a, z) => (a.kind === z.kind ? z.extra - a.extra : a.kind === "current" ? -1 : 1))
-    .map((r) => ({ id: r.id, label: r.label, value: r.extra, group: r.kind === "current" ? "Current lines and checks" : "Earlier methods, for comparison" }));
+    .map((r) => ({ id: r.id, label: todLabel(r.id, r.label), explain: todExplain(r.id), value: r.extra, spread: [r.extra * LO, r.extra * HI] as [number, number],
+      group: r.kind === "current" ? "Other readings of the same 11 places" : "Earlier methods and other studies" }));
   return { inputs, others, pivot };
 }
 
 // short column names for the How sure what-if tables (owner 2026-11-12: the long line names made the number columns too wide)
-const SENS_SHORT: Record<string, string> = { little: "edge test", typical: "11-place average", strong: "scaled to 15%" };
+const SENS_SHORT: Record<string, string> = { little: "rezoned lots only", typical: "main estimate", strong: "scaled to 15%" };
 
 // ---- 4. How sure ---------------------------------------------------------------------------------
+/** The study places' city names, in the bundle's order: "New York (rezonings pooled)" and "Austin 2009" become
+ *  "New York" and "Austin"; Seattle's two places are named once, with both station areas. */
+function studyCities(b: TodBundle): string[] {
+  const names = b.why.in_out.places.map((p) => p.name.replace(/ \(rezonings pooled\)$/, "").replace(/ \d{4}$/, ""));
+  const seattle = names.filter((n) => n.startsWith("Seattle ")).map((n) => n.slice("Seattle ".length));
+  const out: string[] = [];
+  for (const n of names) {
+    const c = n.startsWith("Seattle ") ? `Seattle (${seattle.join(" and ")})` : n;
+    if (!out.includes(c)) out.push(c);
+  }
+  return out;
+}
+/** The top of How sure (owner 2026-12-16, as on ADU): how the range was built, in plain words for legislators and
+ *  staff, from the scenario write-up (deck/scenario_writeups_2026-12-15.md). Every number comes from the bundle. */
+export function todMethodHTML(b: TodBundle): string {
+  const s = b.statewide, R = s.range90, io = b.why.in_out;
+  const typ = scen(b, "typical").additional_total;
+  const ho = b.howsure.checks?.find((c) => c.id === "holdout");
+  const fake = b.howsure.checks?.find((c) => c.id === "fake_stops");
+  const fakeHit = /(\d[\d,]*) of the ([\d,]+) fake sets/.exec(fake?.text ?? "");
+  const nPlaces = io.places.length;
+  const cities = studyCities(b);
+  const rows: [string, string][] = [
+    ["Places studied", `We studied ${nPlaces} places in ${cities.length} US cities that zoned apartment districts near some of their rail stations: ${andList(cities)}. Every station in the study is a rail, light rail, streetcar or commuter rail station.`],
+    ["Data", "Each city publishes its building permits, lots and zoning changes. Station locations come from the federal National Transit Map. Our scripts download every source."],
+    ["Modeling", `For each place, we count new homes per 100 acres of lots a year within ¼ mile of the rezoned stations, before and after the rezoning. We compare that with similar stations on the same transit network that were not rezoned. The average gain across the ${nPlaces} places is ${dec(io.mean_effect, 1)} extra homes per 100 lot acres a year. We separately measure how fast building ramps up in the first five years.`],
+    ["Testing", `We ran two tests.${ho?.inside ? ` First, we hid one place at a time and predicted it from the average of the others: ${ho.inside.count} of the ${ho.inside.total} places fell inside the range around their prediction.` : ""}${fakeHit ? ` Second, in each place we picked stations that got no rezoning at random and treated them as if rezoned, ${fakeHit[2]} times. Only ${fakeHit[1]} of the ${fakeHit[2]} fake sets were as big as the real result, so the gain is unlikely to be chance.` : ""}`],
+    ["Apply to Wisconsin", `We find the lots within ¼ mile of Wisconsin's qualifying stations: The Hop streetcar in Milwaukee, Kenosha's streetcar and Kenosha's Metra station. Madison has none. We apply the ${nPlaces} places' average gain to those lots. The typical result is ${int(typ)} extra homes over Years 1–5. The range runs from ${num(R.low)} to ${num(R.high)}. It is set from how widely the fake results spread: the middle 90% of them.`],
+  ];
+  return `<section class="card range-card" aria-labelledby="h-tod-method" data-testid="tod-method">
+    <h2 id="h-tod-method">The projected range (90%): <span data-testid="method-range">${num(R.low)} to ${num(R.high)}</span> extra homes near major transit stops, Years 1–5</h2>
+    <p data-testid="tod-method-intro">We studied ${nPlaces} US places that zoned apartment districts near some of their rail stations. We counted the homes permitted near those stations before and after each rezoning, and compared them with similar stations that were not rezoned. Then we used the average gain to predict how many extra homes Wisconsin could expect near its qualifying stations if it behaves like those places.</p>
+    <div class="table-wrap"><table class="data" data-testid="tod-method-table"><caption>How we got the TOD range</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">What we did</th></tr></thead>
+      <tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+    <p><strong>How sure we are.</strong> The whole range is above zero, so the evidence points to extra homes near transit. The rest of this page shows what moves the number, other ways to estimate it, and the details of the Hold Out Prediction test and the Fake stops test.</p>
+  </section>`;
+}
+
 export function howSure(b: TodBundle, _env: ShellEnv, main: HTMLElement): void {
   const H = b.howsure;
   const s = b.statewide;
   const cell = (v: number | undefined) => (v === undefined ? `<td class="num">—</td>` : `<td class="num">${int(v)}</td>`);
-  const mainRow = `<tr class="muted"><th scope="row">Main result</th><td>As on the other screens.</td><td class="num">${int(H.main_baseline)}</td>${SCEN_IDS.map((id) => cell(scen(b, id).additional_total)).join("")}</tr>`;
+  const mainRow = `<tr class="muted"><th scope="row">Main estimate</th><td>The numbers on the other screens.</td><td class="num">${int(H.main_baseline)}</td>${SCEN_IDS.map((id) => cell(scen(b, id).additional_total)).join("")}</tr>`;
   const groupTable = (g: (typeof H.groups)[number]) => {
     const where_ = g.id === "where_homes_land";
     const mm = b.areas.metros;
     return `<section class="card"><h2>${esc(g.label)}</h2>
     <div class="table-wrap"><table class="data sens-table" data-testid="sens-${esc(g.id)}"><caption>${esc(g.label)}: homes permitted near stops, Years 1–5</caption>
       <colgroup><col class="sens-col-what"><col class="sens-col-means"></colgroup><thead><tr><th scope="col">What if</th><th scope="col">What it means</th><th scope="col" class="num">Current law</th>${SCEN_IDS.map((id) => `<th scope="col" class="num" title="${esc(scen(b, id).label)}">Extra: ${esc(SENS_SHORT[id] ?? lcFirst(scen(b, id).label))}</th>`).join("")}${where_ ? `<th scope="col" class="num">Milwaukee metro (central)</th><th scope="col" class="num">Madison metro (central)</th>` : ""}</tr></thead>
-      <tbody>${where_ ? mainRow.replace("</tr>", `<td class="num">${int(mm[0].add.typical)}</td><td class="num">${int(mm[1].add.typical)}</td></tr>`) : mainRow}${g.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.text)}${r.typical_by_year ? ` Central line by year, Years 1–5: ${r.typical_by_year.map((v) => int(v)).join(" / ")}, instead of ${scen(b, "typical").by_year.map((v) => int(v)).join(" / ")}.` : ""}</td><td class="num">${int(r.baseline)}</td>${r.id === "typical_range"
+      <tbody>${where_ ? mainRow.replace("</tr>", `<td class="num">${int(mm[0].add.typical)}</td><td class="num">${int(mm[1].add.typical)}</td></tr>`) : mainRow}${g.rows.map((r) => `<tr><th scope="row">${esc(todLabel(r.id, r.label))}</th><td>${esc(todExplain(r.id) ?? r.text)}${r.typical_by_year ? ` Main estimate by year, Years 1–5: ${r.typical_by_year.map((v) => int(v)).join(" / ")}, instead of ${scen(b, "typical").by_year.map((v) => int(v)).join(" / ")}.` : ""}</td><td class="num">${int(r.baseline)}</td>${r.id === "typical_range"
         ? `<td class="num">—</td><td class="num">${int(r.add.typical_low)} to ${int(r.add.typical_high)}</td><td class="num">—</td>`
         : r.id === "little_range"
         ? `<td class="num">${int(r.add.little_low)} to ${int(r.add.little_high)}</td><td class="num">—</td><td class="num">—</td>`
@@ -426,13 +533,14 @@ export function howSure(b: TodBundle, _env: ShellEnv, main: HTMLElement): void {
     inputs: w.inputs, others: w.others,
     inputsNote: "Inputs about timing, stop rules and current law are listed under the bars: they leave the five-year total unchanged." });
   main.innerHTML = `
-  <h1>How sure are we?</h1>
-  <p class="lede">The law's extra homes are one projected range (90%), ${num(s.range90.low)} to ${num(s.range90.high)} over Years 1–5. This page shows which model inputs move the projected range and how other ways to estimate it compare with that range, whether the results are believable for Milwaukee and Madison, and which parts rest on data and which on judgment. The tables further down still list the three former lines (lower, central, upper), which are now comparison scenarios. The range card, the comparison scenarios and the yearly table are under Details at the end.</p>
+  <h1>How we got this range and how sure we are</h1>
+  ${todMethodHTML(b)}
+  <p class="muted">Terms used below: the <strong>main estimate</strong> is the ${int(scen(b, "typical").additional_total)} extra homes the range is built on, the average of the study places. Two other readings of the same places are shown for comparison: the rezoned lots' own gain only (${int(scen(b, "little").additional_total)}), and the average scaled to a district on 15% of the lot acres (${int(scen(b, "strong").additional_total)}). Each single number below is shown with its own range: that number × ${dec(R.low / scen(b, "typical").additional_total, 3)} to × ${dec(R.high / scen(b, "typical").additional_total, 3)}, the same spread as the projected range.</p>
   ${tornadoCard}
   ${twoTestsHTML("tod", H.checks, [{ id: "fake_stops", text: "In each study place, stops that got no reform were picked at random and treated as if rezoned. The projected range is built from the spread of those fakes.", range: { low: R.low, high: R.high, unit: R.unit } }])}
+  ${H.groups.map(groupTable).join("")}
   <section class="card" data-testid="stop-types"><h2>Rail stops in the study, and in Wisconsin's law</h2>
     <p>Every reform stop in the 11 study places is a rail stop: subway, light rail, commuter rail or streetcar. So Wisconsin's qualifying stations are rail too: The Hop and Kenosha's streetcar, and Metra's Kenosha station (commuter rail counted at the rail rate). Bus rapid transit (Madison's Rapid Route A and Milwaukee's CONNECT 1) does not qualify: bus stops are held to a very high standard, and no studied place had bus rapid transit. ${esc(brtSentence(b.statewide))}</p></section>
-  ${H.groups.map(groupTable).join("")}
   <section class="card"><h2>Scale check: could the metros absorb this?</h2>
     <p>Apartment homes (in buildings of 5 or more) permitted per 1,000 existing homes per year, in each scenario's busiest year, current law plus the law's addition, against the metro's own best year.</p>
     <div class="table-wrap"><table class="data" data-testid="scale-table"><caption>Apartment homes permitted per 1,000 existing homes per year, busiest year of Years 1–5</caption>

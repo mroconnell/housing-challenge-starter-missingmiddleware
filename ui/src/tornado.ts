@@ -67,7 +67,7 @@ export function tornadoHTML(o: {
     ${shown.length ? `<ul class="tn-rows" aria-label="${esc(o.unit)}: ${shown.length} inputs, largest swing first">${shown.map(row).join("")}</ul>
     <p class="tn-axis small muted" aria-hidden="true"><span>${num(Math.round(min))}</span><span>${num(Math.round(max))}</span></p>` : `<p class="small">No input tested here moves the five-year total.</p>`}
     ${notes.length ? `<ul class="plain small muted tn-notes">${notes.map((b) => `<li><strong>${esc(b.label)}:</strong> ${esc(b.note!)}</li>`).join("")}</ul>` : ""}
-    ${flat.length ? `<p class="small" data-testid="${esc(o.prefix)}-inputs-flat"><strong>Tested, no change to the Years 1–5 total:</strong></p><ul class="plain small tn-flat">${flat.map((b) => `<li data-whatif="${ids(b)}" data-swing="0">${esc(b.label)}${b.note ? ` <span class="muted">(${esc(b.note)})</span>` : ""}</li>`).join("")}</ul>` : ""}
+    ${flat.length ? `<p class="small" data-testid="${esc(o.prefix)}-inputs-flat"><strong>Tested, no change to the Years 1–5 total:</strong></p><ul class="plain small tn-flat">${flat.map((b) => `<li data-whatif="${ids(b)}" data-swing="0">${b.explain ? label(b) : esc(b.label)}${b.note && !b.explain ? ` <span class="muted">(${esc(b.note)})</span>` : ""}</li>`).join("")}</ul>` : ""}
     ${details("Show as a table", table)}
   </div>`;
 }
