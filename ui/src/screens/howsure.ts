@@ -103,23 +103,22 @@ export function aduMethodHTML(ctx: Ctx): string {
   const typ = ctx.scen("central").additional_total;
   const ho = ctx.b.howsure.checks.find((c) => c.id === "holdout");
   const ins = ho?.inside;
-  const out = (ho?.rows ?? []).filter((r) => !r.inside).map((r) => r.state);
   const logMiss = (ho as { rms_log_miss?: number } | undefined)?.rms_log_miss;
   const pctMiss = logMiss !== undefined ? Math.round(logMiss * 100) : null;
   const rows: [string, string][] = [
-    ["Places studied", "7 states with statewide ADU laws: California, Washington, Oregon, Massachusetts, Maine, Rhode Island and Utah."],
-    ["Data", "ADU permit counts come from the reports these 7 states publish. Every count is fetched by script."],
-    ["Modeling", "One pooled model predicts each place's ADU rate once the law is in force, in ADU permits per 1,000 single-family homes per year. It uses home value, household income and the number of homes. Each Wisconsin place gets its own rate. The law builds up over its first three years."],
-    ["Testing", `We hid each of the ${ins?.total ?? 6} test states in turn and predicted it from the others.${pctMiss !== null ? ` The typical miss was about ${pctMiss}%.` : ""} ${ins ? `${ins.count} of ${ins.total} states fell inside the range` : ""}${out.length ? `; ${out.join(" and ")} fell outside` : ""}. California stays in the fit but is not a test state. A 98-variable test failed to predict better than the simple model. A fake place test is not possible, because states without a law publish no ADU counts.`],
-    ["Apply to Wisconsin", `We apply each place's rate to its single-family homes, ${int(ctx.b.state.homes.value)} in all, and add up to the state. The typical result is ${int(typ)} ADU permits. The range runs from that number × ${dec(R.low / typ, 3)} to × ${dec(R.high / typ, 3)}.`],
+    ["Places studied", "We studied 7 states with statewide ADU laws: California, Washington, Oregon, Massachusetts, Maine, Rhode Island and Utah. Their laws took effect between 2017 (California) and 2025 (Massachusetts)."],
+    ["Data", "Each state publishes ADU permit counts, in a dashboard or a report, for at least some of its towns and cities. Our scripts download every count."],
+    ["Modeling", "We train one pooled model. It predicts each place's ADU rate once the law is in force, in ADU permits per 1,000 single-family homes per year. It uses three facts about each place to predict that rate: its median home value, its median household income, and how many single-family homes it has. We separately measure how fast permits ramp up in the first years after a law."],
+    ["Testing", `We hide one state, fit the model on the rest, and predict the hidden state. We do this for ${ins?.total ?? 6} states, one at a time.${pctMiss !== null ? ` On average, the predictions were within about ${pctMiss}% of the real count.` : ""}${ins ? ` ${ins.count} of the ${ins.total} states fell inside the range.` : ""} A fake place test was not possible, because states without a law publish no ADU counts.`],
+    ["Apply to Wisconsin", `We look up each Wisconsin place's median home value, median household income and number of single-family homes. That gives each place its own rate. We apply each rate to its single-family homes, ${int(ctx.b.state.homes.value)} in all, and add them up. The typical result is ${int(typ)} ADU permits. The range runs from that number × ${dec(R.low / typ, 3)} (${num(R.low)}) to × ${dec(R.high / typ, 3)} (${num(R.high)}). We set it so it should catch the right answer 9 times out of 10.`],
   ];
   return `<section class="card range-card" aria-labelledby="h-adu-method" data-testid="adu-method">
     <h2 id="h-adu-method">The projected range (90%): <span data-testid="method-range">${num(R.low)} to ${num(R.high)}</span> ADU permits, Years 1–5</h2>
-    <p>We aim for a range that holds the real answer 9 times in 10. For ADUs it is a <strong>90% hold-out range</strong>: it is set from how far the model missed states it had not seen.</p>
+    <p data-testid="adu-method-intro">We studied 7 states that passed statewide ADU laws. The laws took effect between 2017 and 2025. We counted the ADU permits each state issued after its law. We built one model that learns from those states. Then we used it to predict how many ADU permits Wisconsin could expect if it behaves like them.</p>
     <div class="table-wrap"><table class="data" data-testid="adu-method-table"><caption>How we got the ADU range</caption>
       <thead><tr><th scope="col">Step</th><th scope="col">What we did</th></tr></thead>
       <tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
-    <p><strong>How sure we are.</strong> The whole range is above zero, so the evidence points to more ADU permits. The rest of this page shows what moves the number, other ways to estimate it, and the two tests.</p>
+    <p><strong>How sure we are.</strong> The whole range is above zero, so the evidence points to more ADU permits. The rest of this page shows what moves the number, other ways to estimate it, and the details of the Hold Out Prediction test and the Fake place test.</p>
   </section>`;
 }
 
