@@ -243,6 +243,14 @@ test("Wisconsin today shows only the baseline with no reform, how it is built, a
   await expect(page.getByTestId("wt-90")).toContainText("0.456 times the forecast");
   await expect(page.getByTestId("wt-90")).toContainText("1.765 times the forecast");
   await expect(page.getByTestId("wt-90")).toContainText("12 of 12");
+  // the parts of the baseline (owner 2026-12-16): 2–4 units and near-station homes in it; the ADU side case only illustrates
+  const parts = page.getByTestId("wt-parts-table");
+  await expect(parts).toBeVisible();
+  await expect(page.getByTestId("wt-part-middle")).toContainText("8,422");
+  await expect(page.getByTestId("wt-part-tod")).toContainText("61");
+  await expect(page.getByTestId("wt-part-adu")).toContainText("793");
+  await expect(page.getByTestId("wt-part-adu")).toContainText("Shown only to illustrate");
+  await expect(page.getByTestId("wt-adu-note")).toContainText("not part of the modeled baseline");
   for (const href of ["#/summary", "#/middle/summary", "#/tod/summary"]) await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
   // one h1; each reform's own heading sits under its section heading
   const hs = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6")].map((h) => Number(h.tagName[1])));

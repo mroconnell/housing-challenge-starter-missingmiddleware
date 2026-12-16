@@ -11,6 +11,53 @@ import { int, pill } from "../format";
 import { baselineFacts, baselineYearsFromCsv, TRACK_RECORD } from "./intro";
 import { forecastLabel, forecastTick, yearLabel } from "../years";
 
+interface Parts {
+  middle: { low: number[]; central: number[]; high: number[] };
+  tod: { total: number; low: number; high: number };
+  adu: { baseline: number } | null;
+}
+
+/** Read one bundle file through its latest.json pointer. */
+async function bundleFile<T>(root: string, file: string): Promise<T> {
+  const get = async (u: string) => { const r = await fetch(u); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
+  const { run_id } = await get(`${root}latest.json`);
+  return get(`${root}${run_id}/${file}`) as Promise<T>;
+}
+
+/** The three parts, read from each reform's own bundle (never typed here). */
+async function loadParts(): Promise<Parts> {
+  type Mid = { baseline_2_4_by_year: { low: number[]; central: number[]; high: number[] } };
+  type Tod = { baseline: { total: number; low_total: number; high_total: number } };
+  type Unc = { sensitivity_cases: { id: string; baseline: number }[] };
+  const [m, t, u] = await Promise.all([
+    bundleFile<Mid>("scenarios/middle/runs/", "statewide.json"),
+    bundleFile<Tod>("scenarios/tod/runs/", "statewide.json"),
+    bundleFile<Unc>("runs/", "uncertainty.json"),
+  ]);
+  const side = u.sensitivity_cases.find((c) => c.id.startsWith("minus-today-s-adus"));
+  return { middle: m.baseline_2_4_by_year, tod: { total: t.baseline.total, low: t.baseline.low_total, high: t.baseline.high_total }, adu: side ? { baseline: side.baseline } : null };
+}
+
+const sumOf = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+/** The table of baseline parts (owner, 2026-12-16): 2–4 unit homes and homes near qualifying stations are parts of the
+ *  modeled baseline; today's ADU permits are a side case shown only to illustrate (the main numbers use no Wisconsin
+ *  ADU permit data, owner 2026-12-14). */
+function partsHTML(p: Parts): string {
+  const M = p.middle;
+  const row = (what: string, perYear: string, total: string, range: string, status: string, id: string) =>
+    `<tr data-testid="wt-part-${id}"><th scope="row">${what}</th><td class="num">${perYear}</td><td class="num">${total}</td><td class="num">${range}</td><td>${status}</td></tr>`;
+  return `<div class="table-wrap"><table class="data" data-testid="wt-parts-table"><caption>Homes of each kind permitted in Wisconsin under current law, Years 1–5</caption>
+    <thead><tr><th scope="col">Kind of home</th><th scope="col" class="num">About per year</th><th scope="col" class="num">Years 1–5</th><th scope="col" class="num">Projected range (90%)</th><th scope="col">In the baseline?</th></tr></thead>
+    <tbody>
+    ${row("Homes in 2–4 unit buildings (middle housing reform)", int(sumOf(M.central) / 5), int(sumOf(M.central)), `${int(sumOf(M.low))} to ${int(sumOf(M.high))}`, "Yes. A fixed share of the baseline, from Census permit counts.", "middle")}
+    ${row("New homes within ¼ mile of qualifying rail, streetcar and commuter rail stations (TOD reform)", int(p.tod.total / 5), int(p.tod.total), `${int(p.tod.low)} to ${int(p.tod.high)}`, "Yes. Each place's share of the baseline, by its share of homes near those stations.", "tod")}
+    ${p.adu ? row("ADU permits (ADU reform), side case", int(p.adu.baseline / 5), int(p.adu.baseline), "Not measured", "<strong>No. Shown only to illustrate.</strong>", "adu") : ""}
+    </tbody></table></div>
+    ${p.adu ? `<p class="small" data-testid="wt-adu-note"><strong>About the ADU row.</strong> This number is not part of the modeled baseline or of any main result. It comes from ADU permits in 11 Wisconsin cities and villages and the ADU rules of 37 places, data the main numbers do not use. Census permit counts do not mark which permits are ADUs. We assume about 42% of today's ADUs are already counted in the baseline homes above. That share is a judgment call; in California it ranged from none to about half.</p>` : ""}
+    <p class="small muted">Sources: each reform's own data files (middle housing and TOD statewide figures; the ADU side case from the ADU sensitivity cases). Rows are rounded.</p>`;
+}
+
 /** Render the page. */
 export function renderWisconsinToday(main: HTMLElement): void {
   const f = baselineFacts();
@@ -62,6 +109,12 @@ export function renderWisconsinToday(main: HTMLElement): void {
     <p class="small muted">Source: Census Building Permits Survey, Wisconsin state file, as published. Stored in reference/housing_baseline_statewide_by_year.csv. The five-year figures are the sums of the yearly rows. A dash means no range: observed years are counts. Method and tests: docs/shared/HOUSING_BASELINE.md.</p>
   </section>
 
+  <section class="card" aria-labelledby="wt-parts-h" data-testid="wt-parts">
+    <h2 id="wt-parts-h">The parts of the baseline that each reform changes</h2>
+    <p>The ${int(f.central)} homes above are homes of every kind. Each reform adds to one kind. This table shows how many homes of that kind Wisconsin would permit over Years 1–5 under current law.</p>
+    <div id="wt-parts-body"><p class="muted small">Loading…</p></div>
+  </section>
+
   <section class="card" aria-labelledby="wt-next-h">
     <h2 id="wt-next-h">What each reform adds</h2>
     <p>Each reform estimates extra homes on top of this baseline.</p>
@@ -85,4 +138,7 @@ export function renderWisconsinToday(main: HTMLElement): void {
     band: { name: "Current-law range", lo: by.projected.map((r) => ({ x: r.year, y: r.low })), hi: by.projected.map((r) => ({ x: r.year, y: r.high })), color: "#17644f" },
     vline: { x: lastObs.year + 1.5, label: "Years 1–5" },
   });
+  const body = main.querySelector<HTMLElement>("#wt-parts-body")!;
+  loadParts().then((p) => { if (body.isConnected) body.innerHTML = partsHTML(p); })
+    .catch(() => { if (body.isConnected) body.innerHTML = `<p class="small">These figures could not be loaded.</p>`; });
 }
