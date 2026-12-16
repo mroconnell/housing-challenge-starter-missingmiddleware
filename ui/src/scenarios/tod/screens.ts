@@ -377,7 +377,7 @@ export function where(b: TodBundle, env: ShellEnv, params: URLSearchParams, main
  *  except the main lines and the leave-one-out ends, which have their own keys. Any id not listed keeps its bundle label. */
 export const TOD_PLAIN_LABEL: Record<string, string> = {
   "main:little": "Count only the rezoned lots' own gain (edge test)",
-  "main:strong": "Scale the average up to a district of 15% of the land",
+  "main:strong": "Scale the average up to a district on 15% of the lot acres",
   "typical_range:typical_low": "Leave out one study place: lowest result",
   "typical_range:typical_high": "Leave out one study place: highest result",
   "strong_range:strong_low": "Scale to 15%, leaving out one place: lowest result",
@@ -387,9 +387,9 @@ export const TOD_PLAIN_LABEL: Record<string, string> = {
   typical_range: "Leave out one study place at a time (main estimate)",
   strong_range: "Leave out one study place at a time (scaled to 15%)",
   little_range: "The edge test's own 90% range",
-  district: "Make the district 10% or 25% of the land, not 15%",
-  district_10: "Make the district 10% of the land, not 15%",
-  district_25: "Make the district 25% of the land, not 15%",
+  district: "Make the district 10% or 25% of the lot acres, not 15%",
+  district_10: "Make the district 10% of the lot acres, not 15%",
+  district_25: "Make the district 25% of the lot acres, not 15%",
   line_age_matched: "Compare only with stations on lines of a similar age",
   upper_2x2: "Compare only stations on lines that were new at the time",
   upper_2x2_trend_adjusted: "Compare only new-line stations, minus growth already under way",
@@ -415,8 +415,8 @@ export const TOD_EXPLAIN: Record<string, string> = {
   strong_range: "The average scaled to 15%, recomputed 11 times, each time leaving one place out.",
   little_range: "The edge test's own 90% range, from resampling stretches of district boundary.",
   district: "The law zones over 15% of the lot acres near each station. This asks what happens if the district were 10% or 25% instead. It was run only on the reading scaled to 15%, not on the main estimate. The places' gain per acre fell as their districts grew, so 25% may overstate.",
-  district_10: "The scaled-to-15% method run at a district of 10% of the land.",
-  district_25: "The same at 25% of the land. The places' gain per acre fell as their districts grew, so this may overstate.",
+  district_10: "The scaled-to-15% method run at a district on 10% of the lot acres.",
+  district_25: "The same at 25% of the lot acres. The places' gain per acre fell as their districts grew, so this may overstate.",
   line_age_matched: "Each rezoned station is compared only with stations on lines of a similar age, so growth from a new line is not counted as the rezoning's. Denver and Charlotte fall most. A few lines' opening years come from agency web pages, not a data file, so this is a check, not a scenario.",
   upper_2x2: "Near lines that were new when the rezoning came, rezoned stations against new-line stations that were not rezoned (7 and 9 places). Those cities chose to rezone around their new stations, and those stations were already gaining faster before the rezoning, so this reads high. A check, not a scenario.",
   upper_2x2_trend_adjusted: "The new-lines reading, with the faster growth those stations already had before any rezoning taken out. A check, not a scenario.",
@@ -447,7 +447,7 @@ export function todWhatIfs(b: TodBundle): { inputs: InputRow[]; others: OtherRow
   const strong = scen(b, "strong").additional_total;
   const inputs: InputRow[] = [];
   if (TOD_INPUT_IDS.every((id) => byId[id])) inputs.push({ ids: TOD_INPUT_IDS, label: TOD_PLAIN_LABEL.district, explain: TOD_EXPLAIN.district,
-    settings: [{ name: "10% of land", value: byId["district_10:strong"].extra }, { name: "25% of land", value: byId["district_25:strong"].extra }],
+    settings: [{ name: "10% of lot acres", value: byId["district_10:strong"].extra }, { name: "25% of lot acres", value: byId["district_25:strong"].extra }],
     note: `Run on the reading scaled to 15% only (${int(strong)} at 15%); not run on the main estimate.` });
   // Timing, stop-rule and current-law what-ifs: the law's extra homes over Years 1–5 at the 11-place average.
   const flat = H.groups.flatMap((g) => g.rows.filter((r) => (g.id === "law_addition" ? r.id.startsWith("ramp_") : g.id !== "law_addition") && r.add.typical !== undefined)
@@ -535,7 +535,7 @@ export function howSure(b: TodBundle, _env: ShellEnv, main: HTMLElement): void {
   main.innerHTML = `
   <h1>How we got this range and how sure we are</h1>
   ${todMethodHTML(b)}
-  <p class="muted">Terms used below: the <strong>main estimate</strong> is the ${int(scen(b, "typical").additional_total)} extra homes the range is built on, the average of the study places. Two other readings of the same places are shown for comparison: the rezoned lots' own gain only (${int(scen(b, "little").additional_total)}), and the average scaled to a district of 15% of the land (${int(scen(b, "strong").additional_total)}). Each single number below is shown with its own range: that number × ${dec(R.low / scen(b, "typical").additional_total, 3)} to × ${dec(R.high / scen(b, "typical").additional_total, 3)}, the same spread as the projected range.</p>
+  <p class="muted">Terms used below: the <strong>main estimate</strong> is the ${int(scen(b, "typical").additional_total)} extra homes the range is built on, the average of the study places. Two other readings of the same places are shown for comparison: the rezoned lots' own gain only (${int(scen(b, "little").additional_total)}), and the average scaled to a district on 15% of the lot acres (${int(scen(b, "strong").additional_total)}). Each single number below is shown with its own range: that number × ${dec(R.low / scen(b, "typical").additional_total, 3)} to × ${dec(R.high / scen(b, "typical").additional_total, 3)}, the same spread as the projected range.</p>
   ${tornadoCard}
   ${twoTestsHTML("tod", H.checks, [{ id: "fake_stops", text: "In each study place, stops that got no reform were picked at random and treated as if rezoned. The projected range is built from the spread of those fakes.", range: { low: R.low, high: R.high, unit: R.unit } }])}
   ${H.groups.map(groupTable).join("")}
