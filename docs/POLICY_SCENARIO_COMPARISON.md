@@ -48,7 +48,7 @@ The table lists the assumptions that move each result the most. Each row changes
 | TOD | Leave one place out (each in turn) | 972 to 1,576 | 1,318 |
 | TOD | Count bus rapid transit stops at the rail rate | 9,739 | 1,318 |
 
-One input could flip the ranking. Counting bus rapid transit stops as qualifying stations would raise TOD to about 9,739 homes, above every middle housing estimate and inside the ADU range. We do not count them, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. A second change would also move the ranking: a model fitted on California cities alone would cut the ADU result to 2,760, below the middle housing upper end. That model predicted Maine about three times too low, so we do not use it.
+Two inputs would most change the sizes behind the ranking. Counting bus rapid transit stops as qualifying stations would raise TOD to about 9,739 homes, above every middle housing estimate and inside the ADU range. We do not count them, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. A model fitted on California cities alone would cut the ADU result to 2,760, below the middle housing upper end. That model predicted Maine about three times too low, so we do not use it.
 
 # What the Tool Cannot Say
 
