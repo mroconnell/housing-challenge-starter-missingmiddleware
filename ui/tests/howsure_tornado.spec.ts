@@ -66,7 +66,8 @@ for (const c of CASES) {
     const all = [...inIds, ...otherIds];
     expect(new Set(all).size).toBe(all.length);
     // (except the ADU two-settings-at-once case, off both charts since 2026-12-16; it stays in the sensitivity table)
-    const offCharts = c.prefix === "adu" ? ["comparison-state-counts-and-coding-as-at"] : [];
+    // (and the middle housing "stronger" share band, drawn since 2026-12-16 as the 5–6 unit row's own line)
+    const offCharts = c.prefix === "adu" ? ["comparison-state-counts-and-coding-as-at"] : c.prefix === "mid" ? ["stronger", "m2_ratio"] : [];
     for (const id of original) expect(all.filter((x) => x === id), id).toHaveLength(offCharts.includes(id) ? 0 : 1);
     // the table fallbacks hold every row
     await inputs.getByText("Show as a table").click();
@@ -102,6 +103,17 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   // the two-settings-at-once case is on neither chart (owner 2026-12-16: duplicates two inputs with their own bars)
   expect([...bars, ...flat, ...other]).not.toContain("comparison-state-counts-and-coding-as-at");
   expect(bars).toContain("count-washington-s-law-years-from-enactm");
+  // the out-year what-ifs (owner 2026-12-16) share one input row, worked from the central path's own yearly numbers
+  const yrs: number[] = st.scenarios.find((x: { id: string }) => x.id === "central").additional_by_year;
+  const hold = yrs[0] + yrs[1] + 3 * yrs[2], rise = yrs[0] + yrs[1] + yrs[2] + yrs[3] * 2.06;
+  expect(bars).toContain("outyear:y3-hold");
+  expect(bars).toContain("outyear:y5-rise");
+  const oy = page.getByTestId("sens-outyear");
+  await expect(oy).toHaveCount(2);
+  await expect(oy.nth(0)).toContainText(Math.round(hold).toLocaleString("en-US"));
+  await expect(oy.nth(1)).toContainText(Math.round(rise).toLocaleString("en-US"));
+  // the two-settings-at-once case is gone from the sensitivity table too
+  await expect(page.getByTestId("sens-table")).not.toContainText("Undo two data choices together");
   // inputs carry a plain-words explanation on hover or focus (owner 2026-12-16)
   const tip = page.getByTestId("adu-inputs").getByTestId("tn-tip-label").first();
   await tip.focus();
@@ -139,11 +151,38 @@ test("Middle housing How sure: the bundle's input what-ifs are bars around 1,570
   await page.goto("#/middle/how-sure");
   await expect(page.getByTestId("mid-inputs")).toBeVisible();
   const want: Record<string, string> = { match_nationally: "1,560 to 1,570", oregon_before: "1,454 to 1,570", census_filled: "−382 to 1,570",
-    leave_one_state: "788 to 1,984", first_year_share: "1,515 to 1,658", flat_timing: "to" };
+    leave_one_state: "788 to 1,984", first_year_share: "1,515 to 1,658", flat_timing: "to", fade_4_5: "741 to 1,570" };
   for (const [id, v] of Object.entries(want)) await expect(page.getByTestId("mid-inputs").locator(`.tn-row[data-whatif="${id}"]`), id).toContainText(v);
   await expect(page.getByTestId("mid-inputs")).toContainText("failed the fake-years check");
-  expect(await ids(page, "mid-inputs", "[data-whatif]")).toHaveLength(6);
-  expect(await ids(page, "mid-other", "[data-whatif]")).toHaveLength(4);
+  expect(await ids(page, "mid-inputs", "[data-whatif]")).toHaveLength(7);
+  expect(await ids(page, "mid-other", "[data-whatif]")).toHaveLength(2);
+  // the 5–6 unit row carries the former "stronger" share band as its own line
+  await expect(page.getByTestId("mid-other").locator('[data-whatif="five_six"] .vs-spread')).toHaveCount(1);
+});
+
+test("Middle housing How sure: method card, plain what-if labels and hover boxes (owner 2026-12-16)", async ({ page }) => {
+  await page.goto("#/middle/how-sure");
+  await expect(page.locator("main h1")).toHaveText("How we got this range and how sure we are");
+  await expect(page.locator("main h1 + [data-testid=mid-method]")).toHaveCount(1);
+  await expect(page.getByTestId("method-range")).toHaveText("−482 to 4,515");
+  const t = page.getByTestId("mid-method-table");
+  for (const k of ["Places studied", "Data", "Modeling", "Testing", "Apply to Wisconsin"]) await expect(t.getByRole("rowheader", { name: k })).toBeVisible();
+  await expect(t).toContainText("Oregon, California, Maine and Vermont");
+  await expect(t).toContainText("1,839,569 single-family homes");
+  // every input and every other way has a box that opens on focus as well as hover
+  const inputs = page.getByTestId("mid-inputs"), other = page.getByTestId("mid-other");
+  expect(await inputs.locator(".tn-row [data-testid=tn-tip-label]").count()).toBe(await inputs.locator(".tn-row").count());
+  expect(await other.locator(".ow-row [data-testid=ow-tip-label]").count()).toBe(await other.locator(".ow-row").count());
+  const first = inputs.locator("[data-testid=tn-tip-label]").first();
+  await first.focus();
+  await expect(first.locator(".tn-tip")).toBeVisible();
+  // no project codes, old range names or forecast calendar years on the page
+  const text = await page.locator("main").innerText();
+  for (const bad of [/shared rule/, /predicted range/, /\bGate\b/, /AQ-\d/, /audit, 20/, /lower line/, /85 of (every )?100/, /\b20(2[7-9]|3[01]) share/]) expect(text).not.toMatch(bad);
+  // the Summary's "How we count" line no longer gives the fake-law percentile (owner rule: no "85 of 100" line on middle housing screens)
+  await page.goto("#/middle/summary");
+  await expect(page.locator("main")).toContainText("set the range from the spread of those fakes");
+  await expect(page.locator("main")).not.toContainText(/85 of (every )?100/);
 });
 
 // Parking's How sure checks were removed with parking (owner, 2026-11-12); see git tag parking-ui-before-removal-2026-11-12.
