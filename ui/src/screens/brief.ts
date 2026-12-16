@@ -6,12 +6,13 @@ import type { Ctx } from "../app";
 import { esc, int } from "../format";
 import { estimateCardHTML } from "../estimate";
 import { ADU_POLICY_TEXT } from "./compare";
+import { briefSources, type BriefSource } from "./briefsources";
 
 /** Wisconsin residents, 2020 Census (P1 total population), used only to put the estimate in Pew's per-resident units. */
 const WI_POPULATION_2020 = 5_893_718;
 
 /** The numbered sources, in the order the text first cites them. */
-const SOURCES: { id: string; text: string; url: string }[] = [
+const SOURCES: BriefSource[] = [
   { id: "fnma", text: "Fannie Mae, Selling Guide B2-3-04, Special Property Eligibility Considerations; and Accessory Dwelling Units (HomeReady rental income).", url: "https://selling-guide.fanniemae.com/sel/b2-3-04/special-property-eligibility-considerations" },
   { id: "fhlmc", text: "Freddie Mac, Accessory Dwelling Units (ADU rental income as qualifying income, Guide Chapter 5306).", url: "https://sf.freddiemac.com/accessory-dwelling-units" },
   { id: "aarp-survey", text: "AARP, “ADUs Make Housing More Affordable for Older Adults — When They’re Allowed” (2024 Home and Community Preferences Survey).", url: "https://www.aarp.org/advocacy/adus-affordable-housing-older-adults.html" },
@@ -21,9 +22,8 @@ const SOURCES: { id: string; text: string; url: string }[] = [
   { id: "ab449", text: "Wisconsin Legislature, 2025 Assembly Bill 449, relating to local regulation of accessory dwelling units.", url: "https://docs.legis.wisconsin.gov/2025/proposals/ab449" },
   { id: "sb247", text: "Wisconsin Legislature, 2025 Senate Bill 247, relating to local and private regulation of accessory dwelling units.", url: "https://docs.legis.wisconsin.gov/2025/proposals/sb247" },
 ];
-const N: Record<string, number> = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));
-/** A citation mark: "[4]", linked to the source list. */
-const cite = (...ids: string[]) => `<sup class="cite">[${ids.map((id) => `<a href="#brief-src-${N[id]}" aria-label="Source ${N[id]}">${N[id]}</a>`).join(", ")}]</sup>`;
+/** A citation mark ("[4]", linked to the source list) and the source list items. */
+const { cite, items: sourceItems } = briefSources(SOURCES);
 
 export function renderBrief(ctx: Ctx, main: HTMLElement): void {
   const m = ctx.b.manifest, s = ctx.b.state, R = s.range90;
@@ -77,7 +77,7 @@ export function renderBrief(ctx: Ctx, main: HTMLElement): void {
 
     <h2>Sources</h2>
     <ol class="brief-sources small" data-testid="brief-sources">
-      ${SOURCES.map((x, i) => `<li id="brief-src-${i + 1}">${esc(x.text)} <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https:\/\//, ""))}<span class="sr-only"> (opens in a new tab)</span></a></li>`).join("")}
+      ${sourceItems()}
     </ol>
     <p class="small brief-foot">Run <code>${esc(m.run_id)}</code> · ${esc(m.repo_url.replace(/^https:\/\//, ""))} · Per-resident rates use the 2020 Census population, ${int(WI_POPULATION_2020)}.</p>
   </article>`;

@@ -2,7 +2,8 @@
 // sorts and formats. Plain language first: each screen opens with what the reader is looking at.
 import { dec, esc, int, pill, small } from "../../format";
 import { estimateCardHTML } from "../../estimate";
-import { num, rangeCardHTML, sideLinesHTML, sideValue } from "../../range";
+import { briefSources, type BriefSource } from "../../screens/briefsources";
+import { num, rangeCardHTML, sideLinesHTML } from "../../range";
 import { howSureChartsHTML, type InputRow, type OtherRow } from "../../tornado";
 import { twoTestsHTML } from "../../checks";
 import { flatRange, type SummaryInput, type WiHomes } from "../../summary";
@@ -28,12 +29,6 @@ const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const scen = (b: TodBundle, id: ScenId) => b.statewide.scenarios.find((s) => s.id === id)!;
 const signed = (v: number, d = 3) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${dec(Math.abs(v), d)}`;
 const placeName = (n: string) => n.replace(/ (city|village|town)$/, " ($1)");
-/** AQ-054 shared unit: one plain line per scenario against the statewide all-housing baseline, never added to other reforms. */
-function sharedLine(b: TodBundle): string {
-  const s = b.statewide;
-  const t = scen(b, "typical"), l = scen(b, "little"), g = scen(b, "strong");
-  return `On the central line the law adds about ${int(t.per_year)} homes a year statewide, about ${sharePct(t.share_of_state_baseline)} above the ${int(s.state_baseline_per_year)} homes a year Wisconsin is expected to permit under current law (all homes, all places, Years 1–5), or ${sharePct(t.share_of_acs_homes)} of Wisconsin's ${int(s.acs_homes)} homes (ACS 2020–2024). The lower line adds about ${int(l.per_year)} a year (${sharePct(l.share_of_state_baseline)} above) and the upper line about ${int(g.per_year)} a year (${sharePct(g.share_of_state_baseline)} above).`;
-}
 const ext = (url: string, label: string) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}<span class="sr-only"> (opens in a new tab)</span> ↗</a>`;
 
 // ---- 1. Wisconsin today ------------------------------------------------------------------------
@@ -575,38 +570,86 @@ export function pilot(b: TodBundle, env: ShellEnv, slug: string, main: HTMLEleme
 }
 
 // ---- 7. Brief --------------------------------------------------------------------------------------
+// The TOD Brief (owner, 2026-12-16): one printed page in the tone of a legislative committee analysis, after the ADU
+// Brief (ui/src/screens/brief.ts). Every number is read from the bundle; the background sources are numbered below.
+const TOD_SB79_ANALYSES = "https://leginfo.legislature.ca.gov/faces/billAnalysisClient.xhtml?bill_id=202520260SB79";
+/** The numbered sources, in the order the text first cites them. */
+const TOD_SOURCES: BriefSource[] = [
+  { id: "wi-6223", text: "Wisconsin Statutes, s. 62.23 (7), city zoning.", url: "https://docs.legis.wisconsin.gov/document/statutes/62.23(7)" },
+  { id: "madison", text: "Madison Mayor Satya Rhodes-Conway, statement on the Transit-Oriented Development Overlay Zoning Ordinance, January 18, 2023.", url: "https://www.wispolitics.com/2023/madison-mayor-rhodes-conway-statement-on-transit-oriented-development/" },
+  { id: "sb79-housing", text: "California Senate Committee on Housing, analysis of SB 79 (2025–26), hearing date April 22, 2025.", url: TOD_SB79_ANALYSES },
+  { id: "sb79-floor", text: "California Senate Rules Committee, Senate Floor Analyses, SB 79, as amended September 5, 2025.", url: TOD_SB79_ANALYSES },
+  { id: "hcd", text: "California Department of Housing and Community Development, SB 79.", url: "https://www.hcd.ca.gov/planning-and-research/sb79-tod" },
+  { id: "ma", text: "Massachusetts General Laws, chapter 40A, section 3A (MBTA Communities).", url: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section3A" },
+  { id: "co", text: "Colorado General Assembly, HB24-1313 (2024).", url: "https://leg.colorado.gov/bills/hb24-1313" },
+  { id: "wa", text: "Washington State Legislature, HB 1491 (2025) (RCW 36.70A.840).", url: "https://app.leg.wa.gov/billsummary?BillNumber=1491&Year=2025&Initiative=false" },
+  { id: "bc", text: "British Columbia, Local Government Transit-Oriented Areas Regulation, B.C. Reg. 263/2023.", url: "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/263_2023" },
+  { id: "urban", text: "Freemark, Lo and Su, “Mandating Density Near Transit,” Urban Institute, December 15, 2025.", url: "https://www.urban.org/research/publication/mandating-density-near-transit" },
+  { id: "freemark", text: "Freemark, “Upzoning Chicago,” Urban Affairs Review (2020).", url: "https://urbanaffairsreview.squarespace.com/uar-archive/2019/03/29/upzoning-chicago-impacts-of-a-zoning-reform-on-property-values-and-housing-construction" },
+  { id: "auckland", text: "Greenaway-McGrevy and Phillips, “The impact of upzoning on housing construction in Auckland,” Journal of Urban Economics 136 (2023).", url: "https://ideas.repec.org/a/eee/juecon/v136y2023ics0094119023000244.html" },
+  { id: "manville", text: "Manville, Monkkonen, Gray and Phillips, “Does Discretion Delay Development?,” Journal of the American Planning Association 89(3).", url: "https://planning.org/blog/9272821/discretionary-vs-by-right-approval-which-is-faster/" },
+  { id: "ab50", text: "Wisconsin Legislature, 2025 Assembly Bill 50.", url: "https://docs.legis.wisconsin.gov/2025/proposals/ab50" },
+];
+const { cite: todCite, items: todSourceItems } = briefSources(TOD_SOURCES);
+
 export function brief(b: TodBundle, main: HTMLElement): void {
-  const s = b.statewide, A = b.areas;
-  const top = A.munis.slice(0, 6);
+  const s = b.statewide, d = s.district, R = s.range90, m = b.manifest;
+  const t = scen(b, "typical");
+  // Wisconsin's lot acres within the radius, from the central line: homes a year ÷ homes per lot acre a year
+  const lotAcres = Math.round(t.per_year / (d.effect_per_100_acres / 100) / 10) * 10;
+  const gets = b.areas.munis.filter((x) => x.add.typical > 0).sort((x, y) => y.add.typical - x.add.typical);
+  const madison = b.areas.munis.find((x) => x.name === "Madison city");
+  const hold = b.howsure.checks?.find((c) => c.id === "holdout");
+  const c = todCite;
   main.innerHTML = `
   <div class="brief-tools no-print">
-    <p>A one-page summary for a hearing or a colleague, with the same numbers and run id as the tool.</p>
-    <button type="button" class="button" id="tod-print">Print or save as PDF</button>
+    <p>A one-page analysis for a hearing or a colleague. It carries the same numbers as the rest of the tool.</p>
+    <button type="button" class="button" id="print">Print or save as PDF</button>
   </div>
-  <article class="brief tod-brief" aria-labelledby="tod-brief-h" data-testid="brief">
+  <article class="brief brief-legis brief-tod" aria-labelledby="brief-h" data-testid="brief">
     <header class="brief-head">
-      <p class="eyebrow">Policy brief · Wisconsin · transit-oriented density</p>
-      <h1 id="tod-brief-h" data-testid="brief-headline">A statewide transit-oriented density law could add ${num(s.range90.low)} to ${num(s.range90.high)} homes permitted near major transit stops over Years 1–5 (projected range, 90%)</h1>
-      <p class="brief-sub">On top of about ${int(s.baseline.total)} expected there without the law. Comparison scenarios: ${s.side_lines.filter((x) => x.where === "chart").map((x) => `${esc(lcFirst(x.label))}, ${sideValue(x)}`).join("; ")}. ${esc(s.range90.coverage)}</p>
+      <p class="eyebrow">Policy analysis · State of Wisconsin</p>
+      <h1 id="brief-h" data-testid="brief-headline">Statewide transit-oriented density law</h1>
+      <dl class="brief-meta">
+        <div><dt>Subject</dt><dd>Local zoning near rail, streetcar and commuter rail stations</dd></div>
+        <div><dt>Prepared by</dt><dd>Missing Middleware. An independent analysis, not an official legislative document.</dd></div>
+      </dl>
     </header>
-    ${estimateCardHTML("tod", s.range90, "extra homes permitted near transit")}
-    <h2>What the law does</h2>
-    <p>${esc(s.district.text)} Results are counted near major transit stops, which hold ${int(s.stock_homes)} of Wisconsin's ${int(s.state_homes)} homes in the 2020 census (${sharePct(s.stock_homes / s.state_homes)}), ${sharePct(s.homes_two_cities.share)} of them in the cities of Milwaukee and Madison. Affordability requirements are unchanged.</p>
-    <h2>The numbers</h2>
-    <div class="table-wrap"><table class="data" data-testid="brief-table"><caption>Homes permitted near major transit stops, Years 1–5</caption>
-      <thead><tr><th scope="col">Item</th><th scope="col">What it is</th><th scope="col" class="num">Homes, Years 1–5</th></tr></thead>
-      <tbody><tr><th scope="row">Current law</th><td>Each place's 2023–2025 permits, share near stops</td><td class="num">${int(s.baseline.total)}</td></tr>
-      <tr><th scope="row">Extra with the law: projected range</th><td>${esc(s.range90.method)}</td><td class="num">${num(s.range90.low)} to ${num(s.range90.high)}</td></tr>
-      ${s.side_lines.filter((x) => x.where === "chart").map((x) => `<tr><th scope="row">Comparison scenario: ${esc(x.label)}</th><td>${esc(x.note)}</td><td class="num">${sideValue(x)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small">The projected range by year, Years 1–5: ${s.range90.years.map((y) => `${int(y.low)} to ${int(y.high)}`).join("; ")}. ${esc(s.range90.coverage)} These are homes in issued permits, not completed homes.</p>
-    <p class="small" data-testid="brief-shared">${sharedLine(b)} Reforms overlap, so their extra homes are never added together.</p>
-    <h2>Where</h2>
-    <p>${A.metros.map((m) => `${esc(m.name)} ${int(m.add.typical)}`).join("; ")} (central line). By place: ${top.map((m) => `${esc(m.name.replace(/ (city|village|town)$/, ""))} ${int(m.add.typical)}`).join(", ")}. Eau Claire and other mid-size cities get none: they have no rail, streetcar or commuter rail stations.</p>
-    <h2>Why these numbers</h2>
-    <p>All three lines use our own lot data on ${int(s.district.places)} US places that zoned a district near some of their rail stations (about ${sharePct(s.district.places_mean_share)} of the land within ¼ mile, on average), compared with similar stops without reform. Central: the places' average effect, about ${dec(s.district.effect_per_100_acres, 1)} extra homes per 100 lot acres a year within ¼ mile, applied to Wisconsin's land there. Lower: the rezoned lots' own gain at district boundaries, a floor. Upper: the same average scaled up to 15% of the lots; bigger districts gained less per acre, so it is the upside. No model beat the plain average on places it had not seen. ${esc(s.district.parking_method)} Land beyond ¼ mile counts zero. The cities chose their district land; a state mandate may do less. The former lines for a broader law (Auckland, Los Angeles and others) are on How sure.</p>
-    <h2>What it cannot tell you</h2>
-    <p>${esc(s.timing_caveat)} The sizing has no Wisconsin test of its own. The model does not cover rents, displacement, ridership, or the law combined with the separate statewide parking reform, and it predicts nothing for any single lot.</p>
-    <p class="small muted brief-foot">Run ${esc(b.manifest.run_id)} · ${esc(b.manifest.outcome.short)} · ${esc(b.manifest.repo_url)}</p>
+
+    <section class="brief-box" aria-label="The proposal and its projected effect" data-testid="brief-box">
+      <div class="brief-box-policy">
+        <h2>The proposal</h2>
+        <p data-testid="brief-policy">${esc(d.law)}</p>
+      </div>
+      ${estimateCardHTML("tod", R, "extra homes permitted near transit")}
+    </section>
+
+    <h2>Summary</h2>
+    <p data-testid="brief-summary">This proposal would require each Wisconsin local government with land near a qualifying station to zone part of it for apartments by right. Specifically, this proposal would:</p>
+    <ol class="brief-list">
+      <li>Require a by-right apartment district, approved by ministerial review without a discretionary hearing, on over ${sharePct(d.share)} of the lot acres within ${esc(d.radius)} of each qualifying station.</li>
+      <li>Allow buildings in the district up to ${int(d.height_ft)} feet (${int(d.stories)} stories), with no parking minimums.</li>
+      <li>Define a qualifying station as a passenger stop on a rail, light rail, streetcar or commuter rail line in the federal National Transit Map; Amtrak intercity stations and bus stops, including bus rapid transit, do not count.</li>
+    </ol>
+
+    <h2>Existing law</h2>
+    <p>Current law does not require local governments to allow apartments near transit stations; each city, village, town and county zones through its own ordinance. The city zoning power, s. 62.23 (7), does not mention transit stations.${c("wi-6223")} Madison adopted its own transit-oriented overlay in January 2023, allowing more housing near its high-capacity transit routes.${c("madison")}</p>
+
+    <h2>Background</h2>
+    <p>Transit-oriented development (TOD) zoning allows more homes near stations by raising height and density limits, cutting parking rules and approving projects without a hearing. Supporters cite less driving: California's Senate Committee on Housing cited research that lower-income households within ½ mile of transit drive 25–30% fewer miles.${c("sb79-housing")} The author of California's SB 79 argued that “overly restrictive zoning codes make building such homes illegal.” The League of California Cities and other local governments opposed a prior version as overriding cities' general plans, and some tenant groups cited displacement.${c("sb79-floor")}</p>
+    <p>SB 79, signed October 10, 2025, takes effect July 1, 2026.${c("hcd")} Within ¼ mile of a stop it allows up to 75 feet near heavy rail (Tier 1) and 65 feet near light rail and bus rapid transit (Tier 2).${c("sb79-floor")} Massachusetts requires each MBTA community to zone a district for multi-family housing as of right at 15 units per acre or more.${c("ma")} Colorado's HB24-1313 sets transit-area goals based on 40 homes per acre.${c("co")} Washington's HB 1491 sets a minimum average floor area ratio of 3.5 near rail stations.${c("wa")} British Columbia allows up to 20 storeys near some rail stations.${c("bc")} All these laws were enacted since 2020 and set a base density that localities can exceed.${c("urban")} Research on production is mixed. In Chicago, upzoning near rail stations raised property values but brought “no perceptible uptick in new housing-unit permitting” within five years.${c("freemark")} Auckland, which upzoned about three quarters of its residential land, saw strong evidence that upzoning stimulated construction.${c("auckland")} In Los Angeles's Transit Oriented Communities program, by-right projects were permitted 60 days faster than discretionary ones.${c("manville")}</p>
+
+    <h2>Prior legislation</h2>
+    <p>No Wisconsin bill from the 2019 to 2025 sessions was found that would require zoning near transit stations. The Governor's 2025 budget bill, AB 50, would have let local governments choose to rezone for workforce housing near major transit corridors; it failed to pass on March 23, 2026.${c("ab50")}</p>
+
+    <h2>Projected effect</h2>
+    <p data-testid="brief-effect">Missing Middleware projects that this proposal would lead to about ${int(t.additional_total)} extra homes permitted near qualifying stations over Years 1–5 (projected range, 90%: ${num(R.low)} to ${num(R.high)}). That is about ${sharePct(t.share_of_state_baseline)} of the ${int(s.state_baseline_total)} homes Wisconsin is expected to permit statewide under current law over Years 1–5. ${gets.map((x) => `${esc(placeName(x.name).replace(/ \(city\)$/, ""))} would get about ${int(x.add.typical)}`).join(" and ")}.${madison ? ` Madison would get ${int(madison.add.typical)}: its rapid service is bus rapid transit, which does not qualify.` : ""} The method compares rail stations in ${int(d.places)} U.S. places that were rezoned with similar stations that were not, and applies the average effect per lot acre to Wisconsin's about ${int(lotAcres)} lot acres within ${esc(d.radius)} of qualifying stations.${hold?.inside ? ` When each study place was hidden in turn and predicted from the others, ${int(Number(hold.inside.count))} of ${int(Number(hold.inside.total))} fell inside the 90% range.` : ""} The projection counts permits, not finished homes, and it does not estimate rents or prices.</p>
+
+    <h2>Sources</h2>
+    <ol class="brief-sources small" data-testid="brief-sources">
+      ${todSourceItems()}
+    </ol>
+    <p class="small brief-foot">Run <code>${esc(m.run_id)}</code> · ${esc(m.repo_url.replace(/^https:\/\//, ""))}</p>
   </article>`;
-  document.getElementById("tod-print")!.addEventListener("click", () => window.print());
+  main.querySelector("#print")!.addEventListener("click", () => window.print());
 }
