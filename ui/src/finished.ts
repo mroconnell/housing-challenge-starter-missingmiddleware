@@ -9,7 +9,7 @@ import { reformEntry, REGISTRY } from "./scenarios/types";
 export const FINISHED: Record<string, string[]> = {
   adu: ["/summary", "/where", "/how-sure", "/brief"],   // owner 2026-12-16: the one-page Brief
   middle: ["/summary", "/where", "/how-sure"],   // owner 2026-12-16: the ADU-style Where map
-  tod: ["/summary", "/where", "/how-sure"],
+  tod: ["/summary", "/where", "/how-sure", "/brief"],   // owner 2026-12-16: the one-page legislative Brief
 };
 
 /** Tabs left out of the tab row for every reform (owner, 2026-12-16: "hide/nix the buttons for Why and pilots").
