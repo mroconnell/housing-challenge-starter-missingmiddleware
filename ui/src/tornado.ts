@@ -13,12 +13,13 @@ import { num, type Range90 } from "./range";
 /** One setting of an input: its plain name and the reform's total over Years 1–5 at that setting. */
 export interface Setting { name: string; value: number }
 /** One input row. `ids` are the original what-ifs it draws (more than one when they are settings of the same input). */
-export interface InputRow { ids: string[]; label: string; settings: Setting[]; note?: string }
+/** `explain`: a plain-words description of the assumption, shown in a box on hover or focus (owner 2026-12-16). */
+export interface InputRow { ids: string[]; label: string; settings: Setting[]; note?: string; explain?: string }
 /** One "other way" row: a single total, or its own low and high. */
 /** `spread`: an optional range drawn around a single `value` (its low and high ends); "inside" still tests the value. */
 export interface OtherRow { id: string; label: string; value?: number; low?: number; high?: number; spread?: [number, number]; group?: string; note?: string }
 
-export interface TornadoBar { ids: string[]; label: string; low: number; high: number; lowName: string; highName: string; swing: number; note?: string }
+export interface TornadoBar { ids: string[]; label: string; low: number; high: number; lowName: string; highName: string; swing: number; note?: string; explain?: string }
 
 /** Each input row as a bar around the pivot: the pivot is always inside the bar, so a single alternative gives a
  *  one-sided bar from the pivot to that value. Sorted by bar length, largest first (ties keep their order). */
@@ -27,7 +28,7 @@ export function tornadoBars(rows: InputRow[], pivot: number, pivotName: string):
     const pts = [{ name: pivotName, value: pivot }, ...r.settings];
     const lo = pts.reduce((a, b) => (b.value < a.value ? b : a));
     const hi = pts.reduce((a, b) => (b.value > a.value ? b : a));
-    return { ids: r.ids, label: r.label, low: lo.value, high: hi.value, lowName: lo.name, highName: hi.name, swing: hi.value - lo.value, note: r.note };
+    return { ids: r.ids, label: r.label, low: lo.value, high: hi.value, lowName: lo.name, highName: hi.name, swing: hi.value - lo.value, note: r.note, explain: r.explain };
   }).map((b, i) => ({ b, i })).sort((x, y) => y.b.swing - x.b.swing || x.i - y.i).map((x) => x.b);
 }
 
@@ -44,18 +45,24 @@ export function tornadoHTML(o: {
   const P = (x: number) => ((x - min) / (max - min || 1)) * 100;
   const ids = (b: TornadoBar) => esc(b.ids.join("|"));
   const range = (b: TornadoBar) => `${num(b.low)} to ${num(b.high)}`;
+  const tipId = (b: TornadoBar) => `${esc(o.prefix)}-tip-${esc(b.ids[0]).replace(/[^a-z0-9-]/gi, "")}`;
+  // The label is focusable when it has an explanation: hovering or focusing it opens a box with the assumption in plain
+  // words (owner 2026-12-16); screen readers hear it as the label's description.
+  const label = (b: TornadoBar) => b.explain
+    ? `<span class="tn-label tn-has-tip" tabindex="0" aria-describedby="${tipId(b)}" data-testid="tn-tip-label">${esc(b.label)} <span class="tn-tip-mark" aria-hidden="true">?</span><span class="tn-tip" role="tooltip" id="${tipId(b)}">${esc(b.explain)}</span></span>`
+    : `<span class="tn-label">${esc(b.label)}</span>`;
   const row = (b: TornadoBar) => `<li class="tn-row" data-whatif="${ids(b)}" data-swing="${Math.round(b.swing)}">
-      <span class="tn-label">${esc(b.label)}</span>
+      ${label(b)}
       <span class="tn-track" aria-hidden="true"><span class="tn-band" style="left:${P(R.low)}%;width:${P(R.high) - P(R.low)}%"></span>${b.low < o.pivot ? `<span class="tn-bar tn-down" style="left:${P(b.low)}%;width:${P(o.pivot) - P(b.low)}%"></span>` : ""}${b.high > o.pivot ? `<span class="tn-bar tn-up" style="left:${P(o.pivot)}%;width:${P(b.high) - P(o.pivot)}%"></span>` : ""}<span class="tn-pivot" style="left:${P(o.pivot)}%"></span></span>
       <span class="tn-val"><span class="sr-only">${esc(b.label)}: </span>${range(b)}<span class="tn-names"> (low: ${esc(b.lowName)}; high: ${esc(b.highName)})</span></span>
     </li>`;
   const table = `<div class="table-wrap"><table class="data" data-testid="${esc(o.prefix)}-inputs-table"><caption>${esc(o.unit)}: each input at its low and high setting, largest swing first</caption>
     <thead><tr><th scope="col">Input</th><th scope="col" class="num">Low</th><th scope="col">Low setting</th><th scope="col" class="num">High</th><th scope="col">High setting</th><th scope="col" class="num">Swing</th></tr></thead>
-    <tbody>${bars.map((b) => `<tr><th scope="row">${esc(b.label)}${b.note ? `<br><span class="small muted">${esc(b.note)}</span>` : ""}</th><td class="num">${num(b.low)}</td><td class="small">${esc(b.lowName)}</td><td class="num">${num(b.high)}</td><td class="small">${esc(b.highName)}</td><td class="num">${num(Math.round(b.swing))}</td></tr>`).join("")}</tbody></table></div>`;
-  const notes = shown.filter((b) => b.note);
+    <tbody>${bars.map((b) => `<tr><th scope="row">${esc(b.label)}${b.explain ? `<br><span class="small muted">${esc(b.explain)}</span>` : b.note ? `<br><span class="small muted">${esc(b.note)}</span>` : ""}</th><td class="num">${num(b.low)}</td><td class="small">${esc(b.lowName)}</td><td class="num">${num(b.high)}</td><td class="small">${esc(b.highName)}</td><td class="num">${num(Math.round(b.swing))}</td></tr>`).join("")}</tbody></table></div>`;
+  const notes = shown.filter((b) => b.note && !b.explain);
   return `<div class="tn" data-testid="${esc(o.prefix)}-inputs">
     <p class="tn-pivot-label" data-testid="${esc(o.prefix)}-pivot" data-value="${o.pivot}"><span class="tn-key tn-key-pivot" aria-hidden="true"></span>${esc(o.pivotLabel)}</p>
-    <p class="small muted tn-legend"><span class="tn-key tn-key-band" aria-hidden="true"></span>Shaded: the projected range, ${num(R.low)} to ${num(R.high)}. <span class="tn-key tn-key-down" aria-hidden="true"></span>Lowers the projected range. <span class="tn-key tn-key-up" aria-hidden="true"></span>Raises it.</p>
+    <p class="small muted tn-legend"><span class="tn-key tn-key-band" aria-hidden="true"></span>Shaded: the projected range, ${num(R.low)} to ${num(R.high)}. <span class="tn-key tn-key-down" aria-hidden="true"></span>Lowers the projected range. <span class="tn-key tn-key-up" aria-hidden="true"></span>Raises it.${o.rows.some((r) => r.explain) ? " Point to a label, or tab to it, to see what it changes." : ""}</p>
     ${shown.length ? `<ul class="tn-rows" aria-label="${esc(o.unit)}: ${shown.length} inputs, largest swing first">${shown.map(row).join("")}</ul>
     <p class="tn-axis small muted" aria-hidden="true"><span>${num(Math.round(min))}</span><span>${num(Math.round(max))}</span></p>` : `<p class="small">No input tested here moves the five-year total.</p>`}
     ${notes.length ? `<ul class="plain small muted tn-notes">${notes.map((b) => `<li><strong>${esc(b.label)}:</strong> ${esc(b.note!)}</li>`).join("")}</ul>` : ""}

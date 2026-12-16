@@ -388,3 +388,10 @@ function fail(e: Error): void {
 watchUnfinishedLinks();
 window.addEventListener("hashchange", () => { route().catch(fail); });
 route().catch(fail);
+
+// Escape closes an open explanation box on a How sure label (owner 2026-12-16 hover boxes): the box shows on focus,
+// so moving focus off the label closes it.
+document.addEventListener("keydown", (e) => {
+  const a = document.activeElement as HTMLElement | null;
+  if (e.key === "Escape" && a?.classList.contains("tn-has-tip")) a.blur();
+});

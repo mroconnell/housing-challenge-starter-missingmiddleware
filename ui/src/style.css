@@ -385,6 +385,11 @@ ul.vs-band, ul.tn-rows { list-style: none; padding: 0; }
 .vs-diff { display: block; font-size: 0.85em; color: #4b5450; }
 .vs-span.out { background: #fff; border: 2px solid #b0501a; top: 3px; }
 .tn-rows { display: grid; gap: 6px; margin: 10px 0 0; }
+.tn-has-tip { position: relative; cursor: help; border-bottom: 1px dotted #6b736f; align-self: center; }
+.tn-has-tip:focus { outline: 2px solid #17644f; outline-offset: 2px; }
+.tn-tip-mark { display: inline-block; width: 1.1em; height: 1.1em; line-height: 1.1em; text-align: center; border-radius: 50%; background: #e4e8e5; color: #17644f; font-size: 0.75em; font-weight: 700; }
+.tn-tip { display: none; position: absolute; left: 0; top: 100%; z-index: 20; margin-top: 6px; width: min(26rem, 85vw); padding: 10px 12px; background: #fff; color: #1d2421; border: 1px solid #17644f; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); font-size: 0.88rem; font-weight: 400; line-height: 1.4; white-space: normal; }
+.tn-has-tip:hover .tn-tip, .tn-has-tip:focus .tn-tip, .tn-has-tip:focus-within .tn-tip { display: block; }
 .tn-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 1.6fr); gap: 8px; align-items: center; font-size: 0.92rem; }
 .tn-track { position: relative; height: 18px; background: #f3f3f1; border-radius: 4px; }
 .tn-band { position: absolute; top: 0; bottom: 0; background: #17644f; opacity: 0.16; }

@@ -65,7 +65,9 @@ for (const c of CASES) {
     const otherIds = await other.locator("[data-whatif]").evaluateAll((els) => els.map((e) => e.getAttribute("data-whatif")!));
     const all = [...inIds, ...otherIds];
     expect(new Set(all).size).toBe(all.length);
-    for (const id of original) expect(all.filter((x) => x === id), id).toHaveLength(1);
+    // (except the ADU two-settings-at-once case, off both charts since 2026-12-16; it stays in the sensitivity table)
+    const offCharts = c.prefix === "adu" ? ["comparison-state-counts-and-coding-as-at"] : [];
+    for (const id of original) expect(all.filter((x) => x === id), id).toHaveLength(offCharts.includes(id) ? 0 : 1);
     // the table fallbacks hold every row
     await inputs.getByText("Show as a table").click();
     await expect(page.getByTestId(`${c.prefix}-inputs-table`).locator("tbody tr")).toHaveCount(await inputs.locator("[data-whatif]").count());
@@ -97,12 +99,15 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   // the lower scenario is tested and leaves the total alone; it only moves the OR & RI side line
   expect(flat).toContain("lower-scenario-at-the-10th-percentile-of");
   await expect(page.getByTestId("adu-inputs").locator(".tn-flat")).toContainText("changes only the OR & RI scenario (11,152 → 9,050)");
-  // Gate 4's three data settings are one bar at 10,858 (no vacant-lot share, 2026-12-15; 10,430 states-only main, 2026-12-14; 8,265 before; 8,272 before De Pere and Pleasant Prairie left, 2026-12-11; 8,402 before Vermont left, 2026-12-10)
-  expect(bars).toContain("comparison-state-counts-and-coding-as-at");
-  const g4 = page.getByTestId("adu-inputs").locator('.tn-row[data-whatif="comparison-state-counts-and-coding-as-at"]');
-  await expect(g4).toContainText("Three data settings at once (as at Gate 4)");
-  await expect(g4).toContainText("10,858");
-  await expect(page.getByTestId("adu-inputs")).toContainText("no scale-up for non-reporting towns, Washington from enactment, Massachusetts at 11/12");
+  // the two-settings-at-once case is on neither chart (owner 2026-12-16: duplicates two inputs with their own bars)
+  expect([...bars, ...flat, ...other]).not.toContain("comparison-state-counts-and-coding-as-at");
+  expect(bars).toContain("count-washington-s-law-years-from-enactm");
+  // inputs carry a plain-words explanation on hover or focus (owner 2026-12-16)
+  const tip = page.getByTestId("adu-inputs").getByTestId("tn-tip-label").first();
+  await tip.focus();
+  await expect(tip.locator(".tn-tip")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tip.locator(".tn-tip")).toBeHidden();
   // no slow start stays an input
   expect([...bars, ...flat]).toContain("no-slow-start--full-effect-from-2027");
   // other ways: minus today's ADUs (with its note) and the five How-sure-only side lines, not the ones that repeat cases
