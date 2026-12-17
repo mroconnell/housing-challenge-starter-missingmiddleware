@@ -85,6 +85,8 @@ test("TOD headline numbers equal the bundle", async ({ page }) => {
   // the metro table says how many places have land where the law applies (owner, 2026-11-13)
   await expect(page.getByTestId("metro-table")).toContainText("1 place with homes within ¼ mile of a rail, streetcar or commuter rail station; 1 with lot land there, where the law applies");   // rail main line, 2026-12-14 (was 17 places; 2 with land)
   const scen = page.getByTestId("where-scenarios");
+  await expect(scen.locator("h2")).toHaveText("Three ways to count the extra homes");   // not "scenarios" (owner 2026-12-17)
+  await expect(scen).toContainText("This is the main estimate.");
   await expect(scen.locator("label")).toHaveText([   // the Summary chart's names (2026-12-16; were Scenario 1–3)
     `Edge test (${fmt(sc("little").additional_total)} extra homes)`,
     `Average district place (${fmt(sc("typical").additional_total)} extra homes)`,

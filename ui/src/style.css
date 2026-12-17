@@ -616,3 +616,20 @@ sup.cite a { text-decoration: none; }
   .brief-compact .brief-list li { margin: 0; }
   .brief-compact .brief-sources { font-size: 5.8pt; line-height: 1.12; columns: 4; column-gap: 8px; }
 }
+
+/* Where page: compact settings so the map sits higher (owner 2026-12-17) */
+.where-controls { padding: 10px 14px; gap: 8px 18px; align-items: flex-end; }
+.where-controls .seg { gap: 4px; }
+.where-controls .seg legend { margin-bottom: 2px; font-size: 0.85rem; }
+.where-controls .seg label { min-height: 32px; padding: 3px 8px; font-size: 0.87rem; gap: 4px; }
+.where-controls .sel-ctl { display: flex; flex-direction: column; gap: 2px; }
+.where-controls .sel-ctl label { font-weight: 600; font-size: 0.85rem; }
+.where-controls .sel-ctl select { min-height: 32px; font-size: 0.87rem; padding: 2px 6px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.where-controls .year-ctl { min-width: 170px; }
+.where-controls .year-ctl label { font-size: 0.85rem; }
+.where-controls .year-ctl input[type="range"] { min-height: 24px; margin: 0; }
+.where-controls .year-ticks { font-size: 0.7rem; }
+.where-controls .check { min-height: 32px; font-size: 0.87rem; }
+
+/* TOD Where metro table: the area column needs room for its note (owner 2026-12-17) */
+.metro-table th[scope="row"] { min-width: 16rem; }

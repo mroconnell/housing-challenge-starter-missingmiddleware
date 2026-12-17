@@ -18,7 +18,7 @@ const GROUPS: { use: CreditItem["use"]; id: string; title: string; lede: string 
   { use: "model", id: "credits-model", title: "Data in the model",
     lede: "These feed the numbers the tool shows." },
   { use: "sensitivity", id: "credits-sensitivity", title: "Data in side cases and checks only",
-    lede: "These feed only a labelled side case or check that the tool shows, such as a case on a How sure page or the ADU map's causal forest view. The main numbers do not depend on them." },
+    lede: "These feed only a labelled side case or check that the tool shows, such as a case on a How sure page. The main numbers do not depend on them." },
   { use: "development", id: "credits-development", title: "Data used in development only",
     lede: "Used to test, check or calibrate the model while we built it. No number the tool shows depends on them." },
   { use: "dropped", id: "credits-dropped", title: "Data we no longer use",

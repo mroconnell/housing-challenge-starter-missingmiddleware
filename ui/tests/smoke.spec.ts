@@ -220,7 +220,9 @@ test("map defaults and county labels", async ({ page }) => {
   await page.goto("#/where");
   await expect(page.locator('input[name="geo"][value="counties"]')).toBeChecked();
   await expect(page.locator('input[name="measure"][value="count"]')).toBeChecked();
-  await expect(page.locator('input[name="layer"][value="additional"]')).toBeChecked();
+  await expect(page.locator("#layer")).toHaveValue("additional");
+  // compact settings (owner 2026-12-17): Show is a dropdown and the causal forest choice is gone
+  await expect(page.getByTestId("spread-switch")).toHaveCount(0);
   await expect(page.locator("#year-out")).toHaveText("Year 5");
   await expect(page.locator("#map-title")).toContainText("Years 1–5");
   await expect(page.locator("#lbl")).toBeChecked();
@@ -241,8 +243,6 @@ test("sensitivity cases are grouped by the number they move", async ({ page }) =
 
 test("Where choice is kept in the URL and the current tab is in view", async ({ page }) => {
   await page.goto("#/where");
-  await page.getByTestId("spread-switch").getByLabel("Causal forest pattern").check();
-  await expect(page).toHaveURL(/w=forest/);
   await page.goto("#/brief");
   const tab = page.locator('nav.tabs a[aria-current="page"]');
   await expect(tab).toBeInViewport();
@@ -282,42 +282,6 @@ test("districts reconcile to the state", async ({ page }) => {
   }
   await page.getByRole("button", { name: "Details for Senate District 26" }).click();
   await expect(page.getByTestId("district-places")).toContainText("Madison city");
-});
-
-test("causal forest view: same statewide range, counties match the bundle", async ({ page }) => {
-  const b = await bundle(page);
-  const forest = await (await page.request.get(`runs/${b.run_id}/where_forest.json`)).json();
-  const cen = b.state.scenarios.find((s: { id: string }) => s.id === "central");
-  await page.goto("#/where");
-  const sw = page.getByTestId("spread-switch");
-  await expect(sw.locator('input[value="model"]')).toBeChecked();
-  await expect(page.getByTestId("forest-note")).toHaveCount(0);
-  await sw.getByLabel("Causal forest pattern").check();
-  await expect(page).toHaveURL(/w=forest/);
-  await expect(page.getByTestId("forest-note")).toHaveText(forest.note);
-  // the county whose central addition the forest moves most: its table value and details equal the bundle
-  const county = b.areas.counties
-    .map((c: { id: string; name: string; add: Record<string, number[]> }) => ({ ...c, d: forest.counties[c.id].total - sum(c.add.central) }))
-    .sort((x: { d: number }, y: { d: number }) => Math.abs(y.d) - Math.abs(x.d))[0];
-  const ft = forest.counties[county.id].total;
-  const lo = b.state.range90.low / cen.additional_total, hi = b.state.range90.high / cen.additional_total;
-  const row = page.getByTestId("where-table").locator("tbody tr").filter({ has: page.locator(`button[data-sel="${county.id}"]`) });
-  await expect(row.locator("td").nth(1)).toHaveText(`${fmt(ft * lo)} to ${fmt(ft * hi)}`);   // no baseline column since 2026-12-14
-  await page.locator(`button[data-sel="${county.id}"]`).click();
-  await expect(page.getByTestId("detail-forest-range")).toHaveText(`${fmt(ft * lo)} to ${fmt(ft * hi)} permits`);
-  await expect(page.getByTestId("detail-model-range")).toHaveText(`${fmt(sum(county.add.central) * lo)} to ${fmt(sum(county.add.central) * hi)} permits`);
-  // the statewide range does not change, and the table still reconciles
-  const rec = page.getByTestId("reconcile");
-  await expect(rec).toContainText("Checked:");
-  await expect(rec).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)}`);
-  await expect(rec).toContainText("causal forest pattern");
-  for (const [name] of [["Cities, villages and towns"], ["Assembly districts"], ["Senate districts"]] as const) {
-    await page.getByRole("radio", { name }).check();
-    await expect(page.getByTestId("reconcile")).toContainText("Checked:");
-    await expect(page.getByTestId("reconcile")).toContainText(`${fmt(b.state.range90.low)} to ${fmt(b.state.range90.high)}`);
-    await expect(page.getByTestId("reconcile")).toContainText("causal forest pattern");
-  }
-  // (the unknown-rules switch that could turn it off left with the coded rules, 2026-12-14)
 });
 
 test("keyboard: district view", async ({ page, isMobile }) => {
@@ -411,11 +375,11 @@ test("Where map key: its title states what is mapped and the unit, and follows S
   await page.getByRole("radio", { name: "Permits", exact: true }).check();
   await expect(t).toContainText("(per area)");
   // no baseline layer since 2026-12-14 (no Wisconsin permit data in the main)
-  await expect(page.getByRole("radio", { name: "Baseline growth" })).toHaveCount(0);
-  await page.getByRole("radio", { name: "Existing homes" }).check();
+  await expect(page.locator('#layer option[value="baseline"]')).toHaveCount(0);
+  await page.locator("#layer").selectOption("homes");
   await expect(t).toHaveText("Existing single-family homes (per area)");
   // classes below 1 permit keep one decimal; the title carries the unit
-  await page.getByRole("radio", { name: "Additional from the law" }).check();
+  await page.locator("#layer").selectOption("additional");
   await page.getByRole("radio", { name: "Cities, villages and towns" }).check();
   await expect(page.locator(".map-legend li").first()).toHaveText(/^under \d/);
 });

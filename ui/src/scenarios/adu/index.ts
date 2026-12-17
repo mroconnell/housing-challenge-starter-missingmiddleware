@@ -103,7 +103,7 @@ function mount(env: ShellEnv, data: unknown): MountedReform {
       if (u && UNKNOWN_IDS.includes(u)) ui.unknown = u;
       // like s= and u=, an absent w= keeps the current choice (tab links carry no query)
       const w = params.get("w");
-      if (w === "forest" || w === "model") ui.spread = w;
+      if (w === "model") ui.spread = w;   // the forest view left the Where page (owner 2026-12-17)
       if (!path.startsWith("/where")) leaveWhere();
       if (path.startsWith("/where")) renderWhere(ctx, main);
       else if (path.startsWith("/how-sure")) renderHowSure(ctx, main);

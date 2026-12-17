@@ -70,7 +70,8 @@ test("a11y: switch and slider names are short and describe the choice", async ({
   await page.goto("#/summary");
   for (const g of ["Numbers", "Chart shows", "Timing", "Details for one year"]) await expect(page.getByRole("group", { name: g, exact: true })).toBeVisible();
   await page.goto("#/where");
-  for (const g of ["Areas", "Show", "Measure", "Spread the law's addition by"]) await expect(page.getByRole("group", { name: g, exact: true })).toBeVisible();
+  for (const g of ["Areas", "Measure"]) await expect(page.getByRole("group", { name: g, exact: true })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Show", exact: true })).toBeVisible();   // a dropdown since 2026-12-17
   // the unknown-rules switch left with the coded rules (owner, 2026-12-14)
   await expect(page.getByRole("group", { name: /Places whose local ADU rules we have not coded/ })).toHaveCount(0);
   await expect(page.getByRole("slider", { name: /Through year/ })).toHaveAttribute("aria-valuetext", "through Year 5");
@@ -107,7 +108,7 @@ test("a11y: switches announce the new numbers in a polite live region", async ({
   await page.goto("#/where");
   await page.getByRole("radio", { name: "Senate districts" }).check();
   await expect(live).toContainText("Map and table: Senate districts");
-  await page.getByRole("radio", { name: "Existing homes" }).check();
+  await page.getByRole("combobox", { name: "Show", exact: true }).selectOption("homes");
   await expect(live).toContainText("Existing single-family homes");
 });
 
