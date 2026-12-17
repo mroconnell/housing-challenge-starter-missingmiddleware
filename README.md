@@ -5,7 +5,7 @@ An interactive tool for Wisconsin legislators and legislative aides. It estimate
 **Open the tool:** https://mroconnell.github.io/housing-challenge-starter-missingmiddleware/ (no account, key or install needed). It also runs on your own computer with `bash scripts/run_tool.sh` (see the command contract below).
 
 **Submitted documents:**
-- [Model and Assumptions Overview](docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md): how each estimate is built and tested, and every assumption.
+- [Model and Assumptions Overview (PDF)](docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf): how each estimate is built and tested, and every assumption. A text version is in [docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md](docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md).
 - [Assumptions Detail](docs/paper/ASSUMPTIONS_DETAIL.md): the full text of every assumption row.
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): the reforms side by side.
 

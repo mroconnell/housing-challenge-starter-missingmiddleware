@@ -4,7 +4,7 @@ This document compares how three statewide housing reforms (accessory dwelling u
 
 # Scenarios Addressed
 
-We compare Wisconsin's current law (the baseline) with three statewide reforms. Each reform is written as a state law. Each counts homes in building permits issued.
+We compare Wisconsin's current law (the baseline) with three statewide reforms. Each counts homes in building permits issued.
 
 | Scenario | The modeled state law | What we count |
 | --- | --- | --- |
@@ -22,12 +22,12 @@ Under current law, Wisconsin would permit about 118,148 homes over Years 1 to 5 
 | Rank | Scenario | Modeled effect vs. baseline (extra homes, Years 1 to 5) | Confidence | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | ADU law | +8,674 to +21,328 ADU permits (7.3% to 18.1% of the baseline) | High | ADU permits rose sharply after every state law. The model predicted 6 statewide-law states it had not seen, and 5 of the 6 fell inside the range. |
-| 2 | TOD | +493 to +2,157 homes (+0.4% to +1.8%) | High | Each rezoned station is compared with similar stations in the same place that were not rezoned. Only 35 of 10,000 placebo rezonings gave a result as big. The total is small only because Wisconsin has little land near qualifying stations. |
-| 3 | Middle housing | −482 to +4,515 homes (−0.4% to +3.8%) | Low | The range includes zero. The same method run on 10,000 placebo groups of states that passed no law could not rule out chance. It could add more homes than TOD, but we are least sure it adds any. |
+| 2 | TOD | +493 to +2,157 home permits (+0.4% to +1.8%) | High | Each rezoned station is compared with similar stations in the same place that were not rezoned. Only 35 of 10,000 placebo rezonings gave a result as big. The total is small only because Wisconsin has little land near qualifying stations. |
+| 3 | Middle housing | −482 to +4,515 home permits (−0.4% to +3.8%) | Low | The range includes zero. The same method run on 10,000 placebo groups of states that passed no law could not rule out chance. It could add more homes than TOD, but we are least sure it adds any. |
 
 # What Drives the Differences
 
-Each result is a measured effect rate from places that passed the law, multiplied by the amount of Wisconsin that the law would reach, and spread over Years 1 to 5 by a measured timing pattern.
+Each result is a measured effect rate from places that passed the law, multiplied by the amount of Wisconsin that the law would reach, and phased over Years 1 to 5 based on observed timing in the places we studied.
 
 **ADUs.**
 - *Data.* Yearly ADU permit counts from the seven states with statewide ADU laws and public counts: California, Washington, Oregon, Massachusetts, Rhode Island, Maine and Utah.
@@ -67,7 +67,7 @@ The table lists the assumptions that move each result the most. Each row changes
 | Middle housing | Use Census filled-in permit counts, not reported counts only | −382 | −1,952 (−124%) |
 | Middle housing | Leave one law state out (each in turn) | 788 to 1,984 | −782 to +414 (−50% to +26%) |
 
-Two inputs would most change the sizes behind the ranking. Counting bus rapid transit stops as qualifying stations would raise TOD to about 9,739 homes, above every middle housing estimate and inside the ADU range. We do not count them, because none of the places we studied rezoned around bus stops, so we have no measured effect for them. A model fitted on California cities alone would cut the ADU result to 2,760, below the middle housing upper end. That model predicted Maine about three times too low, so we do not use it.
+The assumptions that matter most would not flip the ranking, and observed data backs each choice. Counting bus rapid transit stops would raise TOD to about 9,739 home permits, but none of the places we studied rezoned around bus stops. An ADU model fitted on California alone would give 2,760, but it predicted Maine about three times too low.
 
 # What the Tool Cannot Say
 

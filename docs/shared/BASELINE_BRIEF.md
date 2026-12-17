@@ -56,7 +56,7 @@ The rule was picked by a pre-registered test of 9 candidates (the "bake-off"). T
 | Regional pooling | 0.332 |
 
 - Trend lines did worst: past trends did not continue.
-- The "pulled toward the long-run rate" rule scored 3.7% better, but almost all of that gain came from one episode, the recovery after 2008. The simpler flat rule was kept.
+- The flat rule ranked third of 9. The "pulled toward the long-run rate" rule scored 3.7% better, but almost all of that gain came from one episode, the recovery after 2008. Regional pooling scored about 1% better (0.332 against 0.336), a gap within chance. The simpler flat rule was kept.
 - A second test inside Wisconsin (places, origins 2019–2022) also picked the 3-year average over 1-, 2-, 4- and 5-year averages and trend versions.
 
 ### The range
