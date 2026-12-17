@@ -8,12 +8,13 @@
 - **Locked methods:**
   - The item 5 and item 7 methods were committed alone in 0d80c42e (2026-12-14, 18:05:51 UTC), before computing.
   - They are kept word for word in "Locked methods" at the end.
-- **Scratch scripts** (not tool code), in the session scratchpad:
+- **Diagnostic scripts in the repo** (change no tool number):
+  - `scripts/report_tod_census_permit_check.py` rebuilds `reference/tod_census_permit_check_2026-12-14.csv` (section 1).
+  - `scripts/report_tod_acres_fill.py` rebuilds `reference/tod_acres_fill_2026-12-14.csv` (section 3).
+- **Scratch scripts** (not tool code, not in the repo), in the session scratchpad:
   - `m4/counts.py`
   - `m5/lopo.py`
   - `m7/small_records.py`
-  - `c1/run_c1.py` and `c1/assemble.py`
-  - `acres/count.py`
 - **New reference files** (none holds ids, owners or addresses):
   - `reference/tod_census_permit_check_2026-12-14.csv`
   - `reference/tod_acres_fill_2026-12-14.csv`
@@ -41,7 +42,7 @@
 - **The only pass band anywhere** is the Roosevelt unit check: ±25%, a convention. That compares the lot table with SDCI permits, not with BPS.
 - **New York, Philadelphia:** no check exists for the station-area path.
   - `run_tod_cases.permit_file_checks()` checks the older case-study files only, by year (Brooklyn, Philadelphia County, Chicago).
-  - So this check was reproduced here, by script, from the counted permit loaders (`nyc_phl.nyc_permits_bbl()`, `nyc_phl.city_permits("phl")`).
+  - So this check was reproduced by `scripts/report_tod_census_permit_check.py`, from the counted permit loaders (`nyc_phl.nyc_permits_bbl()`, `nyc_phl.city_permits("phl")`).
 - **Denver, Portland, Austin, Salt Lake City:** the check lives inside `build()`. Its arithmetic was reproduced without rebuilding the lot tables (`log new_<window>_all` against `bps()`).
 - **Chicago:** `chicago.checks()` part (b) was reproduced for the counted windows. A comparison-suburb row was added; it is new and is not in the code.
 
@@ -99,6 +100,7 @@
 - **Charlotte's BPS** is the county-wide Mecklenburg office.
 - **Saint Paul's source:** the counted table still says "Saint Paul parcels year built". The planned Met Council source swap does not show in the table's source column.
 - **File:** `reference/tod_census_permit_check_2026-12-14.csv`, 242 rows. One row per case and window, plus extra source rows for Chicago and Austin. No ids or addresses.
+- **Script:** `uv run --all-extras python scripts/report_tod_census_permit_check.py` rebuilds it from data/raw (network off).
 
 ## 2. The scripted big-lot check, R1–R4
 
@@ -192,6 +194,9 @@ Source: `reference/tod_run_2026-12-11_no_check_by_place.csv`.
 
 - **Code:** `scripts/fix_tod_station_acres.py` (`add_acres_land`). Every builder calls it before writing a lot table.
 - **File:** `reference/tod_acres_fill_2026-12-14.csv` (per place and side; no ids).
+- **Script:** `uv run --all-extras python scripts/report_tod_acres_fill.py --listing-order` rebuilds it.
+  - Without `--listing-order`, New York comparison distinct acres are 26,577.7, not 26,575.6 (+2.1 acres, 0.008%).
+  - Why: a lot point's acres can differ a little between rezonings. The file kept the first record, in directory-listing order.
 - **Scope:** the tables the 2026-12-11 counted run read; ¼-mile band; implausible lots dropped.
 - **Unit:** lots are lot records; acres are lot land acres counted once.
 
