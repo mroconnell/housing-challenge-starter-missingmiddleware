@@ -90,7 +90,7 @@ export function renderPilot(ctx: Ctx, main: HTMLElement, slug: string): void {
       <tbody>${YEARS.map((y, i) => `<tr><th scope="row">${yearLabel(y)}</th><td class="num">${dec(p.base[i], 1)}</td>${PATHS.map((k) => `<td class="num">${dec(p.add[k][i], 1)}</td>`).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr><th scope="row">Years 1–5</th><td class="num">${dec(base5, 1)}</td>${PATHS.map((k) => `<td class="num" data-testid="pilot-total-${k}">${dec(add5(k), 1)}</td>`).join("")}</tr></tfoot></table></div>
     </div>
-    <p class="muted small">Forecast values keep one decimal here so the pilot can be checked by hand against the Gate 3 packet; they are expected values for the whole ${esc(p.name.split(" ").pop() ?? "place")}, not counts for any lot. Source: ${esc(p.permits.source)} and the adopted model run.</p>
+    <p class="muted small">Forecast values keep one decimal here so the pilot can be checked by hand; they are expected values for the whole ${esc(p.name.split(" ").pop() ?? "place")}, not counts for any lot. Source: ${esc(p.permits.source)} and the adopted model run.</p>
   </section>`;
 
   const years = [...obs.map((o) => o.year), ...YEARS];

@@ -40,7 +40,12 @@ const SWAPS: [RegExp, string][] = [
   [/\bthe Gate 3 lower\b/g, "the earlier lower scenario"],
   [/\bas at Gate 4\b/g, "as first built"],
   [/\bowner's assumption\b/g, "our assumption"],
+  [/Left out because the owner holds bus stops to a very high standard, and no studied place had bus rapid transit\./g, "Left out because no studied place rezoned around bus rapid transit stops."],
+  [/Left out because we hold bus stops to a very high standard, and no studied place had bus rapid transit\./g, "Left out because no studied place rezoned around bus rapid transit stops."],
+  [/\bbus stops are held to a very high standard, and no studied place had bus rapid transit\b/g, "no studied place rezoned around bus rapid transit stops"],
   [/\bthe owner holds\b/g, "we hold"],
+  [/, as at Gate 3,/g, ","],
+  [/ \(the 2×2\)/g, ""],
   [/, 2×2\b/g, ""],
   [/\bThe 2×2 reading\b/g, "That reading"],
   [/, set 1\b/g, ""],
@@ -53,7 +58,7 @@ const SWAPS: [RegExp, string][] = [
 
 /** The plain-words version of one piece of text. */
 export function plainText(s: string): string {
-  if (!/[(]|AQ-|Gate|owner|2×2|set 1|90% range|Adopted model|as at/.test(s)) return s;
+  if (!/[(]|AQ-|Gate|owner|2×2|set 1|90% range|Adopted model|as at|very high standard/.test(s)) return s;
   let t = dropNotes(s);
   for (const [re, to] of SWAPS) t = t.replace(re, to);
   return t.replace(/ {2,}/g, " ").replace(/ ([,.;:])/g, "$1");

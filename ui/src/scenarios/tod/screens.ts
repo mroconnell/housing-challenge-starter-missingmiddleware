@@ -221,7 +221,7 @@ export function todSummaryInput(b: TodBundle, homes: WiHomes, env: ShellEnv): Su
   const s = b.statewide, y = s.baseline.years;
   return {
     id: "tod", title: "Transit-oriented development", law: `zones apartments by right, up to ${int(s.district.height_ft)} ft (${int(s.district.stories)} stories) with no parking minimums, on over ${sharePct(s.district.share)} of the lot acres within ${s.district.radius} of qualifying rail, streetcar and commuter rail stations`,
-    modeled: [s.district.text, `A major transit stop here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}: land beyond it counts zero. ${RAPID_LINES}`, brtSentence(s), s.district.parking_method],
+    modeled: [s.district.text, `A qualifying station here is a rail, streetcar or commuter rail station, and the proximity threshold is ${s.district.radius}: land beyond it counts zero. ${RAPID_LINES}`, brtSentence(s), s.district.parking_method],
     // owner, 2026-11-11 20:23: the ADU Summary pattern (policy beside the estimate; modeled + benchmark under the chart)
     policy: todPolicyText(s.district), sentence: false, policyBeside: true,
     scopeLink: { href: env.link(`/why?section=${TOD_IN_OUT_ID}`), label: "Why → In and out of the model", text: `For the ${b.why.in_out.places.length} places behind the range, and the places left out, see` },
@@ -541,7 +541,7 @@ export function howSure(b: TodBundle, _env: ShellEnv, main: HTMLElement): void {
   ${twoTestsHTML("tod", H.checks, [{ id: "fake_stops", text: "In each study place, stops that got no reform were picked at random and treated as if rezoned. The projected range is built from the spread of those fakes.", range: { low: R.low, high: R.high, unit: R.unit } }])}
   ${H.groups.map(groupTable).join("")}
   <section class="card" data-testid="stop-types"><h2>Rail stops in the study, and in Wisconsin's law</h2>
-    <p>Every reform stop in the 11 study places is a rail stop: subway, light rail, commuter rail or streetcar. So Wisconsin's qualifying stations are rail too: The Hop and Kenosha's streetcar, and Metra's Kenosha station (commuter rail counted at the rail rate). Bus rapid transit (Madison's Rapid Route A and Milwaukee's CONNECT 1) does not qualify: bus stops are held to a very high standard, and no studied place had bus rapid transit. ${esc(brtSentence(b.statewide))}</p></section>
+    <p>Every reform stop in the 11 study places is a rail stop: subway, light rail, commuter rail or streetcar. So Wisconsin's qualifying stations are rail too: The Hop and Kenosha's streetcar, and Metra's Kenosha station (commuter rail counted at the rail rate). Bus rapid transit (Madison's Rapid Route A and Milwaukee's CONNECT 1) does not qualify: no studied place rezoned around bus rapid transit stops. ${esc(brtSentence(b.statewide))}</p></section>
   <section class="card"><h2>Scale check: could the metros absorb this?</h2>
     <p>Apartment homes (in buildings of 5 or more) permitted per 1,000 existing homes per year, in each scenario's busiest year, current law plus the law's addition, against the metro's own best year.</p>
     <div class="table-wrap"><table class="data" data-testid="scale-table"><caption>Apartment homes permitted per 1,000 existing homes per year, busiest year of Years 1–5</caption>
