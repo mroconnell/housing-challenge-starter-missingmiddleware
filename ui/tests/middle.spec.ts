@@ -146,3 +146,12 @@ test("middle Brief: the proposal box, the bundle's range in the effect, and ever
     expect(k).toBeLessThanOrEqual(n);
   }
 });
+
+test("middle Brief prints on one Letter page (Ryan 2026-12-17)", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "PDF printing is Chromium-only");
+  await page.goto("#/middle/brief");
+  await expect(page.getByTestId("brief-effect")).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  const pdf = (await page.pdf({ format: "Letter", printBackground: true })).toString("latin1");
+  expect((pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(1);
+});

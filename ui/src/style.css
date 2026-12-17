@@ -608,4 +608,11 @@ sup.cite a { text-decoration: none; }
   .brief-legis .estimate-end-label { display: block; }
   .brief-legis .brief-box p { margin: 0; }
   .brief-legis .brief-foot { font-size: 7pt; padding-top: 3px; }
+  /* Middle housing Brief: one printed page (owner 2026-12-16): tighter body and three columns of smaller sources */
+  .brief-compact { font-size: 8.2pt; line-height: 1.19; }
+  .brief-compact h2 { margin: 4px 0 1px; }
+  .brief-compact .brief-foot { display: none; }   /* the run id is in the header's Prepared by line */
+  .brief-compact .brief-list { margin: 1px 0; }
+  .brief-compact .brief-list li { margin: 0; }
+  .brief-compact .brief-sources { font-size: 5.8pt; line-height: 1.12; columns: 4; column-gap: 8px; }
 }
