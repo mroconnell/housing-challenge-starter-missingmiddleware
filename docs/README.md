@@ -8,6 +8,7 @@ These are the submitted documents. Read these first.
 | [Assumptions Detail](paper/ASSUMPTIONS_DETAIL.md) | The full text of every assumption row. |
 | [Policy Scenario Comparison](POLICY_SCENARIO_COMPARISON.md) | The reforms side by side, in plain language (4 pages). |
 | [Slide deck (PDF)](deck/MISSING_MIDDLEWARE_SLIDES.pdf) | The 30-slide summary. |
+| [Demo video](https://youtu.be/p3DwE1oS6CA) | A walk-through of the tool. |
 | [Data Provenance](DATA_PROVENANCE.md) | Every dataset: source, version, access date, licence and limits. |
 | [Disclosures](DISCLOSURES.md) | AI tools, models, external services and dependency licences. |
 | [Rebuild order](REBUILD.md) | How to rebuild every result from raw public data. |

@@ -9,6 +9,7 @@ An interactive tool for Wisconsin legislators and legislative aides. It estimate
 - [Assumptions Detail](docs/paper/ASSUMPTIONS_DETAIL.md): the full text of every assumption row.
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): the reforms side by side.
 - [Slide deck (PDF)](docs/deck/MISSING_MIDDLEWARE_SLIDES.pdf): the 30-slide presentation.
+- [Demo video](https://youtu.be/p3DwE1oS6CA): a walk-through of the tool.
 
 The other files in `docs/` are our dated development record: plans, test write-ups and method notes made while we built the model. Some describe methods or numbers we later replaced. Where they differ, the submitted documents above are current. [docs/README.md](docs/README.md) is a guide.
 
@@ -63,6 +64,7 @@ Wisconsin city ADU permit records and coded local ADU rules were used during dev
 - [Assumptions Detail](docs/paper/ASSUMPTIONS_DETAIL.md): the full text of every assumption.
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): the reforms side by side.
 - [Slide deck (PDF)](docs/deck/MISSING_MIDDLEWARE_SLIDES.pdf): the 30-slide presentation.
+- [Demo video](https://youtu.be/p3DwE1oS6CA): a walk-through of the tool.
 - [Data Provenance](docs/DATA_PROVENANCE.md): sources, licences and cleaning steps.
 - [Disclosures](docs/DISCLOSURES.md): AI tools, models, external services and dependency licences.
 - [Rebuild order](docs/REBUILD.md): how to rebuild every result from raw public data.
