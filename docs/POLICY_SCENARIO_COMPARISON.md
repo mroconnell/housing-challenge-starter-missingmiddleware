@@ -27,7 +27,7 @@ Under current law, Wisconsin would permit about 118,148 homes over Years 1 to 5 
 
 # What Drives the Differences
 
-Each result is a measured effect rate from places that passed the law, multiplied by the amount of Wisconsin that the law would reach, and spread over Years 1 to 5 by a measured timing pattern.
+Each result is a measured effect rate from places that passed the law, multiplied by the amount of Wisconsin that the law would reach, and phased over Years 1 to 5 based on observed timing in the places we studied.
 
 **ADUs.**
 - *Data.* Yearly ADU permit counts from the seven states with statewide ADU laws and public counts: California, Washington, Oregon, Massachusetts, Rhode Island, Maine and Utah.
