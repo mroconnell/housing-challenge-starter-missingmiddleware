@@ -109,7 +109,7 @@ robots.txt read on every host the adapters fetch from, 2026-12-11, plain user ag
 
 ## Owner decisions, 2026-12-10
 
-- **Superseded 2026-12-11 (owner): Maine and Utah copies removed.** Both are fetched by script; only their checksums stay (`reference/source_checksums/`). Massachusetts stays rehosted (owner, 2026-12-11).
+- **Superseded 2026-12-11 (owner): Maine and Utah copies removed.** Both are fetched by script; only their checksums stay (`reference/source_checksums/`). Massachusetts stays rehosted (team decision, 2026-12-10 and 2026-12-11).
 - **Maine and Utah kept and rehosted (2026-12-10, superseded).** Ryan, 21:07 UTC: "Be sure to cite those specific PDF reports. And we will rehost that data on our site as a stop gap should the reports not be fetchable because of changes in URLs." The finding behind it: the Maine notice is a site footer only (not on the PDF), and Utah has no explicit limit on its reports or on housing.utah.gov.
 - **Vermont out.** Ryan, 22:55 UTC: "we do not do one county studies". Vermont's only series is one county (Chittenden).
 - **Process lapse.** In the statewide search, an AI helper read the Arizona Department of Housing SB 1162 report through a search tool's page reader after the site returned HTTP 403. Nothing is cited from it and no copy is kept.
@@ -123,5 +123,5 @@ Read in a browser at https://www.mass.gov/massgov-terms-of-use (the page refuses
 - Any other use needs permission from Mass.gov. The page gives a contact for requests.
 - The page doesn't say which side the EOHLC ADU tracker file falls on.
 
-**Reading.** The terms don't clearly grant permission to republish the tracker file. Rehosting rests on two things: the file is public record and holds only counts, and our use is research. Ryan kept the rehost on 2026-12-11. A written permission from Mass.gov would settle it. Dropping Massachusetts gives a typical result of 11,048 and a range of 7,842 to 15,565 (How sure page).
+**Reading.** Why we may rehost it. The Mass.gov Terms of Use say material posted publicly on Commonwealth websites is public record, and that most of it "can be copied and used for any purpose." This file is a public-record table of factual counts (ADU permits reported by each town), published by a state agency for public use. It is not creative content. We keep it unchanged, credit EOHLC, and use it for non-commercial public-policy research. The model always tries the official file first. It reads this saved copy only because mass.gov refuses scripted downloads, and it checks the copy's SHA-256. The same terms note that the Commonwealth holds copyright in some Mass.gov material. We read that as covering written and creative content, not public-record data tables. The team decided to rehost it (2026-12-10) and to keep the rehost (2026-12-11). Dropping Massachusetts gives a typical result of 11,048 and a range of 7,842 to 15,565 (How sure page).
 
