@@ -35,7 +35,7 @@ async function reforms(page: Page): Promise<{ list: Reform[]; homes: number }> {
     homes: adu.acs_total_units.value,
     list: [
       // the ADU Summary relabels its lines and leaves "typical" off the chart (owner, 2026-11-11; display only)
-      { id: "adu", pre: "", R: adu.range90, flat: even(adu.range90), lines: chart(adu.side_lines).filter((s) => s.id !== "typical").map((s) => ({ ...s, label: ADU_LABELS[s.id] ?? s.label })) },
+      { id: "adu", pre: "", R: adu.range90, flat: even(adu.range90), lines: chart(adu.side_lines).filter((s) => s.id !== "typical" && s.id !== "median8").map((s) => ({ ...s, label: ADU_LABELS[s.id] ?? s.label })) },
       { id: "middle", pre: "/middle", R: mid.range90, flat: mid.range90_flat, lines: chart(mid.side_lines).filter((s) => s.id !== "all") },
       { id: "tod", pre: "/tod", R: tod.range90, flat: even(tod.range90), lines: chart(tod.side_lines) },
     ],
