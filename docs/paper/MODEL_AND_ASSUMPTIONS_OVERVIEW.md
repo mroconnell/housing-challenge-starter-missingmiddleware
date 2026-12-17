@@ -88,7 +88,7 @@ The tables below give each assumption in short form. The companion [Assumptions 
 
 | Assumption | Type | Choice | Rationale | Source |
 | --- | --- | --- | --- | --- |
-| Permits continue at the recent average. | Economic | 2023–2025 yearly average × 5, with no trend. | This rule ranked 2nd of 9 in a 51-area test, and the 1st won only on the post-2008 rebound. | 4.2 |
+| Permits continue at the recent average. | Economic | 2023–2025 yearly average × 5, with no trend. | This rule ranked 3rd of 9 in a 51-area test. The 1st won only on the post-2008 rebound, and the 2nd was better by a gap within chance. | 4.2 |
 | Census counts are used as published. | Method | No adjustments. | This works in every state. Two tested adjustments were dropped. | 6.1 |
 | The range comes from past misses. | Economic | Central × 0.456 to × 1.765. | This caught 88.3% of 600 past checks. | 4.2 |
 | The baseline includes most homes the reforms target. | Method | No ADUs are added. | Each reform's count then adds to the baseline. | 2.3 |
@@ -231,7 +231,7 @@ The numbered steps below give each box in full.
 1. A script downloads the Census Building Permits Survey state files for 1990–2025. The output is homes permitted each year for every state and DC, split by building size (1 unit, 2 units, 3–4 units, 5 or more units).
 2. From those files, we take Wisconsin's three most recent years, as published and with no edits: 21,494 homes in 2023, 23,826 in 2024 and 25,569 in 2025, or 70,889 homes over three years.
 3. We average those three years to get Wisconsin's current yearly pace: 23,630 homes a year.
-4. We multiply that yearly pace by five to get the central five-year estimate: 118,148 homes. In a test of 9 rules locked before results (51 states × 21 start years), this rule ranked second. The one rule that scored better got almost all of its gain from the recovery after 2008, so we kept the simpler rule.
+4. We multiply that yearly pace by five to get the central five-year estimate: 118,148 homes. In a test of 9 rules locked before results (51 states × 21 start years), this rule ranked third. The rule that scored best got almost all of its gain from the recovery after 2008. The second, regional pooling, was better by about 1%, a gap within chance. So we kept the simpler rule.
 5. To size the range, we replay the same rule for all 50 states and DC for every start year from 1992 to 2020, and compare each forecast with the homes actually permitted in the five years that followed. The output is the spread of the actual-to-forecast ratios.
 6. We pick the narrowest pair of ratios that holds the actual result 90% of the time when each state is left out of its own test: a low multiplier of 0.456 and a high multiplier of 1.765.
 7. Applying those multipliers to the central estimate gives the range: 53,834 to 208,537 homes. On forecasts made 2009–2020, it held for 88.3% of 600 state checks and 12 of 12 Wisconsin checks. It does not cover a crash like 2008, which no tested rule foresaw.
@@ -269,7 +269,7 @@ Wisconsin's 2023–2025 average is 23,630 homes a year. So B = 118,148 homes, wi
 | Long-run rate per existing home | 0.401 |
 | Trend lines | 0.398 and worse |
 
-The "pulled toward the long-run rate" rule scored 3.7% better. Almost all of that gain came from one episode, the recovery after 2008, so the simpler flat rule was kept.
+The flat rule ranked third of 9. The "pulled toward the long-run rate" rule scored 3.7% better, but almost all of that gain came from one episode, the recovery after 2008. Regional pooling scored about 1% better (0.332 against 0.336), a gap within chance. So the simpler flat rule was kept.
 
 **How the range was built.** We replayed the 3-year rule for every state and every start year, 1992–2020, and compared each forecast with what was permitted. The two cut-points are the narrowest pair that holds 90% of outcomes when each state is left out in turn.
 

@@ -251,6 +251,8 @@ test("Wisconsin today shows only the baseline with no reform, how it is built, a
   await expect(page.getByTestId("wt-part-tod")).toContainText("61");
   await expect(page.getByTestId("wt-part-adu")).toContainText("793");
   await expect(page.getByTestId("wt-part-adu")).toContainText("Not modeled");
+  // same reform order as the rest of the tool: ADUs, middle housing, TOD (owner 2026-12-17)
+  expect(await parts.locator("tbody tr").evaluateAll((rs) => rs.map((r) => r.getAttribute("data-testid")))).toEqual(["wt-part-adu", "wt-part-middle", "wt-part-tod"]);
   await expect(page.getByTestId("wt-adu-note")).toContainText("includes no estimate of ADU permits under current law");
   await expect(page.getByTestId("wt-adu-context")).toContainText("for context only");
   for (const href of ["#/summary", "#/middle/summary", "#/tod/summary"]) await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
