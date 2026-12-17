@@ -16,10 +16,10 @@ Each law takes effect on 1 January of Year 1. In this run, Year 1 is 2027. Every
 
 | Scenario | What is counted | Projected range, Years 1 to 5 | How the range was set |
 | --- | --- | --- | --- |
-| Current law (baseline) | All homes in building permits, as the Census Building Permits Survey counts them | 53,834 to 208,537 homes (central 118,148) | Tested by forecasting 50 states and DC from past years: 88.3% of 600 tests fell inside |
+| Current law (baseline) | All homes in building permits, as the Census Building Permits Survey counts them | 53,834 to 208,537 homes (central 118,148) | Tested by forecasting 50 states and DC from past years: 88.3% of 600 tests (forecasts made 2009–2020) fell inside |
 | ADU law | ADU permits | 8,674 to 21,328 ADU permits | Hold-out test: the model predicted 6 states it had not seen, and 5 of 6 fell inside |
-| Middle housing | Extra homes in 2 to 4 unit buildings | −482 to +4,515 extra homes | Fake law states: the same method run on states that passed no law |
-| TOD | Extra homes near qualifying rail, streetcar and commuter rail stations | 493 to 2,157 extra homes | Fake reform stations: the same method run on stations that got no rezoning |
+| Middle housing | Extra homes in 2 to 4 unit buildings | −482 to +4,515 extra homes | Placebo law states: the same method run on states that passed no law |
+| TOD | Extra homes near qualifying rail, streetcar and commuter rail stations | 493 to 2,157 extra homes | Placebo reform stations: the same method run on stations that got no rezoning |
 
 The results are not added together, because they overlap. Parking requirement reduction was studied but is not modelled, because every test of it was too noisy to give an answer ([why](docs/parking/PARKING_STUDIED_NOT_MODELLED.md)).
 
