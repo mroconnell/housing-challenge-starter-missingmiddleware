@@ -155,6 +155,30 @@ def refit_model_sensitivities(areas_by_case: dict) -> dict:
     return out
 
 
+def ramp_without_california() -> dict:
+    """The central ramp's Years 1-3 from the adopted 7-state fit, with and without California's rows: exp of the
+    year-since-law terms k1-k3 (version N has no baseline, so the engine ramp equals these). City series are left
+    out, as in the main fit. Returns {"main": [...], "no_ca": [...]}."""
+    import sys
+
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import run_pooled_regression as rp
+    import run_pooled_revision as rv
+    from missing_middleware.comparison import pooled_regression as pr
+
+    spec = area_levels_spec(PARAMS)
+    d = rp.load()
+    p = rv.build(d, rv.ca_panels(d["panel"])[spec["option"]], cities=False)
+    p = pr.subset(p, ~p.rows["series"].isin(tuple(pr.CITY_CODING)).to_numpy())
+    out = {}
+    for name, keep in (("main", np.ones(len(p.rows), bool)), ("no_ca", p.rows["cluster"].ne("CA").to_numpy())):
+        f = pr.fit_two_stage(pr.subset(p, keep), rv.tspec(spec["config"]))
+        b = dict(zip(f.within_names, f.beta))
+        out[name] = [round(float(np.exp(b[k])), 4) for k in ("k1", "k2", "k3")]
+    return out
+
+
 MIN_REF_STATES = 4    # AQ-065: a year's median needs at least 4 states (the cross-scenario rule, AQ-054); was 2
 
 
@@ -392,6 +416,27 @@ def main():
         f"In the adopted model the law reaches about {r_c[0]:.0%}, {r_c[1]:.0%} and {r_c[2]:.0%} of its full effect in "
         "2027, 2028 and 2029 (central), as it did in other states. Here it is at full strength from the first year.",
         "engine", "statewide model", {"central": t["central"]}, "engine, central ramp set to 1")
+    # Ramp learned without California (owner, 2026-12-17): the year-since-law terms refitted on the 6 other states.
+    # In version N (no baseline) the engine ramp is exp(year term), so the main fit must give back the stored ramp.
+    rk = ramp_without_california()
+    if max(abs(a - b) for a, b in zip(rk["main"], r_c[:3])) > 6e-4:
+        raise SystemExit(f"main fit's year terms {rk['main']} do not give the stored central ramp {r_c[:3]}")
+    rn = rk["no_ca"]
+    # This ramp falls a little from Year 1 to Year 3, which the engine's ramp rule (non-decreasing) does not allow, so
+    # the case is arithmetic: with no baseline each year's addition is the full-strength year times that year's ramp.
+    cy = by_year[by_year.path.eq("central")].sort_values("year")["additional_units"].to_numpy(float)
+    full = cy[3]
+    if abs(full * sum(r_c) - main_t["central"]) > 2.0 or abs(cy[4] - full) > 1e-6:
+        raise SystemExit("central by year is not the full-strength year times the stored ramp")
+    t = {"central": full * (sum(rn) + 2.0)}
+    add("ramp learned without California (Oregon, Utah and the other states only)", "statewide addition",
+        f"The slow start is learned from the 6 states other than California. It reaches {rn[0]:.0%}, {rn[1]:.0%} and "
+        f"{rn[2]:.0%} of the full effect in 2027, 2028 and 2029, against {r_c[0]:.0%}, {r_c[1]:.0%} and {r_c[2]:.0%} "
+        "in the main. Only Oregon (Years 1-3) and Utah (Years 2-4) have more than one year after their law, and no "
+        "state outside California has both an early year and Year 4 or later, so this ramp is weakly pinned down.",
+        "arithmetic", "statewide model", t,
+        "full-strength central year x (ramp without California + 2); year-since-law terms refitted without "
+        "California's rows (run_adu_model.ramp_without_california)")
     rural_ids = set(geo.loc[geo.context_group.isin(["rural", "small_community"]), "area_id"])
     lv2 = levels.copy()
     floor = madison_floor()
