@@ -37,3 +37,6 @@ ul.tod-points li { margin: 2px 0; }
   .brief-legis.brief-tod .estimate-how { font-size: 7pt; line-height: 1.12; }
   .brief-tod .brief-sources { columns: 3; column-gap: 18px; font-size: 6.3pt; }
 }
+
+/* Station map at most half the window on wide screens (owner 2026-12-17) */
+@media (min-width: 900px) { .tod-map { max-width: 50vw; } }
