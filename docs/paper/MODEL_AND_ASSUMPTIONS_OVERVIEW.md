@@ -141,7 +141,7 @@ When possible, we use national data sets that work the same way for as many stat
 
 The ADU scenario adds ADU counts published by 7 state agencies. The TOD scenario fetches 85 public datasets by script from city, county, state and federal sites. Two ADU sources have saved fallback copies: the BuildinganADU California sheet and the Massachusetts ADU Tracker, whose site refuses scripts, so its copy is used on every build. TOD has saved copies for 7 of its 11 places. The Maine and Utah reports and 4 TOD places (New York, Philadelphia, Chicago and Saint Paul) do not allow a saved copy, so they are always fetched live.
 
-We checked the terms of every dataset. Every input that feeds a tool number is downloaded by a script in the repository, with no manual steps. Each download records its URL, date, size and SHA-256 checksum. Raw files are not committed, except saved fallback copies for sources whose terms allow it. Full source, version, access date, licence and limitations for every dataset are in [DATA\_PROVENANCE.md](https://github.com/mroconnell/housing-challenge-starter-missingmiddleware/blob/main/docs/DATA_PROVENANCE.md).
+We checked the terms of every dataset. Every input that feeds a tool number is downloaded by a script in the repository, or, where a site refuses scripts (Massachusetts), read from a saved copy checked by its SHA-256. Each download records its URL, date, size and SHA-256 checksum. Raw files are not committed, except saved fallback copies for sources whose terms allow it. Full source, version, access date, licence and limitations for every dataset are in [DATA\_PROVENANCE.md](https://github.com/mroconnell/housing-challenge-starter-missingmiddleware/blob/main/docs/DATA_PROVENANCE.md).
 
 ### 3.1 Datasets and how we prepared them
 
@@ -216,7 +216,7 @@ Instead, counting specific subsets of permits, comparing with similar places, an
 
 **Logic flow.**
 
-*Diagram: Wisconsin's recent permit pace sets the baseline: 118,148 homes (baseline logic flow · 5 steps)*
+*Diagram, drawn in the PDF ([MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf](MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf)): Wisconsin's recent permit pace sets the baseline: 118,148 homes (baseline logic flow · 5 steps)*
 
 1. A script downloads the Census Building Permits Survey state files for 1990–2025. The output is homes permitted each year for every state and DC, split by building size (1 unit, 2 units, 3–4 units, 5 or more units).
 2. From those files, we take Wisconsin's three most recent years, as published and with no edits: 21,494 homes in 2023, 23,826 in 2024 and 25,569 in 2025, or 70,889 homes over three years.
@@ -262,7 +262,7 @@ Two rules scored slightly better: pulled toward the long-run rate (0.324, 3.7% b
 
 **Logic flow.**
 
-*Diagram: Seven law states' ADU rates, applied to Wisconsin: 13,601 permits (ADU logic flow · 6 steps)*
+*Diagram, drawn in the PDF ([MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf](MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf)): Seven law states' ADU rates, applied to Wisconsin: 13,601 permits (ADU logic flow · 6 steps)*
 
 1. We take Wisconsin's 1,839,569 one-unit detached homes (Census ACS 2020–2024, table B25024) in its 1,925 cities, villages and towns, with each place's median home value, median household income and number of homes. This is the base every rate is applied to.
 2. We fetch ADU permit counts by script for the 7 states with a statewide ADU law and usable counts: California, Washington, Oregon, Rhode Island, Massachusetts, Maine and Utah. We divide each count by its reporting share and by that year's single-family homes. That gives 2,677 rows of ADU permits per 1,000 single-family homes per year.
@@ -317,7 +317,7 @@ Rates are ADU permits per 1,000 single-family homes per year. California is not 
 
 **Logic flow.**
 
-*Diagram: Middle housing: +1,570 homes, a range that crosses zero (middle housing logic flow · 6 steps)*
+*Diagram, drawn in the PDF ([MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf](MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf)): Middle housing: +1,570 homes, a range that crosses zero (middle housing logic flow · 6 steps)*
 
 1. From each state's statute text, we list every state with a statewide law allowing 2 or more homes on single-house lots, and the date it took effect. We keep the four with at least two full years of permit data by 2025: Oregon, California, Maine and Vermont.
 2. From the Census Building Permits Survey place files, we take homes permitted each year in 2–4 unit buildings for every permit-issuing place, for years before and after each law (for example, Oregon 2015–2019 against 2023–2025).
@@ -370,7 +370,7 @@ The measure (2–4 unit homes) and the four states were chosen after raw state t
 
 **Logic flow.**
 
-*Diagram: Rezoned rail stations in 11 places, applied to Wisconsin: 1,318 homes (TOD logic flow · 6 steps)*
+*Diagram, drawn in the PDF ([MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf](MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf)): Rezoned rail stations in 11 places, applied to Wisconsin: 1,318 homes (TOD logic flow · 6 steps)*
 
 1. We took 115 rezonings near rail stations in 10 US cities (11 places, about 2003–2020): Philadelphia, Chicago, Seattle (2 places), Denver, New York, Salt Lake City, Saint Paul, Charlotte, Portland and Austin. From city parcel and permit records, we counted new homes on every lot within ¼ mile of 609 rezoned stations and 673 similar stations that were not rezoned.
 2. For each place, we compared how much faster new homes were built near the rezoned stations than near the comparison stations, in the five years after the rezoning against the years before. That gives each place's effect in extra homes per 100 lot acres a year.
