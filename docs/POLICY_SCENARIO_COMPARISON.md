@@ -22,8 +22,8 @@ Under current law, Wisconsin would permit about 118,148 homes over Years 1 to 5 
 | Rank | Scenario | Modeled effect vs. baseline (extra homes, Years 1 to 5) | Confidence | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | ADU law | +8,674 to +21,328 ADU permits (7.3% to 18.1% of the baseline) | High | ADU permits rose sharply after every state law. The model predicted 6 statewide-law states it had not seen, and 5 of the 6 fell inside the range. |
-| 2 | TOD | +493 to +2,157 homes (+0.4% to +1.8%) | High | Each rezoned station is compared with similar stations in the same place that were not rezoned. Only 35 of 10,000 placebo rezonings gave a result as big. The total is small only because Wisconsin has little land near qualifying stations. |
-| 3 | Middle housing | −482 to +4,515 homes (−0.4% to +3.8%) | Low | The range includes zero. The same method run on 10,000 placebo groups of states that passed no law could not rule out chance. It could add more homes than TOD, but we are least sure it adds any. |
+| 2 | TOD | +493 to +2,157 home permits (+0.4% to +1.8%) | High | Each rezoned station is compared with similar stations in the same place that were not rezoned. Only 35 of 10,000 placebo rezonings gave a result as big. The total is small only because Wisconsin has little land near qualifying stations. |
+| 3 | Middle housing | −482 to +4,515 home permits (−0.4% to +3.8%) | Low | The range includes zero. The same method run on 10,000 placebo groups of states that passed no law could not rule out chance. It could add more homes than TOD, but we are least sure it adds any. |
 
 # What Drives the Differences
 
