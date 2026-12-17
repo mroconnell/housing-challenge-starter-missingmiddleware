@@ -1,23 +1,22 @@
 # Start here
 
-These are the submitted documents:
+These are the submitted documents. Read these first.
 
-- [Model and Assumptions Overview (PDF)](paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf), the 24-page paper. A text copy is in [paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md](paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md), and the full assumption rows are in [paper/ASSUMPTIONS_DETAIL.md](paper/ASSUMPTIONS_DETAIL.md).
-- [Slide deck (PDF)](deck/MISSING_MIDDLEWARE_SLIDES.pdf), the 30-slide presentation.
-- [Policy Scenario Comparison](POLICY_SCENARIO_COMPARISON.md), the three reforms side by side.
-- [Data Provenance](DATA_PROVENANCE.md), the sources, licences and cleaning steps.
-- [Disclosures](DISCLOSURES.md), the AI tools, outside services and dependency licences.
-- [Software bill of materials](../sbom/sbom.spdx.json), in SPDX format.
+| Document | What it is |
+| --- | --- |
+| [Model and Assumptions Overview (PDF)](paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf) | How each estimate is built and tested, and every assumption (24 pages). |
+| [Assumptions Detail](paper/ASSUMPTIONS_DETAIL.md) | The full text of every assumption row. |
+| [Policy Scenario Comparison](POLICY_SCENARIO_COMPARISON.md) | The reforms side by side, in plain language (4 pages). |
+| [Slide deck (PDF)](deck/MISSING_MIDDLEWARE_SLIDES.pdf) | The 30-slide summary. |
+| [Data Provenance](DATA_PROVENANCE.md) | Every dataset: source, version, access date, licence and limits. |
+| [Disclosures](DISCLOSURES.md) | AI tools, models, external services and dependency licences. |
+| [Rebuild order](REBUILD.md) | How to rebuild every result from raw public data. |
 
-The live tool is at https://mroconnell.github.io/housing-challenge-starter-missingmiddleware/.
+## Everything else is the development record
 
-## Everything else in this folder is the development record
+The other files and folders in `docs/` are our dated working record: plans, test write-ups and method notes made while we built the model. We keep them so every choice can be traced. Some describe methods, data or numbers we later replaced. Where they differ from the documents above, the documents above are current.
 
-The other files in `docs/` are the dated record of how the models were built and tested. They are kept for transparency and so that every result can be traced. They are not part of the submission, and some of them describe earlier methods and numbers that were later replaced. Where they differ from the submitted documents above, the submitted documents are correct.
-
-These files may be confused with the submission:
-
-- `CHALLENGE_HANDBOOK.md`, `CHALLENGE_SPEC.md`, `PRESENTATION_GUIDE.md` and `REPO_SETUP_GUIDE.md` are reference copies of the contest materials.
-- `PROJECT_PLAN.md` and `MVP_EXECUTION_PLAN.md` are early project plans.
-- `REPRODUCIBILITY_AUDIT_2026-12-02.md` and the `handover/` folder are earlier internal reviews and notes.
-- `MODEL_AND_ASSUMPTIONS.md` is the long development record of the method. It is not the submitted paper. The submitted paper is the Model and Assumptions Overview above.
+In particular:
+- `MODEL_AND_ASSUMPTIONS.md` is the long, dated history of every model choice and test. It is not the submitted Model and Assumptions Overview.
+- `CHALLENGE_HANDBOOK.md`, `CHALLENGE_SPEC.md`, `PRESENTATION_GUIDE.md` and `REPO_SETUP_GUIDE.md` came with the starter template.
+- `PROJECT_PLAN.md`, `MVP_EXECUTION_PLAN.md`, `REPRODUCIBILITY_AUDIT_2026-12-02.md`, `handover/` and the `gate1/` to `gate5/` folders are past plans and reviews.
