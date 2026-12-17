@@ -61,7 +61,7 @@ const ADU_INPUT_SETTING: Record<string, string> = { "comparison-state-counts-and
 const ADU_INPUT_NOTE: Record<string, string> = {
   "comparison-state-counts-and-coding-as-at": "no scale-up for non-reporting towns, and Washington from enactment",
   "lower-scenario-at-the-10th-percentile-of": "changes only the OR & RI scenario (11,152 → 9,050)",
-  "ramp-learned-without-california--oregon-": "post hoc; the slow start from Oregon and Utah only",
+  "ramp-learned-without-california--oregon-": "rests on Oregon and Utah only",
 };
 /** Other ways: notes. */
 const ADU_OTHER_NOTE: Record<string, string> = {

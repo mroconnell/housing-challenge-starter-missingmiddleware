@@ -153,8 +153,9 @@ test("ADU How sure: review placements, counts and the side lines in Other ways",
   // the all-housing baseline: 42% assumed, owner 2026-12-15)
   expect(other).toHaveLength(8);
   await expect(page.getByTestId("adu-other").locator('[data-whatif="side:minus_overlap"]')).toContainText("13,318");
-  // the ramp learned without California is an input row (owner 2026-12-17)
+  // the ramp learned without California is an input row (owner 2026-12-17); no post hoc mark in the tool (owner rule 2026-12-14)
   await expect(page.getByTestId("adu-inputs").locator('[data-whatif="ramp-learned-without-california--oregon-"]')).toContainText("15,464");
+  await expect(page.getByTestId("adu-inputs").locator('[data-whatif="ramp-learned-without-california--oregon-"]')).not.toContainText(/post hoc/i);
   await page.getByTestId("adu-other").getByText("Show as a table").click();
   await expect(page.getByTestId("adu-other-table")).toContainText("uses the Wisconsin permit data and coded rules removed from the main");
   await expect(page.getByTestId("adu-other-table")).toContainText("post hoc");
