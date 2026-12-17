@@ -220,6 +220,8 @@ class TestAdoptedOutputs(unittest.TestCase):
         r = s[s.change.str.startswith("minus today's ADUs")].iloc[0]
         self.assertAlmostEqual(r.baseline_5yr, 792.6, delta=0.05)
         self.assertAlmostEqual(r.central_additional_5yr, 12927.6, delta=0.05)  # was 12403.1 with the vacant-lot share
+        r = s[s.change.str.startswith("ramp learned without California")].iloc[0]
+        self.assertAlmostEqual(r.central_additional_5yr, 15463.8, delta=0.05)  # owner 2026-12-17; post hoc
         r = s[s.change.str.startswith("states and cities")].iloc[0]
         self.assertAlmostEqual(r.central_additional_5yr, 11982.3, delta=0.05)  # was 11536.1 with the vacant-lot share
         r = s[s.change.str.startswith("vacant-lot share removed")].iloc[0]

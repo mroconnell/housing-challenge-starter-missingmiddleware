@@ -21,7 +21,7 @@ const ADU_INPUT_SINGLE = [
   "count-washington-s-law-years-from-enactm", "lower-scenario-at-the-10th-percentile-of", "every-comparison-year-read-against-2020-",
   "law-years-coded-as-before-aq-065--vermon", "maine-s-reporting-share-as-a-homes-share",
   "states-and-cities--the-5-city-series-bac", "vacant-lot-share-removed--state-counts-r",
-  "no-slow-start--full-effect-from-2027", "rural-places-and-small-communities-held-", "let-small-high-value-villages-keep-their",
+  "no-slow-start--full-effect-from-2027", "ramp-learned-without-california--oregon-", "rural-places-and-small-communities-held-", "let-small-high-value-villages-keep-their",
   "no-ramp-for-recently-liberalized-places-", "one-rate-for-every-place", "milwaukee-rises-to-madison-s-rate-after-", "wisconsin-s-baseline-rises-like-no-law-p",
 ];
 /** Plain labels for the inputs (owner 2026-12-16: name the real assumption; no project stages, codes or dates). */
@@ -61,6 +61,7 @@ const ADU_INPUT_SETTING: Record<string, string> = { "comparison-state-counts-and
 const ADU_INPUT_NOTE: Record<string, string> = {
   "comparison-state-counts-and-coding-as-at": "no scale-up for non-reporting towns, and Washington from enactment",
   "lower-scenario-at-the-10th-percentile-of": "changes only the OR & RI scenario (11,152 → 9,050)",
+  "ramp-learned-without-california--oregon-": "rests on Oregon and Utah only",
 };
 /** Other ways: notes. */
 const ADU_OTHER_NOTE: Record<string, string> = {
