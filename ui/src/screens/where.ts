@@ -1,5 +1,5 @@
 import { num } from "../range";
-import { bindUnknownPicker, details, labelScrollers, noteBox, unknownPicker, unknownVariant, type Ctx, type Spread } from "../app";
+import { bindUnknownPicker, details, labelScrollers, noteBox, unknownPicker, unknownVariant, type Ctx } from "../app";
 import type { Area, County, District, StateData } from "../data";
 
 import { dec, esc, int, missing, permitsText, pill, small, YEARS } from "../format";
@@ -55,13 +55,10 @@ function districtFor(ctx: Ctx, lv: "assembly" | "senate", d: District): District
  *  - the adopted unknown-rules assumption is in force (the forest spreads the adopted run's total).
  * Otherwise the toggle is disabled, shows "Our model" and says why; the viewer's choice is kept for later.
  */
-function forestOn(ctx: Ctx): boolean {
-  return ctx.ui.spread === "forest" && unk(ctx).adopted;
-}
-/** Why the forest toggle is disabled on this view, or "" when it can be used. */
-function forestBlocked(ctx: Ctx): string {
-  if (!unk(ctx).adopted) return "The causal forest view uses the adopted assumption about places with uncoded rules. Switch that back to see it.";
-  return "";
+function forestOn(_ctx: Ctx): boolean {
+  // owner 2026-12-17: the causal forest choice is off the Where page (not explained in the paper); the code stays for
+  // the record, and the bundle file is still built.
+  return false;
 }
 
 function rows(ctx: Ctx): Row[] {
@@ -177,27 +174,28 @@ export function renderWhere(ctx: Ctx, main: HTMLElement): void {
   <h1>Where: counties, municipalities and legislative districts</h1>
   <p class="lede">The statewide result split across Wisconsin's 72 counties, 1,925 cities, villages and towns (census county subdivisions), 99 Assembly districts and 33 Senate districts. The map fills whole areas; it never marks a lot or a building. Smaller areas are rough shares of the statewide result, rounded.</p>
   <p class="small" data-testid="where-range-note">Each area's projected range is the statewide projected range (${num(ctx.b.state.range90.low)} to ${num(ctx.b.state.range90.high)} ADU permits, Years 1–5) times the area's share, because the model spreads permits across places by fixed shares. The map colours, and sorts, by the range's low end; the high end is ${dec(ends(ctx).hi / ends(ctx).lo, 2)} times it in every area.</p>
-  <div class="controls card" role="group" aria-label="Map and table settings">
+  <div class="controls card where-controls" role="group" aria-label="Map and table settings">
     <fieldset class="seg"><legend>Areas</legend>
       <label><input type="radio" name="geo" value="counties" ${ws.geo === "counties" ? "checked" : ""}> Counties</label>
       <label><input type="radio" name="geo" value="munis" ${ws.geo === "munis" ? "checked" : ""}> Cities, villages and towns</label>
       <label><input type="radio" name="geo" value="assembly" ${ws.geo === "assembly" ? "checked" : ""}> Assembly districts</label>
       <label><input type="radio" name="geo" value="senate" ${ws.geo === "senate" ? "checked" : ""}> Senate districts</label></fieldset>
-    <fieldset class="seg"><legend>Show</legend>
-      <label><input type="radio" name="layer" value="homes" ${ws.layer === "homes" ? "checked" : ""}> Existing homes</label>
-      ${ctx.b.state.baseline.counted === false ? "" : `<label><input type="radio" name="layer" value="baseline" ${ws.layer === "baseline" ? "checked" : ""}> Baseline growth</label>`}
-      <label><input type="radio" name="layer" value="additional" ${ws.layer === "additional" ? "checked" : ""}> Additional from the law</label></fieldset>
+    <div class="sel-ctl"><label for="layer">Show</label>
+      <select id="layer">
+        <option value="additional" ${ws.layer === "additional" ? "selected" : ""}>Additional from the law</option>
+        ${ctx.b.state.baseline.counted === false ? "" : `<option value="baseline" ${ws.layer === "baseline" ? "selected" : ""}>Baseline growth</option>`}
+        <option value="homes" ${ws.layer === "homes" ? "selected" : ""}>Existing homes</option>
+      </select></div>
     <fieldset class="seg" id="measure-set" ${ws.layer === "homes" ? "disabled" : ""}><legend>Measure</legend>
       <label><input type="radio" name="measure" value="count" ${ws.measure === "count" ? "checked" : ""}> Permits</label>
       <label><input type="radio" name="measure" value="rate" ${ws.measure === "rate" ? "checked" : ""}> Per 1,000 homes per year</label></fieldset>
     <div class="year-ctl">
       <label for="year">Through year: <output id="year-out" for="year">${yearLabel(ws.year)}</output></label>
       <input type="range" id="year" min="${YEARS[0]}" max="${YEARS[YEARS.length - 1]}" step="1" value="${ws.year}" aria-valuetext="through ${yearLabel(ws.year)}" ${ws.layer === "homes" ? "disabled" : ""}>
-      <div class="year-ticks" aria-hidden="true">${YEARS.map((y) => `<span>${yearLabel(y)}</span>`).join("")}</div>
+      <div class="year-ticks" aria-hidden="true">${YEARS.map((y) => `<span>${yearLabel(y).replace(/^Year /, "")}</span>`).join("")}</div>
     </div>
     <label class="check"><input type="checkbox" id="lbl" ${ws.labels ? "checked" : ""}> ${isDistrict(ws.geo) ? "Show district numbers" : "Show county names"}</label>
-    <div class="unk-inline">${unknownPicker(ctx, "unk-where", false, unknownVariant(ctx).adopted ? "" : "Map and table use this assumption; other screens show the adopted one. See How sure.")}</div>
-    ${spreadPicker(ctx)}
+    ${((u) => (u ? `<div class="unk-inline">${u}</div>` : ""))(unknownPicker(ctx, "unk-where", false, unknownVariant(ctx).adopted ? "" : "Map and table use this assumption; other screens show the adopted one. See How sure."))}
   </div>
 
   <div class="map-layout">
@@ -226,16 +224,11 @@ export function renderWhere(ctx: Ctx, main: HTMLElement): void {
   // each switch says what the map and table now show (polite live region; see docs/gate5/ACCESSIBILITY.md)
   const say = () => ctx.announce(`Map and table: ${GEO_SPOKEN[ws.geo]}. ${layerTitle(ctx)}. Wisconsin: ${stateValue(ctx)}.`);
   main.querySelectorAll<HTMLInputElement>('input[name="geo"]').forEach((i) => i.addEventListener("change", () => { ws.geo = i.value as Geo; ws.selected = null; ws.sort = "value"; ws.dir = -1; ws.showAll = false; rerender(); focusName(main, "geo", i.value); say(); }));
-  main.querySelectorAll<HTMLInputElement>('input[name="layer"]').forEach((i) => i.addEventListener("change", () => { ws.layer = i.value as Layer; update(ctx, main); focusName(main, "layer", i.value); say(); }));
+  main.querySelector<HTMLSelectElement>("#layer")!.addEventListener("change", (e) => { ws.layer = (e.target as HTMLSelectElement).value as Layer; update(ctx, main); say(); });
   main.querySelectorAll<HTMLInputElement>('input[name="measure"]').forEach((i) => i.addEventListener("change", () => { ws.measure = i.value as Measure; update(ctx, main); say(); }));
   const yr = main.querySelector<HTMLInputElement>("#year")!;
   yr.addEventListener("input", () => { ws.year = Number(yr.value); yr.setAttribute("aria-valuetext", `through ${yearLabel(ws.year)}`); main.querySelector("#year-out")!.textContent = yearLabel(ws.year); update(ctx, main); });
   bindUnknownPicker(ctx, main, "unk-where");
-  main.querySelectorAll<HTMLInputElement>('input[name="spread"]').forEach((i) => i.addEventListener("change", () => {
-    if (!i.checked) return;
-    ctx.setSpread(i.value as Spread);
-    document.querySelector<HTMLInputElement>(`input[name="spread"][value="${i.value}"]`)?.focus();
-  }));
   main.querySelector<HTMLInputElement>("#q")!.addEventListener("input", (e) => { ws.q = (e.target as HTMLInputElement).value; ws.showAll = false; table(ctx, main); });
   main.querySelector<HTMLInputElement>("#lbl")!.addEventListener("change", (e) => { ws.labels = (e.target as HTMLInputElement).checked; showLabels(); });
   main.querySelector<HTMLSelectElement>("#cf")?.addEventListener("change", (e) => { ws.county = (e.target as HTMLSelectElement).value; ws.showAll = false; table(ctx, main); });
@@ -267,19 +260,6 @@ export function renderWhere(ctx: Ctx, main: HTMLElement): void {
   else Promise.all(["geo_counties.json", "geo_munis.json", "geo_assembly.json", "geo_senate.json", "geo_labels.json", "geo_district_labels.json"].map((f) => fetch(ctx.b.base + f).then((r) => r.json())))
     .then(([counties, munis, assembly, senate, labels, districtLabels]) => { geoCache = { counties, munis, assembly, senate, labels, districtLabels }; start(geoCache); });
   update(ctx, main);
-}
-
-/** "Spread the law's addition by" toggle: our model (default) or the causal forest pattern. See forestOn. */
-function spreadPicker(ctx: Ctx): string {
-  const why = forestBlocked(ctx);
-  const on = forestOn(ctx);
-  const f = ctx.b.forest;
-  const note = why
-    ? `<p class="muted small" id="spread-note" data-testid="forest-note">${esc(why)}</p>`
-    : on ? `<p class="small" id="spread-note" data-testid="forest-note">${esc(f.note)}</p>${details("How the forest view is made", `<p class="small">${esc(f.method)} <a href="${esc(f.results_doc.url)}" target="_blank" rel="noopener">${esc(f.results_doc.label)}<span class="sr-only"> (opens GitHub in a new tab)</span> ↗</a></p>`)}` : "";
-  return `<div class="spread-inline"><fieldset class="seg spread-picker" data-testid="spread-switch" ${why ? "disabled" : ""} ${note ? 'aria-describedby="spread-note"' : ""}><legend>Spread the law's addition by</legend>
-      <label><input type="radio" name="spread" value="model" ${on ? "" : "checked"}> Our model (default)</label>
-      <label><input type="radio" name="spread" value="forest" ${on ? "checked" : ""}> Causal forest pattern</label></fieldset>${note}</div>`;
 }
 
 /** County names over counties and municipalities; district numbers over the chosen chamber's districts. */

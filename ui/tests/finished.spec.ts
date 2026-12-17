@@ -130,8 +130,8 @@ test("no link anywhere points at a greyed page", async ({ page }) => {
   await page.goto("#/tod/summary");
   await expect(page.getByTestId("summary")).toBeVisible();
   expect((await hrefs(page)).filter((h) => /\/why/.test(h))).toEqual([]);
-  // on Where, the picker sends Middle housing (whose Where is greyed) to its Summary
+  // the picker always opens each reform's Summary (owner 2026-12-17)
   await page.goto("#/where");
-  await expect(page.locator('.reform-nav a[data-reform="middle"]')).toHaveAttribute("href", "#/middle/summary");
-  await expect(page.locator('.reform-nav a[data-reform="tod"]')).toHaveAttribute("href", "#/tod/where");
+  for (const id of ["middle", "tod"]) await expect(page.locator(`.reform-nav a[data-reform="${id}"]`)).toHaveAttribute("href", `#/${id}/summary`);
+  await expect(page.locator('.reform-nav a[data-reform="adu"]')).toHaveAttribute("href", /summary$/);
 });

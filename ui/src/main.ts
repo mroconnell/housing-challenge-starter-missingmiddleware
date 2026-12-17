@@ -346,11 +346,8 @@ async function route(keepFocus = false): Promise<void> {
   document.querySelectorAll<HTMLAnchorElement>("nav.tabs a").forEach((a) => {
     if (path.startsWith(a.dataset.route!)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  // the picker opens the same screen in another reform when that reform has it (unknown paths fall back to its first screen)
-  document.querySelectorAll<HTMLAnchorElement>(".reform-nav a").forEach((a) => {
-    const id = a.dataset.reform!;
-    a.href = `#${prefixOf(id)}${isFinished(id, path) ? path : "/summary"}`;   // an unfinished screen opens that reform's Summary
-  });
+  // the picker always opens that reform's Summary (owner 2026-12-17; it used to keep the current screen)
+  document.querySelectorAll<HTMLAnchorElement>(".reform-nav a").forEach((a) => { a.href = `#${prefixOf(a.dataset.reform!)}/summary`; });
   // on narrow screens the tab row scrolls sideways: bring the current tab into view (horizontal only)
   const ol = document.querySelector<HTMLElement>("nav.tabs ol");
   const cur = document.querySelector<HTMLElement>('nav.tabs a[aria-current="page"]')?.parentElement;
