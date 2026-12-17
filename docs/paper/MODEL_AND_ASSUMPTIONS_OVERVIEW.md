@@ -37,9 +37,10 @@ For each of the three benchmark reforms, compared with the baseline (current law
 | State | Wisconsin |
 | Time | Years 1–5. The law takes effect on 1 January of Year 1. Each reform’s timing over Years 1–5 is measured in the places studied. |
 | Outcome | Homes in issued building permits, counted on the date the permit is issued. |
-| Area | The whole state. In some of the scenarios, results are also split across 1,925 cities, villages and towns, 72 counties, 99 Assembly districts and 33 Senate districts. |
+| Area | The whole state. In some of the scenarios, results are also split across 1,925 municipal pieces (cities, villages and towns, split at county lines), 72 counties, 99 Assembly districts and 33 Senate districts. |
 | Reforms modeled | ADUs, middle housing, and transit-oriented development |
 | Benchmark reform | A benchmark reform is one simple statewide version of a reform. It is defined the same way in every state, so results can be compared across reforms and across states.&#32; |
+| Users | Wisconsin state legislators and their staff. Local officials, agency analysts and researchers can also use it (section 7). |
 
 ### 1.4 Why building permits
 
@@ -93,11 +94,11 @@ The tables below give each assumption in short form. The companion [Assumptions 
 | Wisconsin places respond like places in the 7 law states. | Behavioral | One pooled model of CA, WA, OR, MA, ME, RI and UT. Every place, Madison included, follows it. | When we hid each state in turn, 5 of 6 landed inside the range built from the others. One rule for every place keeps the model the same in any state. | 4.3, 6.2 |
 | Rates are learned from ADUs on single-family lots. | Method | California’s ADUs on apartment and other multifamily lots are removed. Other states are used as published. | The benchmark law allows ADUs only on single-family lots. Only California publishes lot-level data that lets us remove the others. | 4.3, 6.2 |
 | Home value, income and home count set the response. | Economic | Each place’s rate depends on its median home value, median household income and number of single-family homes. | These three facts cut the hold-out miss by about a quarter. | 4.3, 6.2 |
-| The range comes from hold-out misses. | Method | Central ÷ 1.57 to × 1.57. | When we hid each of 6 states in turn, the typical miss was about 22%. The range widens that for a sample of only 6 states. Six states are too few to measure a bias, so the model’s average lean is not taken out. | 4.3, 6.2 |
+| The range comes from hold-out misses. | Method | Central ÷ 1.57 to × 1.57. | When we hid each of 6 states in turn, the typical miss was 0.223 on the log scale, about 25%. The range widens that for a sample of only 6 states. Six states are too few to measure a bias, so the model’s average lean is not taken out. | 4.3, 6.2 |
 | ADUs build up over three years. | Behavioral | 60%, 77% and 80% of full size in Years 1–3, then 100%. | This is the average path the 7 law states followed in the first years after their laws. | 4.3, 6.2 |
 | Uptake levels off after Year 4. | Behavioral | Years 4 and 5 both use the model’s “4 or more years since the law” level. No further rise is assumed. | This keeps the model on years seen in the studied states. Only CA (Years 4–6) and UT (Year 4) reach that level, so Years 4–5 lean on CA. CA rose about 6% from Year 4 to Year 5. Sensitivities are in 6.2. | 4.3, 6.2 |
-| 42% of today’s ADUs already appear in Census permits. | Method | Adjust sensitivity for non-reform ADU baseline by xx units | Comparing state and Census counts for the same California places, 2018–2025, gives 42%. By city, the share ran from none to about half. | 6.2 |
-| Partly covered states stand for the whole state. | Method | Each state’s count is scaled up to the whole state by the share of single-family homes in reporting towns. | A rate needs ADUs and homes from the same towns. The reports cover towns with 73% to 87% of each state’s homes, so unscaled counts would understate the rate by 13% to 27%. | 3.1, 6.2 |
+| 42% of today’s ADUs already appear in Census permits. | Method | Nothing is subtracted in the main result. Section 6.2 shows the effect of removing the overlap. | Comparing state and Census counts for the same California places, 2018–2025, gives 42%. By city, the share ran from none to about half. | 6.2 |
+| Partly covered states stand for the whole state. | Method | Each state’s count is scaled up to the whole state by the share of single-family homes in reporting towns. | A rate needs ADUs and homes from the same towns. The reports cover towns with 31% to 87% of each state’s homes, so unscaled counts would understate the rate by 13% to 69%. | 3.1, 6.2 |
 | Home values are capped at what the model has seen. | Economic | Capped at California's highest. | This moves homes between places, not the state total. | 4.3 |
 | Each state’s law strength follows published research. | Land use | CA stronger; WA, OR, MA and ME at benchmark; RI and UT weaker. All 7 stay in the model. | Pew (2026) and Mercatus (2025) rate the laws this way. Keeping all 7 uses every state with a statewide law and a usable ADU count. | 4.3, 6.2 |
 | A law year starts when the state law changed local rules. | Method | Washington counts from mid-2025, when its cities had to comply. | Washington’s 2023 law gave cities until mid-2025 to adopt compliant rules, so earlier years ran under the old local rules. | 4.3, 6.2 |
@@ -123,7 +124,7 @@ The tables below give each assumption in short form. The companion [Assumptions 
 
 | Assumption | Type | Choice | Rationale | Source |
 | --- | --- | --- | --- | --- |
-| Only rail stations qualify. | Land use | The Hop, Kenosha streetcar and Kenosha Metra: 17 stations. Omitting bus rapid transit leaves out 3,646 to 15,941 potential home permits. | Every studied place was rail, so we can’t prove incrementality on bus rapid transit | 4.5, 6.4 |
+| Only rail stations qualify. | Land use | The Hop, Kenosha streetcar and Kenosha Metra: 17 stations. Bus rapid transit is left out. Section 6.4 shows the result with it added. | Every studied place was rail, so we can’t prove incrementality on bus rapid transit | 4.5, 6.4 |
 | Wisconsin responds like the 11 study places. | Behavioral | Each place’s gain compares rezoned stations with other stations in the same city, before and after the rezoning. | Each pair shares a city, a market and the same years, so citywide swings cancel out. | 4.5, 6.4 |
 | Each city zones a district on over 15% of the lot acres within ¼ mile of each station. | Land use | By-right, up to 85 ft, no parking minimums. The main estimate uses the average gain per acre of all ¼-mile land, so it does not change with the district share. | The studied districts covered about 12% of the lots and 18% of the acres near their stations, close to the law’s 15%. | 4.5, 6.4 |
 | Smaller cities respond like the average study place. | Behavioral | 34.21 extra homes per 100 lot acres a year, the same in every place. | Neither city size nor 91 other place traits predicted hidden places better than the plain average. | 4.5, 6.4 |
@@ -131,9 +132,9 @@ The tables below give each assumption in short form. The companion [Assumptions 
 | Extra homes are spread by lot acres. | Land use | Each area gets its share of ¼-mile lot acres. | The rate was measured per acre of ¼-mile land, so acres are the natural way to share it out. | 4.5, 6.4 |
 | The gain counts building on all land within ¼ mile of a station, not only on rezoned lots. | Method | The rate is measured per 100 acres of all lot acres within ¼ mile. | A district changes what can be built near the station as a whole, so the whole ¼ mile is the unit. | 4.5 |
 | Homes in the district are not simply moved from lots nearby. | Economic | Nothing is subtracted for lots outside the district. | In the edge test, rezoned lots gained and lots just outside the boundary showed no drop. Only 5 of the 11 places had lots that were alike on both sides before rezoning. | 6.4 |
-| The effect includes parking relief. | Land use | 7 of 11 places also cut parking minimums, and the effect is measured with them. | The benchmark law also has no parking minimums, so the measured bundle matches the law. | 4.5 |
+| The effect includes parking relief. | Land use | 7 of the 11 places dropped parking minimums and 2 cut them partly. The effect is measured with them. | The benchmark law also has no parking minimums, so the measured bundle matches the law. | 4.5 |
 | Distance runs from station center to lot center. | Method | Stop points within 150 m form one station. | The same rule is used in every study place and in Wisconsin, so distances compare like with like. | 4.5 |
-| Homes near qualifying stations are the 2020 census homes in blocks whose centre lies within ¼ mile of a qualifying station. | Method | 12,924 homes. Each place’s current-law permits near stops are its Census-permit baseline times its share of homes near stops. | The law’s extra homes do not depend on this rule, because the district is set by rail stations within ¼ mile. | 6.4 |
+| Homes near qualifying stations are the 2020 census homes in blocks whose centre lies within ¼ mile of a qualifying station. | Method | 12,924 homes. Each place’s current-law permits near qualifying stations are its Census-permit baseline times its share of homes near those stations. | The law’s extra homes do not depend on this rule, because the district is set by rail stations within ¼ mile. | 6.4 |
 
 ## 3. Data sources and data cleaning steps
 
@@ -258,17 +259,17 @@ Two rules scored slightly better: pulled toward the long-run rate (0.324, 3.7% b
 
 ### 4.3 ADUs
 
-**Scenario definition.** The benchmark law lets every lot with a single-family home in Wisconsin add one ADU of up to at least 600 sq ft, with no extra parking. It applies in all 1,925 cities, villages and towns.
+**Scenario definition.** The benchmark law lets every lot with a single-family home in Wisconsin add one ADU of up to at least 600 sq ft, with no extra parking. It applies in every city, village and town.
 
 **Logic flow.**
 
 *Diagram, drawn in the PDF ([MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf](MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf)): Seven law states' ADU rates, applied to Wisconsin: 13,601 permits (ADU logic flow · 6 steps)*
 
-1. We take Wisconsin's 1,839,569 one-unit detached homes (Census ACS 2020–2024, table B25024) in its 1,925 cities, villages and towns, with each place's median home value, median household income and number of homes. This is the base every rate is applied to.
+1. We take Wisconsin's 1,839,569 one-unit detached homes (Census ACS 2020–2024, table B25024) in its 1,925 municipal pieces, with each place's median home value, median household income and number of homes. This is the base every rate is applied to.
 2. We fetch ADU permit counts by script for the 7 states with a statewide ADU law and usable counts: California, Washington, Oregon, Rhode Island, Massachusetts, Maine and Utah. We divide each count by its reporting share and by that year's single-family homes. That gives 2,677 rows of ADU permits per 1,000 single-family homes per year.
-3. From California's places, the model learns, on the log scale, how the rate changes with a place’s home value relative to its state, its income and its number of homes, and how it builds up in the years after a law: 60%, 77% and 80% of the full effect in Years 1–3, then 100% in Years 4 and 5.
-4. Across the 7 states, the model estimates a common level for a typical place once the law has been in force for 4 or more years: about 1.49 ADU permits per 1,000 single-family homes per year.
-5. Applying that level to Wisconsin's own mix of home values, incomes and sizes gives a statewide full-strength rate of 1.771 ADU permits per 1,000 single-family homes per year. That total is spread across places by home value alone. No place goes below 0.2345 a year, a minimum taken from Madison's own 2022–2025 permits (0.1876 divided by 0.8). Each place’s value gap is capped at the largest seen in California.
+3. From California's places, the model learns, on the log scale, how the rate changes with a place’s home value relative to its state, its income and its number of homes.
+4. Across the 7 states, the model estimates a common level for a typical place once the law has been in force for 4 or more years: about 1.49 ADU permits per 1,000 single-family homes per year. The same pooled fit gives the build-up after a law: 60%, 77% and 80% of the full effect in Years 1–3, then 100% in Years 4 and 5.
+5. Applying that level to Wisconsin's own mix of home values, incomes and sizes gives a statewide full-strength rate of 1.771 ADU permits per 1,000 single-family homes per year. That total is spread across places by home value alone. Each place’s value gap is capped at the largest seen in California.
 6. Multiplying 1,839,569 homes by the rate in each year (1.064, 1.367, 1.422, 1.771 and 1.771 per 1,000) gives 1,957, 2,515, 2,616, 3,257 and 3,257 permits, or 13,601 ADU permits over Years 1–5.
 7. For the range, the model hides each of the 6 non-California states in turn and predicts it from the others. The root mean square log miss is 0.223. Multiplying that by 2.015 (the t value for 5 degrees of freedom) gives a factor of 1.568 either side of the central: 8,674 to 21,328.
 
@@ -437,7 +438,7 @@ The main limit is transfer: every reform effect is measured outside Wisconsin. T
 
 - **No Midwest state has data after a statewide ADU law.** Every law state is coastal, mountain-west or New England. Iowa's first full year (2026) will be the first Midwest test.
 - **The model missed California low.** It predicted 1.05 ADU permits per 1,000 single-family homes per year; California had 2.88 (post hoc check, first run 2 December 2026, rerun 14 December 2026). California's law is stronger than the modelled law, so this miss is expected in direction.
-- **Oregon fell outside its hold-out range.** Five of the six hold-out misses are over-predictions.
+- **Oregon fell outside its hold-out range.** Four of the six hidden states were over-predicted.
 - **Partial coverage.** Counts are scaled up by reporting share (coverage in 4.3), which assumes non-reporting towns permit at the same rate.
 - **Overlap with the baseline.** Census permit counts may already include some of today's ADUs. We assume 42%, from a California regression (2018–2025); other methods give between none and about half, and the share differs by permit office. How Wisconsin permit offices report ADUs is unknown. Section 6.2 gives the effect of removing it.
 - **What it cannot say.** It cannot say which local policies raise uptake. It cannot say how many permitted ADUs are finished or rented.
@@ -516,7 +517,7 @@ Each sensitivity changes one input or assumption and keeps the rest. Each is lab
 | One rate for every place (no place facts) | 14,136 | Statewide result |
 | Correct the range for the model’s average miss (range) | 7,854 to 17,607 | Statewide result |
 
-**What moves the result most.** Uptake differs by state. The gap between "like Oregon and Rhode Island" and "like California" is 9,491 ADU permits. That is more than three times the largest data-side change (no ramp, +2,602).
+**What moves the result most.** Uptake differs by state. The gap between "like Oregon and Rhode Island" and "like California" is 9,289 ADU permits. That is more than three times the largest data-side change (no ramp, +2,685).
 
 **Outside check.** Pew (October 2026) found that big US cities with permissive ADU rules permitted 81 ADUs per 100,000 residents in 2025. Outside California the figure was 26. Our range is about 29 to 72 ADU permits per 100,000 Wisconsin residents a year. Pew studies big cities in one year, while our figure covers all of Wisconsin over a three-year build-up, so the comparison is indicative only.
 
@@ -565,7 +566,7 @@ Each sensitivity changes one input or assumption and keeps the rest. Each is lab
 | Other studies applied to Wisconsin: Auckland citywide upzoning; Los Angeles transit program; average US zoning loosening | 707; 7; 103 | Statewide result |
 | Give all the homes to Milwaukee and Madison | Same total; Milwaukee gets all 1,318 | Where homes land only |
 | Use the New York rezonings’ build-up, with or without a smoother Year 5 | Same total | Timing only |
-| Three other near-stop rules: rail and bus rapid transit within ½ mile; a bus every 20 minutes; every 15-minute bus stop out to ½ mile | No change to the law’s extra homes | Current-law count near stops only |
+| Three other near-station rules: rail and bus rapid transit within ½ mile; a bus every 20 minutes; every 15-minute bus stop out to ½ mile | No change to the law’s extra homes | Current-law count near stations only |
 
 **What moves the result most.** The land the district covers. A district on more land adds more homes, but among the 11 places the gain per acre fell as districts grew, so bigger districts are less certain.
 
