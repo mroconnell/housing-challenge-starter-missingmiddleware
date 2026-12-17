@@ -8,6 +8,7 @@ An interactive tool for Wisconsin legislators and legislative aides. It estimate
 - [Model and Assumptions Overview (PDF)](docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.pdf): how each estimate is built and tested, and every assumption. A text version is in [docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md](docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md).
 - [Assumptions Detail](docs/paper/ASSUMPTIONS_DETAIL.md): the full text of every assumption row.
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): the reforms side by side.
+- [Slide deck (PDF)](docs/deck/MISSING_MIDDLEWARE_SLIDES.pdf): the 30-slide presentation.
 
 ## Results
 
@@ -15,10 +16,10 @@ Each law takes effect on 1 January of Year 1. In this run, Year 1 is 2027. Every
 
 | Scenario | What is counted | Projected range, Years 1 to 5 | How the range was set |
 | --- | --- | --- | --- |
-| Current law (baseline) | All homes in building permits, as the Census Building Permits Survey counts them | 53,834 to 208,537 homes (central 118,148) | Tested by forecasting 50 states and DC from past years: 88.3% of 600 tests fell inside |
+| Current law (baseline) | All homes in building permits, as the Census Building Permits Survey counts them | 53,834 to 208,537 homes (central 118,148) | Tested by forecasting 50 states and DC from past years: 88.3% of 600 tests (forecasts made 2009–2020) fell inside |
 | ADU law | ADU permits | 8,674 to 21,328 ADU permits | Hold-out test: the model predicted 6 states it had not seen, and 5 of 6 fell inside |
-| Middle housing | Extra homes in 2 to 4 unit buildings | −482 to +4,515 extra homes | Fake law states: the same method run on states that passed no law |
-| TOD | Extra homes near qualifying rail, streetcar and commuter rail stations | 493 to 2,157 extra homes | Fake reform stations: the same method run on stations that got no rezoning |
+| Middle housing | Extra homes in 2 to 4 unit buildings | −482 to +4,515 extra homes | Placebo law states: the same method run on states that passed no law |
+| TOD | Extra homes near qualifying rail, streetcar and commuter rail stations | 493 to 2,157 extra homes | Placebo reform stations: the same method run on stations that got no rezoning |
 
 The results are not added together, because they overlap. Parking requirement reduction was studied but is not modelled, because every test of it was too noisy to give an answer ([why](docs/parking/PARKING_STUDIED_NOT_MODELLED.md)).
 
@@ -70,6 +71,7 @@ Wisconsin city ADU permit records and coded local ADU rules were used during dev
 - [Model and Assumptions Overview](docs/paper/MODEL_AND_ASSUMPTIONS_OVERVIEW.md): the method, assumptions, tests and limits.
 - [Assumptions Detail](docs/paper/ASSUMPTIONS_DETAIL.md): the full text of every assumption.
 - [Policy Scenario Comparison](docs/POLICY_SCENARIO_COMPARISON.md): the reforms side by side.
+- [Slide deck (PDF)](docs/deck/MISSING_MIDDLEWARE_SLIDES.pdf): the 30-slide presentation.
 - [Data Provenance](docs/DATA_PROVENANCE.md): sources, licences and cleaning steps.
 - [Disclosures](docs/DISCLOSURES.md): AI tools, models, external services and dependency licences.
 - [Rebuild order](docs/REBUILD.md): how to rebuild every result from raw public data.

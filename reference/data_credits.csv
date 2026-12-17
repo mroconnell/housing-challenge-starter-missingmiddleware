@@ -45,7 +45,7 @@ Vermont: Chittenden County RPC ADU inventory by year built (,Chittenden County R
 "Honolulu building permits (ADU flag), aggregate by year",City and County of Honolulu,Honolulu ADU permits (fake-law check),development,adu,No licence stated; public record,https://data.honolulu.gov/resource/4vab-c87q.json,
 "Montgomery County, MD permits naming an ADU (keyword count)","Montgomery County, MD (dataMontgomery)",Montgomery County ADU permits (fake-law check),development,adu,No licence stated; public record,https://data.montgomerycountymd.gov/resource/m88u-pqki.json,
 "Bozeman, MT ADU applications (""Residential Livable SQF Data",City of Bozeman,Bozeman ADU applications (descriptive),development,adu,No licence stated; public record,,
-City ADU figures from news and vendors (source_lead): Portla,News outlets and vendors,News and vendor ADU figures,read,adu,Cited only,,
+City ADU figures from news and vendors (cited only): Portla,News outlets and vendors,News and vendor ADU figures,read,adu,Cited only,,
 State ADU law classifications,Mercatus Center; E. Peterson,State ADU law classifications,read,adu,Cited only,https://www.mercatus.org/research/policy-briefs/taxonomy-state-accessory-dwelling-unit-laws-2025,
 State ADU preemption laws (22 states as of August 2026; 18 b,The Pew Charitable Trusts,State ADU laws and outcomes,read,adu,Copyright; figures cited only,https://www.pew.org/en/research-and-analysis/reports/2026/10/accessory-dwelling-units-can-meaningfully-boost-housing-supply,
 "Statute, session-law and ordinance pages used to code state",State legislatures and city governments,"Statutes, session laws and ordinances",read,adu,Public law,,
