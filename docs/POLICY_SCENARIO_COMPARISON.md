@@ -4,7 +4,7 @@ This document compares how three statewide housing reforms (accessory dwelling u
 
 # Scenarios Addressed
 
-We compare Wisconsin's current law (the baseline) with three statewide reforms. Each reform is written as a state law. Each counts homes in building permits issued.
+We compare Wisconsin's current law (the baseline) with three statewide reforms. Each counts homes in building permits issued.
 
 | Scenario | The modeled state law | What we count |
 | --- | --- | --- |
