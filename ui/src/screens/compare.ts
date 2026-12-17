@@ -106,7 +106,8 @@ const ADU_SUMMARY_LABELS: Record<string, string> = {
 /** Side lines left off the Summary chart (owner, 2026-11-11); still listed on How sure → Details. */
 /** "The policy" on the ADU Summary: the owner's text (2026-11-11 20:05); size sentence reworded with the owner's OK (2026-11-13). */
 export const ADU_POLICY_TEXT = "Allowing one ADU (detached or semi-detached) on parcels with existing single-family buildings. Cities must allow ADUs of up to at least 600 sq ft. No additional parking is required. No owner-occupant requirement.";
-const ADU_SUMMARY_HIDDEN = new Set(["typical"]);
+// owner 2026-12-17: the 7-state median is a first-year pace held flat, not comparable with the other lines
+const ADU_SUMMARY_HIDDEN = new Set(["typical", "median8"]);
 
 /** The ADU Summary: the shared Summary component fed from the ADU bundle. */
 export function aduSummaryInput(ctx: Ctx, homes: WiHomes): SummaryInput {
